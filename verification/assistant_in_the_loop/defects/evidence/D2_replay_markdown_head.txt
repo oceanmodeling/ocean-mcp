@@ -1,0 +1,25 @@
+## STOFS-2D-Global Forecast — Station 8571421
+**Model: STOFS-2D-Global**
+**Product: Combined Water Level (tide + surge)**
+**Cycle: 2026-10-30 12z**
+**Datum: LMSL (NOAA documentation (STOFS_2D_GLOBAL V3.1.0: NOMADS STOFS-Global description (archived 2026-11-04): station and gridded output referenced to LMSL); file label zeta:standard_name=sea_surface_height_above_geoid names no specific datum)**
+**Lat/Lon: 38.2206001281738, -76.0385971069336**
+
+**Min**: -0.109 m | **Max**: 0.644 m | **Mean**: 0.235 m | **Total points**: 1813
+
+*Showing every 18th point (101 of 1813 rows)*
+
+| Time (UTC) | Water Level (m) |
+| --- | --- |
+| 2026-10-30 06:06 | 0.202 |
+| 2026-10-30 07:54 | 0.452 |
+| 2026-10-30 09:42 | 0.455 |
+| 2026-10-30 11:30 | 0.273 |
+| 2026-10-30 13:18 | 0.063 |
+| 2026-10-30 15:06 | -0.029 |
+| 2026-10-30 16:54 | 0.114 |
+| 2026-10-30 18:42 | 0.436 |
+| 2026-10-30 20:30 | 0.570 |
+| 2026-10-30 22:18 | 0.523 |
+| 2026-10-31 00:06 | 0.275 |
+| 2026-10-31 01:54 | 0.017 |

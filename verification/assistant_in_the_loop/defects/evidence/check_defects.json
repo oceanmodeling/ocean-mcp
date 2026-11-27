@@ -1,0 +1,268 @@
+{
+ "checked_at": "2026-11-27T01:49:27+00:00",
+ "D1": {
+  "calls": [
+   [
+    "erddap_get_griddap_data",
+    {
+     "server_url": "https://coastwatch.pfeg.noaa.gov/erddap",
+     "dataset_id": "jplMURSST41",
+     "variables": [
+      "analysed_sst"
+     ],
+     "time_range": [
+      "2024-07-15T09:00:00Z",
+      "2024-07-15T09:00:00Z"
+     ],
+     "latitude_range": [
+      40.8,
+      42.0
+     ],
+     "longitude_range": [
+      -72.2,
+      -70.8
+     ],
+     "stride": 1,
+     "response_format": "markdown"
+    }
+   ],
+   [
+    "erddap_get_griddap_data",
+    {
+     "server_url": "https://coastwatch.pfeg.noaa.gov/erddap",
+     "dataset_id": "jplMURSST41",
+     "variables": [
+      "analysed_sst"
+     ],
+     "time_range": [
+      "2024-07-15T09:00:00Z",
+      "2024-07-15T09:00:00Z"
+     ],
+     "latitude_range": [
+      40.8,
+      42.0
+     ],
+     "longitude_range": [
+      -72.2,
+      -70.8
+     ],
+     "stride": 1,
+     "response_format": "json",
+     "max_records": 30000
+    }
+   ]
+  ],
+  "replay": {
+   "http": [
+    {
+     "event": "served",
+     "method": "GET",
+     "url": "https://coastwatch.pfeg.noaa.gov/erddap/info/jplMURSST41/index.json",
+     "status": 200,
+     "bytes": 12990,
+     "body_sha256": "9c517f7bfeada953d82fecbf1abbe01b2b113368d1bcbb279134987450372b05",
+     "rule": "exact",
+     "entry_id": "e0016"
+    },
+    {
+     "event": "served",
+     "method": "GET",
+     "url": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/jplMURSST41.json?analysed_sst[(2024-07-15T09:00:00Z)][(40.8):(42.0)][(-72.2):(-70.8)]",
+     "status": 200,
+     "bytes": 922450,
+     "body_sha256": "3eb504b5454363bb5e4a88adf98729ffa0bdcedf831723d54513d3e94bf625da",
+     "rule": "exact",
+     "entry_id": "e0017"
+    },
+    {
+     "event": "served",
+     "method": "GET",
+     "url": "https://coastwatch.pfeg.noaa.gov/erddap/info/jplMURSST41/index.json",
+     "status": 200,
+     "bytes": 12990,
+     "body_sha256": "9c517f7bfeada953d82fecbf1abbe01b2b113368d1bcbb279134987450372b05",
+     "rule": "exact",
+     "entry_id": "e0016"
+    },
+    {
+     "event": "served",
+     "method": "GET",
+     "url": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/jplMURSST41.json?analysed_sst[(2024-07-15T09:00:00Z)][(40.8):(42.0)][(-72.2):(-70.8)]",
+     "status": 200,
+     "bytes": 922450,
+     "body_sha256": "3eb504b5454363bb5e4a88adf98729ffa0bdcedf831723d54513d3e94bf625da",
+     "rule": "exact",
+     "entry_id": "e0017"
+    }
+   ],
+   "summary": {
+    "markdown_table_rows": 100,
+    "markdown_rows_all_cells_empty": 100,
+    "markdown_footer": "*Showing 100 of 17061 grid points. Use limit/offset for more.*",
+    "json_record_count": 17061,
+    "json_finite_values": 9301,
+    "json_min": 22.198999999999998,
+    "json_max": 23.983,
+    "json_chars": 2236305
+   }
+  },
+  "live": {
+   "http": [
+    {
+     "event": "recorded",
+     "method": "GET",
+     "url": "https://coastwatch.pfeg.noaa.gov/erddap/info/jplMURSST41/index.json",
+     "status": 200,
+     "bytes": 13031,
+     "body_sha256": "e2de2c48010cf1b749e7ee0e54251cba49c4c5f366abe39dd79a1a5a28ec4840",
+     "rule": null,
+     "entry_id": "e0001"
+    },
+    {
+     "event": "recorded",
+     "method": "GET",
+     "url": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/jplMURSST41.json?analysed_sst[(2024-07-15T09:00:00Z)][(40.8):(42.0)][(-72.2):(-70.8)]",
+     "status": 200,
+     "bytes": 922450,
+     "body_sha256": "3eb504b5454363bb5e4a88adf98729ffa0bdcedf831723d54513d3e94bf625da",
+     "rule": null,
+     "entry_id": "e0002"
+    },
+    {
+     "event": "recorded",
+     "method": "GET",
+     "url": "https://coastwatch.pfeg.noaa.gov/erddap/info/jplMURSST41/index.json",
+     "status": 200,
+     "bytes": 13031,
+     "body_sha256": "e2de2c48010cf1b749e7ee0e54251cba49c4c5f366abe39dd79a1a5a28ec4840",
+     "rule": null,
+     "entry_id": "e0003"
+    },
+    {
+     "event": "recorded",
+     "method": "GET",
+     "url": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/jplMURSST41.json?analysed_sst[(2024-07-15T09:00:00Z)][(40.8):(42.0)][(-72.2):(-70.8)]",
+     "status": 200,
+     "bytes": 922450,
+     "body_sha256": "3eb504b5454363bb5e4a88adf98729ffa0bdcedf831723d54513d3e94bf625da",
+     "rule": null,
+     "entry_id": "e0004"
+    }
+   ],
+   "summary": {
+    "markdown_table_rows": 100,
+    "markdown_rows_all_cells_empty": 100,
+    "markdown_footer": "*Showing 100 of 17061 grid points. Use limit/offset for more.*",
+    "json_record_count": 17061,
+    "json_finite_values": 9301,
+    "json_min": 22.198999999999998,
+    "json_max": 23.983,
+    "json_chars": 2236305
+   }
+  },
+  "same_bytes_live_vs_archive": false
+ },
+ "D2": {
+  "calls": [
+   [
+    "stofs_get_station_forecast",
+    {
+     "station_id": "8571421",
+     "model": "2d_global",
+     "product": "cwl",
+     "cycle_date": "2026-10-30",
+     "cycle_hour": "12",
+     "response_format": "markdown"
+    }
+   ],
+   [
+    "stofs_get_station_forecast",
+    {
+     "station_id": "8571421",
+     "model": "2d_global",
+     "product": "cwl",
+     "cycle_date": "2026-10-30",
+     "cycle_hour": "12",
+     "response_format": "json"
+    }
+   ]
+  ],
+  "replay": {
+   "http": [
+    {
+     "event": "served",
+     "method": "GET",
+     "url": "https://noaa-gestofs-pds.s3.amazonaws.com/stofs_2d_glo.20261030/stofs_2d_glo.t12z.points.cwl.nc",
+     "status": 200,
+     "bytes": 25231796,
+     "body_sha256": "f1ed4e592982fc5974d5356ba06a90c00bdb41ead0308163221a54b018746c23",
+     "rule": "exact",
+     "entry_id": "e0001"
+    },
+    {
+     "event": "served",
+     "method": "GET",
+     "url": "https://noaa-gestofs-pds.s3.amazonaws.com/stofs_2d_glo.20261030/stofs_2d_glo.t12z.points.cwl.nc",
+     "status": 200,
+     "bytes": 25231796,
+     "body_sha256": "f1ed4e592982fc5974d5356ba06a90c00bdb41ead0308163221a54b018746c23",
+     "rule": "exact",
+     "entry_id": "e0001"
+    }
+   ],
+   "summary": {
+    "markdown_mentions_exclusion": false,
+    "markdown_summary_line": "**Min**: -0.109 m | **Max**: 0.644 m | **Mean**: 0.235 m | **Total points**: 1813",
+    "markdown_total_points": "1813",
+    "json_excluded_model_records": {
+     "masked_or_fill": 0,
+     "nonfinite": 0,
+     "sentinel": 47,
+     "implausible": 0
+    },
+    "json_values": 1813,
+    "json_min": -0.109,
+    "json_max": 0.6441
+   }
+  },
+  "live": {
+   "http": [
+    {
+     "event": "recorded",
+     "method": "GET",
+     "url": "https://noaa-gestofs-pds.s3.amazonaws.com/stofs_2d_glo.20261030/stofs_2d_glo.t12z.points.cwl.nc",
+     "status": 200,
+     "bytes": 25231796,
+     "body_sha256": "f1ed4e592982fc5974d5356ba06a90c00bdb41ead0308163221a54b018746c23",
+     "rule": null,
+     "entry_id": "e0001"
+    },
+    {
+     "event": "recorded",
+     "method": "GET",
+     "url": "https://noaa-gestofs-pds.s3.amazonaws.com/stofs_2d_glo.20261030/stofs_2d_glo.t12z.points.cwl.nc",
+     "status": 200,
+     "bytes": 25231796,
+     "body_sha256": "f1ed4e592982fc5974d5356ba06a90c00bdb41ead0308163221a54b018746c23",
+     "rule": null,
+     "entry_id": "e0002"
+    }
+   ],
+   "summary": {
+    "markdown_mentions_exclusion": false,
+    "markdown_summary_line": "**Min**: -0.109 m | **Max**: 0.644 m | **Mean**: 0.235 m | **Total points**: 1813",
+    "markdown_total_points": "1813",
+    "json_excluded_model_records": {
+     "masked_or_fill": 0,
+     "nonfinite": 0,
+     "sentinel": 47,
+     "implausible": 0
+    },
+    "json_values": 1813,
+    "json_min": -0.109,
+    "json_max": 0.6441
+   }
+  },
+  "same_bytes_live_vs_archive": true
+ }
+}
