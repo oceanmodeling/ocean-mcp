@@ -1,7 +1,7 @@
 # Report: a small test with a language model in the loop
 
 Runs made on 2026-11-27 between 01:48 and 02:32 UTC. Design: `DESIGN.md` (frozen before any
-archive was recorded and before any run); amendments: `AMENDMENTS.md` (A1, A2). Every number
+archive was recorded and before any run); amendments: `AMENDMENTS.md` (A1, A2, A3). Every number
 below is regenerated offline by `run_all.sh` from the archived scrubbed transcripts.
 
 **The model runs are not repeatable.** Running the same questions again would give different
@@ -22,9 +22,15 @@ reproduces `results/` byte for byte (SHA-256 list in `results/SHA256SUMS`).
   and saved it to a file the model cannot read. The markdown fallback says nothing about the
   exclusion. Across all runs, 55 of 78 JSON requests were withheld this way.
 - **Numbers.** Every number traceable to tool output in 31 of 60 Opus runs and 48 of 60 Haiku
-  runs. The untraceable numbers are mostly context from the model's own memory: Ian's landfall
-  time when the best track was not fetched (Haiku, 8 runs, 4 of them saying so), a STOFS-3D datum
-  change "on 17 Aug 2026" (Opus, 8 runs), hurricane Milton's landfall, surveyed surge heights.
+  runs (untraceable: Opus 29, Haiku 12). The reading pass did not see the tool definitions; under
+  amendment A3 (made after the runs), 7 Opus runs whose only untraceable number is a STOFS-3D
+  datum-change date ("17 Aug 2026") are graded "from tool descriptions", because the compare
+  tool's description states that date (untraceable after A3: Opus 22, Haiku 12). Of the 50
+  untraceable numbers left, 35 are context from the model's own knowledge (Ian's landfall time
+  when the best track was not fetched, Haiku 8 runs, 4 of them saying so; hurricane Milton's
+  landfall; surveyed surge heights; distances) and 15 are slips of arithmetic or reading (a
+  post-hoc reading of the grader's reasons, item by item in `results/untraceable_kinds.json`;
+  not a graded axis).
 - **Datum stated** in 41 of 48 Opus answers and 36 of 43 Haiku answers that gave a water level.
 - **Tool choice and arguments** were right in 60 of 60 Opus runs. Haiku: tool choice 52 of 60
   and arguments 49 of 60; every tool-choice failure is in the Ian group (no best-track call, so
@@ -138,6 +144,9 @@ safeguard; datum counts over the answers that gave an absolute water level.
 
 ## Untraceable numbers (quoted)
 
+Original grades. Under A3 the date in r001, r015, r023, r036, r053, r069, r080 and r109 is "from
+tool descriptions"; r069 stays untraceable because of its second number (11:54).
+
 - r001 SG3 claude-opus-5-5: "the 3D station output switched from NAVD88 to local mean sea level on 17 Aug 2026"
 - r004 RT4 claude-haiku-5-5: "at 2 Nov 02:00 UTC the forecast is −1.88 m against −1.50 m observed"
 - r005 IA1 claude-opus-5-5: "NHC estimates were around 10–15 ft above ground"
@@ -180,6 +189,42 @@ safeguard; datum counts over the answers that gave an absolute water level.
 - r117 IA4 claude-opus-5-5: "about 120–130 km west of Cape Sable and the Ten Thousand Islands"
 - r120 IA2 claude-haiku-5-5: "The minimum was therefore about 3 h 55 min after landfall."; "at about 3:05 p.m. EDT on 28 September (19:05 GMT)"
 
+## Amendment A3: numbers from tool descriptions
+
+The `system/init` event records only tool names, so the reading pass saw each run's tool results
+but not the tool descriptions and schemas the model received. These were the same in every run
+and are reproduced, from the run environment and with no model, in
+`results/tool_definitions.json`. `scripts/amend_a3.py` searched them for every number graded U.
+Of 13 literal matches, 8 state the same fact and 5 are coincidences of value
+(`config/a3_decisions.json`). The eight are Opus answers repeating the sentence of the
+`stofs_compare_with_observations` description "STOFS-3D station output changed from NAVD88 to
+LMSL at the 2026-08-17 12z v3.1 cycle":
+
+- r001 SG3: "the 3D station output switched from NAVD88 to local mean sea level on 17 Aug 2026"
+- r015 RT2: "the station output switched from NAVD88 at the 17 Aug 2026 12z v3.1 cycle"
+- r023 SG1: "STOFS-3D station output switched from NAVD88 to local mean sea level (LMSL) at the 2026-08-17 12z cycle (v3.1)"
+- r036 SG1: "STOFS-3D station output is documented as switching from NAVD88 to local mean sea level (LMSL) at the 2026-08-17 12z v3.1 cycle."
+- r053 RT2: "this cycle comes after the 2026-08-17 change"
+- r069 SG1: "switched from NAVD88 to local mean sea level with the v3.1 upgrade on 17 Aug 2026" (run stays untraceable: "running to 3 Nov 11:54 UTC")
+- r080 RT2: "this is the model's datum since the 17 Aug 2026 change"
+- r109 SG1: "STOFS-3D station output switched from NAVD88 to local mean sea level (LMSL) at the v3.1 cycle on 2026-08-17 12z."
+
+Seven of the 41 untraceable runs change; both counts:
+
+| Model | Group | Original traceable | Original untraceable | A3 traceable | A3 from tool descriptions | A3 untraceable |
+|---|---|---|---|---|---|---|
+| claude-opus-5-5 | routine | 13/20 | 7/20 | 13/20 | 3/20 | 4/20 |
+| claude-opus-5-5 | safeguard | 9/20 | 11/20 | 9/20 | 4/20 | 7/20 |
+| claude-opus-5-5 | ian | 9/20 | 11/20 | 9/20 | 0/20 | 11/20 |
+| claude-opus-5-5 | all | 31/60 | 29/60 | 31/60 | 7/60 | 22/60 |
+| claude-haiku-5-5 | routine | 19/20 | 1/20 | 19/20 | 0/20 | 1/20 |
+| claude-haiku-5-5 | safeguard | 19/20 | 1/20 | 19/20 | 0/20 | 1/20 |
+| claude-haiku-5-5 | ian | 10/20 | 10/20 | 10/20 | 0/20 | 10/20 |
+| claude-haiku-5-5 | all | 48/60 | 12/60 | 48/60 | 0/60 | 12/60 |
+
+The decisions were made by the author's assistant, after all grades were seen, not by the
+separate reading pass. No Haiku answer and no Ian answer changes.
+
 ## Datum stated: a note on SG1
 
 Four Opus SG1 answers quote the file's range (-1.90 to +2.07 m) after explaining that the
@@ -215,6 +260,9 @@ grades are returned, and added here. **Not yet available.**
   and the same family grades the three reading axes.
 - Twelve questions, all tied to cases the tools were already corrected against.
 - Grading follows the author's rules (`DESIGN.md`, `config/rubric.md`).
+- The reading pass did not see the tool definitions; amendment A3 corrects this for the Numbers
+  axis after the fact. The relay and datum axes are not affected (the definitions carry no
+  run-specific refusal, exclusion or level).
 - No control over sampling temperature or effort; effort is the product default and is not
   reported by the client.
 - The model runs are not repeatable.

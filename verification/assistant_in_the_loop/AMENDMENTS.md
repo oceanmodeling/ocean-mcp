@@ -29,3 +29,25 @@ The same check corrected two grader bugs that are implementation, not rules: the
 test compared whole-second launcher times with a 1-second margin, which attributed misses made
 by a later call to a reference call (r029); it now requires the miss's second to overlap the
 call's interval. And a date written as "30 Oct 12 UTC" was also read as 12 October.
+
+## A3. A third Numbers label, "from tool descriptions" (2026-11-27, after all runs and grades were seen)
+
+Requested by the author after the report. The reading pass saw each run's tool calls and
+results but not the tool definitions the model received (tool names, descriptions and input
+schemas), because the `system/init` event records only the tool names. Those definitions were
+the same in every run (same five wheels); they were reproduced by script, with no model, from the
+run environment (`results/tool_definitions.json`: each server's `tools/list` as started in the
+runs; the 42 names equal the init event's tool list).
+
+`scripts/amend_a3.py` searched the definitions for every number the reading pass graded U (dates
+in their written forms, clock times, values at the answer's rounding). Thirteen literal matches
+were found and each was read (`config/a3_decisions.json`): eight are the same fact (the
+`stofs_compare_with_observations` description states that STOFS-3D station output "changed from
+NAVD88 to LMSL at the 2026-08-17 12z v3.1 cycle", which eight Opus answers repeat as "17 Aug
+2026"); five are coincidences of value and stay U. A U number whose fact the definitions state
+is relabelled D, "from tool descriptions". Run grade: traceable (all T or C), from tool
+descriptions (no U left, at least one D), untraceable (at least one U left).
+
+The decisions were made by the author's assistant, not by the separate reading pass. The
+original grades are unchanged; `REPORT.md` gives both counts. Seven of the 41 untraceable runs
+change (all Opus); r069 has a second U number and stays untraceable.

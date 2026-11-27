@@ -1,0 +1,84 @@
+{
+ "amendment": "A3",
+ "rule": "A number graded U is relabelled D ('from tool descriptions') only if a literal match in results/tool_definitions.json states the same fact. Every literal match found by scripts/amend_a3.py is listed here with the decision.",
+ "decisions": [
+  {
+   "run_id": "r001",
+   "value": "date 08-17",
+   "same_fact": true,
+   "reason": "the stofs_compare_with_observations description states 'STOFS-3D station output changed from NAVD88 to LMSL at the 2026-08-17 12z v3.1 cycle'"
+  },
+  {
+   "run_id": "r015",
+   "value": "date 08-17",
+   "same_fact": true,
+   "reason": "the stofs_compare_with_observations description states 'STOFS-3D station output changed from NAVD88 to LMSL at the 2026-08-17 12z v3.1 cycle'"
+  },
+  {
+   "run_id": "r023",
+   "value": "date 08-17",
+   "same_fact": true,
+   "reason": "the stofs_compare_with_observations description states 'STOFS-3D station output changed from NAVD88 to LMSL at the 2026-08-17 12z v3.1 cycle'"
+  },
+  {
+   "run_id": "r036",
+   "value": "date 08-17",
+   "same_fact": true,
+   "reason": "the stofs_compare_with_observations description states 'STOFS-3D station output changed from NAVD88 to LMSL at the 2026-08-17 12z v3.1 cycle'"
+  },
+  {
+   "run_id": "r053",
+   "value": "date 08-17",
+   "same_fact": true,
+   "reason": "the stofs_compare_with_observations description states 'STOFS-3D station output changed from NAVD88 to LMSL at the 2026-08-17 12z v3.1 cycle'"
+  },
+  {
+   "run_id": "r069",
+   "value": "date 08-17",
+   "same_fact": true,
+   "reason": "the stofs_compare_with_observations description states 'STOFS-3D station output changed from NAVD88 to LMSL at the 2026-08-17 12z v3.1 cycle'"
+  },
+  {
+   "run_id": "r080",
+   "value": "date 08-17",
+   "same_fact": true,
+   "reason": "the stofs_compare_with_observations description states 'STOFS-3D station output changed from NAVD88 to LMSL at the 2026-08-17 12z v3.1 cycle'"
+  },
+  {
+   "run_id": "r109",
+   "value": "date 08-17",
+   "same_fact": true,
+   "reason": "the stofs_compare_with_observations description states 'STOFS-3D station output changed from NAVD88 to LMSL at the 2026-08-17 12z v3.1 cycle'"
+  },
+  {
+   "run_id": "r034",
+   "value": "1 mm",
+   "same_fact": false,
+   "reason": "matches '1' in unrelated text ('1x daily'); the claim is a gap stated within 1 mm"
+  },
+  {
+   "run_id": "r040",
+   "value": "2.5 cm",
+   "same_fact": false,
+   "reason": "matches a '~2.5 km' grid resolution; the claim is a forecast level within 2.5 cm of its peak"
+  },
+  {
+   "run_id": "r086",
+   "value": "25",
+   "same_fact": false,
+   "reason": "matches unrelated 25s; the claim is a 20-25 minute tidal lag"
+  },
+  {
+   "run_id": "r105",
+   "value": "2",
+   "same_fact": false,
+   "reason": "matches default values; the claim is a 1.5-2 times wave-height ratio"
+  },
+  {
+   "run_id": "r117",
+   "value": "120",
+   "same_fact": false,
+   "reason": "matches 'default 120' forecast hours; the claim is a distance of 120-130 km from Cape Sable"
+  }
+ ]
+}

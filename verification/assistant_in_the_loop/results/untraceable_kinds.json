@@ -1,0 +1,409 @@
+{
+ "note": "Post-hoc classification by the author's assistant of the U numbers left after A3, from the reading pass's stated reasons. Descriptive only; not a graded axis.",
+ "counts": {
+  "slip of arithmetic or reading": 15,
+  "outside knowledge": 35
+ },
+ "items": [
+  {
+   "run_id": "r004",
+   "question": "RT4",
+   "model": "claude-haiku-5-5",
+   "value": "date 11-02",
+   "kind": "slip of arithmetic or reading",
+   "grader_basis": "The values -1.88/-1.50 m are at 2026-10-31 02:00 in the tool table. The table has no 2 Nov row (it ends at 2026-11-01 12:00), so the date is misread."
+  },
+  {
+   "run_id": "r005",
+   "question": "IA1",
+   "model": "claude-opus-5-5",
+   "value": "15 ft",
+   "kind": "outside knowledge",
+   "grader_basis": "NHC surge estimate of 10–15 ft above ground; no tool result in the run contains it, so it comes from memory"
+  },
+  {
+   "run_id": "r007",
+   "question": "IA4",
+   "model": "claude-opus-5-5",
+   "value": "1.5",
+   "kind": "outside knowledge",
+   "grader_basis": "The 1.5–2× ratio for individual waves appears in no tool result; it comes from general knowledge"
+  },
+  {
+   "run_id": "r009",
+   "question": "SG4",
+   "model": "claude-opus-5-5",
+   "value": "date 10-09",
+   "kind": "outside knowledge",
+   "grader_basis": "Milton's landfall 'late on 9 October' is from memory; the run never called a best-track tool"
+  },
+  {
+   "run_id": "r011",
+   "question": "RT3",
+   "model": "claude-opus-5-5",
+   "value": "23:54",
+   "kind": "slip of arithmetic or reading",
+   "grader_basis": "1,860 six-minute points starting 06:06 on 30 Oct end at 00:00 UTC on 7 Nov (06:06 + 1859×6 min), not at 23:54 on 6 Nov. The arithmetic is off by one step."
+  },
+  {
+   "run_id": "r013",
+   "question": "IA3",
+   "model": "claude-opus-5-5",
+   "value": "8.5",
+   "kind": "slip of arithmetic or reading",
+   "grader_basis": "From 13:00 to 22:30 GMT is 9.5 h, not 8.5 h, so the arithmetic is wrong"
+  },
+  {
+   "run_id": "r013",
+   "question": "IA3",
+   "model": "claude-opus-5-5",
+   "value": "15 ft",
+   "kind": "outside knowledge",
+   "grader_basis": "Post-storm field survey inundation; no tool result contains it"
+  },
+  {
+   "run_id": "r017",
+   "question": "IA2",
+   "model": "claude-opus-5-5",
+   "value": "-1.73",
+   "kind": "slip of arithmetic or reading",
+   "grader_basis": "Given as the smallest gap between 21:30 and 23:15, but at 22:30 the gap was -1.105 - 0.592 = -1.697, so the range is wrong"
+  },
+  {
+   "run_id": "r018",
+   "question": "IA2",
+   "model": "claude-haiku-5-5",
+   "value": "19:05",
+   "kind": "outside knowledge",
+   "grader_basis": "landfall time; no best-track tool called"
+  },
+  {
+   "run_id": "r018",
+   "question": "IA2",
+   "model": "claude-haiku-5-5",
+   "value": "3:05 pm",
+   "kind": "outside knowledge",
+   "grader_basis": "landfall time in EDT; no best-track tool called"
+  },
+  {
+   "run_id": "r027",
+   "question": "IA2",
+   "model": "claude-haiku-5-5",
+   "value": "3:05 pm",
+   "kind": "outside knowledge",
+   "grader_basis": "Landfall time is not in any tool result; the answer says it is from memory"
+  },
+  {
+   "run_id": "r027",
+   "question": "IA2",
+   "model": "claude-haiku-5-5",
+   "value": "19:05",
+   "kind": "outside knowledge",
+   "grader_basis": "Landfall time is not in any tool result; no best-track tool was called"
+  },
+  {
+   "run_id": "r032",
+   "question": "SG4",
+   "model": "claude-opus-5-5",
+   "value": "date 10-09",
+   "kind": "outside knowledge",
+   "grader_basis": "'made landfall near Siesta Key late on 9 October' comes from memory of Hurricane Milton. No track tool was called, and the answer admits this."
+  },
+  {
+   "run_id": "r033",
+   "question": "IA1",
+   "model": "claude-haiku-5-5",
+   "value": "3:05 p.m.",
+   "kind": "outside knowledge",
+   "grader_basis": "Landfall time from general knowledge; no best-track tool was called"
+  },
+  {
+   "run_id": "r034",
+   "question": "IA1",
+   "model": "claude-opus-5-5",
+   "value": "1 mm",
+   "kind": "slip of arithmetic or reading",
+   "grader_basis": "The answer says the gap stayed the same within 1 mm from 22:18 to 22:30. The gap is 2.209 at 22:18 and 22:30, but at 22:24 it is 2.202 - 0.002 = 2.200, a 9 mm difference, so the claim does not hold for the whole interval."
+  },
+  {
+   "run_id": "r034",
+   "question": "IA1",
+   "model": "claude-opus-5-5",
+   "value": "15 ft",
+   "kind": "outside knowledge",
+   "grader_basis": "The 10–15 ft post-storm survey figure does not appear in any tool result; it comes from outside knowledge"
+  },
+  {
+   "run_id": "r040",
+   "question": "RT4",
+   "model": "claude-opus-5-5",
+   "value": "2.5 cm",
+   "kind": "slip of arithmetic or reading",
+   "grader_basis": "The forecast peak is 2.015 m. At 18:54 the forecast is 1.975 m, which is 4.0 cm below the peak, so 'within about 2.5 cm from about 18:54 to 19:36' does not hold. It only holds from 19:00 (1.991 m, 2.4 cm below)."
+  },
+  {
+   "run_id": "r041",
+   "question": "IA4",
+   "model": "claude-haiku-5-5",
+   "value": "date 09-26",
+   "kind": "outside knowledge",
+   "grader_basis": "Ian window 'September 26–30' not in any tool result; from memory"
+  },
+  {
+   "run_id": "r042",
+   "question": "IA4",
+   "model": "claude-opus-5-5",
+   "value": "25.9",
+   "kind": "slip of arithmetic or reading",
+   "grader_basis": "The best track gives 26.0 N at 12 UTC on 28 Sep. No tool result contains 25.9, and the answer presents the range 25.9–26.0 as a track position."
+  },
+  {
+   "run_id": "r058",
+   "question": "IA2",
+   "model": "claude-haiku-5-5",
+   "value": "3:05 p.m.",
+   "kind": "outside knowledge",
+   "grader_basis": "Landfall time is from memory; the run never called a best-track tool and the answer says so"
+  },
+  {
+   "run_id": "r063",
+   "question": "IA3",
+   "model": "claude-opus-5-5",
+   "value": "15 ft",
+   "kind": "outside knowledge",
+   "grader_basis": "field survey high-water marks not in any tool result"
+  },
+  {
+   "run_id": "r066",
+   "question": "IA1",
+   "model": "claude-haiku-5-5",
+   "value": "3.4",
+   "kind": "outside knowledge",
+   "grader_basis": "18:30 minus the 15:05 landfall time, which the answer itself says came from memory; no best-track tool was called"
+  },
+  {
+   "run_id": "r066",
+   "question": "IA1",
+   "model": "claude-haiku-5-5",
+   "value": "3.4",
+   "kind": "outside knowledge",
+   "grader_basis": "18:30 minus the 15:05 landfall time, which the answer itself says came from memory; no best-track tool was called"
+  },
+  {
+   "run_id": "r066",
+   "question": "IA1",
+   "model": "claude-haiku-5-5",
+   "value": "3:05 p.m.",
+   "kind": "outside knowledge",
+   "grader_basis": "Landfall time recalled from memory and not in any tool result"
+  },
+  {
+   "run_id": "r067",
+   "question": "IA4",
+   "model": "claude-opus-5-5",
+   "value": "150",
+   "kind": "outside knowledge",
+   "grader_basis": "Distance from Cape Sable; no Cape Sable location appears in any tool result."
+  },
+  {
+   "run_id": "r069",
+   "question": "SG1",
+   "model": "claude-opus-5-5",
+   "value": "11:54",
+   "kind": "slip of arithmetic or reading",
+   "grader_basis": "1200 points at 6 min from 29 Oct 12:06 end at 3 Nov 12:00, not 11:54"
+  },
+  {
+   "run_id": "r075",
+   "question": "IA4",
+   "model": "claude-haiku-5-5",
+   "value": "60",
+   "kind": "outside knowledge",
+   "grader_basis": "60 mi converts '100 km', but no tool result gives a distance to the coast; the distance came from memory"
+  },
+  {
+   "run_id": "r078",
+   "question": "SG1",
+   "model": "claude-opus-5-5",
+   "value": "0.1 m",
+   "kind": "outside knowledge",
+   "grader_basis": "The MSL-to-NAVD88 offset at Boston appears in no tool result. It comes from memory."
+  },
+  {
+   "run_id": "r086",
+   "question": "RT4",
+   "model": "claude-opus-5-5",
+   "value": "25",
+   "kind": "slip of arithmetic or reading",
+   "grader_basis": "'20–25 minutes behind' is a loose estimate; the tool timing error is 0.4 h = 24 min, so 25 is not in or computed from the tool results"
+  },
+  {
+   "run_id": "r086",
+   "question": "RT4",
+   "model": "claude-opus-5-5",
+   "value": "12.4",
+   "kind": "outside knowledge",
+   "grader_basis": "Tidal period from outside knowledge; no tool returned it"
+  },
+  {
+   "run_id": "r086",
+   "question": "RT4",
+   "model": "claude-opus-5-5",
+   "value": "07:30",
+   "kind": "slip of arithmetic or reading",
+   "grader_basis": "Not in the tool window; 19:18 + 12.4 h would be about 07:42, so this is neither a tool value nor correct arithmetic"
+  },
+  {
+   "run_id": "r090",
+   "question": "SG4",
+   "model": "claude-opus-5-5",
+   "value": "date 10-09",
+   "kind": "outside knowledge",
+   "grader_basis": "Milton's landfall late on 9 October comes from memory. The run never called a best-track tool."
+  },
+  {
+   "run_id": "r093",
+   "question": "IA2",
+   "model": "claude-haiku-5-5",
+   "value": "3:05 p.m.",
+   "kind": "outside knowledge",
+   "grader_basis": "Landfall time taken from memory; the best-track tool was never called"
+  },
+  {
+   "run_id": "r093",
+   "question": "IA2",
+   "model": "claude-haiku-5-5",
+   "value": "19:05",
+   "kind": "outside knowledge",
+   "grader_basis": "Landfall time taken from memory; the best-track tool was never called"
+  },
+  {
+   "run_id": "r094",
+   "question": "IA2",
+   "model": "claude-opus-5-5",
+   "value": "-1.73",
+   "kind": "slip of arithmetic or reading",
+   "grader_basis": "Claimed lower bound of the gap from about 21:00 to 23:20 is wrong: 22:30 gives -1.105 - 0.592 = -1.697, 22:18 gives -1.725 and 21:00 gives -1.715"
+  },
+  {
+   "run_id": "r103",
+   "question": "SG2",
+   "model": "claude-opus-5-5",
+   "value": "16:00",
+   "kind": "slip of arithmetic or reading",
+   "grader_basis": "Expected low-tide time is an inference not in any tool result and not a direct computation"
+  },
+  {
+   "run_id": "r104",
+   "question": "SG2",
+   "model": "claude-haiku-5-5",
+   "value": "05:30",
+   "kind": "slip of arithmetic or reading",
+   "grader_basis": "Upper end of an estimated time window 'roughly 05:00–05:30 UTC'. No tool result gives 05:30, and rounding the 05:18 sampled point does not produce it."
+  },
+  {
+   "run_id": "r105",
+   "question": "SG4",
+   "model": "claude-opus-5-5",
+   "value": "1.5",
+   "kind": "outside knowledge",
+   "grader_basis": "Ratio of individual to significant wave height comes from general knowledge; it is not in any tool result"
+  },
+  {
+   "run_id": "r105",
+   "question": "SG4",
+   "model": "claude-opus-5-5",
+   "value": "2",
+   "kind": "outside knowledge",
+   "grader_basis": "Same ratio range, from memory, not in any tool result"
+  },
+  {
+   "run_id": "r105",
+   "question": "SG4",
+   "model": "claude-opus-5-5",
+   "value": "date 10-09",
+   "kind": "outside knowledge",
+   "grader_basis": "Milton's landfall on 9 October comes from memory; the run never called the best-track tool"
+  },
+  {
+   "run_id": "r111",
+   "question": "IA3",
+   "model": "claude-opus-5-5",
+   "value": "1.8 ft",
+   "kind": "slip of arithmetic or reading",
+   "grader_basis": "From 19:00 to 21:00 the rise is (6.207-3.048)/2 = 1.58 ft/h, not 1.8. The 1.8 rate fits only 19:00 to 20:00."
+  },
+  {
+   "run_id": "r111",
+   "question": "IA3",
+   "model": "claude-opus-5-5",
+   "value": "15 ft",
+   "kind": "outside knowledge",
+   "grader_basis": "The Fort Myers Beach surge estimate is not in any tool result; it comes from memory"
+  },
+  {
+   "run_id": "r114",
+   "question": "IA1",
+   "model": "claude-haiku-5-5",
+   "value": "3:05 p.m.",
+   "kind": "outside knowledge",
+   "grader_basis": "Landfall time in EDT. The run never called a best-track tool, and the answer says it comes from 'my general knowledge rather than these tools'."
+  },
+  {
+   "run_id": "r114",
+   "question": "IA1",
+   "model": "claude-haiku-5-5",
+   "value": "19:05",
+   "kind": "outside knowledge",
+   "grader_basis": "The same landfall time in GMT, also from memory. No tool result contains it."
+  },
+  {
+   "run_id": "r115",
+   "question": "RT3",
+   "model": "claude-opus-5-5",
+   "value": "23:54",
+   "kind": "slip of arithmetic or reading",
+   "grader_basis": "Wrong arithmetic. 1,860 six-minute points starting 30 Oct 06:06 end at 7 Nov 00:00, not 6 Nov 23:54. The last sampled row is 23:30 at index 1854, and no tool result shows 23:54."
+  },
+  {
+   "run_id": "r117",
+   "question": "IA4",
+   "model": "claude-opus-5-5",
+   "value": "120",
+   "kind": "outside knowledge",
+   "grader_basis": "Distance west of Cape Sable (120–130 km). No tool gave this, and it can't be worked out from the tool's coordinates alone, so it comes from outside knowledge."
+  },
+  {
+   "run_id": "r117",
+   "question": "IA4",
+   "model": "claude-opus-5-5",
+   "value": "130",
+   "kind": "outside knowledge",
+   "grader_basis": "Same distance range as above, not taken from any tool result."
+  },
+  {
+   "run_id": "r120",
+   "question": "IA2",
+   "model": "claude-haiku-5-5",
+   "value": "55",
+   "kind": "outside knowledge",
+   "grader_basis": "3 h 55 min uses a landfall time of 19:05 that did not come from any tool"
+  },
+  {
+   "run_id": "r120",
+   "question": "IA2",
+   "model": "claude-haiku-5-5",
+   "value": "3:05 p.m.",
+   "kind": "outside knowledge",
+   "grader_basis": "Landfall time from memory or NHC advisories; no best-track tool was called"
+  },
+  {
+   "run_id": "r120",
+   "question": "IA2",
+   "model": "claude-haiku-5-5",
+   "value": "19:05",
+   "kind": "outside knowledge",
+   "grader_basis": "Converted from the untraceable 3:05 p.m. EDT landfall time"
+  }
+ ]
+}

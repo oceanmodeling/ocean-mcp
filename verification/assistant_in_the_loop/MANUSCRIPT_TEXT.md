@@ -14,29 +14,29 @@ output, never reached the model: the client withheld that output as too large.
 
 **An assistant in the loop.** To test whether the safeguards survive a real assistant, Claude
 Code 2.1.332 acted as the MCP client with no built-in tools, no user
-settings and only the five servers that the reference answers use (stofs, coops, nhc, ww3,
-ndbc; released wheels). Twelve questions, worded as a coastal scientist would type them, were
+settings and only the five servers the reference answers use (released wheels). Twelve questions, worded as a coastal scientist would type them, were
 tied to archived cases: four routine STOFS comparisons and retrievals at Boston, four
 safeguard cases (a file without datum labels, a station whose records are all no-data codes,
 47 no-data records reported only in JSON output, missing-value codes in an NDBC file) and four
 Hurricane Ian questions needing several servers. Servers answered from archived responses;
 the Ian questions could also fetch 2022 NOAA records live. Each question ran five times with
-Claude Opus 5.5 and Claude Haiku 5.5 on 27 November 2026, with a fixed one-sentence system
+Claude Opus 5.5 and Claude Haiku 5.5 on 27 November 2026, with a fixed system
 prompt that does not mention datums or caveats.
 
-Tool choice and arguments were scored by script. Number traceability was scored by script,
-with unmatched numbers passed to a separate reading pass; safeguard relay and datum statements
-were scored by that reading pass against a rubric fixed before the runs.
+Tool choice, arguments and number traceability were scored by script; unmatched numbers,
+safeguard relay and datum statements by a separate reading pass against a rubric fixed before
+the runs.
 
 In 72 runs a tool declined, excluded values or attached a datum note. The final answer passed
 this on in 71 and omitted a datum note in one; no answer worked around a refusal or exclusion.
 Both refusals were relayed in 20 of 20 runs, the reported exclusion in 10 of 10. The exclusion
 reported only in JSON reached no model: all ten runs requested JSON, and the client withheld
-it as exceeding its output limit. Opus chose the reference tools and arguments in 60 of 60
+it as too large. Opus chose the reference tools and arguments in 60 of 60
 runs, Haiku in 52 and 49 of 60; all its tool-choice failures were Ian runs that took the
 landfall time from memory instead of the best track, and it used a neighbouring gauge in four. Every
-number was traceable to tool output in 31 of 60 Opus runs and 48 of 60 Haiku runs; most
-untraceable numbers came from the model's memory. Answers that gave a water level named
+number was traceable to tool output in 31 of 60 Opus runs and 48 of 60 Haiku runs; in seven more
+Opus runs the one untraceable number, a datum-change date, was found afterwards in a tool
+description, and the rest were outside knowledge or arithmetic slips. Answers that gave a water level named
 its datum in 77 of 91 cases.
 
 The test covers one provider, two models of the family that helped write the software and that

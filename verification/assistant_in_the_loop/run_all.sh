@@ -12,6 +12,7 @@ echo "3. reading-pass packets and outputs (collected, not regraded)"
 python3 scripts/reading_pass.py --collect > /dev/null
 echo "4. tables"
 python3 scripts/build_tables.py > /dev/null
+python3 scripts/amend_a3.py > /dev/null
 echo "5. results against the committed SHA-256 list"
 sha256sum -c results/SHA256SUMS
 echo "6. privacy"
