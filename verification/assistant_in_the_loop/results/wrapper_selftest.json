@@ -1,0 +1,41 @@
+{
+ "strict_miss_text": "Unexpected error: ConnectError: [Errno 101] Network is unreachable",
+ "strict_log": [
+  "start",
+  "replay_miss",
+  "replay_miss",
+  "replay_miss",
+  "summary"
+ ],
+ "ian_texts": [
+  "## Water Levels \u2014 Station 8725520\n**Datum: MLLW** | **Units: metric** | **Timezone: lst_ldt**\n\n| Time | Level (m) | Sigma | Flags |\n| --- | --- | --- | --- |\n| ",
+  "## Water Levels \u2014 Station 8725520\n**Datum: MLLW** | **Units: metric** | **Timezone: lst_ldt**\n\n| Time | Level (m) | Sigma | Flags |\n| --- | --- | --- | --- |\n| ",
+  "Unexpected error: ConnectError: [Errno 101] Network is unreachable"
+ ],
+ "ian_log": [
+  [
+   "dns_live",
+   "api.tidesandcurrents.noaa.gov"
+  ],
+  [
+   "live",
+   "egin_date=20220928&end_date=20220928&format=json&application=coops_mcp"
+  ],
+  [
+   "served",
+   "egin_date=20220928&end_date=20220928&format=json&application=coops_mcp"
+  ],
+  [
+   "replay_miss",
+   "currents.noaa.gov/mdapi/prod/webapi/stations/8724580.json?units=metric"
+  ],
+  [
+   "replay_miss",
+   "currents.noaa.gov/mdapi/prod/webapi/stations/8724580.json?units=metric"
+  ],
+  [
+   "replay_miss",
+   "currents.noaa.gov/mdapi/prod/webapi/stations/8724580.json?units=metric"
+  ]
+ ]
+}
