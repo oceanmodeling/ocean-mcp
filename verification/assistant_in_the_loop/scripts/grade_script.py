@@ -627,11 +627,8 @@ def grade(run_dir: Path) -> dict:
             if m["server"] == c["server"] and c["t_use"] and c["t_result"]:
                 for t in m["times"]:
                     tt = datetime.fromisoformat(t)
-                    if (
-                        c["t_use"] - timedelta(seconds=1)
-                        <= tt
-                        <= c["t_result"] + timedelta(seconds=1)
-                    ):
+                    # launcher log times are whole seconds: the miss happened in [tt, tt + 1 s)
+                    if tt <= c["t_result"] and tt + timedelta(seconds=1) > c["t_use"]:
                         setup.append(
                             {
                                 "tool": c["tool"],

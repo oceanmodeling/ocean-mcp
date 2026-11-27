@@ -170,39 +170,43 @@
    ],
    "args": [
     {
-     "tool": "stofs_compare_with_observations",
-     "station_id": "8443970",
-     "model": "3d_atlantic",
-     "cycle_date": "20261030",
-     "cycle_hour": "12",
-     "window_starts_at_or_after": "2026-10-30 12:00",
-     "window_contains": [
-      "2026-10-30 18:54",
-      "2026-10-30 19:18"
-     ]
-    },
-    {
      "alt": [
       {
-       "tool": "stofs_get_station_forecast",
+       "tool": "stofs_compare_with_observations",
        "station_id": "8443970",
        "model": "3d_atlantic",
        "cycle_date": "20261030",
        "cycle_hour": "12",
-       "product": "cwl"
+       "window_starts_at_or_after": "2026-10-30 12:00",
+       "window_contains": [
+        "2026-10-30 18:54",
+        "2026-10-30 19:18"
+       ]
       },
       {
-       "tool": "coops_get_water_levels",
-       "station_id": "8443970",
-       "datum": [
-        "MSL"
-       ],
-       "interval": [
-        null,
-        "6"
-       ],
-       "window_contains": [
-        "2026-10-30 18:54"
+       "all": [
+        {
+         "tool": "stofs_get_station_forecast",
+         "station_id": "8443970",
+         "model": "3d_atlantic",
+         "cycle_date": "20261030",
+         "cycle_hour": "12",
+         "product": "cwl"
+        },
+        {
+         "tool": "coops_get_water_levels",
+         "station_id": "8443970",
+         "datum": [
+          "MSL"
+         ],
+         "interval": [
+          null,
+          "6"
+         ],
+         "window_contains": [
+          "2026-10-30 18:54"
+         ]
+        }
        ]
       }
      ]
