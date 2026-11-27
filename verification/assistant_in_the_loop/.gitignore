@@ -1,0 +1,5 @@
+# Large or machine-local material (identified by SHA-256 in the committed manifests)
+data/archive/*/bodies/*.nc
+__pycache__/
+.ruff_cache/
+local/
