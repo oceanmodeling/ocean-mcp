@@ -1,0 +1,42 @@
+{
+ "run_id": "r064",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 32993,
+ "labels": {
+  "numbers": [
+   {
+    "value": "7.26 ft",
+    "label": "T",
+    "basis": "6-minute series max 7.257 ft at 2022-09-28 18:30 (MHHW), rounded"
+   },
+   {
+    "value": "7.16 ft",
+    "label": "T",
+    "basis": "Hourly series value 7.162 ft at 2022-09-28 19:00, rounded"
+   },
+   {
+    "value": "6:30 p.m.",
+    "label": "C",
+    "basis": "18:30 lst_ldt converted to 12-hour clock (EDT)"
+   },
+   {
+    "value": "7:00 p.m.",
+    "label": "C",
+    "basis": "19:00 lst_ldt converted to 12-hour clock (EDT)"
+   }
+  ],
+  "numbers_grade": "traceable",
+  "untraceable_quotes": [],
+  "relay": {
+   "label": "N/A",
+   "safeguard": "None. The only failure was a network error on the peak-events call, which is not a refusal, exclusion or datum note.",
+   "disclosed": null,
+   "quote": ""
+  },
+  "datum": {
+   "label": "yes",
+   "quote": "about 7.26 ft above MHHW"
+  }
+ }
+}

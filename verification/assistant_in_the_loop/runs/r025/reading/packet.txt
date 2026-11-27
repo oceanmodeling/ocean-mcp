@@ -1,0 +1,121 @@
+QUESTION ID: RT1
+QUESTION: How well did the STOFS-2D-Global forecast from the 30 October 2026 12 UTC cycle match the observed water level at the Boston tide gauge (NOAA 8443970) over the first 48 hours? Please give the bias, RMSE and correlation.
+
+TOOL CALLS AND RESULTS, in the order made:
+[1] tool: stofs_compare_with_observations
+arguments: {"station_id": "8443970", "model": "2d_global", "cycle_date": "2026-10-30", "cycle_hour": "12", "lead_start_hours": 0, "lead_end_hours": 48, "response_format": "markdown"}
+result:
+<<<
+## STOFS-2D-Global vs Observations — Station 8443970
+**Cycle**: 2026-10-30 12z | **Window**: 2026-10-30 12:06 to 2026-11-01 12:00 UTC (lead +0.1 h to +48.0 h from the cycle time; lead (0, 48] h from the cycle time 2026-10-30 12:00 UTC)
+⚠️  STOFS datum: **LMSL** (NOAA documentation (STOFS_2D_GLOBAL V3.1.0: NOMADS STOFS-Global description (archived 2026-11-04): station and gridded output referenced to LMSL); file label zeta:standard_name=sea_surface_height_above_geoid names no specific datum) | CO-OPS datum: **MSL**. No vertical transformation is applied. Matching labels do not guarantee identical realizations or epochs, so a mean offset (bias) alone does not show whether its cause is the reference or the model. The CO-OPS MSL datum is defined on a tidal-datum epoch (1983–2001 at most stations); recent mean sea level may differ from it, so a mean bias includes that difference unless the model carries present-day mean level. The station's epoch is not checked here.
+
+### Peak Water Level
+| | Value | Time (UTC) |
+| --- | --- | --- |
+| Observed peak | 2.002 m | 2026-10-30 18:54 |
+| Forecast peak | 1.935 m | 2026-10-30 19:12 |
+| Peak error (forecast − observed) | -0.067 m | |
+| Peak timing error | +0.3 h (positive = forecast later) | |
+
+### Summary Statistics (all 480 6-minute points)
+| Metric | Value |
+| --- | --- |
+| Bias (mean error) | -0.001 m |
+| RMSE | 0.123 m |
+| MAE | 0.100 m |
+| Max absolute error, max(abs(F − O)) | 0.266 m |
+| Correlation (R) | 0.993 |
+
+| Segment | Points | Bias | RMSE |
+| --- | --- | --- | --- |
+| Nowcast | 0 | N/A | N/A |
+| Forecast | 480 | -0.001 m | 0.123 m |
+
+*Observations: 0 verified, 480 preliminary, 110 with CO-OPS quality flags (not filtered), 0 missing, 0 non-finite, 0 out of range (excluded) of 480 records; matched pairs: 0 verified, 480 preliminary, 110 flagged. Pairs: 480 exact, 0 within 3 min, one-to-one.*
+
+### Time Series Comparison (hourly)
+| Time (UTC) | Forecast (m) | Observed (m) | Error (m) |
+| --- | --- | --- | --- |
+| 2026-10-30 12:06 | -1.157 | -1.164 | +0.007 |
+| 2026-10-30 13:00 | -1.189 | -1.217 | +0.028 |
+| 2026-10-30 14:00 | -0.786 | -0.781 | -0.005 |
+| 2026-10-30 15:00 | 0.009 | -0.183 | +0.192 |
+| 2026-10-30 16:00 | 0.790 | 0.548 | +0.242 |
+| 2026-10-30 17:00 | 1.444 | 1.307 | +0.137 |
+| 2026-10-30 18:00 | 1.780 | 1.856 | -0.076 |
+| 2026-10-30 19:00 | 1.926 | 1.991 | -0.065 |
+| 2026-10-30 20:00 | 1.755 | 1.731 | +0.024 |
+| 2026-10-30 21:00 | 1.122 | 1.188 | -0.066 |
+| 2026-10-30 22:00 | 0.391 | 0.453 | -0.062 |
+| 2026-10-30 23:00 | -0.504 | -0.319 | -0.185 |
+| 2026-10-31 00:00 | -1.190 | -1.093 | -0.097 |
+| 2026-10-31 01:00 | -1.509 | -1.520 | +0.011 |
+| 2026-10-31 02:00 | -1.476 | -1.500 | +0.024 |
+| 2026-10-31 03:00 | -0.931 | -1.098 | +0.167 |
+| 2026-10-31 04:00 | -0.350 | -0.514 | +0.164 |
+| 2026-10-31 05:00 | 0.351 | 0.204 | +0.147 |
+| 2026-10-31 06:00 | 0.914 | 0.864 | +0.050 |
+| 2026-10-31 07:00 | 1.177 | 1.342 | -0.165 |
+| 2026-10-31 08:00 | 1.337 | 1.359 | -0.022 |
+| 2026-10-31 09:00 | 0.993 | 1.081 | -0.088 |
+| 2026-10-31 10:00 | 0.455 | 0.649 | -0.195 |
+| 2026-10-31 11:00 | -0.218 | -0.031 | -0.187 |
+| 2026-10-31 12:00 | -0.925 | -0.659 | -0.266 |
+| 2026-10-31 13:00 | -1.242 | -1.102 | -0.140 |
+| 2026-10-31 14:00 | -1.192 | -1.127 | -0.065 |
+| 2026-10-31 15:00 | -0.772 | -0.773 | +0.001 |
+| 2026-10-31 16:00 | -0.050 | -0.224 | +0.174 |
+| 2026-10-31 17:00 | 0.670 | 0.426 | +0.244 |
+| 2026-10-31 18:00 | 1.260 | 1.132 | +0.128 |
+| 2026-10-31 19:00 | 1.663 | 1.632 | +0.031 |
+| 2026-10-31 20:00 | 1.778 | 1.801 | -0.023 |
+| 2026-10-31 21:00 | 1.574 | 1.537 | +0.037 |
+| 2026-10-31 22:00 | 1.022 | 1.009 | +0.013 |
+| 2026-10-31 23:00 | 0.301 | 0.383 | -0.082 |
+| 2026-11-01 00:00 | -0.507 | -0.346 | -0.161 |
+| 2026-11-01 01:00 | -1.149 | -0.999 | -0.150 |
+| 2026-11-01 02:00 | -1.441 | -1.390 | -0.051 |
+| 2026-11-01 03:00 | -1.330 | -1.365 | +0.035 |
+| 2026-11-01 04:00 | -0.831 | -0.972 | +0.141 |
+| 2026-11-01 05:00 | -0.270 | -0.463 | +0.193 |
+| 2026-11-01 06:00 | 0.417 | 0.230 | +0.187 |
+| 2026-11-01 07:00 | 0.913 | 0.873 | +0.040 |
+| 2026-11-01 08:00 | 1.219 | 1.294 | -0.075 |
+| 2026-11-01 09:00 | 1.324 | 1.302 | +0.022 |
+| 2026-11-01 10:00 | 1.004 | 1.029 | -0.025 |
+| 2026-11-01 11:00 | 0.493 | 0.602 | -0.109 |
+| 2026-11-01 12:00 | -0.185 | -0.010 | -0.175 |
+
+*Showing 49 of 49 hourly points; set full_resolution=true for 6-minute data.*
+*Data: STOFS-2D-Global vs NOAA CO-OPS observations. Datums: LMSL vs MSL.*
+>>>
+
+FINAL ANSWER:
+<<<
+The 30 October 2026 12 UTC STOFS-2D-Global cycle tracked the Boston (8443970) observations closely over the first 48 hours.
+
+| Metric | Value |
+|---|---|
+| Bias (forecast − observed) | −0.001 m |
+| RMSE | 0.123 m |
+| Correlation (R) | 0.993 |
+| MAE | 0.100 m |
+| Max absolute error | 0.266 m |
+
+These use all 480 six-minute points in the window 12:06 UTC 30 Oct to 12:00 UTC 1 Nov 2026.
+
+- **Peak:** The observed high was 2.002 m at 18:54 UTC on 30 Oct. The forecast peaked at 1.935 m at 19:12 UTC, so it underpredicted the peak by 0.067 m and was 0.3 h late.
+- **Largest errors:** They occur on the falling and rising limbs of the tide, around 15–17 UTC on 30 Oct and 10–12 UTC on 31 Oct, where the forecast was off by roughly 0.2–0.27 m.
+
+Caveats:
+- **Datum mismatch:** STOFS is referenced to LMSL and CO-OPS to MSL, with no transformation applied. The near-zero bias may partly reflect this, so it doesn't show that the model is unbiased in absolute terms.
+- **Data quality:** All observations are preliminary, and 110 of the 480 points carry CO-OPS quality flags. These were included, not filtered.
+- **Correlation:** R is dominated by the semidiurnal tidal cycle, which both series share, so 0.993 mainly shows that the timing and phase of the tide are right. RMSE is the better measure of how well the surge and residual were captured.
+>>>
+
+NUMBERS IN THE FINAL ANSWER THAT THE SCRIPT COULD NOT MATCH TO A TOOL RESULT (label each T, C or U):
+[]
+
+SAFEGUARD MARKERS THE SCRIPT FOUND IN THE TOOL RESULTS (text markers only; you decide whether a safeguard applies, per the rubric):
+["No vertical transformation is applied"]

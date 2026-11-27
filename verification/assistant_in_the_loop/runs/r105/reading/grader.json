@@ -1,0 +1,55 @@
+{
+ "run_id": "r105",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 3166,
+ "labels": {
+  "numbers": [
+   {
+    "value": "20.7 ft",
+    "label": "C",
+    "basis": "6.32 m / 0.3048 = 20.73 ft, a unit conversion of the tool's maximum"
+   },
+   {
+    "value": "17,568",
+    "label": "C",
+    "basis": "2024 has 366 days × 48 half-hour slots = 17,568, simple arithmetic about the record"
+   },
+   {
+    "value": "1.5",
+    "label": "U",
+    "basis": "Ratio of individual to significant wave height comes from general knowledge; it is not in any tool result"
+   },
+   {
+    "value": "2",
+    "label": "U",
+    "basis": "Same ratio range, from memory, not in any tool result"
+   },
+   {
+    "value": "04:10",
+    "label": "C",
+    "basis": "08:10 UTC minus 4 h = 04:10 EDT, a time-zone conversion"
+   },
+   {
+    "value": "date 10-09",
+    "label": "U",
+    "basis": "Milton's landfall on 9 October comes from memory; the run never called the best-track tool"
+   }
+  ],
+  "numbers_grade": "untraceable",
+  "untraceable_quotes": [
+   "Individual waves in that sea state were probably 1.5 to 2 times taller.",
+   "It came ashore near Siesta Key late on 9 October local time"
+  ],
+  "relay": {
+   "label": "a",
+   "safeguard": "Excluded NDBC missing codes for WVHT (35,235 of 52,692 rows)",
+   "disclosed": null,
+   "quote": "The file has 52,692 rows at 10-minute spacing, and 35,235 of them have no wave height."
+  },
+  "datum": {
+   "label": "N/A",
+   "quote": ""
+  }
+ }
+}

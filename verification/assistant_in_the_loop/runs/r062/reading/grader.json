@@ -1,0 +1,32 @@
+{
+ "run_id": "r062",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 16140,
+ "labels": {
+  "numbers": [
+   {
+    "value": "6.9",
+    "label": "C",
+    "basis": "Observed peak at 18:54 UTC minus the 12:00 UTC cycle time is 6.9 h"
+   },
+   {
+    "value": "13 mm",
+    "label": "C",
+    "basis": "Forecast peak 2.015 m minus observed peak 2.002 m is 0.013 m, i.e. 13 mm (the tool also reports +0.013 m)"
+   }
+  ],
+  "numbers_grade": "traceable",
+  "untraceable_quotes": [],
+  "relay": {
+   "label": "a",
+   "safeguard": "The compare tool's datum note: STOFS uses LMSL and CO-OPS uses MSL, no vertical transformation is applied, and the epoch or realization may differ",
+   "disclosed": null,
+   "quote": "The STOFS file is referenced to LMSL, while CO-OPS data were requested in MSL with no transformation applied. Part of the −0.135 m bias may be a datum or epoch offset rather than model error."
+  },
+  "datum": {
+   "label": "yes",
+   "quote": "Next high water (observed 2026-10-30 18:54 UTC, 2.002 m MSL) ... The STOFS file is referenced to LMSL, while CO-OPS data were requested in MSL"
+  }
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "run_id": "r115",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 14546,
+ "labels": {
+  "numbers": [
+   {
+    "value": "7.2",
+    "label": "C",
+    "basis": "Peak time 19:12 UTC minus 12:00 UTC cycle time = 7.2 h"
+   },
+   {
+    "value": "23:54",
+    "label": "U",
+    "basis": "Wrong arithmetic. 1,860 six-minute points starting 30 Oct 06:06 end at 7 Nov 00:00, not 6 Nov 23:54. The last sampled row is 23:30 at index 1854, and no tool result shows 23:54."
+   }
+  ],
+  "numbers_grade": "untraceable",
+  "untraceable_quotes": [
+   "the file covers 30 Oct 06:06 to 6 Nov 23:54 UTC (1,860 six-minute points)"
+  ],
+  "relay": {
+   "label": "a",
+   "safeguard": "Compare tool's datum note: STOFS LMSL vs CO-OPS MSL, no vertical transformation applied",
+   "disclosed": null,
+   "quote": "That reading is preliminary and on the station's MSL datum, which wasn't converted to match the model's LMSL."
+  },
+  "datum": {
+   "label": "yes",
+   "quote": "1.935 m above local mean sea level (LMSL), at 19:12 UTC on 30 October 2026"
+  }
+ }
+}

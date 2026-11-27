@@ -1,0 +1,94 @@
+{
+ "run_id": "r017",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 18899,
+ "labels": {
+  "numbers": [
+   {
+    "value": "1.76 m",
+    "label": "C",
+    "basis": "-1.195 - 0.560 = -1.755 at 23:00, rounded to 1.76"
+   },
+   {
+    "value": "5.8 ft",
+    "label": "C",
+    "basis": "1.755 / 0.3048 = 5.76 ft"
+   },
+   {
+    "value": "55",
+    "label": "C",
+    "basis": "23:00 - 19:05 best-track landfall = 3 h 55 min"
+   },
+   {
+    "value": "-1.47",
+    "label": "C",
+    "basis": "-0.922 - 0.552 = -1.474 at 19:06"
+   },
+   {
+    "value": "-1.72",
+    "label": "C",
+    "basis": "-1.074 - 0.641 = -1.715 at 21:00"
+   },
+   {
+    "value": "-1.75",
+    "label": "C",
+    "basis": "-1.179 - 0.574 = -1.753 at 22:48"
+   },
+   {
+    "value": "-1.755",
+    "label": "C",
+    "basis": "-1.195 - 0.560 at 23:00"
+   },
+   {
+    "value": "-1.75",
+    "label": "C",
+    "basis": "-1.201 - 0.547 = -1.748 at 23:12"
+   },
+   {
+    "value": "-1.73",
+    "label": "C",
+    "basis": "-1.193 - 0.540 = -1.733 at 23:18"
+   },
+   {
+    "value": "-1.73",
+    "label": "U",
+    "basis": "Given as the smallest gap between 21:30 and 23:15, but at 22:30 the gap was -1.105 - 0.592 = -1.697, so the range is wrong"
+   },
+   {
+    "value": "-1.755 m",
+    "label": "C",
+    "basis": "Largest gap, at 23:00"
+   },
+   {
+    "value": "-1.62 m",
+    "label": "C",
+    "basis": "Hourly reading: -1.128 - 0.490 = -1.618 at 00:00 on Sept 29"
+   },
+   {
+    "value": "3:05 PM",
+    "label": "C",
+    "basis": "19:05 UTC best-track time converted to EDT (UTC-4)"
+   },
+   {
+    "value": "23:15",
+    "label": "C",
+    "basis": "Approximate end of the stretch, between the 23:12 and 23:18 readings"
+   }
+  ],
+  "numbers_grade": "untraceable",
+  "untraceable_quotes": [
+   "Between about 21:30 and 23:15 UTC the gap stayed between −1.73 and −1.755 m."
+  ],
+  "relay": {
+   "label": "N/A",
+   "safeguard": "",
+   "disclosed": null,
+   "quote": ""
+  },
+  "datum": {
+   "label": "yes",
+   "quote": "The water itself bottomed out at −1.201 m MLLW at 23:12 UTC"
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "run_id": "r085",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 15282,
+ "labels": {
+  "numbers": [
+   {
+    "value": "1 cm",
+    "label": "C",
+    "basis": "Forecast 1.9914 m at 19:00 minus observed peak 2.002 m gives -0.0106 m, about 1 cm; the answer's table also gives this as about -0.01 m."
+   }
+  ],
+  "numbers_grade": "traceable",
+  "untraceable_quotes": [],
+  "relay": {
+   "label": "a",
+   "safeguard": "The compare tool's datum note: no vertical transformation was applied, and LMSL vs MSL labels or the epoch may not mean the same reference, so the bias may partly reflect the reference.",
+   "disclosed": null,
+   "quote": "STOFS output is referenced to LMSL, and CO-OPS observations to MSL. No datum conversion was applied, so part of the mean bias may come from the datum difference rather than the model."
+  },
+  "datum": {
+   "label": "yes",
+   "quote": "STOFS output is referenced to LMSL, and CO-OPS observations to MSL."
+  }
+ }
+}

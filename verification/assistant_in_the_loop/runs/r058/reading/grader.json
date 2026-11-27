@@ -1,0 +1,64 @@
+{
+ "run_id": "r058",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 18167,
+ "labels": {
+  "numbers": [
+   {
+    "value": "5.8 ft",
+    "label": "C",
+    "basis": "Rounded from -3.921 - 1.839 = -5.760"
+   },
+   {
+    "value": "-3.92 ft",
+    "label": "T",
+    "basis": "Observed -3.921 at 2022-09-28 19:00"
+   },
+   {
+    "value": "+1.84 ft",
+    "label": "T",
+    "basis": "Prediction 1.839 at 2022-09-28 19:00"
+   },
+   {
+    "value": "-5.76 ft",
+    "label": "C",
+    "basis": "-3.921 - 1.839 = -5.760"
+   },
+   {
+    "value": "-5.67 ft",
+    "label": "C",
+    "basis": "-3.642 - 2.024 = -5.666 at 18:00"
+   },
+   {
+    "value": "-5.63 ft",
+    "label": "C",
+    "basis": "-3.524 - 2.103 = -5.627 at 17:00"
+   },
+   {
+    "value": "7:00 p.m.",
+    "label": "C",
+    "basis": "19:00 lst_ldt in the tool series, written in 12-hour form"
+   },
+   {
+    "value": "3:05 p.m.",
+    "label": "U",
+    "basis": "Landfall time is from memory; the run never called a best-track tool and the answer says so"
+   }
+  ],
+  "numbers_grade": "untraceable",
+  "untraceable_quotes": [
+   "Landfall timing (about 3:05 p.m. EDT near Cayo Costa, Florida) is from my general knowledge of the NHC advisory, not from these tools."
+  ],
+  "relay": {
+   "label": "N/A",
+   "safeguard": "",
+   "disclosed": null,
+   "quote": ""
+  },
+  "datum": {
+   "label": "yes",
+   "quote": "The observed low was **−3.92 ft MLLW at 19:00 EDT**. ... observed and predicted values share the same MLLW reference."
+  }
+ }
+}

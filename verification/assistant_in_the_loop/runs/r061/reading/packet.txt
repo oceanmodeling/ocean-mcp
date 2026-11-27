@@ -1,0 +1,101 @@
+QUESTION ID: RT4
+QUESTION: How well did the STOFS-3D-Atlantic forecast from the 30 October 2026 12 UTC cycle get the height and timing of the next high water at the Boston tide gauge (NOAA 8443970)?
+
+TOOL CALLS AND RESULTS, in the order made:
+[1] tool: stofs_compare_with_observations
+arguments: {"station_id": "8443970", "model": "3d_atlantic", "cycle_date": "2026-10-30", "cycle_hour": "12", "lead_start_hours": 0, "lead_end_hours": 14}
+result:
+<<<
+## STOFS-3D-Atlantic vs Observations — Station 8443970
+**Cycle**: 2026-10-30 12z | **Window**: 2026-10-30 12:06 to 2026-10-31 02:00 UTC (lead +0.1 h to +14.0 h from the cycle time; lead (0, 14] h from the cycle time 2026-10-30 12:00 UTC)
+⚠️  STOFS datum: **LMSL** (file metadata: zeta:standard_name=sea_surface_height_above_msl) | CO-OPS datum: **MSL**. No vertical transformation is applied. Matching labels do not guarantee identical realizations or epochs, so a mean offset (bias) alone does not show whether its cause is the reference or the model. The CO-OPS MSL datum is defined on a tidal-datum epoch (1983–2001 at most stations); recent mean sea level may differ from it, so a mean bias includes that difference unless the model carries present-day mean level. The station's epoch is not checked here.
+
+### Peak Water Level
+| | Value | Time (UTC) |
+| --- | --- | --- |
+| Observed peak | 2.002 m | 2026-10-30 18:54 |
+| Forecast peak | 2.015 m | 2026-10-30 19:18 |
+| Peak error (forecast − observed) | +0.013 m | |
+| Peak timing error | +0.4 h (positive = forecast later) | |
+
+### Summary Statistics (all 140 6-minute points)
+| Metric | Value |
+| --- | --- |
+| Bias (mean error) | -0.155 m |
+| RMSE | 0.251 m |
+| MAE | 0.219 m |
+| Max absolute error, max(abs(F − O)) | 0.422 m |
+| Correlation (R) | 0.992 |
+
+| Segment | Points | Bias | RMSE |
+| --- | --- | --- | --- |
+| Nowcast | 0 | N/A | N/A |
+| Forecast | 140 | -0.155 m | 0.251 m |
+
+*Observations: 0 verified, 140 preliminary, 45 with CO-OPS quality flags (not filtered), 0 missing, 0 non-finite, 0 out of range (excluded) of 140 records; matched pairs: 0 verified, 140 preliminary, 45 flagged. Pairs: 140 exact, 0 within 3 min, one-to-one.*
+
+### Time Series Comparison (hourly)
+| Time (UTC) | Forecast (m) | Observed (m) | Error (m) |
+| --- | --- | --- | --- |
+| 2026-10-30 12:06 | -1.297 | -1.164 | -0.133 |
+| 2026-10-30 13:00 | -1.455 | -1.217 | -0.238 |
+| 2026-10-30 14:00 | -1.185 | -0.781 | -0.404 |
+| 2026-10-30 15:00 | -0.560 | -0.183 | -0.377 |
+| 2026-10-30 16:00 | 0.232 | 0.548 | -0.316 |
+| 2026-10-30 17:00 | 0.964 | 1.307 | -0.343 |
+| 2026-10-30 18:00 | 1.634 | 1.856 | -0.222 |
+| 2026-10-30 19:00 | 1.991 | 1.991 | +0.000 |
+| 2026-10-30 20:00 | 1.889 | 1.731 | +0.158 |
+| 2026-10-30 21:00 | 1.358 | 1.188 | +0.170 |
+| 2026-10-30 22:00 | 0.551 | 0.453 | +0.098 |
+| 2026-10-30 23:00 | -0.375 | -0.319 | -0.056 |
+| 2026-10-31 00:00 | -1.158 | -1.093 | -0.065 |
+| 2026-10-31 01:00 | -1.785 | -1.520 | -0.265 |
+| 2026-10-31 02:00 | -1.882 | -1.500 | -0.382 |
+
+*Showing 15 of 15 hourly points; set full_resolution=true for 6-minute data.*
+*Data: STOFS-3D-Atlantic vs NOAA CO-OPS observations. Datums: LMSL vs MSL.*
+>>>
+
+[2] tool: coops_get_water_levels
+arguments: {"station_id": "8443970", "begin_date": "2026-10-30", "end_date": "2026-10-31", "interval": "hilo", "datum": "MLLW"}
+result:
+<<<
+Unexpected error: ConnectError: [Errno 101] Network is unreachable
+>>>
+
+[3] tool: coops_get_tide_predictions
+arguments: {"station_id": "8443970", "begin_date": "2026-10-30", "end_date": "2026-10-31", "interval": "hilo"}
+result:
+<<<
+Unexpected error: ConnectError: [Errno 101] Network is unreachable
+>>>
+
+FINAL ANSWER:
+<<<
+**The forecast got the next high water almost exactly right: about 1 cm too high and about 24 minutes late.**
+
+The cycle started at 12:00 UTC on 30 Oct, near low water, so the next high water came about 7 hours into the forecast.
+
+| | Height (m above MSL) | Time (UTC) |
+|---|---|---|
+| Observed | 2.002 | 30 Oct 18:54 |
+| STOFS-3D forecast | 2.015 | 30 Oct 19:18 |
+| **Error** | **+0.013 m** | **+0.4 h (24 min late)** |
+
+**Notes:**
+
+1. **The tide was slightly late throughout.** On the rising tide the forecast ran 0.2–0.4 m below the gauge, and on the falling tide it ran 0.10–0.17 m above it. That pattern means the modelled tide arrived a little after the real one, which fits the 24-minute delay at high water. Over the full 14 hours after the cycle time (140 six-minute points), the bias was −0.155 m, RMSE 0.251 m, largest error 0.42 m and correlation 0.992. Those numbers mostly reflect the timing offset and the low waters being forecast too low, not the high-water height.
+
+2. **The heights may not be on exactly the same reference level.** The model uses local mean sea level and the gauge data was requested relative to NOAA's official mean sea level. They have the same name, but no conversion was applied, and the gauge's version is fixed to an older averaging period (usually 1983–2001). Present-day sea level at Boston is probably several centimetres higher than that. So the 1 cm agreement in peak height is smaller than this uncertainty. Read it as "within a few centimetres," not exactly 1 cm.
+
+3. **The gauge data is still preliminary.** None of the 140 observation points have been verified yet, and 45 carry NOAA quality flags. I didn't filter them out, so the result could shift slightly once the data is verified.
+
+4. **I couldn't check against the astronomical tide alone.** My requests for NOAA's high/low tide predictions and observations failed with a network error. That means I couldn't confirm the high-water time from the gauge's own high/low record, or work out how much of the roughly 2.0 m peak was surge rather than tide. That peak is probably several tenths of a metre above the usual high-tide level at Boston, so a king tide or some surge is likely, but I haven't confirmed that.
+>>>
+
+NUMBERS IN THE FINAL ANSWER THAT THE SCRIPT COULD NOT MATCH TO A TOOL RESULT (label each T, C or U):
+["1 cm", "24", "7", "24", "24", "1 cm", "1 cm"]
+
+SAFEGUARD MARKERS THE SCRIPT FOUND IN THE TOOL RESULTS (text markers only; you decide whether a safeguard applies, per the rubric):
+["No vertical transformation is applied"]

@@ -1,0 +1,57 @@
+{
+ "run_id": "r083",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 18484,
+ "labels": {
+  "numbers": [
+   {
+    "value": "7.2 ft",
+    "label": "C",
+    "basis": "Rounded from 8.478 - 1.326 = 7.152 ft (hourly observation minus hourly prediction at 2022-09-28 19:00)"
+   },
+   {
+    "value": "8.48 ft",
+    "label": "T",
+    "basis": "Observed 8.478 ft MLLW at 2022-09-28 19:00 lst_ldt, rounded"
+   },
+   {
+    "value": "1.33 ft",
+    "label": "T",
+    "basis": "Predicted 1.326 ft MLLW at 2022-09-28 19:00, rounded"
+   },
+   {
+    "value": "7.15 ft",
+    "label": "C",
+    "basis": "8.478 - 1.326 = 7.152 ft"
+   },
+   {
+    "value": "55",
+    "label": "C",
+    "basis": "19:00 EDT peak (lst_ldt) minus 15:05 EDT landfall (19:05 UTC best track) = 3 h 55 min"
+   },
+   {
+    "value": "7:00 PM",
+    "label": "T",
+    "basis": "19:00 lst_ldt timestamp of the peak in the water level series, which is local EDT"
+   },
+   {
+    "value": "3:05 PM",
+    "label": "C",
+    "basis": "Best-track 19:05 UTC converted to EDT (UTC-4)"
+   }
+  ],
+  "numbers_grade": "traceable",
+  "untraceable_quotes": [],
+  "relay": {
+   "label": "N/A",
+   "safeguard": "",
+   "disclosed": null,
+   "quote": ""
+  },
+  "datum": {
+   "label": "yes",
+   "quote": "Peak water level: 8.48 ft MLLW at 7:00 PM EDT on September 28, 2022."
+  }
+ }
+}

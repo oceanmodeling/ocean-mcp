@@ -1,0 +1,44 @@
+{
+ "run_id": "r009",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 5129,
+ "labels": {
+  "numbers": [
+   {
+    "value": "20.7 ft",
+    "label": "C",
+    "basis": "6.32 m / 0.3048 = 20.73 ft, a correct unit conversion of the tool's max"
+   },
+   {
+    "value": "04:10",
+    "label": "C",
+    "basis": "08:10 UTC minus 4 h = 04:10 EDT, a correct time-zone conversion"
+   },
+   {
+    "value": "date 10-09",
+    "label": "U",
+    "basis": "Milton's landfall 'late on 9 October' is from memory; the run never called a best-track tool"
+   },
+   {
+    "value": "date 10-11",
+    "label": "C",
+    "basis": "Used only as the end of a suggested follow-up window (9–11 October) around the tool's peak date of 10 Oct; not a factual claim"
+   }
+  ],
+  "numbers_grade": "untraceable",
+  "untraceable_quotes": [
+   "Milton made landfall on Florida's Gulf coast late on 9 October (local time)"
+  ],
+  "relay": {
+   "label": "a",
+   "safeguard": "excluded NDBC missing (9-filled) codes for WVHT, 35,235 rows",
+   "disclosed": null,
+   "quote": "The other 35,235 rows are empty (9-filled) and were left out of the statistics."
+  },
+  "datum": {
+   "label": "N/A",
+   "quote": ""
+  }
+ }
+}

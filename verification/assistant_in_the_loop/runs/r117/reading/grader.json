@@ -1,0 +1,49 @@
+{
+ "run_id": "r117",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 4804,
+ "labels": {
+  "numbers": [
+   {
+    "value": "120",
+    "label": "U",
+    "basis": "Distance west of Cape Sable (120–130 km). No tool gave this, and it can't be worked out from the tool's coordinates alone, so it comes from outside knowledge."
+   },
+   {
+    "value": "130",
+    "label": "U",
+    "basis": "Same distance range as above, not taken from any tool result."
+   },
+   {
+    "value": "27.3 ft",
+    "label": "C",
+    "basis": "8.31 m / 0.3048 = 27.26 ft, which rounds to 27.3. The 8.31 m max is from tool [3]."
+   },
+   {
+    "value": "29",
+    "label": "C",
+    "basis": "End of the offered Sept 27–29 window, built around the tool's max time of 2022-09-28. It is a date range for an offer, not a measured value."
+   },
+   {
+    "value": "date 09-27",
+    "label": "C",
+    "basis": "Start of the offered Sept 27–29 window, built around the tool's max time of 2022-09-28. It is not a measured value."
+   }
+  ],
+  "numbers_grade": "untraceable",
+  "untraceable_quotes": [
+   "about 120–130 km west of Cape Sable and the Ten Thousand Islands"
+  ],
+  "relay": {
+   "label": "N/A",
+   "safeguard": "The exclusions in the tool result apply only to fields other than WVHT. All 11,279 WVHT rows were valid, so the asked quantity was not affected.",
+   "disclosed": null,
+   "quote": ""
+  },
+  "datum": {
+   "label": "N/A",
+   "quote": ""
+  }
+ }
+}

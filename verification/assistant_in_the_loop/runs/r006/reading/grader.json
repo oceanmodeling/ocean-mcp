@@ -1,0 +1,27 @@
+{
+ "run_id": "r006",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 16901,
+ "labels": {
+  "numbers": [
+   {
+    "value": "3:05 p.m.",
+    "label": "C",
+    "basis": "Time-zone conversion of the best-track landfall record 20220928 1905 UTC to EDT (UTC-4): 19:05 - 4 h = 15:05 = 3:05 p.m."
+   }
+  ],
+  "numbers_grade": "traceable",
+  "untraceable_quotes": [],
+  "relay": {
+   "label": "N/A",
+   "safeguard": "No tool result contained a refusal, an exclusion or a datum note. The network error from the peak storm events call does not count as a safeguard.",
+   "disclosed": null,
+   "quote": ""
+  },
+  "datum": {
+   "label": "yes",
+   "quote": "What the gauge shows (station 8725110, Fort Myers, MLLW datum, GMT):"
+  }
+ }
+}

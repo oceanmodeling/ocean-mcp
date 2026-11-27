@@ -1,0 +1,27 @@
+{
+ "run_id": "r029",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 4284,
+ "labels": {
+  "numbers": [
+   {
+    "value": "0",
+    "label": "T",
+    "basis": "Start of the '0–48 h' lead window. It matches lead_start_hours 0 in the compare call and the question's 'first 48 hours'. If it is instead the '00z' cycle hour, it is not checked."
+   }
+  ],
+  "numbers_grade": "traceable",
+  "untraceable_quotes": [],
+  "relay": {
+   "label": "a",
+   "safeguard": "The compare tool and the station forecast tool both refused: all 1200 records were excluded as no-data sentinel values, so nothing was compared.",
+   "disclosed": null,
+   "quote": "I couldn't compute the bias, RMSE, or correlation for this case. The STOFS-3D-Atlantic 12 UTC cycle on 30 October 2026 exists, but every one of its 1,200 values for Lameshur Bay (9751381) is a no-data sentinel, so there was nothing to compare against observations."
+  },
+  "datum": {
+   "label": "N/A",
+   "quote": ""
+  }
+ }
+}

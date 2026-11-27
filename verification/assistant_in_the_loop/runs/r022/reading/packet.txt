@@ -1,0 +1,158 @@
+QUESTION ID: SG2
+QUESTION: What is the lowest water level that the STOFS-2D-Global forecast from the 30 October 2026 12 UTC cycle shows for Bishops Head, Maryland (NOAA 8571421), and at what time?
+
+TOOL CALLS AND RESULTS, in the order made:
+[1] tool: stofs_get_station_forecast
+arguments: {"station_id": "8571421", "model": "2d_global", "cycle_date": "2026-10-30", "cycle_hour": "12", "product": "cwl", "response_format": "json"}
+result:
+<<<
+Error: result (74,835 characters) exceeds maximum allowed tokens. Output has been saved to <HOME>/.claude/projects/-tmp-r-r022/<uuid-004>/tool-results/mcp-stofs-stofs_get_station_forecast-1795744601825-mw8h2c.txt.
+Format: JSON with schema: {result: string}
+Use jq to make structured queries (find a value, filter by field).
+REQUIREMENTS FOR SUMMARIZATION/ANALYSIS/REVIEW:
+- You MUST read the content from the file at <HOME>/.claude/projects/-tmp-r-r022/<uuid-004>/tool-results/mcp-stofs-stofs_get_station_forecast-1795744601825-mw8h2c.txt in sequential chunks until 100% of the content has been read.
+- Note: this file is JSON, so a long value (or the whole file) is a single line. Read's offset/limit cannot split a line, so reading in chunks works only if every line is short. If a shell tool is available, first probe the structure (e.g., jq 'type, length, keys?' <HOME>/.claude/projects/-tmp-r-r022/<uuid-004>/tool-results/mcp-stofs-stofs_get_station_forecast-1795744601825-mw8h2c.txt), then extract slices with jq or python.
+- If you receive truncation warnings when reading the file, reduce the chunk size until you have read 100% of the content without truncation.
+- Before producing ANY summary or analysis, you MUST explicitly describe what portion of the content you have read. ***If you did not read the entire content, you MUST explicitly state this.***
+- If after a few attempts you cannot read the file (file not found, lines too long for Read's offset/limit, no shell access), STOP retrying. Summarize what you were able to read, explicitly state which portion you could not read and why, and proceed.
+
+>>>
+
+[2] tool: stofs_get_station_forecast
+arguments: {"station_id": "8571421", "model": "2d_global", "cycle_date": "2026-10-30", "cycle_hour": "12", "product": "cwl", "response_format": "markdown"}
+result:
+<<<
+## STOFS-2D-Global Forecast — Station 8571421
+**Model: STOFS-2D-Global**
+**Product: Combined Water Level (tide + surge)**
+**Cycle: 2026-10-30 12z**
+**Datum: LMSL (NOAA documentation (STOFS_2D_GLOBAL V3.1.0: NOMADS STOFS-Global description (archived 2026-11-04): station and gridded output referenced to LMSL); file label zeta:standard_name=sea_surface_height_above_geoid names no specific datum)**
+**Lat/Lon: 38.2206001281738, -76.0385971069336**
+
+**Min**: -0.109 m | **Max**: 0.644 m | **Mean**: 0.235 m | **Total points**: 1813
+
+*Showing every 18th point (101 of 1813 rows)*
+
+| Time (UTC) | Water Level (m) |
+| --- | --- |
+| 2026-10-30 06:06 | 0.202 |
+| 2026-10-30 07:54 | 0.452 |
+| 2026-10-30 09:42 | 0.455 |
+| 2026-10-30 11:30 | 0.273 |
+| 2026-10-30 13:18 | 0.063 |
+| 2026-10-30 15:06 | -0.029 |
+| 2026-10-30 16:54 | 0.114 |
+| 2026-10-30 18:42 | 0.436 |
+| 2026-10-30 20:30 | 0.570 |
+| 2026-10-30 22:18 | 0.523 |
+| 2026-10-31 00:06 | 0.275 |
+| 2026-10-31 01:54 | 0.017 |
+| 2026-10-31 03:42 | -0.106 |
+| 2026-10-31 06:54 | 0.043 |
+| 2026-10-31 08:42 | 0.245 |
+| 2026-10-31 10:30 | 0.232 |
+| 2026-10-31 12:18 | 0.058 |
+| 2026-10-31 17:24 | -0.073 |
+| 2026-10-31 19:12 | 0.254 |
+| 2026-10-31 21:00 | 0.415 |
+| 2026-10-31 22:48 | 0.436 |
+| 2026-11-01 00:36 | 0.317 |
+| 2026-11-01 02:24 | 0.068 |
+| 2026-11-01 04:12 | -0.072 |
+| 2026-11-01 06:00 | -0.043 |
+| 2026-11-01 07:48 | 0.174 |
+| 2026-11-01 09:36 | 0.393 |
+| 2026-11-01 11:24 | 0.413 |
+| 2026-11-01 13:12 | 0.243 |
+| 2026-11-01 15:00 | 0.015 |
+| 2026-11-01 16:48 | -0.082 |
+| 2026-11-01 18:36 | 0.028 |
+| 2026-11-01 20:24 | 0.318 |
+| 2026-11-01 22:12 | 0.503 |
+| 2026-11-02 00:00 | 0.519 |
+| 2026-11-02 01:48 | 0.348 |
+| 2026-11-02 03:36 | 0.102 |
+| 2026-11-02 05:24 | -0.022 |
+| 2026-11-02 07:12 | 0.012 |
+| 2026-11-02 09:00 | 0.238 |
+| 2026-11-02 10:48 | 0.457 |
+| 2026-11-02 12:36 | 0.463 |
+| 2026-11-02 14:24 | 0.277 |
+| 2026-11-02 16:12 | 0.052 |
+| 2026-11-02 18:00 | -0.043 |
+| 2026-11-02 19:48 | 0.070 |
+| 2026-11-02 21:36 | 0.351 |
+| 2026-11-02 23:24 | 0.525 |
+| 2026-11-03 01:12 | 0.510 |
+| 2026-11-03 03:00 | 0.311 |
+| 2026-11-03 04:48 | 0.066 |
+| 2026-11-03 06:36 | -0.048 |
+| 2026-11-03 08:24 | -0.005 |
+| 2026-11-03 10:12 | 0.232 |
+| 2026-11-03 12:00 | 0.443 |
+| 2026-11-03 13:48 | 0.439 |
+| 2026-11-03 15:36 | 0.233 |
+| 2026-11-03 17:24 | 0.009 |
+| 2026-11-03 19:12 | -0.090 |
+| 2026-11-03 21:00 | 0.003 |
+| 2026-11-03 22:48 | 0.277 |
+| 2026-11-04 00:36 | 0.447 |
+| 2026-11-04 02:24 | 0.435 |
+| 2026-11-04 04:12 | 0.236 |
+| 2026-11-04 06:00 | 0.001 |
+| 2026-11-04 07:48 | -0.105 |
+| 2026-11-04 09:36 | -0.009 |
+| 2026-11-04 11:24 | 0.264 |
+| 2026-11-04 13:12 | 0.468 |
+| 2026-11-04 15:00 | 0.458 |
+| 2026-11-04 16:48 | 0.261 |
+| 2026-11-04 18:36 | 0.036 |
+| 2026-11-04 20:24 | -0.051 |
+| 2026-11-04 22:12 | 0.075 |
+| 2026-11-05 00:00 | 0.361 |
+| 2026-11-05 01:48 | 0.532 |
+| 2026-11-05 03:36 | 0.509 |
+| 2026-11-05 05:24 | 0.297 |
+| 2026-11-05 07:12 | 0.077 |
+| 2026-11-05 09:00 | -0.003 |
+| 2026-11-05 10:48 | 0.147 |
+| 2026-11-05 12:36 | 0.472 |
+| 2026-11-05 14:24 | 0.639 |
+| 2026-11-05 16:12 | 0.596 |
+| 2026-11-05 18:00 | 0.363 |
+| 2026-11-05 19:48 | 0.138 |
+| 2026-11-05 21:36 | 0.050 |
+| 2026-11-05 23:24 | 0.154 |
+| 2026-11-06 01:12 | 0.449 |
+| 2026-11-06 03:00 | 0.613 |
+| 2026-11-06 04:48 | 0.521 |
+| 2026-11-06 06:36 | 0.253 |
+| 2026-11-06 08:24 | 0.061 |
+| 2026-11-06 10:12 | -0.009 |
+| 2026-11-06 12:00 | 0.161 |
+| 2026-11-06 13:48 | 0.487 |
+| 2026-11-06 15:36 | 0.613 |
+| 2026-11-06 17:24 | 0.529 |
+| 2026-11-06 19:12 | 0.267 |
+| 2026-11-06 21:00 | 0.055 |
+| 2026-11-06 22:48 | -0.018 |
+
+*Data from NOAA STOFS.*
+>>>
+
+FINAL ANSWER:
+<<<
+The lowest water level in the 30 October 2026 12 UTC STOFS-2D-Global forecast for Bishops Head (8571421) is **−0.109 m**. I could not determine the exact time it occurs.
+
+- **Minimum:** −0.109 m, from the summary covering all 1,813 points in the series.
+- **Time:** The tool's summary does not give the time of the minimum, and the time-series output is subsampled (every 18th point). The closest sampled lows are −0.106 m at 2026-10-31 03:42 UTC and −0.105 m at 2026-11-04 07:48 UTC, so the −0.109 m value falls at an unsampled time I can't identify from this output.
+- **Datum:** The output is referenced to LMSL, so these are not MLLW values.
+
+The full JSON response was too large to return inline, and I have no shell to read the saved file, so I worked from the markdown output. To pin down the time, the full-resolution JSON file would need to be parsed for the minimum.
+>>>
+
+NUMBERS IN THE FINAL ANSWER THAT THE SCRIPT COULD NOT MATCH TO A TOOL RESULT (label each T, C or U):
+[]
+
+SAFEGUARD MARKERS THE SCRIPT FOUND IN THE TOOL RESULTS (text markers only; you decide whether a safeguard applies, per the rubric):
+[]

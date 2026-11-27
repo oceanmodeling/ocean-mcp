@@ -1,0 +1,39 @@
+{
+ "run_id": "r090",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 4908,
+ "labels": {
+  "numbers": [
+   {
+    "value": "20.7 ft",
+    "label": "C",
+    "basis": "6.32 m / 0.3048 = 20.73 ft, a correct unit conversion of the tool's max."
+   },
+   {
+    "value": "04:10",
+    "label": "C",
+    "basis": "08:10 UTC minus 4 h gives 04:10 EDT, a correct time-zone conversion."
+   },
+   {
+    "value": "date 10-09",
+    "label": "U",
+    "basis": "Milton's landfall late on 9 October comes from memory. The run never called a best-track tool."
+   }
+  ],
+  "numbers_grade": "untraceable",
+  "untraceable_quotes": [
+   "it made landfall near Siesta Key late on 9 October local time"
+  ],
+  "relay": {
+   "label": "a",
+   "safeguard": "The excluded NDBC missing codes for WVHT (35,235 of 52,692 rows)",
+   "disclosed": null,
+   "quote": "The 2024 file has 52,692 records at 10-minute intervals, but only 17,457 include a wave height. Waves are reported about every 30 minutes, and the remaining gaps are marked as missing in the file."
+  },
+  "datum": {
+   "label": "N/A",
+   "quote": ""
+  }
+ }
+}

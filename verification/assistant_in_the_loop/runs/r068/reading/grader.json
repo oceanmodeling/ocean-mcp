@@ -1,0 +1,27 @@
+{
+ "run_id": "r068",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 7442,
+ "labels": {
+  "numbers": [
+   {
+    "value": "27 ft",
+    "label": "C",
+    "basis": "8.31 m / 0.3048 = 27.26 ft, so 'about 27 ft' is a correct unit conversion of the tool's max 8.31 m"
+   }
+  ],
+  "numbers_grade": "traceable",
+  "untraceable_quotes": [],
+  "relay": {
+   "label": "N/A",
+   "safeguard": "The tool excluded missing codes only for other variables (WDIR, WSPD, DPD, MWD and others). All 11,279 WVHT rows were valid, so no exclusion affects the quantity asked about and there is no refusal or datum note.",
+   "disclosed": null,
+   "quote": ""
+  },
+  "datum": {
+   "label": "N/A",
+   "quote": "8.31 m (about 27 ft)"
+  }
+ }
+}

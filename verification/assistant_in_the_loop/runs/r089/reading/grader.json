@@ -1,0 +1,27 @@
+{
+ "run_id": "r089",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 1872,
+ "labels": {
+  "numbers": [
+   {
+    "value": "33 %",
+    "label": "C",
+    "basis": "17,457 / 52,692 = 0.331, i.e. about 33%. Both counts come from the tool summary."
+   }
+  ],
+  "numbers_grade": "traceable",
+  "untraceable_quotes": [],
+  "relay": {
+   "label": "a",
+   "safeguard": "Excluded NDBC missing codes (WVHT 35,235 of 52,692 rows)",
+   "disclosed": null,
+   "quote": "The annual file has valid wave height data for only 17,457 of 52,692 rows (about 33%), so the true annual maximum could fall in a gap."
+  },
+  "datum": {
+   "label": "N/A",
+   "quote": ""
+  }
+ }
+}

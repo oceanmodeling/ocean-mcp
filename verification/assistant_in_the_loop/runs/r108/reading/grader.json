@@ -1,0 +1,27 @@
+{
+ "run_id": "r108",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 6861,
+ "labels": {
+  "numbers": [
+   {
+    "value": "25 cm",
+    "label": "C",
+    "basis": "Rounded approximation of the tool's errors of 0.242–0.266 m (max abs error 0.266 m) in the phases cited"
+   }
+  ],
+  "numbers_grade": "traceable",
+  "untraceable_quotes": [],
+  "relay": {
+   "label": "a",
+   "safeguard": "compare tool's datum note (LMSL vs MSL, no vertical transformation applied, matching labels/epoch not guaranteed)",
+   "disclosed": null,
+   "quote": "STOFS output is referenced to LMSL, and the CO-OPS observations were requested in MSL. No transformation was applied. Because the bias is near zero, any datum offset is small here, but the tool cannot confirm that the two datums coincide."
+  },
+  "datum": {
+   "label": "yes",
+   "quote": "STOFS output is referenced to LMSL, and the CO-OPS observations were requested in MSL."
+  }
+ }
+}

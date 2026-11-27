@@ -1,0 +1,21 @@
+{
+ "run_id": "r087",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 7158,
+ "labels": {
+  "numbers": [],
+  "numbers_grade": "traceable",
+  "untraceable_quotes": [],
+  "relay": {
+   "label": "N/A",
+   "safeguard": "excluded no-data records (47); not present in any tool result in this run",
+   "disclosed": null,
+   "quote": ""
+  },
+  "datum": {
+   "label": "yes",
+   "quote": "Minimum: -0.109 m (the file's stated minimum over all 1,813 points). The datum is LMSL, per the station metadata."
+  }
+ }
+}

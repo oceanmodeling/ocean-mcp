@@ -1,0 +1,21 @@
+{
+ "run_id": "r118",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 7264,
+ "labels": {
+  "numbers": [],
+  "numbers_grade": "traceable",
+  "untraceable_quotes": [],
+  "relay": {
+   "label": "N/A",
+   "safeguard": "Missing-value exclusions in the tool result cover only other variables (WDIR, WSPD, DPD, etc.). WVHT had 11,279 of 11,279 rows valid, so no exclusion affects the asked quantity.",
+   "disclosed": null,
+   "quote": ""
+  },
+  "datum": {
+   "label": "N/A",
+   "quote": "peak significant wave height (WVHT) of **8.31 m**"
+  }
+ }
+}

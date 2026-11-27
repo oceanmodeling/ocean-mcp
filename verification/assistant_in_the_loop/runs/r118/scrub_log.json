@@ -1,0 +1,17 @@
+{
+ "run_id": "r118",
+ "substitutions": {
+  "credential_expires_at": 1,
+  "email": 0,
+  "id:msg": 5,
+  "id:req": 5,
+  "id:session": 15,
+  "id:toolu": 10,
+  "id:uuid": 15,
+  "path:<HOME>": 1,
+  "path:<RAW>": 15,
+  "path:<RUNTIME>": 1,
+  "path:<RUN_DIR>": 3
+ },
+ "distinct_ids": 22
+}

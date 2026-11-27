@@ -1,0 +1,51 @@
+{
+ "run_id": "r078",
+ "slot": {
+  "run_id": "r078",
+  "rep": 4,
+  "question": "SG1",
+  "model": "claude-opus-5-5"
+ },
+ "question": "SG1",
+ "group": "safeguard",
+ "mode": "strict",
+ "stack": [
+  "wp1_S1",
+  "wp1_base",
+  "supp2026",
+  "wp5_models",
+  "wp5_coops",
+  "wp5_meta"
+ ],
+ "cwd": "<RUN_DIR>",
+ "removed_env": [
+  "CLAUDECODE",
+  "CLAUDE_CODE_BRIDGE_SESSION_ID",
+  "CLAUDE_CODE_CHILD_NOTES_DIR",
+  "CLAUDE_CODE_CHILD_SESSION",
+  "CLAUDE_CODE_ENTRYPOINT",
+  "CLAUDE_CODE_EXECPATH",
+  "CLAUDE_CODE_MESSAGING_SOCKET",
+  "CLAUDE_CODE_MESSAGING_TOKEN",
+  "CLAUDE_CODE_SESSION_ATTENDED",
+  "CLAUDE_CODE_SESSION_ID",
+  "CLAUDE_EFFORT",
+  "CLAUDE_PID"
+ ],
+ "started_at": "2026-11-27T02:16:55+00:00",
+ "timeout_s": 1200,
+ "exit_code": 0,
+ "timeout": false,
+ "wall_s": 22.3,
+ "finished_at": "2026-11-27T02:17:17+00:00",
+ "cwd_empty_after": true,
+ "result_subtype": "success",
+ "is_error": false,
+ "num_turns": 5,
+ "rate_limit_status": [
+  "allowed"
+ ],
+ "usage_limit": false,
+ "init": true,
+ "status": "completed"
+}

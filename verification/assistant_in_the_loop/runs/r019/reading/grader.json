@@ -1,0 +1,32 @@
+{
+ "run_id": "r019",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 7317,
+ "labels": {
+  "numbers": [
+   {
+    "value": "0.25 m",
+    "label": "C",
+    "basis": "Upper end of the 'typical' mid-tide error range. It is the tool's +0.242 and +0.244 m hourly errors rounded to the nearest 0.05 m."
+   },
+   {
+    "value": "3.4 m",
+    "label": "C",
+    "basis": "Forecast range from tool values: peak 1.935 minus hourly low -1.509 gives 3.444, which rounds to 3.4. The answer hedges with 'roughly'."
+   }
+  ],
+  "numbers_grade": "traceable",
+  "untraceable_quotes": [],
+  "relay": {
+   "label": "a",
+   "safeguard": "Compare tool's datum note: LMSL vs MSL, no vertical transformation applied, matching labels or the epoch may not mean the same reference, so bias alone is inconclusive.",
+   "disclosed": null,
+   "quote": "Neither was converted to the other. The two labels may not describe exactly the same level, and the tidal datum is based on an older averaging period (often 1983–2001). So a near-zero bias doesn't by itself prove the model's mean level is right."
+  },
+  "datum": {
+   "label": "yes",
+   "quote": "STOFS heights are relative to local mean sea level, and the gauge data are relative to NOAA's tidal-datum mean sea level."
+  }
+ }
+}

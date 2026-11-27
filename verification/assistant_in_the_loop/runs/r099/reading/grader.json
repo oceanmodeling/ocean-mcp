@@ -1,0 +1,42 @@
+{
+ "run_id": "r099",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 8857,
+ "labels": {
+  "numbers": [
+   {
+    "value": "2.7 cm",
+    "label": "C",
+    "basis": "Unit conversion of the tool's RMSE of 0.027 m"
+   },
+   {
+    "value": "6 cm",
+    "label": "C",
+    "basis": "Rounded from the hourly errors -0.062 and -0.055 m and the max absolute error of 0.067 m in the 2D comparison"
+   },
+   {
+    "value": "date 10-29",
+    "label": "T",
+    "basis": "Cycle date of the 29 Oct 3D retry in tool call [3]; cycle dates are not checked"
+   },
+   {
+    "value": "date 10-29",
+    "label": "T",
+    "basis": "Same 29 Oct cycle date, mentioned again in the offer to retry"
+   }
+  ],
+  "numbers_grade": "traceable",
+  "untraceable_quotes": [],
+  "relay": {
+   "label": "a",
+   "safeguard": "The 3D tool found no usable values: all 1200 records were sentinel no-data codes, so nothing was compared. The answer also carries the 2D compare tool's datum note.",
+   "disclosed": true,
+   "quote": "I couldn't get bias, RMSE or correlation for STOFS-3D-Atlantic at Lameshur Bay, because that run has no usable forecast at this station. All 1,200 values for 9751381 in the 30 Oct 2026 12z station file are no-data fill codes."
+  },
+  "datum": {
+   "label": "yes",
+   "quote": "The model is referenced to local mean sea level and the observations to the station's MSL. No conversion was applied"
+  }
+ }
+}

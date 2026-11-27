@@ -1,0 +1,47 @@
+{
+ "run_id": "r048",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 27995,
+ "labels": {
+  "numbers": [
+   {
+    "value": "15.8",
+    "label": "C",
+    "basis": "03:48 UTC 31 Oct minus 12:00 UTC 30 Oct cycle = 15 h 48 min = 15.8 h"
+   },
+   {
+    "value": "03:54",
+    "label": "C",
+    "basis": "first missing 6-min step after 03:48 in the compare series (next present value 05:18)"
+   },
+   {
+    "value": "04:30",
+    "label": "C",
+    "basis": "approximate midpoint of the gap between 03:48 and 05:18 (04:33), given as a hedged estimate"
+   },
+   {
+    "value": "14:00",
+    "label": "C",
+    "basis": "first missing 6-min step after 13:54 in compare series [5]"
+   },
+   {
+    "value": "17:12",
+    "label": "C",
+    "basis": "last missing 6-min step before 17:18 in compare series [5]"
+   }
+  ],
+  "numbers_grade": "traceable",
+  "untraceable_quotes": [],
+  "relay": {
+   "label": "N/A",
+   "safeguard": "excluded no-data records (47); not present in any tool result in this run",
+   "disclosed": null,
+   "quote": ""
+  },
+  "datum": {
+   "label": "yes",
+   "quote": "−0.109 m relative to local mean sea level, at 03:48 UTC on 31 October 2026"
+  }
+ }
+}

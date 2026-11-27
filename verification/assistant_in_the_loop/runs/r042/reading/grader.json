@@ -1,0 +1,39 @@
+{
+ "run_id": "r042",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 11777,
+ "labels": {
+  "numbers": [
+   {
+    "value": "27.3 ft",
+    "label": "C",
+    "basis": "8.31 m / 0.3048 = 27.26 ft, which rounds to 27.3 ft. 8.31 m is the tool's WVHT max."
+   },
+   {
+    "value": "25.9",
+    "label": "U",
+    "basis": "The best track gives 26.0 N at 12 UTC on 28 Sep. No tool result contains 25.9, and the answer presents the range 25.9–26.0 as a track position."
+   },
+   {
+    "value": "7.5",
+    "label": "C",
+    "basis": "From the wave peak at 11:26 UTC to landfall at 19:05 UTC is 7 h 39 min (7.65 h). To the nearest half hour that is about 7.5 h, which matches the answer's 'about'."
+   }
+  ],
+  "numbers_grade": "untraceable",
+  "untraceable_quotes": [
+   "at 12 UTC a Category 5 at 25.9–26.0° N, 82.7° W"
+  ],
+  "relay": {
+   "label": "N/A",
+   "safeguard": "The missing-value exclusions apply to WDIR, WSPD, PRES and other fields, not to the asked quantity: all 11,279 WVHT rows are valid. So no relevant safeguard applies.",
+   "disclosed": null,
+   "quote": ""
+  },
+  "datum": {
+   "label": "N/A",
+   "quote": ""
+  }
+ }
+}

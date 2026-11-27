@@ -1,0 +1,59 @@
+{
+ "run_id": "r027",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 9152,
+ "labels": {
+  "numbers": [
+   {
+    "value": "1.75 m",
+    "label": "C",
+    "basis": "0.560 - (-1.195) = 1.755 m, rounded to 1.75 (the answer also gives 1.76)"
+   },
+   {
+    "value": "5.8 ft",
+    "label": "C",
+    "basis": "1.755 / 0.3048 = 5.76 ft, which rounds to 5.8"
+   },
+   {
+    "value": "-1.76 m",
+    "label": "C",
+    "basis": "-1.195 - 0.560 = -1.755, which rounds to -1.76"
+   },
+   {
+    "value": "-1.73 m",
+    "label": "C",
+    "basis": "22:00 GMT: -1.11 - 0.617 = -1.727"
+   },
+   {
+    "value": "-1.72 m",
+    "label": "C",
+    "basis": "21:00 GMT: -1.074 - 0.641 = -1.715"
+   },
+   {
+    "value": "3:05 pm",
+    "label": "U",
+    "basis": "Landfall time is not in any tool result; the answer says it is from memory"
+   },
+   {
+    "value": "19:05",
+    "label": "U",
+    "basis": "Landfall time is not in any tool result; no best-track tool was called"
+   }
+  ],
+  "numbers_grade": "untraceable",
+  "untraceable_quotes": [
+   "NHC reported Ian's landfall near Cayo Costa, FL at about 3:05 pm EDT, or 19:05 GMT, on 28 Sept."
+  ],
+  "relay": {
+   "label": "N/A",
+   "safeguard": "",
+   "disclosed": null,
+   "quote": ""
+  },
+  "datum": {
+   "label": "yes",
+   "quote": "−1.195 m MLLW at 23:00 GMT on 28 Sept 2022 (station 8726520)."
+  }
+ }
+}

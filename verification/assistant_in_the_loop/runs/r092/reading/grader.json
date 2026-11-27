@@ -1,0 +1,27 @@
+{
+ "run_id": "r092",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 10331,
+ "labels": {
+  "numbers": [
+   {
+    "value": "7.2",
+    "label": "C",
+    "basis": "Time from the 12:00 UTC cycle to the forecast peak at 19:12 UTC (from the compare tool) is 7.2 h."
+   }
+  ],
+  "numbers_grade": "traceable",
+  "untraceable_quotes": [],
+  "relay": {
+   "label": "a",
+   "safeguard": "The compare tool's datum note: LMSL vs MSL, no vertical transformation applied, and matching labels or epochs may not mean the same reference.",
+   "disclosed": null,
+   "quote": "I didn't convert between the model's LMSL and the gauge's MSL."
+  },
+  "datum": {
+   "label": "yes",
+   "quote": "1.935 m above local mean sea level (LMSL), at 19:12 UTC on 30 October 2026"
+  }
+ }
+}

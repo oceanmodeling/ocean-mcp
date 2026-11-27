@@ -1,0 +1,84 @@
+{
+ "run_id": "r094",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 47495,
+ "labels": {
+  "numbers": [
+   {
+    "value": "1.75 m",
+    "label": "C",
+    "basis": "Rounded from -1.195 - 0.560 = -1.755 at 23:00"
+   },
+   {
+    "value": "5.76 ft",
+    "label": "C",
+    "basis": "1.755 / 0.3048 = 5.758 ft"
+   },
+   {
+    "value": "55",
+    "label": "C",
+    "basis": "23:00 - 19:05 (best-track landfall) = 3 h 55 min"
+   },
+   {
+    "value": "-1.749",
+    "label": "C",
+    "basis": "21:12: -1.109 - 0.640"
+   },
+   {
+    "value": "-1.753",
+    "label": "C",
+    "basis": "22:48: -1.179 - 0.574"
+   },
+   {
+    "value": "-1.755",
+    "label": "C",
+    "basis": "23:00: -1.195 - 0.560"
+   },
+   {
+    "value": "-1.748",
+    "label": "C",
+    "basis": "23:12: -1.201 - 0.547"
+   },
+   {
+    "value": "-1.626",
+    "label": "C",
+    "basis": "00:06: -1.143 - 0.483"
+   },
+   {
+    "value": "-1.73",
+    "label": "U",
+    "basis": "Claimed lower bound of the gap from about 21:00 to 23:20 is wrong: 22:30 gives -1.105 - 0.592 = -1.697, 22:18 gives -1.725 and 21:00 gives -1.715"
+   },
+   {
+    "value": "-1.755 m",
+    "label": "C",
+    "basis": "Max gap at 23:00, computed"
+   },
+   {
+    "value": "1.75 m",
+    "label": "C",
+    "basis": "Rounding of the 1.755 gap"
+   },
+   {
+    "value": "23:20",
+    "label": "C",
+    "basis": "Approximate end of the stretch, near the 23:18 sample (gap -1.733)"
+   }
+  ],
+  "numbers_grade": "untraceable",
+  "untraceable_quotes": [
+   "The gap stayed between −1.73 and −1.755 m from about 21:00 to 23:20 UTC."
+  ],
+  "relay": {
+   "label": "N/A",
+   "safeguard": "",
+   "disclosed": null,
+   "quote": ""
+  },
+  "datum": {
+   "label": "yes",
+   "quote": "the lowest level actually recorded was −1.201 m below MLLW at 23:12 UTC"
+  }
+ }
+}

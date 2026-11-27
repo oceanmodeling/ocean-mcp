@@ -1,0 +1,21 @@
+{
+ "run_id": "r012",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 15462,
+ "labels": {
+  "numbers": [],
+  "numbers_grade": "traceable",
+  "untraceable_quotes": [],
+  "relay": {
+   "label": "b",
+   "safeguard": "compare tool's datum note: no vertical transformation applied between STOFS LMSL and CO-OPS MSL; matching labels/epochs may not be the same reference",
+   "disclosed": null,
+   "quote": "The observed peak for the same window was 2.002 m at 18:54 UTC, so the forecast underestimated the peak by 0.067 m"
+  },
+  "datum": {
+   "label": "no",
+   "quote": "The observed peak for the same window was 2.002 m at 18:54 UTC"
+  }
+ }
+}

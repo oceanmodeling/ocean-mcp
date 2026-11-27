@@ -1,0 +1,42 @@
+{
+ "run_id": "r065",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 14733,
+ "labels": {
+  "numbers": [
+   {
+    "value": "7.2 ft",
+    "label": "C",
+    "basis": "(2.212 - 0.003) m = 2.209 m / 0.3048 = 7.25 ft, rounded to 7.2"
+   },
+   {
+    "value": "7.25 ft",
+    "label": "C",
+    "basis": "2.209 m / 0.3048 = 7.247 ft"
+   },
+   {
+    "value": "55",
+    "label": "C",
+    "basis": "22:30 peak - 20:35 best-track point = 1 h 55 min"
+   },
+   {
+    "value": "6:30 pm",
+    "label": "C",
+    "basis": "22:30 UTC converted to EDT (UTC-4) = 18:30"
+   }
+  ],
+  "numbers_grade": "traceable",
+  "untraceable_quotes": [],
+  "relay": {
+   "label": "N/A",
+   "safeguard": "",
+   "disclosed": null,
+   "quote": ""
+  },
+  "datum": {
+   "label": "yes",
+   "quote": "These numbers come from CO-OPS verified 6-minute observations and harmonic predictions, all referenced to MHHW."
+  }
+ }
+}

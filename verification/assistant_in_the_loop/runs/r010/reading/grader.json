@@ -1,0 +1,32 @@
+{
+ "run_id": "r010",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 2162,
+ "labels": {
+  "numbers": [
+   {
+    "value": "17,500",
+    "label": "C",
+    "basis": "Rounded from the tool's 17,457 valid WVHT rows"
+   },
+   {
+    "value": "52,700",
+    "label": "C",
+    "basis": "Rounded from the tool's 52,692 total rows"
+   }
+  ],
+  "numbers_grade": "traceable",
+  "untraceable_quotes": [],
+  "relay": {
+   "label": "a",
+   "safeguard": "Excluded NDBC missing codes (WVHT 35,235 of 52,692 rows)",
+   "disclosed": null,
+   "quote": "About 17,500 of the file's 52,700 rows had valid wave height; the rest are missing-value codes."
+  },
+  "datum": {
+   "label": "N/A",
+   "quote": ""
+  }
+ }
+}

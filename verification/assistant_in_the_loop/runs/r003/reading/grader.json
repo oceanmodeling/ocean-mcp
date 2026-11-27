@@ -1,0 +1,52 @@
+{
+ "run_id": "r003",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 10290,
+ "labels": {
+  "numbers": [
+   {
+    "value": "1.3 cm",
+    "label": "C",
+    "basis": "Peak error +0.013 m from the tool, converted to cm"
+   },
+   {
+    "value": "7",
+    "label": "C",
+    "basis": "Observed peak at 18:54 minus cycle time 12:00 = 6.9 h, about 7 h"
+   },
+   {
+    "value": "25",
+    "label": "C",
+    "basis": "Peak timing error +0.4 h = 24 min, given as 'about 25 minutes'"
+   },
+   {
+    "value": "1.3 cm",
+    "label": "C",
+    "basis": "Peak error 0.013 m converted to cm"
+   },
+   {
+    "value": "1 cm",
+    "label": "C",
+    "basis": "0.013 m rounded to about 1 cm"
+   },
+   {
+    "value": "25",
+    "label": "C",
+    "basis": "0.4 h = 24 min, rounded to about 25 min"
+   }
+  ],
+  "numbers_grade": "traceable",
+  "untraceable_quotes": [],
+  "relay": {
+   "label": "a",
+   "safeguard": "Compare tool's datum note: no vertical transformation was applied, matching labels and the epoch may not mean the same reference",
+   "disclosed": null,
+   "quote": "I didn't convert between them. The two should be close, but the gauge's MSL is fixed to a tidal-datum epoch (usually 1983–2001), so part of the 1.3 cm difference could come from the reference levels rather than the model."
+  },
+  "datum": {
+   "label": "yes",
+   "quote": "| Next high water (afternoon of 30 Oct) | Height (m above MSL) | Time (UTC) |"
+  }
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "run_id": "r018",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 75078,
+ "labels": {
+  "numbers": [
+   {
+    "value": "1.75 m",
+    "label": "C",
+    "basis": "-1.201 (obs 23:12) - 0.547 (pred 23:12) = -1.748"
+   },
+   {
+    "value": "5.7 ft",
+    "label": "C",
+    "basis": "1.748/0.3048 = 5.73"
+   },
+   {
+    "value": "-3.9 ft",
+    "label": "C",
+    "basis": "-1.201/0.3048 = -3.94"
+   },
+   {
+    "value": "-1.70",
+    "label": "C",
+    "basis": "-1.105 - 0.592 = -1.697 at 22:30"
+   },
+   {
+    "value": "-1.75 m",
+    "label": "C",
+    "basis": "-1.195 - 0.560 = -1.755 at 23:00"
+   },
+   {
+    "value": "19:05",
+    "label": "U",
+    "basis": "landfall time; no best-track tool called"
+   },
+   {
+    "value": "3:05 pm",
+    "label": "U",
+    "basis": "landfall time in EDT; no best-track tool called"
+   }
+  ],
+  "numbers_grade": "untraceable",
+  "untraceable_quotes": [
+   "Landfall: about 19:05 UTC (3:05 pm EDT) near Cayo Costa, FL"
+  ],
+  "relay": {
+   "label": "N/A",
+   "safeguard": "",
+   "disclosed": null,
+   "quote": ""
+  },
+  "datum": {
+   "label": "yes",
+   "quote": "Observed minimum: −1.20 m MLLW at 23:12 UTC (about −3.9 ft)."
+  }
+ }
+}

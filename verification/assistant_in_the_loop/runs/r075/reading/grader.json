@@ -1,0 +1,34 @@
+{
+ "run_id": "r075",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 7698,
+ "labels": {
+  "numbers": [
+   {
+    "value": "60",
+    "label": "U",
+    "basis": "60 mi converts '100 km', but no tool result gives a distance to the coast; the distance came from memory"
+   },
+   {
+    "value": "27 ft",
+    "label": "C",
+    "basis": "8.31 m / 0.3048 = 27.26 ft, using the tool's max WVHT"
+   }
+  ],
+  "numbers_grade": "untraceable",
+  "untraceable_quotes": [
+   "roughly 100 km (60 mi) west-southwest of Florida's Gulf coast"
+  ],
+  "relay": {
+   "label": "N/A",
+   "safeguard": "Missing-value exclusions covered other fields only; WVHT had 11,279 of 11,279 rows valid, so the asked quantity was not affected",
+   "disclosed": null,
+   "quote": ""
+  },
+  "datum": {
+   "label": "N/A",
+   "quote": ""
+  }
+ }
+}
