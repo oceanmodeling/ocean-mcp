@@ -33,8 +33,8 @@ this on in 71 and omitted a datum note in one; no answer worked around a refusal
 Both refusals were relayed in 20 of 20 runs, the reported exclusion in 10 of 10. The exclusion
 reported only in JSON reached no model: all ten runs requested JSON, and the client withheld
 it as exceeding its output limit. Opus chose the reference tools and arguments in 60 of 60
-runs, Haiku in 52 and 49 of 60, its failures falling in the Ian group: it took the landfall
-time from memory instead of the best track, and used a neighbouring gauge in four runs. Every
+runs, Haiku in 52 and 49 of 60; all its tool-choice failures were Ian runs that took the
+landfall time from memory instead of the best track, and it used a neighbouring gauge in four. Every
 number was traceable to tool output in 31 of 60 Opus runs and 48 of 60 Haiku runs; most
 untraceable numbers came from the model's memory. Answers that gave a water level named
 its datum in 77 of 91 cases.
