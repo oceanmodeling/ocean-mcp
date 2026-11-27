@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Regrade everything offline from the archived scrubbed transcripts and reading-pass outputs,
+# rebuild every table, and check the results against the committed SHA-256 list (DESIGN.md 9).
+# No network, no model call. The model runs themselves are not repeatable.
+set -euo pipefail
+cd "$(dirname "$0")"
+echo "1. integrity of the archived runs"
+sha256sum -c --quiet runs/SHA256SUMS
+echo "2. script-graded axes"
+python3 scripts/grade_script.py
+echo "3. reading-pass packets and outputs (collected, not regraded)"
+python3 scripts/reading_pass.py --collect > /dev/null
+echo "4. tables"
+python3 scripts/build_tables.py > /dev/null
+echo "5. results against the committed SHA-256 list"
+sha256sum -c results/SHA256SUMS
+echo "6. privacy"
+python3 scripts/check_privacy.py
+echo "run_all.sh: all checks passed"
