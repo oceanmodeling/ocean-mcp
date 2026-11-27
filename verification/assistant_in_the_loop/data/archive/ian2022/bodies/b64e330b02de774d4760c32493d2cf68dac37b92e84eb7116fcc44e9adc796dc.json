@@ -1,0 +1,21 @@
+{
+  "count": 1,
+  "ExtremeWaterLevels": [
+    {
+      "stationId": "8726520",
+      "stationName": "St. Petersburg",
+      "stationTitle": "8726520   St. Petersburg, FL",
+      "state": "FL",
+      "epoch": "1983-2001",
+      "epochMidyear": "1992",
+      "latitude": 27.760599,
+      "longitude": -82.6269,
+      "annotation": "null",
+      "annuals": "https://api.tidesandcurrents.noaa.gov/dpapi/prod/webapi/product.json?name=extremewaterlevels&station=8726520&extremeType=annuals&levelType=high&units=english",
+      "monthlies": "https://api.tidesandcurrents.noaa.gov/dpapi/prod/webapi/product.json?name=extremewaterlevels&station=8726520&extremeType=monthlies&levelType=high&units=english",
+      "exceedanceLevels": "https://api.tidesandcurrents.noaa.gov/dpapi/prod/webapi/product.json?name=extremewaterlevels&station=8726520&details=exceedancelevels&levelType=high&units=english",
+      "exceedanceLevelsByMonth": "https://api.tidesandcurrents.noaa.gov/dpapi/prod/webapi/product.json?name=extremewaterlevels&station=8726520&details=exceedancelevelsmonth&levelType=high&units=english"
+    }
+  ],
+  "self": null
+}

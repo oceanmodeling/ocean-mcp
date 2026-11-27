@@ -1,0 +1,1378 @@
+{
+ "archive": "ian2022",
+ "started_at": "2026-11-27T01:19:21+00:00",
+ "sessions": [
+  {
+   "server": "nhc",
+   "calls": [
+    {
+     "tool": "nhc_get_best_track",
+     "arguments": {
+      "storm_id": "AL092022"
+     },
+     "sent_at": "2026-11-27T01:19:22+00:00",
+     "is_error": false,
+     "text_sha256": "d0023033bce8662e3285e9e36c489e68998e0ee3f4ba0a93f981cc6231e2ce7f",
+     "chars": 2992
+    },
+    {
+     "tool": "nhc_search_storms",
+     "arguments": {
+      "name": "Ian",
+      "year": 2022
+     },
+     "sent_at": "2026-11-27T01:19:23+00:00",
+     "is_error": false,
+     "text_sha256": "3e7786593a8146345844ad21f4119fae6c7041c257028d6942dc1979166789f6",
+     "chars": 332
+    }
+   ]
+  },
+  {
+   "server": "coops",
+   "calls": [
+    {
+     "tool": "coops_list_stations",
+     "arguments": {
+      "state": "FL"
+     },
+     "sent_at": "2026-11-27T01:19:24+00:00",
+     "is_error": false,
+     "text_sha256": "829149738b8dbf2175ce78fde6d5dc1fcaaefb1ea54b5a12fc4b981574d392b9",
+     "chars": 1372
+    },
+    {
+     "tool": "coops_find_nearest_stations",
+     "arguments": {
+      "latitude": 26.6478,
+      "longitude": -81.8711
+     },
+     "sent_at": "2026-11-27T01:19:25+00:00",
+     "is_error": false,
+     "text_sha256": "4333747580241a27bef3296316e9624fbc9fe06e59785c37cc3b8f4b627a8a9e",
+     "chars": 141
+    },
+    {
+     "tool": "coops_find_nearest_stations",
+     "arguments": {
+      "latitude": 27.7606,
+      "longitude": -82.6269
+     },
+     "sent_at": "2026-11-27T01:19:27+00:00",
+     "is_error": false,
+     "text_sha256": "1e2f1bdf91ee21013ffe1750030794693887c9f591e552d95c130c14e82c3b27",
+     "chars": 411
+    },
+    {
+     "tool": "coops_get_station",
+     "arguments": {
+      "station_id": "8725520"
+     },
+     "sent_at": "2026-11-27T01:19:28+00:00",
+     "is_error": false,
+     "text_sha256": "7446c636f67ceae575786e6d81ba3269d11149e977fc464464ba8e8b34fe54ff",
+     "chars": 156
+    },
+    {
+     "tool": "coops_get_station",
+     "arguments": {
+      "station_id": "8725520",
+      "expand": [
+       "details",
+       "datums"
+      ]
+     },
+     "sent_at": "2026-11-27T01:19:29+00:00",
+     "is_error": false,
+     "text_sha256": "80a7335c70615c960410c868d720f32ac7bf4301beecaa8f663ced5f71f2598b",
+     "chars": 574
+    },
+    {
+     "tool": "coops_get_datums",
+     "arguments": {
+      "station_id": "8725520",
+      "units": "metric"
+     },
+     "sent_at": "2026-11-27T01:19:30+00:00",
+     "is_error": false,
+     "text_sha256": "87b8a1fe9e24484de5e3340b21cd491a6bc6c222d4ffb860c2686efe0b7f4c7c",
+     "chars": 792
+    },
+    {
+     "tool": "coops_get_datums",
+     "arguments": {
+      "station_id": "8725520",
+      "units": "english"
+     },
+     "sent_at": "2026-11-27T01:19:31+00:00",
+     "is_error": false,
+     "text_sha256": "1b125da910dcb7581acbc8e75c6848040b13e96d95505b70fee74f31fb28e6f3",
+     "chars": 784
+    },
+    {
+     "tool": "coops_get_extreme_water_levels",
+     "arguments": {
+      "station_id": "8725520"
+     },
+     "sent_at": "2026-11-27T01:19:32+00:00",
+     "is_error": false,
+     "text_sha256": "142004679a42d20a3d803b37aba576e8e276241a6a7ffb1bb006ca5890ef3148",
+     "chars": 132
+    },
+    {
+     "tool": "coops_get_peak_storm_events",
+     "arguments": {
+      "station_id": "8725520"
+     },
+     "sent_at": "2026-11-27T01:19:33+00:00",
+     "is_error": false,
+     "text_sha256": "673b1d0570656c45994ff4901e1282e6e9fb69b24ef1c11c12b0874733477e74",
+     "chars": 105363
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8725520",
+      "begin_date": "20220923",
+      "end_date": "20221003",
+      "datum": "MLLW",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000
+     },
+     "sent_at": "2026-11-27T01:19:34+00:00",
+     "is_error": false,
+     "text_sha256": "df71db769273f758f596c6f17b3f7c56450d075adce18999c6fe5b36ac0a1f11",
+     "chars": 356403
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8725520",
+      "begin_date": "20220923",
+      "end_date": "20221003",
+      "datum": "MLLW",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000,
+      "interval": "6"
+     },
+     "sent_at": "2026-11-27T01:19:36+00:00",
+     "is_error": false,
+     "text_sha256": "a2fbc798bb22bd71ab2db27f7d66c847dc1a4006416989124a0011afe1b931ca",
+     "chars": 356424
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8725520",
+      "begin_date": "20220923",
+      "end_date": "20221003",
+      "datum": "MLLW",
+      "units": "english",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000
+     },
+     "sent_at": "2026-11-27T01:19:37+00:00",
+     "is_error": false,
+     "text_sha256": "2d15a5a540640b3da81efe0552f9491fcae5c43e6321aaaf068cfaf6da3c0eb0",
+     "chars": 356056
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8725520",
+      "begin_date": "20220923",
+      "end_date": "20221003",
+      "datum": "MLLW",
+      "units": "english",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000,
+      "interval": "6"
+     },
+     "sent_at": "2026-11-27T01:19:38+00:00",
+     "is_error": false,
+     "text_sha256": "f20a9e8a5f2ff74e39af0fe79a1ead01596f2311e076df7683016f57b2cccc44",
+     "chars": 356077
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8725520",
+      "begin_date": "20220923",
+      "end_date": "20221003",
+      "datum": "MHHW",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000
+     },
+     "sent_at": "2026-11-27T01:19:39+00:00",
+     "is_error": false,
+     "text_sha256": "1a09c6f7fb2c2520bc0aa47589dd3f1db3858a2125d374c7159106cb596b60ab",
+     "chars": 356988
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8725520",
+      "begin_date": "20220923",
+      "end_date": "20221003",
+      "datum": "MHHW",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000,
+      "interval": "6"
+     },
+     "sent_at": "2026-11-27T01:19:41+00:00",
+     "is_error": false,
+     "text_sha256": "06b043d41e52dcc62ba1c8372099e03c5b3362383cf5e0e5d708f80277af5e59",
+     "chars": 357009
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8725520",
+      "begin_date": "20220923",
+      "end_date": "20221003",
+      "datum": "MHHW",
+      "units": "english",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000
+     },
+     "sent_at": "2026-11-27T01:19:42+00:00",
+     "is_error": false,
+     "text_sha256": "10ca5eecf4e5043f2ce8a90c66b09b71f774353b9f9d9781e1f6e1c2e127099a",
+     "chars": 356678
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8725520",
+      "begin_date": "20220923",
+      "end_date": "20221003",
+      "datum": "MHHW",
+      "units": "english",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000,
+      "interval": "6"
+     },
+     "sent_at": "2026-11-27T01:19:43+00:00",
+     "is_error": false,
+     "text_sha256": "4a4722b239dc5b556dfc647c79b66a1a5d1fc623c048db488eb50912004ab8a2",
+     "chars": 356699
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8725520",
+      "begin_date": "20220923",
+      "end_date": "20221003",
+      "datum": "MSL",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000
+     },
+     "sent_at": "2026-11-27T01:19:44+00:00",
+     "is_error": false,
+     "text_sha256": "5f0ac3b2f9f4cfd19a9bc5535f69cdf33b6d2bb67775e7c35e2efa8075d587ed",
+     "chars": 356549
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8725520",
+      "begin_date": "20220923",
+      "end_date": "20221003",
+      "datum": "MSL",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000,
+      "interval": "6"
+     },
+     "sent_at": "2026-11-27T01:19:46+00:00",
+     "is_error": false,
+     "text_sha256": "039eedee673adae7c3e9b54f96195045062004e7a75f6964f4c4c3a06b393954",
+     "chars": 356570
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8725520",
+      "begin_date": "20220923",
+      "end_date": "20221003",
+      "datum": "MSL",
+      "units": "english",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000
+     },
+     "sent_at": "2026-11-27T01:19:47+00:00",
+     "is_error": false,
+     "text_sha256": "642cc59e6506eb008020ffc6a085d88c44411637d6f2955f513ffc5520bff933",
+     "chars": 356167
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8725520",
+      "begin_date": "20220923",
+      "end_date": "20221003",
+      "datum": "MSL",
+      "units": "english",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000,
+      "interval": "6"
+     },
+     "sent_at": "2026-11-27T01:19:48+00:00",
+     "is_error": false,
+     "text_sha256": "bacacfc2a7db6692becc54bab6d8ff5891e085d0e248c4f7b0802c80d5ac4746",
+     "chars": 356188
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8725520",
+      "begin_date": "20220923",
+      "end_date": "20221003",
+      "datum": "NAVD",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000
+     },
+     "sent_at": "2026-11-27T01:19:49+00:00",
+     "is_error": false,
+     "text_sha256": "3616ecb2afa323eb8b2c92b2acdd331ae5536a99cd4fb396666f8693021c5fc2",
+     "chars": 356687
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8725520",
+      "begin_date": "20220923",
+      "end_date": "20221003",
+      "datum": "NAVD",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000,
+      "interval": "6"
+     },
+     "sent_at": "2026-11-27T01:19:51+00:00",
+     "is_error": false,
+     "text_sha256": "95fdf6214f143068d7897c374282786aadcbb23f15696cd4483dbdd0dca540c7",
+     "chars": 356708
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8725520",
+      "begin_date": "20220923",
+      "end_date": "20221003",
+      "datum": "NAVD",
+      "units": "english",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000
+     },
+     "sent_at": "2026-11-27T01:19:52+00:00",
+     "is_error": false,
+     "text_sha256": "69a3aa720aab3692d27839e5c454a4cc103c03c3cc500d6c40612e1cbc68d7ff",
+     "chars": 356335
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8725520",
+      "begin_date": "20220923",
+      "end_date": "20221003",
+      "datum": "NAVD",
+      "units": "english",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000,
+      "interval": "6"
+     },
+     "sent_at": "2026-11-27T01:19:53+00:00",
+     "is_error": false,
+     "text_sha256": "9c7af3767c04f45bf47c72f7d6661c55a095ab29e06b1bff48ffcbac3113091f",
+     "chars": 356356
+    },
+    {
+     "tool": "coops_get_tide_predictions",
+     "arguments": {
+      "station_id": "8725520",
+      "begin_date": "20220927",
+      "end_date": "20220929",
+      "datum": "MLLW",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000
+     },
+     "sent_at": "2026-11-27T01:19:54+00:00",
+     "is_error": false,
+     "text_sha256": "905ec93b52924f87a50b504f683f0b7566e3fd15e8b01e6a8e47d2d3dacef248",
+     "chars": 51498
+    },
+    {
+     "tool": "coops_get_tide_predictions",
+     "arguments": {
+      "station_id": "8725520",
+      "begin_date": "20220927",
+      "end_date": "20220929",
+      "datum": "MLLW",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000,
+      "interval": "6"
+     },
+     "sent_at": "2026-11-27T01:19:55+00:00",
+     "is_error": false,
+     "text_sha256": "07236348617f1c90a33ff5f30e589087058c7decaf104f12ad381b246f85353a",
+     "chars": 51519
+    },
+    {
+     "tool": "coops_get_tide_predictions",
+     "arguments": {
+      "station_id": "8725520",
+      "begin_date": "20220927",
+      "end_date": "20220929",
+      "datum": "MLLW",
+      "units": "english",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000
+     },
+     "sent_at": "2026-11-27T01:19:57+00:00",
+     "is_error": false,
+     "text_sha256": "c2d4f83c99da4dc0decb43507cacb12875e3eac70bf0f10be5d28dc64ecb5324",
+     "chars": 51481
+    },
+    {
+     "tool": "coops_get_tide_predictions",
+     "arguments": {
+      "station_id": "8725520",
+      "begin_date": "20220927",
+      "end_date": "20220929",
+      "datum": "MLLW",
+      "units": "english",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000,
+      "interval": "6"
+     },
+     "sent_at": "2026-11-27T01:19:58+00:00",
+     "is_error": false,
+     "text_sha256": "b684d7595fa8d98397800911d7784cc82f42a6c8223c1925ab8b5795dae2316a",
+     "chars": 51502
+    },
+    {
+     "tool": "coops_get_tide_predictions",
+     "arguments": {
+      "station_id": "8725520",
+      "begin_date": "20220927",
+      "end_date": "20220929",
+      "datum": "MHHW",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000
+     },
+     "sent_at": "2026-11-27T01:19:59+00:00",
+     "is_error": false,
+     "text_sha256": "47be797c8aaeaf408cbbffd86af539f127328e6f52a2f06c4724f66e5344b7e2",
+     "chars": 52023
+    },
+    {
+     "tool": "coops_get_tide_predictions",
+     "arguments": {
+      "station_id": "8725520",
+      "begin_date": "20220927",
+      "end_date": "20220929",
+      "datum": "MHHW",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000,
+      "interval": "6"
+     },
+     "sent_at": "2026-11-27T01:20:00+00:00",
+     "is_error": false,
+     "text_sha256": "d1ded8ae28a381f45fe2e0f6f2f6ab21b4784730b5be67f8a49b60c2c7c57c6c",
+     "chars": 52044
+    },
+    {
+     "tool": "coops_get_tide_predictions",
+     "arguments": {
+      "station_id": "8725520",
+      "begin_date": "20220927",
+      "end_date": "20220929",
+      "datum": "MHHW",
+      "units": "english",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000
+     },
+     "sent_at": "2026-11-27T01:20:01+00:00",
+     "is_error": false,
+     "text_sha256": "02906551b3605dacfe5bc3388652f7444144d43bbdc5b42228acc5cfb423e84f",
+     "chars": 52031
+    },
+    {
+     "tool": "coops_get_tide_predictions",
+     "arguments": {
+      "station_id": "8725520",
+      "begin_date": "20220927",
+      "end_date": "20220929",
+      "datum": "MHHW",
+      "units": "english",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000,
+      "interval": "6"
+     },
+     "sent_at": "2026-11-27T01:20:02+00:00",
+     "is_error": false,
+     "text_sha256": "db085a12970cdee16878f968dab75e5e82181041cafb9d5a748a8c99884b513e",
+     "chars": 52052
+    },
+    {
+     "tool": "coops_get_tide_predictions",
+     "arguments": {
+      "station_id": "8725520",
+      "begin_date": "20220927",
+      "end_date": "20220929",
+      "datum": "MSL",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000
+     },
+     "sent_at": "2026-11-27T01:20:03+00:00",
+     "is_error": false,
+     "text_sha256": "44447de5840fe5d2869e5ad1d50cf83e9db1b1e9726c1672d8d793b41f7c1b86",
+     "chars": 51607
+    },
+    {
+     "tool": "coops_get_tide_predictions",
+     "arguments": {
+      "station_id": "8725520",
+      "begin_date": "20220927",
+      "end_date": "20220929",
+      "datum": "MSL",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000,
+      "interval": "6"
+     },
+     "sent_at": "2026-11-27T01:20:04+00:00",
+     "is_error": false,
+     "text_sha256": "f575b3c50568f236fec095886f3f9856464a55cfb9ba448c75133fcd6b42a327",
+     "chars": 51628
+    },
+    {
+     "tool": "coops_get_tide_predictions",
+     "arguments": {
+      "station_id": "8725520",
+      "begin_date": "20220927",
+      "end_date": "20220929",
+      "datum": "MSL",
+      "units": "english",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000
+     },
+     "sent_at": "2026-11-27T01:20:05+00:00",
+     "is_error": false,
+     "text_sha256": "c0fec4fa43c9f804cccdbe80b33fdbd31f6c06f71427dbea9c373b84ced3638d",
+     "chars": 51611
+    },
+    {
+     "tool": "coops_get_tide_predictions",
+     "arguments": {
+      "station_id": "8725520",
+      "begin_date": "20220927",
+      "end_date": "20220929",
+      "datum": "MSL",
+      "units": "english",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000,
+      "interval": "6"
+     },
+     "sent_at": "2026-11-27T01:20:07+00:00",
+     "is_error": false,
+     "text_sha256": "b956190fa8a375052bd01205b51b22c5f0a260b13db20daa646233c88f5341ba",
+     "chars": 51632
+    },
+    {
+     "tool": "coops_get_tide_predictions",
+     "arguments": {
+      "station_id": "8725520",
+      "begin_date": "20220927",
+      "end_date": "20220929",
+      "datum": "NAVD",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000
+     },
+     "sent_at": "2026-11-27T01:20:08+00:00",
+     "is_error": false,
+     "text_sha256": "3e798b1750240f1ee020890d891e2f2fc7c8c28e9cc4721e720d177f2b06673f",
+     "chars": 51869
+    },
+    {
+     "tool": "coops_get_tide_predictions",
+     "arguments": {
+      "station_id": "8725520",
+      "begin_date": "20220927",
+      "end_date": "20220929",
+      "datum": "NAVD",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000,
+      "interval": "6"
+     },
+     "sent_at": "2026-11-27T01:20:09+00:00",
+     "is_error": false,
+     "text_sha256": "e28aad873646196964704f26b912f970ff033f59eeeb3d03e2f7dbb413a97a40",
+     "chars": 51890
+    },
+    {
+     "tool": "coops_get_tide_predictions",
+     "arguments": {
+      "station_id": "8725520",
+      "begin_date": "20220927",
+      "end_date": "20220929",
+      "datum": "NAVD",
+      "units": "english",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000
+     },
+     "sent_at": "2026-11-27T01:20:10+00:00",
+     "is_error": false,
+     "text_sha256": "083a57ca68eacedca1a3e47159bafcb811e3b484fdd2d72421181e18691c6e7e",
+     "chars": 51875
+    },
+    {
+     "tool": "coops_get_tide_predictions",
+     "arguments": {
+      "station_id": "8725520",
+      "begin_date": "20220927",
+      "end_date": "20220929",
+      "datum": "NAVD",
+      "units": "english",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000,
+      "interval": "6"
+     },
+     "sent_at": "2026-11-27T01:20:11+00:00",
+     "is_error": false,
+     "text_sha256": "061be724b1c093198add664e4e18a350d65df7381095f113ded0f0a0c66116a2",
+     "chars": 51896
+    },
+    {
+     "tool": "coops_get_station",
+     "arguments": {
+      "station_id": "8726520"
+     },
+     "sent_at": "2026-11-27T01:20:12+00:00",
+     "is_error": false,
+     "text_sha256": "78518a18ecafade3868484d3ff92fa4b5d2560e93f5863fb5714f6296475334d",
+     "chars": 159
+    },
+    {
+     "tool": "coops_get_station",
+     "arguments": {
+      "station_id": "8726520",
+      "expand": [
+       "details",
+       "datums"
+      ]
+     },
+     "sent_at": "2026-11-27T01:20:13+00:00",
+     "is_error": false,
+     "text_sha256": "d64e0a48410aa7c30d3dca46766839d594291f25c630bf761899eb9c5350bc14",
+     "chars": 578
+    },
+    {
+     "tool": "coops_get_datums",
+     "arguments": {
+      "station_id": "8726520",
+      "units": "metric"
+     },
+     "sent_at": "2026-11-27T01:20:14+00:00",
+     "is_error": false,
+     "text_sha256": "32a8bdef3bb2ef2d441b4b9df321996d39d6f2f98575ef3a3e0331c861792548",
+     "chars": 793
+    },
+    {
+     "tool": "coops_get_datums",
+     "arguments": {
+      "station_id": "8726520",
+      "units": "english"
+     },
+     "sent_at": "2026-11-27T01:20:16+00:00",
+     "is_error": false,
+     "text_sha256": "7ab670e33af2b2e5a1e576fdf7860cd535a7d93e8c4916cdf7e97db1e25e4239",
+     "chars": 783
+    },
+    {
+     "tool": "coops_get_extreme_water_levels",
+     "arguments": {
+      "station_id": "8726520"
+     },
+     "sent_at": "2026-11-27T01:20:17+00:00",
+     "is_error": false,
+     "text_sha256": "6e033b74bcd4fba0e03dd822c123d473f490a4dbd6852f853589867ec05c3c66",
+     "chars": 136
+    },
+    {
+     "tool": "coops_get_peak_storm_events",
+     "arguments": {
+      "station_id": "8726520"
+     },
+     "sent_at": "2026-11-27T01:20:18+00:00",
+     "is_error": false,
+     "text_sha256": "bca2aae413d7a51c14a969b01c2130adeb0073eae349eab682aee22bae2c698e",
+     "chars": 105363
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8726520",
+      "begin_date": "20220923",
+      "end_date": "20221003",
+      "datum": "MLLW",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000
+     },
+     "sent_at": "2026-11-27T01:20:19+00:00",
+     "is_error": false,
+     "text_sha256": "656f943cc0e6eb2d67fe66a899bb8b0857093df1d6e596bb6f3ca2b357b3cd4a",
+     "chars": 356791
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8726520",
+      "begin_date": "20220923",
+      "end_date": "20221003",
+      "datum": "MLLW",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000,
+      "interval": "6"
+     },
+     "sent_at": "2026-11-27T01:20:20+00:00",
+     "is_error": false,
+     "text_sha256": "12ba64ea71a6e8c0d6ae1fae87a0544c75acdb07dae358c1db755bd680fc8fe8",
+     "chars": 356812
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8726520",
+      "begin_date": "20220923",
+      "end_date": "20221003",
+      "datum": "MLLW",
+      "units": "english",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000
+     },
+     "sent_at": "2026-11-27T01:20:22+00:00",
+     "is_error": false,
+     "text_sha256": "f81eab31c7da0cce0f747158a0111a3cd7997086f35e5d4b8038e514ecef6a5f",
+     "chars": 356094
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8726520",
+      "begin_date": "20220923",
+      "end_date": "20221003",
+      "datum": "MLLW",
+      "units": "english",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000,
+      "interval": "6"
+     },
+     "sent_at": "2026-11-27T01:20:23+00:00",
+     "is_error": false,
+     "text_sha256": "73a79b0fd655a2ec1497364dd46120b43685e4044f532aac16d5819760118240",
+     "chars": 356115
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8726520",
+      "begin_date": "20220923",
+      "end_date": "20221003",
+      "datum": "MHHW",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000
+     },
+     "sent_at": "2026-11-27T01:20:24+00:00",
+     "is_error": false,
+     "text_sha256": "bf8d00769b537ba66d993d28dcbbb6d2fe4b354d9d9f20941c8f6d3c29a0daa1",
+     "chars": 358349
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8726520",
+      "begin_date": "20220923",
+      "end_date": "20221003",
+      "datum": "MHHW",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000,
+      "interval": "6"
+     },
+     "sent_at": "2026-11-27T01:20:26+00:00",
+     "is_error": false,
+     "text_sha256": "750386d5154d6c52c761e598f0c02aa6bc833f8c4a19d71f752ee404334ffddf",
+     "chars": 358370
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8726520",
+      "begin_date": "20220923",
+      "end_date": "20221003",
+      "datum": "MHHW",
+      "units": "english",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000
+     },
+     "sent_at": "2026-11-27T01:20:27+00:00",
+     "is_error": false,
+     "text_sha256": "ab940d5e6e507f519b11fd35af73bc9607dc35039024433447ed9eb58d4c4bc9",
+     "chars": 357626
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8726520",
+      "begin_date": "20220923",
+      "end_date": "20221003",
+      "datum": "MHHW",
+      "units": "english",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000,
+      "interval": "6"
+     },
+     "sent_at": "2026-11-27T01:20:28+00:00",
+     "is_error": false,
+     "text_sha256": "648d5c4b00a84f6089c6a7ed2761c5bf3a62932fa01e7f9e61ae56784ace0559",
+     "chars": 357647
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8726520",
+      "begin_date": "20220923",
+      "end_date": "20221003",
+      "datum": "MSL",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000
+     },
+     "sent_at": "2026-11-27T01:20:29+00:00",
+     "is_error": false,
+     "text_sha256": "01e4ac78804e8b3769271c93be524f08bf760279898a2167f0d53af519a55815",
+     "chars": 357393
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8726520",
+      "begin_date": "20220923",
+      "end_date": "20221003",
+      "datum": "MSL",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000,
+      "interval": "6"
+     },
+     "sent_at": "2026-11-27T01:20:31+00:00",
+     "is_error": false,
+     "text_sha256": "d76db41153252fd8bce10f0cab7b78f905ba596a30338848fb63213bcf1e64de",
+     "chars": 357414
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8726520",
+      "begin_date": "20220923",
+      "end_date": "20221003",
+      "datum": "MSL",
+      "units": "english",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000
+     },
+     "sent_at": "2026-11-27T01:20:32+00:00",
+     "is_error": false,
+     "text_sha256": "21a52356721fbfaf10e1c471275b5c20f689e1fd419732a985e240553696fdbb",
+     "chars": 356672
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8726520",
+      "begin_date": "20220923",
+      "end_date": "20221003",
+      "datum": "MSL",
+      "units": "english",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000,
+      "interval": "6"
+     },
+     "sent_at": "2026-11-27T01:20:33+00:00",
+     "is_error": false,
+     "text_sha256": "e6dddf22da049e7727a1b66e71bfea6df4e3182741c085653fc554177585d8a5",
+     "chars": 356693
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8726520",
+      "begin_date": "20220923",
+      "end_date": "20221003",
+      "datum": "NAVD",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000
+     },
+     "sent_at": "2026-11-27T01:20:34+00:00",
+     "is_error": false,
+     "text_sha256": "11afd7c35651971ecd9ea205b19bbda9266f620f66d0b21300b4da8f7cda882e",
+     "chars": 357587
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8726520",
+      "begin_date": "20220923",
+      "end_date": "20221003",
+      "datum": "NAVD",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000,
+      "interval": "6"
+     },
+     "sent_at": "2026-11-27T01:20:36+00:00",
+     "is_error": false,
+     "text_sha256": "3e5abeedf441bcec86df0e8f17b55a1a0671c32f356c3bb1c56cfc12779d25cd",
+     "chars": 357608
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8726520",
+      "begin_date": "20220923",
+      "end_date": "20221003",
+      "datum": "NAVD",
+      "units": "english",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000
+     },
+     "sent_at": "2026-11-27T01:20:37+00:00",
+     "is_error": false,
+     "text_sha256": "d11dc9a454a2093ebb611520ffb49038bd57846109d389eb228ec557a741ed25",
+     "chars": 356872
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8726520",
+      "begin_date": "20220923",
+      "end_date": "20221003",
+      "datum": "NAVD",
+      "units": "english",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000,
+      "interval": "6"
+     },
+     "sent_at": "2026-11-27T01:20:38+00:00",
+     "is_error": false,
+     "text_sha256": "bcebf489da4a99c883551022ac625f7e897c4adb971c674abc28ffa384d93904",
+     "chars": 356893
+    },
+    {
+     "tool": "coops_get_tide_predictions",
+     "arguments": {
+      "station_id": "8726520",
+      "begin_date": "20220927",
+      "end_date": "20220929",
+      "datum": "MLLW",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000
+     },
+     "sent_at": "2026-11-27T01:20:39+00:00",
+     "is_error": false,
+     "text_sha256": "05e8b6195810c50162746fa2195d67c9f8626609a83a910627f9b22b45400e0d",
+     "chars": 51482
+    },
+    {
+     "tool": "coops_get_tide_predictions",
+     "arguments": {
+      "station_id": "8726520",
+      "begin_date": "20220927",
+      "end_date": "20220929",
+      "datum": "MLLW",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000,
+      "interval": "6"
+     },
+     "sent_at": "2026-11-27T01:20:41+00:00",
+     "is_error": false,
+     "text_sha256": "5234fb062413f3de33275856cb81ccc7c06502af873b4ed1f65b013437c1d621",
+     "chars": 51503
+    },
+    {
+     "tool": "coops_get_tide_predictions",
+     "arguments": {
+      "station_id": "8726520",
+      "begin_date": "20220927",
+      "end_date": "20220929",
+      "datum": "MLLW",
+      "units": "english",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000
+     },
+     "sent_at": "2026-11-27T01:20:42+00:00",
+     "is_error": false,
+     "text_sha256": "2ca3ff9060bab97f1937311baebce8a79b538fb35a5bd86a828d50f031d4a884",
+     "chars": 51478
+    },
+    {
+     "tool": "coops_get_tide_predictions",
+     "arguments": {
+      "station_id": "8726520",
+      "begin_date": "20220927",
+      "end_date": "20220929",
+      "datum": "MLLW",
+      "units": "english",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000,
+      "interval": "6"
+     },
+     "sent_at": "2026-11-27T01:20:43+00:00",
+     "is_error": false,
+     "text_sha256": "9a2c68b810f0df54cc5244bf26ae2cfdab5be71083b77d85b043c41f3401cf60",
+     "chars": 51499
+    },
+    {
+     "tool": "coops_get_tide_predictions",
+     "arguments": {
+      "station_id": "8726520",
+      "begin_date": "20220927",
+      "end_date": "20220929",
+      "datum": "MHHW",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000
+     },
+     "sent_at": "2026-11-27T01:20:44+00:00",
+     "is_error": false,
+     "text_sha256": "75e8d9705121fa5575eeb80f634b2fb7b929a4a607e3edbf962089cb17f19363",
+     "chars": 52127
+    },
+    {
+     "tool": "coops_get_tide_predictions",
+     "arguments": {
+      "station_id": "8726520",
+      "begin_date": "20220927",
+      "end_date": "20220929",
+      "datum": "MHHW",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000,
+      "interval": "6"
+     },
+     "sent_at": "2026-11-27T01:20:45+00:00",
+     "is_error": false,
+     "text_sha256": "060749526be4cd26ab18f88369d69f079f55fac61cd341c6ebe38474adf4ea53",
+     "chars": 52148
+    },
+    {
+     "tool": "coops_get_tide_predictions",
+     "arguments": {
+      "station_id": "8726520",
+      "begin_date": "20220927",
+      "end_date": "20220929",
+      "datum": "MHHW",
+      "units": "english",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000
+     },
+     "sent_at": "2026-11-27T01:20:46+00:00",
+     "is_error": false,
+     "text_sha256": "e625751e7894aedc81629cc2e3eabba161e4cc2b3ac387bc80e204022096caad",
+     "chars": 52110
+    },
+    {
+     "tool": "coops_get_tide_predictions",
+     "arguments": {
+      "station_id": "8726520",
+      "begin_date": "20220927",
+      "end_date": "20220929",
+      "datum": "MHHW",
+      "units": "english",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000,
+      "interval": "6"
+     },
+     "sent_at": "2026-11-27T01:20:47+00:00",
+     "is_error": false,
+     "text_sha256": "bc39dada5bdd770742a966cfa7159b8cd1f66f5ddea6ff233399834ca36a2046",
+     "chars": 52131
+    },
+    {
+     "tool": "coops_get_tide_predictions",
+     "arguments": {
+      "station_id": "8726520",
+      "begin_date": "20220927",
+      "end_date": "20220929",
+      "datum": "MSL",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000
+     },
+     "sent_at": "2026-11-27T01:20:48+00:00",
+     "is_error": false,
+     "text_sha256": "e78b42d01538c2597483419c2c2a84d09f16a0a11a98889d7a8413dcc95e4261",
+     "chars": 51700
+    },
+    {
+     "tool": "coops_get_tide_predictions",
+     "arguments": {
+      "station_id": "8726520",
+      "begin_date": "20220927",
+      "end_date": "20220929",
+      "datum": "MSL",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000,
+      "interval": "6"
+     },
+     "sent_at": "2026-11-27T01:20:49+00:00",
+     "is_error": false,
+     "text_sha256": "b789859fb015895568e3c3a47d14d5eee30525f67321fa491a829a1345e3d89d",
+     "chars": 51721
+    },
+    {
+     "tool": "coops_get_tide_predictions",
+     "arguments": {
+      "station_id": "8726520",
+      "begin_date": "20220927",
+      "end_date": "20220929",
+      "datum": "MSL",
+      "units": "english",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000
+     },
+     "sent_at": "2026-11-27T01:20:50+00:00",
+     "is_error": false,
+     "text_sha256": "02f17e57f0e6fec7ca0d53fcd7a5996d16c6c8ce63403bb51617d7e4df6e5ad9",
+     "chars": 51700
+    },
+    {
+     "tool": "coops_get_tide_predictions",
+     "arguments": {
+      "station_id": "8726520",
+      "begin_date": "20220927",
+      "end_date": "20220929",
+      "datum": "MSL",
+      "units": "english",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000,
+      "interval": "6"
+     },
+     "sent_at": "2026-11-27T01:20:52+00:00",
+     "is_error": false,
+     "text_sha256": "be54a5c6543473e65961164d56b6936d4ce176ef1b9179b967364a3e408165f2",
+     "chars": 51721
+    },
+    {
+     "tool": "coops_get_tide_predictions",
+     "arguments": {
+      "station_id": "8726520",
+      "begin_date": "20220927",
+      "end_date": "20220929",
+      "datum": "NAVD",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000
+     },
+     "sent_at": "2026-11-27T01:20:53+00:00",
+     "is_error": false,
+     "text_sha256": "23243c8957fe30df2b54b86faec97e7652e2738369bbf9180fd33d7daf68e93c",
+     "chars": 51803
+    },
+    {
+     "tool": "coops_get_tide_predictions",
+     "arguments": {
+      "station_id": "8726520",
+      "begin_date": "20220927",
+      "end_date": "20220929",
+      "datum": "NAVD",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000,
+      "interval": "6"
+     },
+     "sent_at": "2026-11-27T01:20:54+00:00",
+     "is_error": false,
+     "text_sha256": "3a47c3c6c8d0c1cae7c7c4ffc8db516f4c825aaa398979386ae1467d42be9cb4",
+     "chars": 51824
+    },
+    {
+     "tool": "coops_get_tide_predictions",
+     "arguments": {
+      "station_id": "8726520",
+      "begin_date": "20220927",
+      "end_date": "20220929",
+      "datum": "NAVD",
+      "units": "english",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000
+     },
+     "sent_at": "2026-11-27T01:20:55+00:00",
+     "is_error": false,
+     "text_sha256": "8f476f30b063e8b4851cd86e7828d1a37518e57699548252167f6a47d024c78c",
+     "chars": 51804
+    },
+    {
+     "tool": "coops_get_tide_predictions",
+     "arguments": {
+      "station_id": "8726520",
+      "begin_date": "20220927",
+      "end_date": "20220929",
+      "datum": "NAVD",
+      "units": "english",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "max_records": 5000,
+      "interval": "6"
+     },
+     "sent_at": "2026-11-27T01:20:56+00:00",
+     "is_error": false,
+     "text_sha256": "3e2b130cbcc26dc27cea50d1d04441c9a3dac1c53f3c5521730a1e26eef39317",
+     "chars": 51825
+    }
+   ]
+  },
+  {
+   "server": "ndbc",
+   "calls": [
+    {
+     "tool": "ndbc_get_station",
+     "arguments": {
+      "station_id": "42097"
+     },
+     "sent_at": "2026-11-27T01:20:56+00:00",
+     "is_error": false,
+     "text_sha256": "2aac2f8581b9c3112e7459741f5295ddd7f2b0458d7e5d6e48a130c3cffadc81",
+     "chars": 175
+    },
+    {
+     "tool": "ndbc_find_nearest_stations",
+     "arguments": {
+      "latitude": 25.704,
+      "longitude": -83.654
+     },
+     "sent_at": "2026-11-27T01:20:58+00:00",
+     "is_error": false,
+     "text_sha256": "63a764a08b912f27d3897ab111a9accece8a9b5fb8a53ee9996e344e2b920ec2",
+     "chars": 524
+    }
+   ]
+  },
+  {
+   "server": "ww3",
+   "calls": [
+    {
+     "tool": "ww3_get_buoy_history",
+     "arguments": {
+      "station_id": "42097",
+      "year": 2022,
+      "response_format": "json",
+      "max_records": 50
+     },
+     "sent_at": "2026-11-27T01:20:58+00:00",
+     "is_error": false,
+     "text_sha256": "17f418748f2f79702d353a8d96b3dd46acc9d6a7c11344688874ba503f316724",
+     "chars": 21833
+    },
+    {
+     "tool": "ww3_find_buoys",
+     "arguments": {
+      "latitude": 25.704,
+      "longitude": -83.654
+     },
+     "sent_at": "2026-11-27T01:21:00+00:00",
+     "is_error": false,
+     "text_sha256": "46ec0251909eb61fe028d777214ab12fec0c56992a69d178960dc8b409497687",
+     "chars": 946
+    }
+   ]
+  }
+ ],
+ "finished_at": "2026-11-27T01:21:00+00:00",
+ "coops_masters": 32
+}

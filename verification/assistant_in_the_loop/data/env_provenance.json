@@ -1,0 +1,81 @@
+{
+ "python": "3.13.12",
+ "packages": [
+  "PyJWT==2.15.1",
+  "Pygments==2.21.0",
+  "annotated-doc==0.0.7",
+  "annotated-types==0.8.0",
+  "anyio==4.16.0",
+  "attrs==26.1.0",
+  "certifi==2026.11.20",
+  "cffi==2.1.1",
+  "cfgrib==0.9.15.1",
+  "cftime==1.6.6.1",
+  "click==8.5.1",
+  "coops-mcp==0.1.1",
+  "cryptography==50.0.2",
+  "eccodes==2.50.1",
+  "eccodeslib==2.50.0.34",
+  "eckitlib==2.5.0.34",
+  "findlibs==0.1.5",
+  "h11==0.16.0",
+  "httpcore==1.0.9",
+  "httpx-sse==0.4.3",
+  "httpx==0.29.0",
+  "idna==3.20",
+  "jsonschema-specifications==2025.9.1",
+  "jsonschema==4.26.0",
+  "markdown-it-py==4.3.0",
+  "mcp==1.30.0",
+  "mdurl==0.1.2",
+  "ndbc-mcp==0.1.2",
+  "netCDF4==1.7.5.1.post1",
+  "nhc-mcp==0.1.1",
+  "numpy==2.5.5",
+  "packaging==26.4",
+  "pandas==3.1.1",
+  "pycparser==3.12",
+  "pydantic-settings==2.16.3",
+  "pydantic==2.14.4",
+  "pydantic_core==2.50.5",
+  "python-dateutil==4.0.0",
+  "python-dotenv==1.2.4",
+  "python-multipart==0.0.34",
+  "referencing==0.37.0",
+  "rich==15.0.0",
+  "rpds-py==2026.9.1",
+  "shellingham==1.5.4",
+  "sse-starlette==3.7.1",
+  "starlette==1.10.0",
+  "stofs-mcp==0.3.0",
+  "typer==0.29.3",
+  "typing-inspection==0.4.5",
+  "typing_extensions==4.16.0",
+  "tzdata==2026.6",
+  "uvicorn==0.54.0",
+  "ww3-mcp==0.1.3",
+  "xarray==2026.9.0"
+ ],
+ "wheels": {
+  "stofs-mcp": {
+   "version": "0.3.0",
+   "sha256": "d47c1cb8be3410b0f891d20d8a73062130590699ad66d1b6073f97b4a714f605"
+  },
+  "coops-mcp": {
+   "version": "0.1.1",
+   "sha256": "f9630bc8bf7e024aff0ade1ec2e9a696487e3fdccc1e2b9860a6c5e64846f210"
+  },
+  "nhc-mcp": {
+   "version": "0.1.1",
+   "sha256": "34bd7bb5b2b1dc6995d20572acff5afc47b198d69570b93bfd5e037035811c25"
+  },
+  "ww3-mcp": {
+   "version": "0.1.3",
+   "sha256": "8825e2ce75b1f102f1561c68ac03de12de93e98cbc90090d68a2d3a60b1c942d"
+  },
+  "ndbc-mcp": {
+   "version": "0.1.2",
+   "sha256": "0ad49f38aa4822bdfa03be5fe3be381d28b6998c417ac475f5f2184af35c6817"
+  }
+ }
+}

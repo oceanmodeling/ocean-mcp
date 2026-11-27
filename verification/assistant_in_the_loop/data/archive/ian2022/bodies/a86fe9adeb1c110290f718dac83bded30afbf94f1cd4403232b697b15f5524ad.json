@@ -1,0 +1,21 @@
+{
+  "count": 1,
+  "ExtremeWaterLevels": [
+    {
+      "stationId": "8725520",
+      "stationName": "Fort Myers",
+      "stationTitle": "8725520   Fort Myers, FL",
+      "state": "FL",
+      "epoch": "1983-2001",
+      "epochMidyear": "1992",
+      "latitude": 26.647778,
+      "longitude": -81.871111,
+      "annotation": "null",
+      "annuals": "https://api.tidesandcurrents.noaa.gov/dpapi/prod/webapi/product.json?name=extremewaterlevels&station=8725520&extremeType=annuals&levelType=high&units=english",
+      "monthlies": "https://api.tidesandcurrents.noaa.gov/dpapi/prod/webapi/product.json?name=extremewaterlevels&station=8725520&extremeType=monthlies&levelType=high&units=english",
+      "exceedanceLevels": "https://api.tidesandcurrents.noaa.gov/dpapi/prod/webapi/product.json?name=extremewaterlevels&station=8725520&details=exceedancelevels&levelType=high&units=english",
+      "exceedanceLevelsByMonth": "https://api.tidesandcurrents.noaa.gov/dpapi/prod/webapi/product.json?name=extremewaterlevels&station=8725520&details=exceedancelevelsmonth&levelType=high&units=english"
+    }
+  ],
+  "self": null
+}

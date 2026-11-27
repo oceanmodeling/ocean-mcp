@@ -1,0 +1,438 @@
+{
+ "archive": "supp2026",
+ "started_at": "2026-11-27T01:18:35+00:00",
+ "sessions": [
+  {
+   "server": "coops",
+   "calls": [
+    {
+     "tool": "coops_list_stations",
+     "arguments": {},
+     "sent_at": "2026-11-27T01:18:37+00:00",
+     "is_error": false,
+     "text_sha256": "ca45398d39a002e02a79cc1c014764219a9733b2d66dcaa0f3acd78ca2b65224",
+     "chars": 2940
+    },
+    {
+     "tool": "coops_find_nearest_stations",
+     "arguments": {
+      "latitude": 42.3539,
+      "longitude": -71.0503
+     },
+     "sent_at": "2026-11-27T01:18:38+00:00",
+     "is_error": false,
+     "text_sha256": "0ea1a28f684f21d19b678ee406505332dd61de09fd0e898739d7ab667c68ca30",
+     "chars": 137
+    },
+    {
+     "tool": "coops_find_nearest_stations",
+     "arguments": {
+      "latitude": 18.3181,
+      "longitude": -64.7242
+     },
+     "sent_at": "2026-11-27T01:18:39+00:00",
+     "is_error": false,
+     "text_sha256": "2dcacd9ae8d776d99c17989e79ea9f255d054345071981255a5a786c401c065f",
+     "chars": 222
+    },
+    {
+     "tool": "coops_find_nearest_stations",
+     "arguments": {
+      "latitude": 38.2206,
+      "longitude": -76.0386
+     },
+     "sent_at": "2026-11-27T01:18:41+00:00",
+     "is_error": false,
+     "text_sha256": "cd5d57be3ef6947db4f6c13f22cf539cf6bfe028bcc899fe28c4a923f45f836c",
+     "chars": 338
+    },
+    {
+     "tool": "coops_get_station",
+     "arguments": {
+      "station_id": "8443970"
+     },
+     "sent_at": "2026-11-27T01:18:42+00:00",
+     "is_error": false,
+     "text_sha256": "edacd004340d83909168677e1d109fccdc96b5bd764965ebb82f37b9ab44126c",
+     "chars": 151
+    },
+    {
+     "tool": "coops_get_station",
+     "arguments": {
+      "station_id": "8443970",
+      "expand": [
+       "details",
+       "datums"
+      ]
+     },
+     "sent_at": "2026-11-27T01:18:43+00:00",
+     "is_error": false,
+     "text_sha256": "8ed4c518af76bfe3c7eb7341ad0b293caa5ff66a0e3eaf3cbfe53b2bdbd643b6",
+     "chars": 572
+    },
+    {
+     "tool": "coops_get_datums",
+     "arguments": {
+      "station_id": "8443970",
+      "units": "metric"
+     },
+     "sent_at": "2026-11-27T01:18:44+00:00",
+     "is_error": false,
+     "text_sha256": "fc8e946f754cdebb19e2868ca55c5b743a507ae4e7cda109f5df38faf99c4c5a",
+     "chars": 795
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8443970",
+      "begin_date": "20261029",
+      "end_date": "20261102",
+      "datum": "MLLW",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json"
+     },
+     "sent_at": "2026-11-27T01:18:45+00:00",
+     "is_error": false,
+     "text_sha256": "cd3387a900ce0a59051aca99d176886efb0334995f3fb5c277c7cf676f3ca6d3",
+     "chars": 161656
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8443970",
+      "begin_date": "20261029",
+      "end_date": "20261102",
+      "datum": "MLLW",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "interval": "6"
+     },
+     "sent_at": "2026-11-27T01:18:46+00:00",
+     "is_error": false,
+     "text_sha256": "1845b4f7d28e46566ad1e69f8ffe6d9788cd790d69df63e451306e16dc287292",
+     "chars": 161677
+    },
+    {
+     "tool": "coops_get_station",
+     "arguments": {
+      "station_id": "9751381"
+     },
+     "sent_at": "2026-11-27T01:18:47+00:00",
+     "is_error": false,
+     "text_sha256": "b3d4c834e86dc414eddde0b1c0acf719195e91f7ea8c14716554012e6b4880e3",
+     "chars": 166
+    },
+    {
+     "tool": "coops_get_station",
+     "arguments": {
+      "station_id": "9751381",
+      "expand": [
+       "details",
+       "datums"
+      ]
+     },
+     "sent_at": "2026-11-27T01:18:48+00:00",
+     "is_error": false,
+     "text_sha256": "00f42c194e6ca00599aa29740ba51067a5f79f3e6aa033112df104f7b6ca6b57",
+     "chars": 541
+    },
+    {
+     "tool": "coops_get_datums",
+     "arguments": {
+      "station_id": "9751381",
+      "units": "metric"
+     },
+     "sent_at": "2026-11-27T01:18:50+00:00",
+     "is_error": false,
+     "text_sha256": "4042fa7b158b5eaa0b61b891eec22ea07fce9e8d070d78a66ed45a5ec6641674",
+     "chars": 680
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "9751381",
+      "begin_date": "20261029",
+      "end_date": "20261102",
+      "datum": "MLLW",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json"
+     },
+     "sent_at": "2026-11-27T01:18:51+00:00",
+     "is_error": false,
+     "text_sha256": "03cb0224e3f17946faa4081fe4e9745065ac88bcb0c7b83ebcb3024cc28c3c5a",
+     "chars": 162354
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "9751381",
+      "begin_date": "20261029",
+      "end_date": "20261102",
+      "datum": "MLLW",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "interval": "6"
+     },
+     "sent_at": "2026-11-27T01:18:52+00:00",
+     "is_error": false,
+     "text_sha256": "09d5b2b53731985c8b556e4fd1447346cc15630670e047eb97064d2970551679",
+     "chars": 162375
+    },
+    {
+     "tool": "coops_get_station",
+     "arguments": {
+      "station_id": "8571421"
+     },
+     "sent_at": "2026-11-27T01:18:53+00:00",
+     "is_error": false,
+     "text_sha256": "9aa89f319312f7004a965829b60f0c79456e621fb4ee50a7f3c430f8fc429f99",
+     "chars": 153
+    },
+    {
+     "tool": "coops_get_station",
+     "arguments": {
+      "station_id": "8571421",
+      "expand": [
+       "details",
+       "datums"
+      ]
+     },
+     "sent_at": "2026-11-27T01:18:54+00:00",
+     "is_error": false,
+     "text_sha256": "f067794c4afaf226cb0e26a0fc305becebffbc8160526c159bc5c3f14c8467d2",
+     "chars": 575
+    },
+    {
+     "tool": "coops_get_datums",
+     "arguments": {
+      "station_id": "8571421",
+      "units": "metric"
+     },
+     "sent_at": "2026-11-27T01:19:06+00:00",
+     "is_error": false,
+     "text_sha256": "9f81073c915afc0bec04c5327488c1020d1274d020ce8868a37aef2db4c6161b",
+     "chars": 796
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8571421",
+      "begin_date": "20261029",
+      "end_date": "20261102",
+      "datum": "MLLW",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json"
+     },
+     "sent_at": "2026-11-27T01:19:07+00:00",
+     "is_error": false,
+     "text_sha256": "f8a6011691586e9b3adf9d381fed39417d9c48a1cb1c91c9e9b5985dd839f6b6",
+     "chars": 162409
+    },
+    {
+     "tool": "coops_get_water_levels",
+     "arguments": {
+      "station_id": "8571421",
+      "begin_date": "20261029",
+      "end_date": "20261102",
+      "datum": "MLLW",
+      "units": "metric",
+      "time_zone": "gmt",
+      "response_format": "json",
+      "interval": "6"
+     },
+     "sent_at": "2026-11-27T01:19:08+00:00",
+     "is_error": false,
+     "text_sha256": "05be668f7dbccd4b4e98ac4310b0a56c8416e52c54cfef095ba1b362fe74ac17",
+     "chars": 162430
+    }
+   ]
+  },
+  {
+   "server": "stofs",
+   "calls": [
+    {
+     "tool": "stofs_get_system_info",
+     "arguments": {},
+     "sent_at": "2026-11-27T01:19:09+00:00",
+     "is_error": false,
+     "text_sha256": "818685eff7b9429a84c5faeecd934f0fe537f196a282fede2f6c978448b99867",
+     "chars": 1896
+    },
+    {
+     "tool": "stofs_list_cycles",
+     "arguments": {
+      "model": "2d_global",
+      "date": "20261030",
+      "num_days": 2
+     },
+     "sent_at": "2026-11-27T01:19:10+00:00",
+     "is_error": false,
+     "text_sha256": "41bd8828da9e2533a3516158d8da6aeff8b138b9e61df12d3c2d6c566456fb19",
+     "chars": 47
+    },
+    {
+     "tool": "stofs_list_stations",
+     "arguments": {
+      "model": "2d_global"
+     },
+     "sent_at": "2026-11-27T01:19:11+00:00",
+     "is_error": false,
+     "text_sha256": "b056b89f891dfefe37b47d0199ab93bcee25f431789dfc637ff2dd134275c899",
+     "chars": 1204
+    },
+    {
+     "tool": "stofs_list_stations",
+     "arguments": {
+      "model": "2d_global",
+      "near_lat": 42.3539,
+      "near_lon": -71.0503
+     },
+     "sent_at": "2026-11-27T01:19:12+00:00",
+     "is_error": false,
+     "text_sha256": "d8d8bae44319f31e08b8fdced07806188ec2847d0e1063dc425bcc6854346064",
+     "chars": 433
+    },
+    {
+     "tool": "stofs_list_stations",
+     "arguments": {
+      "model": "2d_global",
+      "near_lat": 18.3181,
+      "near_lon": -64.7242
+     },
+     "sent_at": "2026-11-27T01:19:13+00:00",
+     "is_error": false,
+     "text_sha256": "cfb428b62a7ea1eb096fe1b489143f09846c46576bf10dc81c1d53de3cddae1a",
+     "chars": 326
+    },
+    {
+     "tool": "stofs_list_stations",
+     "arguments": {
+      "model": "2d_global",
+      "near_lat": 38.2206,
+      "near_lon": -76.0386
+     },
+     "sent_at": "2026-11-27T01:19:14+00:00",
+     "is_error": false,
+     "text_sha256": "251bf5ec50c84ee215565afc9890c5ae4e60465699610249a185dd223589dcce",
+     "chars": 331
+    },
+    {
+     "tool": "stofs_list_cycles",
+     "arguments": {
+      "model": "3d_atlantic",
+      "date": "20261030",
+      "num_days": 2
+     },
+     "sent_at": "2026-11-27T01:19:15+00:00",
+     "is_error": false,
+     "text_sha256": "41bd8828da9e2533a3516158d8da6aeff8b138b9e61df12d3c2d6c566456fb19",
+     "chars": 47
+    },
+    {
+     "tool": "stofs_list_stations",
+     "arguments": {
+      "model": "3d_atlantic"
+     },
+     "sent_at": "2026-11-27T01:19:16+00:00",
+     "is_error": false,
+     "text_sha256": "50eb4762535bf0237560d17a0ffe28caf9e0420b0081024106a17e2fed5e598f",
+     "chars": 1206
+    },
+    {
+     "tool": "stofs_list_stations",
+     "arguments": {
+      "model": "3d_atlantic",
+      "near_lat": 42.3539,
+      "near_lon": -71.0503
+     },
+     "sent_at": "2026-11-27T01:19:17+00:00",
+     "is_error": false,
+     "text_sha256": "becb0cec8faf84eb43dd9795c00e18038158a021e2ff5d91af84c1ef8ef31573",
+     "chars": 435
+    },
+    {
+     "tool": "stofs_list_stations",
+     "arguments": {
+      "model": "3d_atlantic",
+      "near_lat": 18.3181,
+      "near_lon": -64.7242
+     },
+     "sent_at": "2026-11-27T01:19:18+00:00",
+     "is_error": false,
+     "text_sha256": "2a496acca4ca55597d8d20b90d7c17adf0bd19e945b018ee4ee5860e1352b8e4",
+     "chars": 328
+    },
+    {
+     "tool": "stofs_list_stations",
+     "arguments": {
+      "model": "3d_atlantic",
+      "near_lat": 38.2206,
+      "near_lon": -76.0386
+     },
+     "sent_at": "2026-11-27T01:19:19+00:00",
+     "is_error": false,
+     "text_sha256": "f84b7583e7f31c8925f724f1598c0e487716c1309586db85716efaa7b05b4ee3",
+     "chars": 333
+    }
+   ]
+  },
+  {
+   "server": "ndbc",
+   "calls": [
+    {
+     "tool": "ndbc_get_station",
+     "arguments": {
+      "station_id": "41009"
+     },
+     "sent_at": "2026-11-27T01:19:19+00:00",
+     "is_error": false,
+     "text_sha256": "2c1ec2f260a9240bfc604ebd1a05e653b233945e952e606e1a82b69725be4ecd",
+     "chars": 216
+    },
+    {
+     "tool": "ndbc_find_nearest_stations",
+     "arguments": {
+      "latitude": 28.5,
+      "longitude": -80.18
+     },
+     "sent_at": "2026-11-27T01:19:20+00:00",
+     "is_error": false,
+     "text_sha256": "c19b095bf3b080c98f1e38f3d331657170ed54bc61e25b384444c66de86d2614",
+     "chars": 516
+    }
+   ]
+  },
+  {
+   "server": "ww3",
+   "calls": [
+    {
+     "tool": "ww3_find_buoys",
+     "arguments": {
+      "latitude": 28.5,
+      "longitude": -80.18
+     },
+     "sent_at": "2026-11-27T01:19:21+00:00",
+     "is_error": false,
+     "text_sha256": "efb1c47ad7d97cfd40d95f9f2a814c6f399339a5ff125fb842eaa6d4ec2ae8a9",
+     "chars": 1034
+    }
+   ]
+  }
+ ],
+ "finished_at": "2026-11-27T01:19:21+00:00",
+ "coops_masters": 6,
+ "dropped_entries": [
+  {
+   "id": "e0016",
+   "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8571421.json?units=metric&expand=details%2Cdatums",
+   "status": 504,
+   "body_sha256": "ac3d2ee82ed9f1e9c9550e5de29c9e0b059296ffd1c5e1b28e2c1ac7d9a7ca66",
+   "reason": "transient 504 Gateway Time-out; the server's retry of the same request (e0017, 200) is kept so that replay serves it (AMENDMENTS.md A1)"
+  }
+ ]
+}
