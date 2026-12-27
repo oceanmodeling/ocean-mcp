@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Regrade everything offline from the archived scrubbed transcripts and reading-pass outputs,
+# Recompute the script-graded axes from the archived scrubbed transcripts, collect the archived
+# labels of the reading pass (a model; not rerun),
 # rebuild every table, and check the results against the committed SHA-256 list (DESIGN.md 9).
 # No network, no model call. The model runs themselves are not repeatable.
 set -euo pipefail

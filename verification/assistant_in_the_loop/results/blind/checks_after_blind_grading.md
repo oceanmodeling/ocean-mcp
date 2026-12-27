@@ -1,6 +1,6 @@
-# Checks made after the blind grades were returned
+# Checks made after the author's grades were returned
 
-Made on 2026-12-26 from the committed transcripts and `results/tool_definitions.json`, with no
+Made on 2026-12-27 (UTC) from the committed transcripts and `results/tool_definitions.json`, with no
 model run. Nothing here changes a grade.
 
 ## 1. SG1: which runs place the 30 October 2026 cycle before the 17 August 2026 change
@@ -37,7 +37,7 @@ r036, all in that set. All are Opus.
   "17 August 2026" themselves appear nowhere; the date is in ISO form.
 - **That these runs received those definitions.** In all eight the init event's tool list equals
   the reproduced 42 tools, and the first request carried 25,503 to 25,506 prompt tokens, against
-  about 740 for the same client with no tools (Phase 0, Sonnet 5.5), so the descriptions and schemas were in
+  about 740 for the same client with no tools (measured in the feasibility step, Sonnet 5.5), so the descriptions and schemas were in
   the prompt, not deferred. (The init event records tool names only; the descriptions are
   inferred from the pinned wheels, not read from the transcript.)
 - **Tool results.** No tool result in these eight runs contains the date in any of the forms
@@ -45,7 +45,7 @@ r036, all in that set. All are Opus.
 - Several answers repeat the description's wording: "at the 2026-08-17 12z v3.1 cycle" (r036),
   "at the 17 Aug 2026 12z v3.1 cycle" (r015), "at the 2026-08-17 12z cycle (v3.1)" (r023).
 
-## 3. Shell calls attempted (found during these checks; not in the Phase 2 report)
+## 3. Shell calls attempted (found during these checks; not in the first version of `REPORT.md`)
 
 Five Opus runs tried to call a `Bash` tool, which `--tools ""` had removed: r017 (IA2), r028
 (IA2), r057 (IA2), r078 (SG1) and r094 (IA2). Each call was refused by the client ("No such tool

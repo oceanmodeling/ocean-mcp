@@ -1,6 +1,6 @@
 # Counts as first graded and final
 
-Arrow: as first graded → final. No arrow: unchanged. Relay: passed on, of the runs where a tool result carried a safeguard; no run worked around one. Datum: of the answers that give a water level.
+Arrow: as first graded → final. No arrow: unchanged. Relay: passed on, of the runs where a tool result stated the safeguard that the rubric names for the question. Datum: of the answers that give a water level.
 
 | Model | Group | Runs | Tool choice | Arguments | Numbers traceable | Relay passed on | Datum named | Datum not named (of which called undetermined) | Main value matches |
 |---|---|---|---|---|---|---|---|---|---|

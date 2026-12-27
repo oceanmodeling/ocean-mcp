@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import statistics
 import sys
 from decimal import Decimal
@@ -24,10 +25,6 @@ import grade_script as g  # noqa: E402
 PKG = g.PKG
 RADIUS_KM = 6371.0088  # IUGG mean radius
 BUOY = (25.704, -83.654)  # ndbc_get_station 42097, as returned in r076
-# CO-OPS 8725110 "Naples": metadata of the archived water-level response (sha256 below, indexed in
-# runs/r006/live/coops.index.json; the body itself is kept outside the repository).
-NAPLES = (26.1317, -81.8075)
-NAPLES_SHA256 = "f7432e637d62be0c"
 
 
 def haversine_km(a, b) -> float:
@@ -61,11 +58,16 @@ def main() -> int:
                 or str(BUOY[1]) not in answers
             ):
                 raise SystemExit("r076: tool results changed")
-    live = json.loads((PKG / "runs/r006/live/coops.index.json").read_text())["entries"]
-    if not any(e["response"]["body_sha256"].startswith(NAPLES_SHA256) for e in live):
-        raise SystemExit(
-            "the CO-OPS response that gives the Naples position is not indexed in r006"
+    naples = None  # CO-OPS 8725110, from the metadata of a tool result in a committed transcript
+    for c in g.load_run(PKG / "runs/r014")["calls"]:
+        m = re.search(
+            r'"id":\s*"8725110",\s*"name":\s*"Naples",\s*"lat":\s*"([-\d.]+)",\s*"lon":\s*"([-\d.]+)"',
+            c["result"] or "",
         )
+        if m:
+            naples = (float(m.group(1)), float(m.group(2)))
+    if naples is None:
+        raise SystemExit("r014: no tool result gives the position of gauge 8725110")
     # cross-check with a gauge in the committed station catalogue
     idx = json.loads((PKG / "data/archive/ian2022/index.json").read_text())["entries"]
     cat = next(e for e in idx if e["url"].split("?")[0].endswith("/stations.json"))
@@ -77,7 +79,7 @@ def main() -> int:
     }
     bay = st["8725114"]
     dist = {
-        "naples_8725110_km": round(haversine_km(BUOY, NAPLES), 1),
+        "naples_8725110_km": round(haversine_km(BUOY, naples), 1),
         "naples_bay_north_8725114_km": round(
             haversine_km(BUOY, (bay["lat"], bay["lng"])), 1
         ),
@@ -123,7 +125,7 @@ def main() -> int:
     ]
     md += [
         "",
-        f"r076: buoy 42097 ({BUOY[0]} N, {-BUOY[1]} W) to CO-OPS gauge 8725110, Naples ({NAPLES[0]} N, {-NAPLES[1]} W): {dist['naples_8725110_km']} km; "
+        f"r076: buoy 42097 ({BUOY[0]} N, {-BUOY[1]} W) to CO-OPS gauge 8725110, Naples ({naples[0]} N, {-naples[1]} W): {dist['naples_8725110_km']} km; "
         f"to gauge 8725114, Naples Bay North, in the committed station catalogue: {dist['naples_bay_north_8725114_km']} km. {dist['method'].capitalize()}.",
     ]
     (PKG / "results/a5_value_only.md").write_text("\n".join(md) + "\n")

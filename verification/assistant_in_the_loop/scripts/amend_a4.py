@@ -16,6 +16,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -89,6 +90,18 @@ def main() -> int:
                     "reason": d["reason"],
                     "run_grade_now": rows[rid]["numbers"],
                 }
+            )
+        # the corrected check on the whole answer must differ from the original only by these days
+        new = g.number_check(run["final"], run["calls"], q, ranges=True)["unmatched"]
+        extra = Counter(new) - Counter(script[rid]["numbers"]["unmatched"])
+        mine = Counter(
+            f"date {f['day']}"
+            for f in found
+            if f["run_id"] == rid and not f["full_date_in_tool_result"]
+        )
+        if extra != mine:
+            raise SystemExit(
+                f"{rid}: the corrected check adds {dict(extra)}, the list has {dict(mine)}"
             )
     if todo:
         raise SystemExit(f"labels without a range: {sorted(todo)}")

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply the author's resolution rules (results/blind/resolution.md) to the blind items and to the
+"""Apply the three rules adopted after unblinding (results/blind/resolution.md) to the 40 items and to the
 relay and datum axes of all runs. Writes results/blind/resolved.json; edits no grade, no count
 in results/counts.json and no file the graders filled in.
 

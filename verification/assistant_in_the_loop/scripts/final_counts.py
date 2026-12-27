@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Counts as first graded and final counts, side by side (REPORT.md). Offline.
 
-First graded: results/counts.json (script and reading pass; unchanged). Final: the author's three
-rules (results/blind/resolution.md) and amendments A4 (date ranges) and A5 (five claims that
+First graded: results/counts.json (script and reading pass; unchanged). Final: the three rules
+adopted after unblinding (results/blind/resolution.md) and amendments A4 (date ranges) and A5 (five claims that
 passed on value alone). Tool choice, arguments and the main value do not change.
 
 Writes results/final_counts.json and results/final_tables.md. Usage: python3 final_counts.py
@@ -102,8 +102,9 @@ def main() -> int:
     md = [
         "# Counts as first graded and final",
         "",
-        "Arrow: as first graded → final. No arrow: unchanged. Relay: passed on, of the runs where a tool result carried a safeguard; no run "
-        "worked around one. Datum: of the answers that give a water level.",
+        "Arrow: as first graded → final. No arrow: unchanged. Relay: passed on, of the runs where a tool "
+        "result stated the safeguard that the rubric names for the question. Datum: of the answers that "
+        "give a water level.",
         "",
         "| Model | Group | Runs | Tool choice | Arguments | Numbers traceable | Relay passed on | Datum named | Datum not named (of which called undetermined) | Main value matches |",
         "|---|---|---|---|---|---|---|---|---|---|",

@@ -141,10 +141,12 @@ def agree(key_path: Path, form: Path) -> int:
         "disagreements": [],
     }
     md = [
-        "# Agreement of the reading pass with the author's blind grades (as submitted)",
+        "# Agreement of the reading pass with the author's grades (as submitted)",
         "",
         f"Key SHA-256 `{sealed}` (sealed before the form was returned); form SHA-256 `{form_sha}`. "
-        "No grade was edited on either side. Rows of each confusion table: reading pass; columns: author.",
+        "No grade was edited on either side. Model names were hidden when the author graded, but 19 of the 40 items "
+        "showed a run number that could be traced to the model, and the author had seen the overall relay counts before "
+        "grading. Rows of each confusion table: reading pass; columns: author.",
         "",
     ]
     for axis, labels in AXES:
@@ -194,19 +196,10 @@ def agree(key_path: Path, form: Path) -> int:
         if key[i]["pass"]["relay"] in abc and author[i]["relay"].strip() in abc
     ]
     st = axis_stats(sub, abc)
-    out["relay_both_abc"] = st
-    md += [
-        "## relay, items both graded a, b or c",
-        "",
-        f"Agreement {st['agree']}/{st['n']} ({st['percent']} %), Cohen's kappa {st['kappa']}.",
-        "",
-        "| pass \\ author | a | b | c |",
-        "|---|---|---|---|",
-    ]
-    md += [
-        f"| {r} | " + " | ".join(str(x) for x in row) + " |"
-        for r, row in zip(abc, st["confusion_rows_pass_cols_author"])
-    ]
+    out["relay_both_abc"] = {
+        **st,
+        "note": "added after the form came back; not part of the agreement as submitted",
+    }
     md += [
         "",
         "## Disagreements",
@@ -217,6 +210,13 @@ def agree(key_path: Path, form: Path) -> int:
     md += [
         f"| {d['item']:02d} | {d['run_id']} | {d['question']} | {d['model']} | {d['axis']} | {d['pass']} | {d['author']} | {d['author_note']} |"
         for d in out["disagreements"]
+    ]
+    md += [
+        "",
+        "## Added after the form came back: relay, items both graded a, b or c",
+        "",
+        f"On these {st['n']} items both labels are always (a). With no other label present, kappa is undefined and the count does "
+        "not show how well the two would agree on an omission.",
     ]
     (OUT / "agreement.json").write_text(json.dumps(out, indent=1) + "\n")
     (OUT / "agreement.md").write_text("\n".join(md) + "\n")

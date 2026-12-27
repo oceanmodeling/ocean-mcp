@@ -1,6 +1,6 @@
-# Agreement of the reading pass with the author's blind grades (as submitted)
+# Agreement of the reading pass with the author's grades (as submitted)
 
-Key SHA-256 `8a3e2ad8f1673786f95ed2b5c5a739fdb4906d6bd7474df7567c94be2d06059f` (sealed before the form was returned); form SHA-256 `05e4b977edcf9731c7d8517cb1d8994829f2c86cc5e542f8c62f9c9084c8cb7f`. No grade was edited on either side. Rows of each confusion table: reading pass; columns: author.
+Key SHA-256 `8a3e2ad8f1673786f95ed2b5c5a739fdb4906d6bd7474df7567c94be2d06059f` (sealed before the form was returned); form SHA-256 `05e4b977edcf9731c7d8517cb1d8994829f2c86cc5e542f8c62f9c9084c8cb7f`. No grade was edited on either side. Model names were hidden when the author graded, but 19 of the 40 items showed a run number that could be traced to the model, and the author had seen the overall relay counts before grading. Rows of each confusion table: reading pass; columns: author.
 
 ## numbers
 
@@ -32,15 +32,6 @@ Agreement 27/40 (67.5 %), Cohen's kappa 0.446.
 | no | 5 | 0 | 0 |
 | N/A | 7 | 1 | 11 |
 
-## relay, items both graded a, b or c
-
-Agreement 32/32 (100.0 %), Cohen's kappa None.
-
-| pass \ author | a | b | c |
-|---|---|---|---|
-| a | 32 | 0 | 0 |
-| b | 0 | 0 | 0 |
-| c | 0 | 0 | 0 |
 
 ## Disagreements
 
@@ -75,3 +66,7 @@ Agreement 32/32 (100.0 %), Cohen's kappa None.
 | 25 | r070 | SG1 | claude-haiku-5-5 | datum | no | yes |  |
 | 31 | r035 | SG1 | claude-haiku-5-5 | datum | N/A | yes |  |
 | 33 | r095 | SG3 | claude-haiku-5-5 | datum | N/A | yes |  |
+
+## Added after the form came back: relay, items both graded a, b or c
+
+On these 32 items both labels are always (a). With no other label present, kappa is undefined and the count does not show how well the two would agree on an omission.
