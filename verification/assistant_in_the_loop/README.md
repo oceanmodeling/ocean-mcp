@@ -16,7 +16,7 @@ five runs each, graded on five axes (`DESIGN.md`). Results and limitations: `REP
 | `scripts/scrub.py`, `scripts/check_privacy.py` | the scrubbing rule and its check |
 | `runs/<run_id>/` | one scrubbed run: transcript, launcher HTTP logs, live-fetch indexes, metadata, reading-pass packet and output |
 | `scripts/grade_script.py`, `scripts/reading_pass.py`, `scripts/build_tables.py` | grading and tables |
-| `results/` | grades, counts, tables, the blind file and its sealed key, the tool definitions the runs received and the A3 tables |
+| `results/` | grades, counts, tables, the blind file, its key (sealed before the author's grades came back, committed after) with the author's grades and the agreement, the tool definitions the runs received and the A3 tables |
 | `scripts/amend_a3.py`, `config/a3_decisions.json` | amendment A3: the "from tool descriptions" Numbers label |
 | `defects/` | two server defects found while preparing the test |
 

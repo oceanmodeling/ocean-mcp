@@ -13,6 +13,7 @@ python3 scripts/reading_pass.py --collect > /dev/null
 echo "4. tables"
 python3 scripts/build_tables.py > /dev/null
 python3 scripts/amend_a3.py > /dev/null
+python3 scripts/make_blind.py agree results/blind/blind_key.json results/blind/GRADING_FORM.csv > /dev/null
 echo "5. results against the committed SHA-256 list"
 sha256sum -c results/SHA256SUMS
 echo "6. privacy"

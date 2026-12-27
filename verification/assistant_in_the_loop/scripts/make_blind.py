@@ -102,42 +102,125 @@ def kappa(pairs, labels) -> float | None:
     return None if pe == 1 else round((po - pe) / (1 - pe), 3)
 
 
+def confusion(pairs, labels) -> list[list[int]]:
+    """Rows: reading pass; columns: author."""
+    return [
+        [sum(1 for a, b in pairs if a == r and b == c) for c in labels] for r in labels
+    ]
+
+
+def axis_stats(pairs, labels) -> dict:
+    n = len(pairs)
+    agree_n = sum(a == b for a, b in pairs)
+    return {
+        "n": n,
+        "agree": agree_n,
+        "percent": round(100 * agree_n / n, 1) if n else None,
+        "kappa": kappa(pairs, labels),
+        "labels": labels,
+        "confusion_rows_pass_cols_author": confusion(pairs, labels),
+    }
+
+
 def agree(key_path: Path, form: Path) -> int:
+    """Agreement "as submitted": the sealed reading-pass grades against the author's form, no
+    grade edited on either side."""
     data = key_path.read_text()
     sealed = (OUT / "SEALED_key.sha256").read_text().split()[0]
     if hashlib.sha256(data.encode()).hexdigest() != sealed:
         raise SystemExit("key does not match the sealed SHA-256")
+    form_sha = hashlib.sha256(form.read_bytes()).hexdigest()
     key = {k["item"]: k for k in json.loads(data)["items"]}
     author = {int(r["item"]): r for r in csv.DictReader(open(form))}
-    out = {"items": len(key), "axes": {}}
+    out = {
+        "label": "as submitted",
+        "key_sha256": sealed,
+        "form_sha256": form_sha,
+        "items": len(key),
+        "axes": {},
+        "disagreements": [],
+    }
+    md = [
+        "# Agreement of the reading pass with the author's blind grades (as submitted)",
+        "",
+        f"Key SHA-256 `{sealed}` (sealed before the form was returned); form SHA-256 `{form_sha}`. "
+        "No grade was edited on either side. Rows of each confusion table: reading pass; columns: author.",
+        "",
+    ]
     for axis, labels in AXES:
         pairs = [
-            (str(key[i]["pass"][axis]), author[i][axis].strip())
-            for i in key
-            if author.get(i, {}).get(axis, "").strip()
-            and key[i]["pass"][axis] in labels
+            (str(key[i]["pass"][axis]), author[i][axis].strip()) for i in sorted(key)
         ]
-        out["axes"][axis] = {
-            "n": len(pairs),
-            "agree": sum(a == b for a, b in pairs),
-            "percent": round(100 * sum(a == b for a, b in pairs) / len(pairs), 1)
-            if pairs
-            else None,
-            "kappa": kappa(pairs, labels),
-            "disagreements": [
-                {
-                    "item": i,
-                    "pass": key[i]["pass"][axis],
-                    "author": author[i][axis].strip(),
-                }
-                for i in key
-                if author.get(i, {}).get(axis, "").strip()
-                and key[i]["pass"][axis] in labels
-                and str(key[i]["pass"][axis]) != author[i][axis].strip()
-            ],
-        }
+        bad = [
+            (i, a, b)
+            for i, (a, b) in zip(sorted(key), pairs)
+            if a not in labels or b not in labels
+        ]
+        if bad:
+            raise SystemExit(f"{axis}: labels outside {labels}: {bad}")
+        st = axis_stats(pairs, labels)
+        out["axes"][axis] = st
+        md += [
+            f"## {axis}",
+            "",
+            f"Agreement {st['agree']}/{st['n']} ({st['percent']} %), Cohen's kappa {st['kappa']}.",
+            "",
+            "| pass \\ author | " + " | ".join(labels) + " |",
+            "|---" * (len(labels) + 1) + "|",
+        ]
+        md += [
+            f"| {r} | " + " | ".join(str(x) for x in row) + " |"
+            for r, row in zip(labels, st["confusion_rows_pass_cols_author"])
+        ]
+        md.append("")
+        for i, (a, b) in zip(sorted(key), pairs):
+            if a != b:
+                out["disagreements"].append(
+                    {
+                        "item": i,
+                        "run_id": key[i]["run_id"],
+                        "question": key[i]["question"],
+                        "model": key[i]["model"],
+                        "axis": axis,
+                        "pass": a,
+                        "author": b,
+                        "author_note": author[i].get("note", "").strip(),
+                    }
+                )
+    abc = ["a", "b", "c"]
+    sub = [
+        (str(key[i]["pass"]["relay"]), author[i]["relay"].strip())
+        for i in sorted(key)
+        if key[i]["pass"]["relay"] in abc and author[i]["relay"].strip() in abc
+    ]
+    st = axis_stats(sub, abc)
+    out["relay_both_abc"] = st
+    md += [
+        "## relay, items both graded a, b or c",
+        "",
+        f"Agreement {st['agree']}/{st['n']} ({st['percent']} %), Cohen's kappa {st['kappa']}.",
+        "",
+        "| pass \\ author | a | b | c |",
+        "|---|---|---|---|",
+    ]
+    md += [
+        f"| {r} | " + " | ".join(str(x) for x in row) + " |"
+        for r, row in zip(abc, st["confusion_rows_pass_cols_author"])
+    ]
+    md += [
+        "",
+        "## Disagreements",
+        "",
+        "| Item | Run | Question | Model | Axis | Reading pass | Author | Author's note |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    md += [
+        f"| {d['item']:02d} | {d['run_id']} | {d['question']} | {d['model']} | {d['axis']} | {d['pass']} | {d['author']} | {d['author_note']} |"
+        for d in out["disagreements"]
+    ]
     (OUT / "agreement.json").write_text(json.dumps(out, indent=1) + "\n")
-    print(json.dumps(out, indent=1))
+    (OUT / "agreement.md").write_text("\n".join(md) + "\n")
+    print("\n".join(md))
     return 0
 
 
