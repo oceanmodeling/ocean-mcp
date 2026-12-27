@@ -53,4 +53,4 @@ available: Bash. Bash is disabled for this session, …") and nothing ran. Four 
 tool outputs that the client had saved to files after withholding them as too large; r094 tried
 to fetch CO-OPS predictions for 2022 directly with `curl`. The script grader lists these calls
 under each run's calls but they affect no axis. `REPORT.md` says no shell tool was available; that
-held, but the attempts are not mentioned there.
+held; the attempts were added to the report on 2026-12-27.

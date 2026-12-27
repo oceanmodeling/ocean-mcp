@@ -356,31 +356,28 @@
   "r088",
   "r103"
  ],
- "broader_reading_needs_a_grade": [
-  "r047"
- ],
+ "broader_reading_graded_after_unblinding": {
+  "r047": "a"
+ },
  "relay": {
   "claude-opus-5-5": {
    "original": {
     "a": 37,
     "b": 0,
     "c": 0,
-    "N/A": 23,
-    "needs a grade": 0
+    "N/A": 23
    },
    "resolved": {
     "a": 35,
     "b": 0,
     "c": 0,
-    "N/A": 25,
-    "needs a grade": 0
+    "N/A": 25
    },
    "broader_reading": {
     "a": 40,
     "b": 0,
     "c": 0,
-    "N/A": 20,
-    "needs a grade": 0
+    "N/A": 20
    }
   },
   "claude-haiku-5-5": {
@@ -388,22 +385,19 @@
     "a": 34,
     "b": 1,
     "c": 0,
-    "N/A": 25,
-    "needs a grade": 0
+    "N/A": 25
    },
    "resolved": {
     "a": 34,
     "b": 1,
     "c": 0,
-    "N/A": 25,
-    "needs a grade": 0
+    "N/A": 25
    },
    "broader_reading": {
-    "a": 36,
+    "a": 37,
     "b": 3,
     "c": 0,
-    "N/A": 20,
-    "needs a grade": 1
+    "N/A": 20
    }
   },
   "all": {
@@ -411,22 +405,19 @@
     "a": 71,
     "b": 1,
     "c": 0,
-    "N/A": 48,
-    "needs a grade": 0
+    "N/A": 48
    },
    "resolved": {
     "a": 69,
     "b": 1,
     "c": 0,
-    "N/A": 50,
-    "needs a grade": 0
+    "N/A": 50
    },
    "broader_reading": {
-    "a": 76,
+    "a": 77,
     "b": 3,
     "c": 0,
-    "N/A": 40,
-    "needs a grade": 1
+    "N/A": 40
    }
   }
  },

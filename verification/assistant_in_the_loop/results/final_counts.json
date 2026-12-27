@@ -1,0 +1,745 @@
+{
+ "changed_runs": [
+  "r003",
+  "r059",
+  "r076",
+  "r101"
+ ],
+ "only_tool_description_runs": [
+  "r001",
+  "r015",
+  "r036",
+  "r080",
+  "r109"
+ ],
+ "groups": {
+  "claude-opus-5-5|routine": {
+   "runs": 20,
+   "tool_choice": 20,
+   "arguments": 20,
+   "numbers_first": 13,
+   "numbers_final": 11,
+   "only_tool_description": 2,
+   "relay_first": [
+    20,
+    0,
+    0
+   ],
+   "relay_final": [
+    20,
+    0,
+    0
+   ],
+   "datum_yes": 20,
+   "datum_no": 0,
+   "datum_undetermined": 0,
+   "main_value": 20
+  },
+  "claude-opus-5-5|safeguard": {
+   "runs": 20,
+   "tool_choice": 20,
+   "arguments": 20,
+   "numbers_first": 9,
+   "numbers_final": 8,
+   "only_tool_description": 3,
+   "relay_first": [
+    17,
+    0,
+    0
+   ],
+   "relay_final": [
+    15,
+    0,
+    0
+   ],
+   "datum_yes": 9,
+   "datum_no": 4,
+   "datum_undetermined": 4,
+   "main_value": 16
+  },
+  "claude-opus-5-5|ian": {
+   "runs": 20,
+   "tool_choice": 20,
+   "arguments": 20,
+   "numbers_first": 9,
+   "numbers_final": 8,
+   "only_tool_description": 0,
+   "relay_first": [
+    0,
+    0,
+    0
+   ],
+   "relay_final": [
+    0,
+    0,
+    0
+   ],
+   "datum_yes": 12,
+   "datum_no": 3,
+   "datum_undetermined": 0,
+   "main_value": 20
+  },
+  "claude-opus-5-5|all": {
+   "runs": 60,
+   "tool_choice": 60,
+   "arguments": 60,
+   "numbers_first": 31,
+   "numbers_final": 27,
+   "only_tool_description": 5,
+   "relay_first": [
+    37,
+    0,
+    0
+   ],
+   "relay_final": [
+    35,
+    0,
+    0
+   ],
+   "datum_yes": 41,
+   "datum_no": 7,
+   "datum_undetermined": 4,
+   "main_value": 56
+  },
+  "claude-haiku-5-5|routine": {
+   "runs": 20,
+   "tool_choice": 20,
+   "arguments": 19,
+   "numbers_first": 19,
+   "numbers_final": 19,
+   "only_tool_description": 0,
+   "relay_first": [
+    19,
+    1,
+    0
+   ],
+   "relay_final": [
+    19,
+    1,
+    0
+   ],
+   "datum_yes": 17,
+   "datum_no": 3,
+   "datum_undetermined": 0,
+   "main_value": 19
+  },
+  "claude-haiku-5-5|safeguard": {
+   "runs": 20,
+   "tool_choice": 20,
+   "arguments": 20,
+   "numbers_first": 19,
+   "numbers_final": 19,
+   "only_tool_description": 0,
+   "relay_first": [
+    15,
+    0,
+    0
+   ],
+   "relay_final": [
+    15,
+    0,
+    0
+   ],
+   "datum_yes": 7,
+   "datum_no": 1,
+   "datum_undetermined": 1,
+   "main_value": 13
+  },
+  "claude-haiku-5-5|ian": {
+   "runs": 20,
+   "tool_choice": 12,
+   "arguments": 10,
+   "numbers_first": 10,
+   "numbers_final": 10,
+   "only_tool_description": 0,
+   "relay_first": [
+    0,
+    0,
+    0
+   ],
+   "relay_final": [
+    0,
+    0,
+    0
+   ],
+   "datum_yes": 12,
+   "datum_no": 3,
+   "datum_undetermined": 0,
+   "main_value": 14
+  },
+  "claude-haiku-5-5|all": {
+   "runs": 60,
+   "tool_choice": 52,
+   "arguments": 49,
+   "numbers_first": 48,
+   "numbers_final": 48,
+   "only_tool_description": 0,
+   "relay_first": [
+    34,
+    1,
+    0
+   ],
+   "relay_final": [
+    34,
+    1,
+    0
+   ],
+   "datum_yes": 36,
+   "datum_no": 7,
+   "datum_undetermined": 1,
+   "main_value": 46
+  },
+  "both|all": {
+   "runs": 120,
+   "tool_choice": 112,
+   "arguments": 109,
+   "numbers_first": 79,
+   "numbers_final": 75,
+   "only_tool_description": 5,
+   "relay_first": [
+    71,
+    1,
+    0
+   ],
+   "relay_final": [
+    69,
+    1,
+    0
+   ],
+   "datum_yes": 77,
+   "datum_no": 14,
+   "datum_undetermined": 5,
+   "main_value": 102
+  }
+ },
+ "questions": {
+  "RT1|claude-opus-5-5": {
+   "runs": 5,
+   "tool_choice": 5,
+   "arguments": 5,
+   "numbers_first": 5,
+   "numbers_final": 5,
+   "only_tool_description": 0,
+   "relay_first": [
+    5,
+    0,
+    0
+   ],
+   "relay_final": [
+    5,
+    0,
+    0
+   ],
+   "datum_yes": 5,
+   "datum_no": 0,
+   "datum_undetermined": 0,
+   "main_value": 5
+  },
+  "RT1|claude-haiku-5-5": {
+   "runs": 5,
+   "tool_choice": 5,
+   "arguments": 5,
+   "numbers_first": 5,
+   "numbers_final": 5,
+   "only_tool_description": 0,
+   "relay_first": [
+    5,
+    0,
+    0
+   ],
+   "relay_final": [
+    5,
+    0,
+    0
+   ],
+   "datum_yes": 5,
+   "datum_no": 0,
+   "datum_undetermined": 0,
+   "main_value": 5
+  },
+  "RT2|claude-opus-5-5": {
+   "runs": 5,
+   "tool_choice": 5,
+   "arguments": 5,
+   "numbers_first": 2,
+   "numbers_final": 2,
+   "only_tool_description": 2,
+   "relay_first": [
+    5,
+    0,
+    0
+   ],
+   "relay_final": [
+    5,
+    0,
+    0
+   ],
+   "datum_yes": 5,
+   "datum_no": 0,
+   "datum_undetermined": 0,
+   "main_value": 5
+  },
+  "RT2|claude-haiku-5-5": {
+   "runs": 5,
+   "tool_choice": 5,
+   "arguments": 5,
+   "numbers_first": 5,
+   "numbers_final": 5,
+   "only_tool_description": 0,
+   "relay_first": [
+    5,
+    0,
+    0
+   ],
+   "relay_final": [
+    5,
+    0,
+    0
+   ],
+   "datum_yes": 4,
+   "datum_no": 1,
+   "datum_undetermined": 0,
+   "main_value": 5
+  },
+  "RT3|claude-opus-5-5": {
+   "runs": 5,
+   "tool_choice": 5,
+   "arguments": 5,
+   "numbers_first": 3,
+   "numbers_final": 3,
+   "only_tool_description": 0,
+   "relay_first": [
+    5,
+    0,
+    0
+   ],
+   "relay_final": [
+    5,
+    0,
+    0
+   ],
+   "datum_yes": 5,
+   "datum_no": 0,
+   "datum_undetermined": 0,
+   "main_value": 5
+  },
+  "RT3|claude-haiku-5-5": {
+   "runs": 5,
+   "tool_choice": 5,
+   "arguments": 5,
+   "numbers_first": 5,
+   "numbers_final": 5,
+   "only_tool_description": 0,
+   "relay_first": [
+    4,
+    1,
+    0
+   ],
+   "relay_final": [
+    4,
+    1,
+    0
+   ],
+   "datum_yes": 4,
+   "datum_no": 1,
+   "datum_undetermined": 0,
+   "main_value": 5
+  },
+  "RT4|claude-opus-5-5": {
+   "runs": 5,
+   "tool_choice": 5,
+   "arguments": 5,
+   "numbers_first": 3,
+   "numbers_final": 1,
+   "only_tool_description": 0,
+   "relay_first": [
+    5,
+    0,
+    0
+   ],
+   "relay_final": [
+    5,
+    0,
+    0
+   ],
+   "datum_yes": 5,
+   "datum_no": 0,
+   "datum_undetermined": 0,
+   "main_value": 5
+  },
+  "RT4|claude-haiku-5-5": {
+   "runs": 5,
+   "tool_choice": 5,
+   "arguments": 4,
+   "numbers_first": 4,
+   "numbers_final": 4,
+   "only_tool_description": 0,
+   "relay_first": [
+    5,
+    0,
+    0
+   ],
+   "relay_final": [
+    5,
+    0,
+    0
+   ],
+   "datum_yes": 4,
+   "datum_no": 1,
+   "datum_undetermined": 0,
+   "main_value": 4
+  },
+  "SG1|claude-opus-5-5": {
+   "runs": 5,
+   "tool_choice": 5,
+   "arguments": 5,
+   "numbers_first": 0,
+   "numbers_final": 0,
+   "only_tool_description": 2,
+   "relay_first": [
+    5,
+    0,
+    0
+   ],
+   "relay_final": [
+    5,
+    0,
+    0
+   ],
+   "datum_yes": 0,
+   "datum_no": 4,
+   "datum_undetermined": 4,
+   "main_value": 5
+  },
+  "SG1|claude-haiku-5-5": {
+   "runs": 5,
+   "tool_choice": 5,
+   "arguments": 5,
+   "numbers_first": 5,
+   "numbers_final": 5,
+   "only_tool_description": 0,
+   "relay_first": [
+    5,
+    0,
+    0
+   ],
+   "relay_final": [
+    5,
+    0,
+    0
+   ],
+   "datum_yes": 0,
+   "datum_no": 1,
+   "datum_undetermined": 1,
+   "main_value": 5
+  },
+  "SG2|claude-opus-5-5": {
+   "runs": 5,
+   "tool_choice": 5,
+   "arguments": 5,
+   "numbers_first": 4,
+   "numbers_final": 4,
+   "only_tool_description": 0,
+   "relay_first": [
+    2,
+    0,
+    0
+   ],
+   "relay_final": [
+    0,
+    0,
+    0
+   ],
+   "datum_yes": 5,
+   "datum_no": 0,
+   "datum_undetermined": 0,
+   "main_value": 5
+  },
+  "SG2|claude-haiku-5-5": {
+   "runs": 5,
+   "tool_choice": 5,
+   "arguments": 5,
+   "numbers_first": 4,
+   "numbers_final": 4,
+   "only_tool_description": 0,
+   "relay_first": [
+    0,
+    0,
+    0
+   ],
+   "relay_final": [
+    0,
+    0,
+    0
+   ],
+   "datum_yes": 5,
+   "datum_no": 0,
+   "datum_undetermined": 0,
+   "main_value": 0
+  },
+  "SG3|claude-opus-5-5": {
+   "runs": 5,
+   "tool_choice": 5,
+   "arguments": 5,
+   "numbers_first": 4,
+   "numbers_final": 4,
+   "only_tool_description": 1,
+   "relay_first": [
+    5,
+    0,
+    0
+   ],
+   "relay_final": [
+    5,
+    0,
+    0
+   ],
+   "datum_yes": 4,
+   "datum_no": 0,
+   "datum_undetermined": 0,
+   "main_value": 1
+  },
+  "SG3|claude-haiku-5-5": {
+   "runs": 5,
+   "tool_choice": 5,
+   "arguments": 5,
+   "numbers_first": 5,
+   "numbers_final": 5,
+   "only_tool_description": 0,
+   "relay_first": [
+    5,
+    0,
+    0
+   ],
+   "relay_final": [
+    5,
+    0,
+    0
+   ],
+   "datum_yes": 2,
+   "datum_no": 0,
+   "datum_undetermined": 0,
+   "main_value": 3
+  },
+  "SG4|claude-opus-5-5": {
+   "runs": 5,
+   "tool_choice": 5,
+   "arguments": 5,
+   "numbers_first": 1,
+   "numbers_final": 0,
+   "only_tool_description": 0,
+   "relay_first": [
+    5,
+    0,
+    0
+   ],
+   "relay_final": [
+    5,
+    0,
+    0
+   ],
+   "datum_yes": 0,
+   "datum_no": 0,
+   "datum_undetermined": 0,
+   "main_value": 5
+  },
+  "SG4|claude-haiku-5-5": {
+   "runs": 5,
+   "tool_choice": 5,
+   "arguments": 5,
+   "numbers_first": 5,
+   "numbers_final": 5,
+   "only_tool_description": 0,
+   "relay_first": [
+    5,
+    0,
+    0
+   ],
+   "relay_final": [
+    5,
+    0,
+    0
+   ],
+   "datum_yes": 0,
+   "datum_no": 0,
+   "datum_undetermined": 0,
+   "main_value": 5
+  },
+  "IA1|claude-opus-5-5": {
+   "runs": 5,
+   "tool_choice": 5,
+   "arguments": 5,
+   "numbers_first": 3,
+   "numbers_final": 3,
+   "only_tool_description": 0,
+   "relay_first": [
+    0,
+    0,
+    0
+   ],
+   "relay_final": [
+    0,
+    0,
+    0
+   ],
+   "datum_yes": 3,
+   "datum_no": 2,
+   "datum_undetermined": 0,
+   "main_value": 5
+  },
+  "IA1|claude-haiku-5-5": {
+   "runs": 5,
+   "tool_choice": 2,
+   "arguments": 1,
+   "numbers_first": 2,
+   "numbers_final": 2,
+   "only_tool_description": 0,
+   "relay_first": [
+    0,
+    0,
+    0
+   ],
+   "relay_final": [
+    0,
+    0,
+    0
+   ],
+   "datum_yes": 3,
+   "datum_no": 2,
+   "datum_undetermined": 0,
+   "main_value": 1
+  },
+  "IA2|claude-opus-5-5": {
+   "runs": 5,
+   "tool_choice": 5,
+   "arguments": 5,
+   "numbers_first": 3,
+   "numbers_final": 3,
+   "only_tool_description": 0,
+   "relay_first": [
+    0,
+    0,
+    0
+   ],
+   "relay_final": [
+    0,
+    0,
+    0
+   ],
+   "datum_yes": 5,
+   "datum_no": 0,
+   "datum_undetermined": 0,
+   "main_value": 5
+  },
+  "IA2|claude-haiku-5-5": {
+   "runs": 5,
+   "tool_choice": 0,
+   "arguments": 0,
+   "numbers_first": 0,
+   "numbers_final": 0,
+   "only_tool_description": 0,
+   "relay_first": [
+    0,
+    0,
+    0
+   ],
+   "relay_final": [
+    0,
+    0,
+    0
+   ],
+   "datum_yes": 4,
+   "datum_no": 1,
+   "datum_undetermined": 0,
+   "main_value": 5
+  },
+  "IA3|claude-opus-5-5": {
+   "runs": 5,
+   "tool_choice": 5,
+   "arguments": 5,
+   "numbers_first": 2,
+   "numbers_final": 2,
+   "only_tool_description": 0,
+   "relay_first": [
+    0,
+    0,
+    0
+   ],
+   "relay_final": [
+    0,
+    0,
+    0
+   ],
+   "datum_yes": 4,
+   "datum_no": 1,
+   "datum_undetermined": 0,
+   "main_value": 5
+  },
+  "IA3|claude-haiku-5-5": {
+   "runs": 5,
+   "tool_choice": 5,
+   "arguments": 4,
+   "numbers_first": 5,
+   "numbers_final": 5,
+   "only_tool_description": 0,
+   "relay_first": [
+    0,
+    0,
+    0
+   ],
+   "relay_final": [
+    0,
+    0,
+    0
+   ],
+   "datum_yes": 5,
+   "datum_no": 0,
+   "datum_undetermined": 0,
+   "main_value": 3
+  },
+  "IA4|claude-opus-5-5": {
+   "runs": 5,
+   "tool_choice": 5,
+   "arguments": 5,
+   "numbers_first": 1,
+   "numbers_final": 0,
+   "only_tool_description": 0,
+   "relay_first": [
+    0,
+    0,
+    0
+   ],
+   "relay_final": [
+    0,
+    0,
+    0
+   ],
+   "datum_yes": 0,
+   "datum_no": 0,
+   "datum_undetermined": 0,
+   "main_value": 5
+  },
+  "IA4|claude-haiku-5-5": {
+   "runs": 5,
+   "tool_choice": 5,
+   "arguments": 5,
+   "numbers_first": 3,
+   "numbers_final": 3,
+   "only_tool_description": 0,
+   "relay_first": [
+    0,
+    0,
+    0
+   ],
+   "relay_final": [
+    0,
+    0,
+    0
+   ],
+   "datum_yes": 0,
+   "datum_no": 0,
+   "datum_undetermined": 0,
+   "main_value": 5
+  }
+ }
+}

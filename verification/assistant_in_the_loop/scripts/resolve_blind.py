@@ -4,7 +4,8 @@ relay and datum axes of all runs. Writes results/blind/resolved.json; edits no g
 in results/counts.json and no file the graders filled in.
 
 Rule 1 (relay, SG2): only a tool result that states the 47 excluded records counts. None does, so
-all ten SG2 runs are N/A. The broader reading (any datum note counts) uses the author's own grades.
+all ten SG2 runs are N/A. The broader reading (any datum note counts) uses the author's own grades,
+with r047 graded by the author after unblinding (config/grades_after_unblinding.json).
 Rule 2 (numbers): labels per item below. Rule 3 (datum): water levels only; "undetermined" stays "no"
 and is counted separately.
 
@@ -52,6 +53,9 @@ def main() -> int:
         k["run_id"]: k for k in json.loads((B / "blind_key.json").read_text())["items"]
     }
     form = {int(r["item"]): r for r in csv.DictReader(open(B / "GRADING_FORM.csv"))}
+    after = json.loads((PKG / "config/grades_after_unblinding.json").read_text())[
+        "relay_broader_reading"
+    ]
     items = []
     for d in ag["disagreements"]:
         if d["axis"] == "numbers":
@@ -89,9 +93,11 @@ def main() -> int:
                 if v["question"] == "SG2"
                 else v["relay"]
             )
-            broad["needs a grade" if v["question"] == "SG2" and g == "N/A" else g] += 1
+            if v["question"] == "SG2" and g == "N/A":
+                g = after[v["run_id"]]["grade"]  # given by the author after unblinding
+            broad[g] += 1
         relay[m] = {
-            k: {x: c.get(x, 0) for x in ("a", "b", "c", "N/A", "needs a grade")}
+            k: {x: c.get(x, 0) for x in ("a", "b", "c", "N/A")}
             for k, c in (
                 ("original", orig),
                 ("resolved", narrow),
@@ -114,9 +120,9 @@ def main() -> int:
         "items": items,
         "resolved_same_as": dict(Counter(i["same_as"] for i in items)),
         "agreed_labels_overturned_by_rule_1": overturned,
-        "broader_reading_needs_a_grade": [
-            r for r in sg2 if form[key[r]["item"]]["relay"].strip() == "N/A"
-        ],
+        "broader_reading_graded_after_unblinding": {
+            k: v["grade"] for k, v in after.items()
+        },
         "relay": relay,
         "datum": datum,
     }

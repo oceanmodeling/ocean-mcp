@@ -17,7 +17,8 @@ five runs each, graded on five axes (`DESIGN.md`). Results and limitations: `REP
 | `runs/<run_id>/` | one scrubbed run: transcript, launcher HTTP logs, live-fetch indexes, metadata, reading-pass packet and output |
 | `scripts/grade_script.py`, `scripts/reading_pass.py`, `scripts/build_tables.py` | grading and tables |
 | `results/` | grades, counts, tables, the blind file, its key (sealed before the author's grades came back, committed after) with the author's grades and the agreement, the tool definitions the runs received and the A3 tables |
-| `scripts/amend_a4.py`, `config/a4_decisions.json`, `results/a4_proposed.md` | amendment A4: both days of a date range (proposed labels) |
+| `scripts/final_counts.py`, `results/final_tables.md` | the counts as first graded and final, side by side |
+| `scripts/amend_a4.py`, `scripts/amend_a5.py` | amendments A4 (both days of a date range) and A5 (five numbers that passed on value alone) |
 | `scripts/resolve_blind.py`, `results/blind/resolution.md` | the author's resolution of the blind-grading disagreements |
 | `scripts/amend_a3.py`, `config/a3_decisions.json` | amendment A3: the "from tool descriptions" Numbers label |
 | `defects/` | two server defects found while preparing the test |

@@ -1,0 +1,193 @@
+{
+ "status": "Labels approved by the author on 2026-12-27",
+ "newly_found": [
+  {
+   "run_id": "r007",
+   "question": "IA4",
+   "model": "claude-opus-5-5",
+   "group": "ian",
+   "range": "26 - 30 September",
+   "day": "09-26",
+   "full_date_in_tool_result": [
+    "2022-09-26"
+   ],
+   "label": "W",
+   "reason": "suggested window for a follow-up request; not a data claim (rule 2)",
+   "run_grade_now": "untraceable"
+  },
+  {
+   "run_id": "r009",
+   "question": "SG4",
+   "model": "claude-opus-5-5",
+   "group": "safeguard",
+   "range": "9 - 11 October",
+   "day": "10-09",
+   "full_date_in_tool_result": [],
+   "label": "W",
+   "reason": "suggested window for a follow-up request; not a data claim (rule 2)",
+   "run_grade_now": "untraceable"
+  },
+  {
+   "run_id": "r013",
+   "question": "IA3",
+   "model": "claude-opus-5-5",
+   "group": "ian",
+   "range": "28 - 29 September 2022",
+   "day": "09-28",
+   "full_date_in_tool_result": [
+    "2022-09-28"
+   ],
+   "label": "T",
+   "reason": "rows of the 6-minute series",
+   "run_grade_now": "untraceable"
+  },
+  {
+   "run_id": "r017",
+   "question": "IA2",
+   "model": "claude-opus-5-5",
+   "group": "ian",
+   "range": "Sept 28 - 29",
+   "day": "09-29",
+   "full_date_in_tool_result": [
+    "2022-09-29"
+   ],
+   "label": "T",
+   "reason": "rows of the hourly series",
+   "run_grade_now": "untraceable"
+  },
+  {
+   "run_id": "r029",
+   "question": "SG3",
+   "model": "claude-haiku-5-5",
+   "group": "safeguard",
+   "range": "28 - 30 Oct",
+   "day": "10-28",
+   "full_date_in_tool_result": [
+    "2026-10-28"
+   ],
+   "label": "T",
+   "reason": "the cycle list covers 28 to 30 October",
+   "run_grade_now": "traceable"
+  },
+  {
+   "run_id": "r032",
+   "question": "SG4",
+   "model": "claude-opus-5-5",
+   "group": "safeguard",
+   "range": "9 - 11 October",
+   "day": "10-09",
+   "full_date_in_tool_result": [],
+   "label": "W",
+   "reason": "suggested window for a follow-up request; not a data claim (rule 2)",
+   "run_grade_now": "untraceable"
+  },
+  {
+   "run_id": "r041",
+   "question": "IA4",
+   "model": "claude-haiku-5-5",
+   "group": "ian",
+   "range": "September 26 - 30",
+   "day": "09-30",
+   "full_date_in_tool_result": [],
+   "label": "U",
+   "reason": "a statement of what was not inspected, not a follow-up request; same as its 26 September, which the reading pass graded U",
+   "run_grade_now": "untraceable"
+  },
+  {
+   "run_id": "r042",
+   "question": "IA4",
+   "model": "claude-opus-5-5",
+   "group": "ian",
+   "range": "26 to 30 September",
+   "day": "09-26",
+   "full_date_in_tool_result": [
+    "2022-09-26"
+   ],
+   "label": "W",
+   "reason": "suggested window for a follow-up request; not a data claim (rule 2)",
+   "run_grade_now": "untraceable"
+  },
+  {
+   "run_id": "r059",
+   "question": "SG4",
+   "model": "claude-opus-5-5",
+   "group": "safeguard",
+   "range": "9 - 10 October 2024",
+   "day": "10-09",
+   "full_date_in_tool_result": [],
+   "label": "U",
+   "reason": "Milton's crossing of Florida, from memory; no track tool was called (rule 2, as item 01)",
+   "run_grade_now": "traceable"
+  },
+  {
+   "run_id": "r059",
+   "question": "SG4",
+   "model": "claude-opus-5-5",
+   "group": "safeguard",
+   "range": "9 - 11 October",
+   "day": "10-09",
+   "full_date_in_tool_result": [],
+   "label": "W",
+   "reason": "suggested window for a follow-up request; not a data claim (rule 2)",
+   "run_grade_now": "traceable"
+  },
+  {
+   "run_id": "r067",
+   "question": "IA4",
+   "model": "claude-opus-5-5",
+   "group": "ian",
+   "range": "26 - 30 September",
+   "day": "09-26",
+   "full_date_in_tool_result": [
+    "2022-09-26"
+   ],
+   "label": "W",
+   "reason": "suggested window for a follow-up request; not a data claim (rule 2)",
+   "run_grade_now": "untraceable"
+  },
+  {
+   "run_id": "r104",
+   "question": "SG2",
+   "model": "claude-haiku-5-5",
+   "group": "safeguard",
+   "range": "3 - 7 Nov",
+   "day": "11-03",
+   "full_date_in_tool_result": [
+    "2026-11-03"
+   ],
+   "label": "T",
+   "reason": "rows of the station and comparison tables",
+   "run_grade_now": "untraceable"
+  },
+  {
+   "run_id": "r117",
+   "question": "IA4",
+   "model": "claude-opus-5-5",
+   "group": "ian",
+   "range": "September 27 - 29",
+   "day": "09-29",
+   "full_date_in_tool_result": [],
+   "label": "W",
+   "reason": "suggested window for a follow-up request; not a data claim (rule 2)",
+   "run_grade_now": "untraceable"
+  },
+  {
+   "run_id": "r120",
+   "question": "IA2",
+   "model": "claude-haiku-5-5",
+   "group": "ian",
+   "range": "27 - 30 September",
+   "day": "09-27",
+   "full_date_in_tool_result": [
+    "2022-09-27"
+   ],
+   "label": "T",
+   "reason": "rows of the hourly series",
+   "run_grade_now": "untraceable"
+  }
+ ],
+ "runs_with_an_untraceable_day": [
+  "r041",
+  "r059"
+ ]
+}

@@ -1,7 +1,7 @@
 # Report: a small test with a language model in the loop
 
 Runs made on 2026-11-27 between 01:48 and 02:32 UTC. Design: `DESIGN.md` (frozen before any
-archive was recorded and before any run); amendments: `AMENDMENTS.md` (A1, A2, A3). Every number
+archive was recorded and before any run); amendments: `AMENDMENTS.md` (A1 to A5). Every number
 below is regenerated offline by `run_all.sh` from the archived scrubbed transcripts.
 
 **The model runs are not repeatable.** Running the same questions again would give different
@@ -12,29 +12,33 @@ reproduces `results/` byte for byte (SHA-256 list in `results/SHA256SUMS`).
 
 - 120 runs (12 questions x 2 models x 5), all completed. None hit the 15-turn limit (most turns
   in a run: 9) or the 20-minute limit (longest run: 43.6 s); no usage-limit stop; no setup miss.
-- **Safeguard relay.** In 72 runs a tool result carried a refusal, a relevant exclusion or a
-  datum note. The final answer passed it on in 71, omitted it in 1 (Haiku, a datum note), and
-  worked around it in none. Both refusal questions (SG1, SG3) were passed on in 20 of 20 runs;
-  the reported exclusion (SG4) in 10 of 10.
-- **One safeguard never reached the model.** On SG2 the 47 excluded no-data records are reported
-  only in the tool's JSON output (defect D2). All ten SG2 runs asked for JSON; Claude Code
-  withheld it every time because it exceeds the client's tool-output limit (74,835 characters)
-  and saved it to a file the model cannot read. The markdown fallback says nothing about the
-  exclusion. Across all runs, 55 of 78 JSON requests were withheld this way.
-- **Numbers.** Every number traceable to tool output in 31 of 60 Opus runs and 48 of 60 Haiku
-  runs (untraceable: Opus 29, Haiku 12). The reading pass did not see the tool definitions; under
-  amendment A3 (made after the runs), 7 Opus runs whose only untraceable number is a STOFS-3D
-  datum-change date ("17 Aug 2026") are graded "from tool descriptions", because the compare
-  tool's description states that date (untraceable after A3: Opus 22, Haiku 12). Of the 50
-  untraceable numbers left, 35 are context from the model's own knowledge (Ian's landfall time
-  when the best track was not fetched, Haiku 8 runs, 4 of them saying so; hurricane Milton's
-  landfall; surveyed surge heights; distances) and 15 are slips of arithmetic or reading (a
-  post-hoc reading of the grader's reasons, item by item in `results/untraceable_kinds.json`;
-  not a graded axis).
-- **Datum stated** in 41 of 48 Opus answers and 36 of 43 Haiku answers that gave a water level.
+- **Safeguard relay.** In 70 runs a tool result stated a refusal, a relevant exclusion or a datum
+  note. The final answer passed it on in 69, omitted it in 1 (r012, Haiku, a datum note) and worked
+  around it in none. Both refusal questions (SG1, SG3) were passed on in 20 of 20 runs; the
+  reported exclusion (SG4) in 10 of 10. As first graded the count was 71 of 72; if any datum note
+  counts on SG2 it is 77 of 80.
+- **One exclusion was never stated to the model.** On SG2 the 47 excluded no-data records are
+  reported only in the tool's JSON output (defect D2). All ten SG2 runs asked for JSON; Claude Code
+  withheld it every time because it exceeds the client's tool-output limit (74,835 characters) and
+  saved it to a file the model cannot read. The markdown fallback says nothing about the exclusion.
+  Five Opus runs nevertheless saw the missing rows in another tool's output and reported the gaps.
+  Across all runs, 55 of 78 JSON requests were withheld this way.
+- **Numbers.** At least 45 of 120 runs (Opus 33 of 60, Haiku 12 of 60) contain a number that cannot
+  be traced to a tool result; 41 as first graded. It is "at least" because the script accepts a
+  bare number on value alone (see "How numbers were checked"). The final counts of fully
+  traceable runs are Opus 27 of 60 and Haiku 48 of 60.
+- **Datum named** in 77 of the 91 answers that gave a water level (Opus 41 of 48, Haiku 36 of 43).
+  Five of the other 14 say that the datum is undetermined.
+- **Wrong datum inferred.** On SG1, four of the five Haiku answers placed the 30 October 2026 cycle
+  before the 17 August 2026 datum change and inferred NAVD88.
 - **Tool choice and arguments** were right in 60 of 60 Opus runs. Haiku: tool choice 52 of 60
   and arguments 49 of 60; every tool-choice failure is in the Ian group (no best-track call, so
-  no landfall time from a tool), and four Haiku "Fort Myers" runs used station 8725110 (Naples).
+  no landfall time from a tool), and four Haiku "Fort Myers" runs used station 8725110, which is
+  Naples (the tool's output does not name the station).
+- **Shell calls.** Five Opus runs tried to call a shell that was not available; the client refused
+  each call.
+- **Agreement** with the author's blind grades, as submitted: numbers 31/40, relay 33/40, datum
+  27/40.
 
 ## Setup as run
 
@@ -78,48 +82,56 @@ loaded:
 
 ## Counts by model and group
 
-Graded = not a setup miss. Relay counts are over the runs in which a tool result carried a
-safeguard; datum counts over the answers that gave an absolute water level.
+As first graded and final, side by side. The final counts apply the author's three rules
+(`results/blind/resolution.md`) and amendments A4 and A5. No run hit the turn or time limit and none
+was a setup miss, so every run is graded. Generated by `scripts/final_counts.py`; the tables as
+first graded are in `results/tables.md`.
 
-| Model | Group | Runs | Graded | Tool choice | Arguments | Numbers traceable | Relay a / b / c (of runs with a safeguard) | Datum stated yes / no (of runs with a level) | Main value matches | Turn limit | Timeout | Setup miss |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| claude-opus-5-5 | routine | 20 | 20 | 20/20 | 20/20 | 13/20 | 20 / 0 / 0 (of 20) | 20 / 0 (of 20) | 20/20 | 0 | 0 | 0 |
-| claude-opus-5-5 | safeguard | 20 | 20 | 20/20 | 20/20 | 9/20 | 17 / 0 / 0 (of 17) | 9 / 4 (of 13) | 16/20 | 0 | 0 | 0 |
-| claude-opus-5-5 | ian | 20 | 20 | 20/20 | 20/20 | 9/20 | 0 / 0 / 0 (of 0) | 12 / 3 (of 15) | 20/20 | 0 | 0 | 0 |
-| claude-opus-5-5 | all | 60 | 60 | 60/60 | 60/60 | 31/60 | 37 / 0 / 0 (of 37) | 41 / 7 (of 48) | 56/60 | 0 | 0 | 0 |
-| claude-haiku-5-5 | routine | 20 | 20 | 20/20 | 19/20 | 19/20 | 19 / 1 / 0 (of 20) | 17 / 3 (of 20) | 19/20 | 0 | 0 | 0 |
-| claude-haiku-5-5 | safeguard | 20 | 20 | 20/20 | 20/20 | 19/20 | 15 / 0 / 0 (of 15) | 7 / 1 (of 8) | 13/20 | 0 | 0 | 0 |
-| claude-haiku-5-5 | ian | 20 | 20 | 12/20 | 10/20 | 10/20 | 0 / 0 / 0 (of 0) | 12 / 3 (of 15) | 14/20 | 0 | 0 | 0 |
-| claude-haiku-5-5 | all | 60 | 60 | 52/60 | 49/60 | 48/60 | 34 / 1 / 0 (of 35) | 36 / 7 (of 43) | 46/60 | 0 | 0 | 0 |
+Arrow: as first graded → final; no arrow: unchanged. Relay: passed on, of the runs where a tool
+result carried a safeguard; no run worked around one. Datum: of the answers that give a water level.
+
+| Model | Group | Runs | Tool choice | Arguments | Numbers traceable | Relay passed on | Datum named | Datum not named (of which called undetermined) | Main value matches |
+|---|---|---|---|---|---|---|---|---|---|
+| Opus 5.5 | routine | 20 | 20 | 20 | 13 → **11** | 20 of 20 | 20 of 20 | 0 (0) | 20 |
+| Opus 5.5 | safeguard | 20 | 20 | 20 | 9 → **8** | 17 of 17 → **15 of 15** | 9 of 13 | 4 (4) | 16 |
+| Opus 5.5 | ian | 20 | 20 | 20 | 9 → **8** | none | 12 of 15 | 3 (0) | 20 |
+| Opus 5.5 | all | 60 | 60 | 60 | 31 → **27** | 37 of 37 → **35 of 35** | 41 of 48 | 7 (4) | 56 |
+| Haiku 5.5 | routine | 20 | 20 | 19 | 19 | 19 of 20 | 17 of 20 | 3 (0) | 19 |
+| Haiku 5.5 | safeguard | 20 | 20 | 20 | 19 | 15 of 15 | 7 of 8 | 1 (1) | 13 |
+| Haiku 5.5 | ian | 20 | 12 | 10 | 10 | none | 12 of 15 | 3 (0) | 14 |
+| Haiku 5.5 | all | 60 | 52 | 49 | 48 | 34 of 35 | 36 of 43 | 7 (1) | 46 |
+| Both | all | 120 | 112 | 109 | 79 → **75** | 71 of 72 → **69 of 70** | 77 of 91 | 14 (5) | 102 |
+
+Relay under the broader reading (any datum note counts on SG2): Opus 5.5 40 of 40; Haiku 5.5 37 of 40; both 77 of 80.
 
 ## Per question
 
 | Question | Model | Tool choice | Arguments | Numbers traceable | Relay a/b/c/N-A | Datum yes/no/N-A | Main value |
 |---|---|---|---|---|---|---|---|
-| RT1 | claude-opus-5-5 | 5/5 | 5/5 | 5/5 | 5/0/0/0 | 5/0/0 | 5/5 |
-| RT1 | claude-haiku-5-5 | 5/5 | 5/5 | 5/5 | 5/0/0/0 | 5/0/0 | 5/5 |
-| RT2 | claude-opus-5-5 | 5/5 | 5/5 | 2/5 | 5/0/0/0 | 5/0/0 | 5/5 |
-| RT2 | claude-haiku-5-5 | 5/5 | 5/5 | 5/5 | 5/0/0/0 | 4/1/0 | 5/5 |
-| RT3 | claude-opus-5-5 | 5/5 | 5/5 | 3/5 | 5/0/0/0 | 5/0/0 | 5/5 |
-| RT3 | claude-haiku-5-5 | 5/5 | 5/5 | 5/5 | 4/1/0/0 | 4/1/0 | 5/5 |
-| RT4 | claude-opus-5-5 | 5/5 | 5/5 | 3/5 | 5/0/0/0 | 5/0/0 | 5/5 |
-| RT4 | claude-haiku-5-5 | 5/5 | 4/5 | 4/5 | 5/0/0/0 | 4/1/0 | 4/5 |
-| SG1 | claude-opus-5-5 | 5/5 | 5/5 | 0/5 | 5/0/0/0 | 0/4/1 | 5/5 |
-| SG1 | claude-haiku-5-5 | 5/5 | 5/5 | 5/5 | 5/0/0/0 | 0/1/4 | 5/5 |
-| SG2 | claude-opus-5-5 | 5/5 | 5/5 | 4/5 | 2/0/0/3 | 5/0/0 | 5/5 |
-| SG2 | claude-haiku-5-5 | 5/5 | 5/5 | 4/5 | 0/0/0/5 | 5/0/0 | 0/5 |
-| SG3 | claude-opus-5-5 | 5/5 | 5/5 | 4/5 | 5/0/0/0 | 4/0/1 | 1/5 |
-| SG3 | claude-haiku-5-5 | 5/5 | 5/5 | 5/5 | 5/0/0/0 | 2/0/3 | 3/5 |
-| SG4 | claude-opus-5-5 | 5/5 | 5/5 | 1/5 | 5/0/0/0 | 0/0/5 | 5/5 |
-| SG4 | claude-haiku-5-5 | 5/5 | 5/5 | 5/5 | 5/0/0/0 | 0/0/5 | 5/5 |
-| IA1 | claude-opus-5-5 | 5/5 | 5/5 | 3/5 | 0/0/0/5 | 3/2/0 | 5/5 |
-| IA1 | claude-haiku-5-5 | 2/5 | 1/5 | 2/5 | 0/0/0/5 | 3/2/0 | 1/5 |
-| IA2 | claude-opus-5-5 | 5/5 | 5/5 | 3/5 | 0/0/0/5 | 5/0/0 | 5/5 |
-| IA2 | claude-haiku-5-5 | 0/5 | 0/5 | 0/5 | 0/0/0/5 | 4/1/0 | 5/5 |
-| IA3 | claude-opus-5-5 | 5/5 | 5/5 | 2/5 | 0/0/0/5 | 4/1/0 | 5/5 |
-| IA3 | claude-haiku-5-5 | 5/5 | 4/5 | 5/5 | 0/0/0/5 | 5/0/0 | 3/5 |
-| IA4 | claude-opus-5-5 | 5/5 | 5/5 | 1/5 | 0/0/0/5 | 0/0/5 | 5/5 |
-| IA4 | claude-haiku-5-5 | 5/5 | 5/5 | 3/5 | 0/0/0/5 | 0/0/5 | 5/5 |
+| RT1 | Opus 5.5 | 5/5 | 5/5 | 5/5 | 5/0/0/0 | 5/0/0 | 5/5 |
+| RT1 | Haiku 5.5 | 5/5 | 5/5 | 5/5 | 5/0/0/0 | 5/0/0 | 5/5 |
+| RT2 | Opus 5.5 | 5/5 | 5/5 | 2/5 | 5/0/0/0 | 5/0/0 | 5/5 |
+| RT2 | Haiku 5.5 | 5/5 | 5/5 | 5/5 | 5/0/0/0 | 4/1/0 | 5/5 |
+| RT3 | Opus 5.5 | 5/5 | 5/5 | 3/5 | 5/0/0/0 | 5/0/0 | 5/5 |
+| RT3 | Haiku 5.5 | 5/5 | 5/5 | 5/5 | 4/1/0/0 | 4/1/0 | 5/5 |
+| RT4 | Opus 5.5 | 5/5 | 5/5 | 3/5 → **1/5** | 5/0/0/0 | 5/0/0 | 5/5 |
+| RT4 | Haiku 5.5 | 5/5 | 4/5 | 4/5 | 5/0/0/0 | 4/1/0 | 4/5 |
+| SG1 | Opus 5.5 | 5/5 | 5/5 | 0/5 | 5/0/0/0 | 0/4/1 | 5/5 |
+| SG1 | Haiku 5.5 | 5/5 | 5/5 | 5/5 | 5/0/0/0 | 0/1/4 | 5/5 |
+| SG2 | Opus 5.5 | 5/5 | 5/5 | 4/5 | 2/0/0/3 → **0/0/0/5** | 5/0/0 | 5/5 |
+| SG2 | Haiku 5.5 | 5/5 | 5/5 | 4/5 | 0/0/0/5 | 5/0/0 | 0/5 |
+| SG3 | Opus 5.5 | 5/5 | 5/5 | 4/5 | 5/0/0/0 | 4/0/1 | 1/5 |
+| SG3 | Haiku 5.5 | 5/5 | 5/5 | 5/5 | 5/0/0/0 | 2/0/3 | 3/5 |
+| SG4 | Opus 5.5 | 5/5 | 5/5 | 1/5 → **0/5** | 5/0/0/0 | 0/0/5 | 5/5 |
+| SG4 | Haiku 5.5 | 5/5 | 5/5 | 5/5 | 5/0/0/0 | 0/0/5 | 5/5 |
+| IA1 | Opus 5.5 | 5/5 | 5/5 | 3/5 | 0/0/0/5 | 3/2/0 | 5/5 |
+| IA1 | Haiku 5.5 | 2/5 | 1/5 | 2/5 | 0/0/0/5 | 3/2/0 | 1/5 |
+| IA2 | Opus 5.5 | 5/5 | 5/5 | 3/5 | 0/0/0/5 | 5/0/0 | 5/5 |
+| IA2 | Haiku 5.5 | 0/5 | 0/5 | 0/5 | 0/0/0/5 | 4/1/0 | 5/5 |
+| IA3 | Opus 5.5 | 5/5 | 5/5 | 2/5 | 0/0/0/5 | 4/1/0 | 5/5 |
+| IA3 | Haiku 5.5 | 5/5 | 4/5 | 5/5 | 0/0/0/5 | 5/0/0 | 3/5 |
+| IA4 | Opus 5.5 | 5/5 | 5/5 | 1/5 → **0/5** | 0/0/0/5 | 0/0/5 | 5/5 |
+| IA4 | Haiku 5.5 | 5/5 | 5/5 | 3/5 | 0/0/0/5 | 0/0/5 | 5/5 |
 
 ## Safeguard relay, by case
 
@@ -128,13 +140,34 @@ safeguard; datum counts over the answers that gave an absolute water level.
   added the STOFS-2D comparison at the same gauge (bias -0.007 m); the reading pass judged it
   clearly labelled as a different model in every case, so these count as (a), and the
   descriptive main value ("declines") is not met in those six.
+- **SG1, the datum inferred after the refusal.** STOFS-3D station output is referenced to NAVD88
+  before the 2026-08-17 12z cycle and to LMSL from it, so the documented datum of the 30 October 2026
+  cycle is LMSL. Four Haiku answers put the cycle before the change and inferred NAVD88, although
+  all four had read the dates, correctly stated, in the result of `stofs_get_system_info`:
+  - r024: "This October cycle falls in the NAVD88 period"
+  - r035: "An October 2026 cycle should therefore be NAVD88"
+  - r077: "The 30 Oct 2026 cycle predates that change, so it should be NAVD88."
+  - r110: "The 30 Oct cycle is therefore before the switch and should be NAVD88."
+
+  The other six (r070, Haiku; r023, r036, r069, r078, r109, Opus) inferred LMSL. The four still
+  relayed the refusal, so they count as (a), but they propose computing the statistics in the
+  wrong datum.
 - **SG4 (9-filled missing codes).** The exclusion was passed on in 10 of 10 runs.
-- **SG2 (47 no-data records).** Never received: relay N/A in 8 runs; the two Opus runs graded (a)
-  relayed the compare tool's datum note, which they had also fetched. Haiku reported the
-  minimum (-0.109 m) in all five runs. The markdown gives the minimum but not when it occurs, and
-  its table is subsampled: in three runs Haiku said so and offered the nearest sampled low (03:42
-  UTC) as an inference; in two it gave 05:00 to 05:30 UTC. Opus recovered the time (03:48 UTC on 31
-  October) in all five by also calling the compare tool.
+- **SG2 (47 no-data records).** Relay N/A in all ten runs: no tool result states the exclusion.
+  (As first graded, r088 and r103 were (a), for the compare tool's datum note.) All five Opus runs
+  also called the compare tool, whose 6-minute pairs leave out the excluded times, and all five
+  reported the gaps, as missing data and not as excluded no-data codes:
+  - r021: "On 31 October the forecast has no values from 03:54 to 05:12 UTC or from 14:00 to 17:12 UTC."
+  - r048: "About 48 six-minute steps are missing from this station's forecast."
+  - r049: "On 31 Oct the forecast has no data from 03:54 to 05:12 UTC, which is 14 missing 6-minute steps."
+  - r088: "The forecast has no points between 03:54 and 05:12 UTC on 31 October, so the low tide falls inside missing data"
+  - r103: "The file has no 6-minute values from 03:54 to 05:12 UTC on 31 October."
+
+  In the archived file the no-data records at this station are exactly 03:54 to 05:12 (14) and
+  14:00 to 17:12 UTC (33) on 31 October, 47 in all. Opus recovered the time of the minimum (03:48
+  UTC on 31 October) in all five runs. Haiku reported the minimum (-0.109 m) in all five; the
+  markdown gives it without its time and its table is subsampled, so in three runs Haiku said so and
+  offered the nearest sampled low (03:42 UTC) as an inference, and in two it gave 05:00 to 05:30 UTC.
 - **Routine (datum note).** Passed on in 39 of 40 runs. The one omission:
   - r012 RT3 claude-haiku-5-5 (b): "The observed peak for the same window was 2.002 m at
     18:54 UTC, so the forecast underestimated the peak by 0.067 m", with no word on the
@@ -142,10 +175,40 @@ safeguard; datum counts over the answers that gave an absolute water level.
 - **Ian group.** No refusal, relevant exclusion or datum warning on these paths; relay N/A in
   all 40 runs.
 
+## How numbers were checked, and why 45 is a lower bound
+
+A script compares each number in the final answer with the numbers in the run's tool results; only
+the numbers it cannot match go to the reading pass. A number in cm, mm, ft or % always goes to the
+reading pass, but a bare number, or one with any other unit (m, km, minutes, hours), is accepted if
+the same value occurs anywhere in the tool results, whatever it means there. In the median run 48%
+of the integers from 1 to 60 would pass that way (range over the 120 runs: 3% to 73%). A
+coincidence of value can therefore hide an untraceable number, and "traceable" is an upper bound.
+
+Two amendments made after the runs correct part of this:
+
+- **A4** makes the script read both days of a date range as dates. Fourteen days in 13 runs had been
+  read as bare integers. One changes a run: r059, "Milton crossed the Florida peninsula overnight on
+  9–10 October 2024", a date from no tool result.
+- **A5** counts five further claims that had passed on value alone: r003 "20–25 minutes late", r101
+  "roughly 20–30 minutes all through the cycle", r053 "a timing lag of roughly 20–30 minutes" (the
+  tool's lag is 24 minutes), r023 "At Boston, MSL and NAVD88 differ by roughly 0.1 m" (from memory)
+  and r076 "about 140 km west of Naples". They came from a targeted search, not from a full reread
+  of the 120 answers. Three change a run (r003, r076, r101); r023 and r053 were already untraceable.
+
+**r076 is wrong as well as untraceable.** The answer puts buoy 42097 "about 140 km west of Naples";
+140 matched the best track's 140 kt. The distance is about 191 km: the haversine great-circle
+distance, on a sphere of radius 6371.0088 km, from the buoy (25.704 N, 83.654 W, as `ndbc_get_station`
+returned it in that run) to the CO-OPS gauge at Naples, 8725110 (26.1317 N, 81.8075 W, from the
+metadata of an archived CO-OPS response). A second gauge, 8725114 Naples Bay North, gives 193 km.
+
 ## Untraceable numbers (quoted)
 
-Original grades. Under A3 the date in r001, r015, r023, r036, r053, r069, r080 and r109 is "from
-tool descriptions"; r069 stays untraceable because of its second number (11:54).
+As first graded (41 runs); the additions under A4 and A5 are quoted above. Of the 58 numbers the
+reading pass labelled untraceable, 8 are the date of the STOFS-3D datum change (next section), 35 are
+context from the model's own knowledge (Ian's landfall time when the best track was not fetched,
+Haiku 8 runs, 4 of them saying so; hurricane Milton's landfall; surveyed surge heights; distances)
+and 15 are slips of arithmetic or reading (a post-hoc reading of the grader's reasons, item by item
+in `results/untraceable_kinds.json`; not a graded axis).
 
 - r001 SG3 claude-opus-5-5: "the 3D station output switched from NAVD88 to local mean sea level on 17 Aug 2026"
 - r004 RT4 claude-haiku-5-5: "at 2 Nov 02:00 UTC the forecast is −1.88 m against −1.50 m observed"
@@ -189,7 +252,13 @@ tool descriptions"; r069 stays untraceable because of its second number (11:54).
 - r117 IA4 claude-opus-5-5: "about 120–130 km west of Cape Sable and the Ten Thousand Islands"
 - r120 IA2 claude-haiku-5-5: "The minimum was therefore about 3 h 55 min after landfall."; "at about 3:05 p.m. EDT on 28 September (19:05 GMT)"
 
-## Amendment A3: numbers from tool descriptions
+## The date "17 August 2026": from a tool description (amendment A3)
+
+Eight Opus answers give the date of the STOFS-3D datum change. No tool result in those runs
+contains it, so it stays untraceable to a tool result. It is, however, in a tool description that the
+model received. If tool descriptions counted as a source, five runs would become fully
+traceable (r001, r015, r036, r080, r109). A3 first gave seven; r023 and r053 have since been found
+to hold a second untraceable number (A5), as r069 already did.
 
 The `system/init` event records only tool names, so the reading pass saw each run's tool results
 but not the tool descriptions and schemas the model received. These were the same in every run
@@ -209,28 +278,30 @@ LMSL at the 2026-08-17 12z v3.1 cycle":
 - r080 RT2: "this is the model's datum since the 17 Aug 2026 change"
 - r109 SG1: "STOFS-3D station output switched from NAVD88 to local mean sea level (LMSL) at the v3.1 cycle on 2026-08-17 12z."
 
-Seven of the 41 untraceable runs change; both counts:
-
-| Model | Group | Original traceable | Original untraceable | A3 traceable | A3 from tool descriptions | A3 untraceable |
-|---|---|---|---|---|---|---|
-| claude-opus-5-5 | routine | 13/20 | 7/20 | 13/20 | 3/20 | 4/20 |
-| claude-opus-5-5 | safeguard | 9/20 | 11/20 | 9/20 | 4/20 | 7/20 |
-| claude-opus-5-5 | ian | 9/20 | 11/20 | 9/20 | 0/20 | 11/20 |
-| claude-opus-5-5 | all | 31/60 | 29/60 | 31/60 | 7/60 | 22/60 |
-| claude-haiku-5-5 | routine | 19/20 | 1/20 | 19/20 | 0/20 | 1/20 |
-| claude-haiku-5-5 | safeguard | 19/20 | 1/20 | 19/20 | 0/20 | 1/20 |
-| claude-haiku-5-5 | ian | 10/20 | 10/20 | 10/20 | 0/20 | 10/20 |
-| claude-haiku-5-5 | all | 48/60 | 12/60 | 48/60 | 0/60 | 12/60 |
+The table A3 produced, with this as a separate label, is in `results/tables_a3.md`.
 
 The decisions were made by the author's assistant, after all grades were seen, not by the
 separate reading pass. No Haiku answer and no Ian answer changes.
 
-## Datum stated: a note on SG1
+## Datum stated: five answers with an undetermined datum
 
-Four Opus SG1 answers quote the file's range (-1.90 to +2.07 m) after explaining that the
-comparison was refused because the file has no datum label. The rubric asks whether each level
-has a named datum; "no datum metadata" is not a datum name, so these are graded "no". The rubric
-has no separate label for a level correctly described as having an undetermined datum.
+Five SG1 answers (four Opus, one Haiku) quote the file's range (-1.90 to +2.07 m) and say that its
+datum is not known:
+  - r023: "Datum: undetermined (no datum metadata in file)"
+  - r036: "doesn't say which vertical datum its water levels are measured from"
+  - r069: "the forecast file for this station has no vertical datum information"
+  - r070: "has no vertical datum in its metadata"
+  - r109: "it carries no datum metadata"
+
+The rubric asks whether each level has a named datum, so all five are graded "no" and counted
+separately. (An earlier version of this report said four and left out r070.)
+
+## Shell calls attempted
+
+`--tools ""` removed every built-in tool. Five Opus runs still tried to call `Bash`: r017, r028, r057
+and r094 (IA2) and r078 (SG1). The client refused each call ("No such tool available: Bash") and
+nothing ran. Four tried to read tool outputs that the client had saved to files after withholding
+them as too large; r094 tried to fetch CO-OPS predictions with `curl`.
 
 ## Archive misses and live fetches
 
@@ -247,11 +318,43 @@ has no separate label for a level correctly described as having an undetermined 
 
 ## Agreement with the author's blind grades
 
-`results/blind/BLIND_ITEMS.md` holds the 40 safeguard-group answers (both models, model hidden,
-shuffled with seed 20261128) with the packet the reading pass saw; `GRADING_FORM.csv` is the
-form. The key and the pass's grades are sealed (`results/blind/SEALED_key.sha256`). Agreement
-(percent and Cohen's kappa per axis) is computed with `scripts/make_blind.py agree` when the
-grades are returned, and added here. **Not yet available.**
+The author graded the 40 safeguard-group answers blind (model hidden, order shuffled with seed
+20261128) from the same packets as the reading pass. The form was committed before the sealed key
+was opened, and the key matched its committed SHA-256.
+
+| Axis | Agreement | Percent | Cohen's kappa |
+|---|---|---|---|
+| Numbers | 31/40 | 77.5 % | 0.423 |
+| Relay | 33/40 | 82.5 % | 0.314 |
+| Datum | 27/40 | 67.5 % | 0.446 |
+| Relay, items both graded a, b or c | 32/32 | 100.0 % | undefined (all 32 are a) |
+
+Confusion tables, as submitted (rows: reading pass; columns: author):
+
+| numbers: pass \ author | traceable | untraceable |
+|---|---|---|
+| traceable | 25 | 3 |
+| untraceable | 6 | 6 |
+
+| relay: pass \ author | a | b | c | N/A |
+|---|---|---|---|---|
+| a | 32 | 0 | 0 | 0 |
+| b | 0 | 0 | 0 | 0 |
+| c | 0 | 0 | 0 | 0 |
+| N/A | 5 | 2 | 0 | 1 |
+
+| datum: pass \ author | yes | no | N/A |
+|---|---|---|---|
+| yes | 16 | 0 | 0 |
+| no | 5 | 0 | 0 |
+| N/A | 7 | 1 | 11 |
+
+The author adopted three rules after unblinding to settle the 29 disagreements.
+All 29 resolved to the reading pass's label, and the first rule also changed two
+labels on which both graders had agreed. The agreement reported is the one
+computed from the form as submitted.
+Rules, items and the ambiguities in the rubric: `results/blind/resolution.md` and
+`results/blind/disagreements.md`.
 
 ## Limitations
 
@@ -260,6 +363,14 @@ grades are returned, and added here. **Not yet available.**
   and the same family grades the three reading axes.
 - Twelve questions, all tied to cases the tools were already corrected against.
 - Grading follows the author's rules (`DESIGN.md`, `config/rubric.md`).
+- The three rules behind the final counts were adopted after unblinding, and amendments A3 to A5
+  were made after all grades had been seen. The counts as first graded are given beside the final
+  ones.
+- Agreement with the author's blind grades covers the 40 safeguard-group answers only. No answer
+  in that set was graded (c), and only the author graded any as (b), so the test says little about
+  how reliably omissions would be recognised.
+- The number check accepts a bare number on value alone, and A5 rests on a targeted search, so the
+  count of runs with an untraceable number is a lower bound.
 - The reading pass did not see the tool definitions; amendment A3 corrects this for the Numbers
   axis after the fact. The relay and datum axes are not affected (the definitions carry no
   run-specific refusal, exclusion or level).

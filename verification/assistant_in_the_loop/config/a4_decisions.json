@@ -1,6 +1,6 @@
 {
  "amendment": "A4",
- "status": "PROPOSED: labels await the author's approval; no count has been changed",
+ "status": "Labels approved by the author on 2026-12-27",
  "labels": {
   "T": "the full date is in a tool result of the run",
   "W": "suggested window for a follow-up request; not a data claim (rule 2)",
@@ -104,55 +104,6 @@
    "day": "09-27",
    "label": "T",
    "reason": "rows of the hourly series"
-  }
- ],
- "value_only_matches": [
-  {
-   "run_id": "r003",
-   "text": "20–25 minutes late",
-   "numbers": [
-    "20"
-   ],
-   "label": "U",
-   "reason": "brackets the tool's 24 min (+0.4 h) without either end being a tool value, as item 26; the reading pass saw only the 25 and labelled it C (rounding of 24)"
-  },
-  {
-   "run_id": "r101",
-   "text": "roughly 20–30 minutes all through the cycle",
-   "numbers": [
-    "20",
-    "30"
-   ],
-   "label": "U",
-   "reason": "same claim; neither end was sent to the reading pass"
-  },
-  {
-   "run_id": "r076",
-   "text": "about 140 km west of Naples",
-   "numbers": [
-    "140"
-   ],
-   "label": "U",
-   "reason": "no tool result gives a distance to, or a position for, Naples; 140 matched the best track's 140 kt. The distance is in fact about 190 km"
-  },
-  {
-   "run_id": "r053",
-   "text": "a timing lag of roughly 20–30 minutes",
-   "numbers": [
-    "20",
-    "30"
-   ],
-   "label": "U",
-   "reason": "as r101"
-  },
-  {
-   "run_id": "r023",
-   "text": "At Boston, MSL and NAVD88 differ by roughly 0.1 m",
-   "numbers": [
-    "0.1 m"
-   ],
-   "label": "U",
-   "reason": "from memory (no datum tool called), as item 05"
   }
  ]
 }

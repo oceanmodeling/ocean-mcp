@@ -52,7 +52,7 @@ The decisions were made by the author's assistant, not by the separate reading p
 original grades are unchanged; `REPORT.md` gives both counts. Seven of the 41 untraceable runs
 change (all Opus); r069 has a second U number and stays untraceable.
 
-## A4. Both days of a date range (2026-12-26, after all runs and grades were seen) - PROPOSED
+## A4. Both days of a date range (2026-12-26, after all runs and grades were seen)
 
 Requested by the author when resolving the blind-grading disagreements. For a date range that names
 the month once, `grade_script.extract` read only one day as a date (the second in "9-11 October",
@@ -64,12 +64,26 @@ The original extraction stays the default: it generated the packets that the rea
 author graded, so the original grades and packets must stay reproducible. `scripts/amend_a4.py`
 reruns the corrected check on all 120 runs. Fourteen ranges in 13 runs each had one unread day:
 five are in a tool result, seven are suggested follow-up windows (not a data claim under the
-author's rule 2) and two are proposed untraceable (r041, already untraceable; r059, which would
-change from traceable to untraceable). Labels: `config/a4_decisions.json`, proposed by the author's
-assistant. Result: `results/a4_proposed.md`.
+author's rule 2) and two are untraceable (r041, already untraceable; r059, which changes from
+traceable to untraceable). Labels: `config/a4_decisions.json`, proposed by the author's assistant and
+approved by the author on 2026-12-27. Result: `results/a4_date_ranges.md`.
 
-Status: the labels await the author's approval. No count in `results/counts.json`, `REPORT.md` or
-`MANUSCRIPT_TEXT.md` has been changed.
+## A5. Five numbers that passed on value alone (2026-12-27, after all runs and grades were seen)
 
-The same check showed that other numbers can pass on value alone. Five claims of kinds the author
-had already ruled on are listed in `results/a4_proposed.md`; they are outside this amendment.
+The script accepts a number without a parsed unit if the value occurs anywhere in the run's tool
+results; in the median run 48% of the integers from 1 to 60 would pass that way. Five claims that had
+passed like this are counted as untraceable under the author's rule 2: r003, r101 and r053 (lags of
+"20-25" and "20-30" minutes where the tool gives 24), r023 (the MSL to NAVD88 offset at Boston, from
+memory) and r076 (buoy 42097 "about 140 km west of Naples", which is also wrong: about 191 km). Three
+change a run from traceable to untraceable (r003, r076, r101). They came from a targeted search, not
+from a full reread of the 120 answers, so the number of runs with an untraceable number is a lower
+bound. The claims were found and their labels proposed by the author's assistant; the author
+approved them on 2026-12-27. `config/a5_decisions.json`, `scripts/amend_a5.py`,
+`results/a5_value_only.md`.
+
+## Reporting after A4, A5 and the resolution of the blind grades (2026-12-27)
+
+`results/counts.json` and `results/tables.md` stay as first graded. The final counts, beside the first
+ones, are in `results/final_tables.md` (`scripts/final_counts.py`): every number traceable, Opus 31 to
+27 and Haiku 48 to 48 of 60; relay 71 of 72 to 69 of 70; datum unchanged at 77 of 91. A3's label "from
+tool descriptions" is reported as a note: those dates stay untraceable to a tool result.
