@@ -51,3 +51,25 @@ descriptions (no U left, at least one D), untraceable (at least one U left).
 The decisions were made by the author's assistant, not by the separate reading pass. The
 original grades are unchanged; `REPORT.md` gives both counts. Seven of the 41 untraceable runs
 change (all Opus); r069 has a second U number and stays untraceable.
+
+## A4. Both days of a date range (2026-12-26, after all runs and grades were seen) - PROPOSED
+
+Requested by the author when resolving the blind-grading disagreements. For a date range that names
+the month once, `grade_script.extract` read only one day as a date (the second in "9-11 October",
+the first in "Sept 28-29") and the other as a bare integer, which passed if that value occurred
+anywhere in the run's tool results. The corrected extraction (`extract(..., ranges=True)`) reads
+both days as dates and does not treat "12:06 to 1 Nov" (a time, then a date) as a range.
+
+The original extraction stays the default: it generated the packets that the reading pass and the
+author graded, so the original grades and packets must stay reproducible. `scripts/amend_a4.py`
+reruns the corrected check on all 120 runs. Fourteen ranges in 13 runs each had one unread day:
+five are in a tool result, seven are suggested follow-up windows (not a data claim under the
+author's rule 2) and two are proposed untraceable (r041, already untraceable; r059, which would
+change from traceable to untraceable). Labels: `config/a4_decisions.json`, proposed by the author's
+assistant. Result: `results/a4_proposed.md`.
+
+Status: the labels await the author's approval. No count in `results/counts.json`, `REPORT.md` or
+`MANUSCRIPT_TEXT.md` has been changed.
+
+The same check showed that other numbers can pass on value alone. Five claims of kinds the author
+had already ruled on are listed in `results/a4_proposed.md`; they are outside this amendment.

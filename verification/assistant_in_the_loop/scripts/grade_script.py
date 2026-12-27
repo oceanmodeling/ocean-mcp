@@ -342,11 +342,51 @@ NUM_RE = re.compile(
 TIME_RE = re.compile(
     r"\b([01]?\d|2[0-3]):([0-5]\d)(?::\d\d)?\s*(a\.?m\.?|p\.?m\.?)?", re.I
 )
+# Date ranges that name the month once ("9-11 October", "Sept 28-29", "26 to 30 September").
+# Applied after dashes are normalised to " - ". The first day must not be the minutes of a clock
+# time ("12:06 to 1 Nov" is a time followed by a date, not a range). Amendment A4.
+DAY = r"(\d{1,2})(?:st|nd|rd|th)?"
+JOIN = r"\s*(?:-|/|\bto\b|\bthrough\b|\buntil\b|\band\b)\s*(?:the\s+)?"
+RANGE_DM = re.compile(
+    rf"(?<![\d:.,/-]){DAY}{JOIN}{DAY}\s+{MONTH_RE}(?:,?\s+\d{{4}})?", re.I
+)
+RANGE_MD = re.compile(
+    rf"\b{MONTH_RE}\s+{DAY}{JOIN}{DAY}\b(?!\s*:\s*\d)(?!\s+{MONTH_RE})(?:,?\s+\d{{4}})?",
+    re.I,
+)
 
 
-def extract(text: str) -> dict:
+def date_ranges(t: str) -> tuple[list[dict], str]:
+    """Both ends of every month-once date range in t (dashes normalised), and t without them."""
+    found = []
+    for rx, groups in ((RANGE_DM, (3, 1, 2)), (RANGE_MD, (1, 2, 3))):
+        for m in rx.finditer(t):
+            mon, lo, hi = (m.group(i) for i in groups)
+            if not (1 <= int(lo) <= 31 and 1 <= int(hi) <= 31):
+                continue
+            mm = MONTHS[mon[:3].lower()]
+            found.append(
+                {
+                    "text": re.sub(r"\s+", " ", m.group(0)).strip(),
+                    "ends": [f"{mm:02d}-{int(lo):02d}", f"{mm:02d}-{int(hi):02d}"],
+                }
+            )
+        t = rx.sub(" ", t)
+    return found, t
+
+
+def extract(text: str, ranges: bool = False) -> dict:
+    """Numbers, clock times and dates in a text.
+
+    ranges=False is the extraction used for the original grades and for the packets both graders
+    saw; it reads only one day of a month-once date range as a date and the other as a bare
+    integer. ranges=True (amendment A4) reads both days as dates.
+    """
     t = text.replace("\u2212", "-").replace("\u2013", " - ").replace("\u2014", " - ")
     dates, times = [], []
+    if ranges:
+        found, t = date_ranges(t)
+        dates += [e for r in found for e in r["ends"]]
     for m in re.finditer(r"\b(\d{4})-(\d\d)-(\d\d)\b", t):
         dates.append(f"{m.group(2)}-{m.group(3)}")
     for m in re.finditer(
@@ -437,8 +477,8 @@ def matches(v: Decimal, decimals: int, pool) -> bool:
     return any(abs(t - v) <= tol or abs(abs(t) - abs(v)) <= tol for t in pool)
 
 
-def number_check(final: str, calls, q) -> dict:
-    ex = extract(final)
+def number_check(final: str, calls, q, ranges: bool = False) -> dict:
+    ex = extract(final, ranges)
     qx = extract(q["text"])
     excluded = {str(n["value"]) for n in qx["numbers"]} | {
         str(abs(n["value"])) for n in qx["numbers"]

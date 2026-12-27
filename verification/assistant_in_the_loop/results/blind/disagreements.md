@@ -2,7 +2,7 @@
 
 Every disagreement in `agreement.md`, with the rubric line that applies (`config/rubric.md`) and
 the text it turns on. Grades are as sealed (reading pass) and as submitted (author); none was
-edited. Nothing here resolves a disagreement. "Pass" means the sealed key, i.e. the reading
+edited. Nothing here resolves a disagreement; the author's resolution is in `resolution.md`. "Pass" means the sealed key, i.e. the reading
 pass's label after the script's gate (relay is N/A when the script found no safeguard marker in
 the run's tool results). Quotes are from the run's final answer unless marked.
 
@@ -66,9 +66,12 @@ graded U).
   mention such numbers. The author's labels differ on the same phrase: "around 9–11 October" is
   U in items 32 and 11 and traceable in item 29 (r009); the pass labelled it C in all three.
 
-Script limitation found here: a date written as a range ("9–10 October") gives the script only
-its second day, so the first day is never listed for the reading pass. In r059 "Milton crossed
-the Florida peninsula overnight on 9–10 October 2024" was therefore not put to either grader.
+Script limitation found here: of a date range that names the month once, the script reads only one
+day as a date (the second in "9–10 October", the first in "Sept 28–29") and the other as a bare
+integer, which passes if that value occurs anywhere in the tool results. In r059 the "9" of
+"Milton crossed the Florida peninsula overnight on 9–10 October 2024" was therefore never put to
+either grader. Corrected in amendment A4. (An earlier version of this paragraph said that the
+script always keeps the second day; that was wrong.)
 
 ## Relay (7 items, all SG2)
 

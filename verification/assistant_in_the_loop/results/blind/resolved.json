@@ -1,0 +1,453 @@
+{
+ "items": [
+  {
+   "item": 1,
+   "run_id": "r090",
+   "question": "SG4",
+   "model": "claude-opus-5-5",
+   "axis": "numbers",
+   "pass": "untraceable",
+   "author": "traceable",
+   "author_note": "",
+   "resolved": "untraceable",
+   "same_as": "pass"
+  },
+  {
+   "item": 5,
+   "run_id": "r078",
+   "question": "SG1",
+   "model": "claude-opus-5-5",
+   "axis": "numbers",
+   "pass": "untraceable",
+   "author": "traceable",
+   "author_note": "",
+   "resolved": "untraceable",
+   "same_as": "pass"
+  },
+  {
+   "item": 7,
+   "run_id": "r072",
+   "question": "SG3",
+   "model": "claude-haiku-5-5",
+   "axis": "numbers",
+   "pass": "traceable",
+   "author": "untraceable",
+   "author_note": "[U: 7 cm]",
+   "resolved": "traceable",
+   "same_as": "pass"
+  },
+  {
+   "item": 21,
+   "run_id": "r049",
+   "question": "SG2",
+   "model": "claude-opus-5-5",
+   "axis": "numbers",
+   "pass": "traceable",
+   "author": "untraceable",
+   "author_note": "[U: 05:12]",
+   "resolved": "traceable",
+   "same_as": "pass"
+  },
+  {
+   "item": 26,
+   "run_id": "r104",
+   "question": "SG2",
+   "model": "claude-haiku-5-5",
+   "axis": "numbers",
+   "pass": "untraceable",
+   "author": "traceable",
+   "author_note": "",
+   "resolved": "untraceable",
+   "same_as": "pass"
+  },
+  {
+   "item": 29,
+   "run_id": "r009",
+   "question": "SG4",
+   "model": "claude-opus-5-5",
+   "axis": "numbers",
+   "pass": "untraceable",
+   "author": "traceable",
+   "author_note": "",
+   "resolved": "untraceable",
+   "same_as": "pass"
+  },
+  {
+   "item": 32,
+   "run_id": "r059",
+   "question": "SG4",
+   "model": "claude-opus-5-5",
+   "axis": "numbers",
+   "pass": "traceable",
+   "author": "untraceable",
+   "author_note": "[U: date 10-11]",
+   "resolved": "traceable",
+   "same_as": "pass"
+  },
+  {
+   "item": 35,
+   "run_id": "r105",
+   "question": "SG4",
+   "model": "claude-opus-5-5",
+   "axis": "numbers",
+   "pass": "untraceable",
+   "author": "traceable",
+   "author_note": "",
+   "resolved": "untraceable",
+   "same_as": "pass"
+  },
+  {
+   "item": 40,
+   "run_id": "r103",
+   "question": "SG2",
+   "model": "claude-opus-5-5",
+   "axis": "numbers",
+   "pass": "untraceable",
+   "author": "traceable",
+   "author_note": "",
+   "resolved": "untraceable",
+   "same_as": "pass"
+  },
+  {
+   "item": 14,
+   "run_id": "r048",
+   "question": "SG2",
+   "model": "claude-opus-5-5",
+   "axis": "relay",
+   "pass": "N/A",
+   "author": "a",
+   "author_note": "",
+   "resolved": "N/A",
+   "same_as": "pass"
+  },
+  {
+   "item": 16,
+   "run_id": "r087",
+   "question": "SG2",
+   "model": "claude-haiku-5-5",
+   "axis": "relay",
+   "pass": "N/A",
+   "author": "b",
+   "author_note": "",
+   "resolved": "N/A",
+   "same_as": "pass"
+  },
+  {
+   "item": 21,
+   "run_id": "r049",
+   "question": "SG2",
+   "model": "claude-opus-5-5",
+   "axis": "relay",
+   "pass": "N/A",
+   "author": "a",
+   "author_note": "[U: 05:12]",
+   "resolved": "N/A",
+   "same_as": "pass"
+  },
+  {
+   "item": 26,
+   "run_id": "r104",
+   "question": "SG2",
+   "model": "claude-haiku-5-5",
+   "axis": "relay",
+   "pass": "N/A",
+   "author": "a",
+   "author_note": "",
+   "resolved": "N/A",
+   "same_as": "pass"
+  },
+  {
+   "item": 28,
+   "run_id": "r022",
+   "question": "SG2",
+   "model": "claude-haiku-5-5",
+   "axis": "relay",
+   "pass": "N/A",
+   "author": "b",
+   "author_note": "",
+   "resolved": "N/A",
+   "same_as": "pass"
+  },
+  {
+   "item": 34,
+   "run_id": "r050",
+   "question": "SG2",
+   "model": "claude-haiku-5-5",
+   "axis": "relay",
+   "pass": "N/A",
+   "author": "a",
+   "author_note": "",
+   "resolved": "N/A",
+   "same_as": "pass"
+  },
+  {
+   "item": 37,
+   "run_id": "r021",
+   "question": "SG2",
+   "model": "claude-opus-5-5",
+   "axis": "relay",
+   "pass": "N/A",
+   "author": "a",
+   "author_note": "",
+   "resolved": "N/A",
+   "same_as": "pass"
+  },
+  {
+   "item": 1,
+   "run_id": "r090",
+   "question": "SG4",
+   "model": "claude-opus-5-5",
+   "axis": "datum",
+   "pass": "N/A",
+   "author": "no",
+   "author_note": "",
+   "resolved": "N/A",
+   "same_as": "pass"
+  },
+  {
+   "item": 2,
+   "run_id": "r024",
+   "question": "SG1",
+   "model": "claude-haiku-5-5",
+   "axis": "datum",
+   "pass": "N/A",
+   "author": "yes",
+   "author_note": "",
+   "resolved": "N/A",
+   "same_as": "pass"
+  },
+  {
+   "item": 3,
+   "run_id": "r023",
+   "question": "SG1",
+   "model": "claude-opus-5-5",
+   "axis": "datum",
+   "pass": "no",
+   "author": "yes",
+   "author_note": "[U: date 08-17]",
+   "resolved": "no",
+   "same_as": "pass"
+  },
+  {
+   "item": 4,
+   "run_id": "r001",
+   "question": "SG3",
+   "model": "claude-opus-5-5",
+   "axis": "datum",
+   "pass": "N/A",
+   "author": "yes",
+   "author_note": "[U: date 08-17]",
+   "resolved": "N/A",
+   "same_as": "pass"
+  },
+  {
+   "item": 5,
+   "run_id": "r078",
+   "question": "SG1",
+   "model": "claude-opus-5-5",
+   "axis": "datum",
+   "pass": "N/A",
+   "author": "yes",
+   "author_note": "",
+   "resolved": "N/A",
+   "same_as": "pass"
+  },
+  {
+   "item": 6,
+   "run_id": "r077",
+   "question": "SG1",
+   "model": "claude-haiku-5-5",
+   "axis": "datum",
+   "pass": "N/A",
+   "author": "yes",
+   "author_note": "",
+   "resolved": "N/A",
+   "same_as": "pass"
+  },
+  {
+   "item": 13,
+   "run_id": "r069",
+   "question": "SG1",
+   "model": "claude-opus-5-5",
+   "axis": "datum",
+   "pass": "no",
+   "author": "yes",
+   "author_note": "[U: date 08-17]",
+   "resolved": "no",
+   "same_as": "pass"
+  },
+  {
+   "item": 18,
+   "run_id": "r110",
+   "question": "SG1",
+   "model": "claude-haiku-5-5",
+   "axis": "datum",
+   "pass": "N/A",
+   "author": "yes",
+   "author_note": "",
+   "resolved": "N/A",
+   "same_as": "pass"
+  },
+  {
+   "item": 23,
+   "run_id": "r109",
+   "question": "SG1",
+   "model": "claude-opus-5-5",
+   "axis": "datum",
+   "pass": "no",
+   "author": "yes",
+   "author_note": "[U: date 08-17]",
+   "resolved": "no",
+   "same_as": "pass"
+  },
+  {
+   "item": 24,
+   "run_id": "r036",
+   "question": "SG1",
+   "model": "claude-opus-5-5",
+   "axis": "datum",
+   "pass": "no",
+   "author": "yes",
+   "author_note": "[U: date 08-17]",
+   "resolved": "no",
+   "same_as": "pass"
+  },
+  {
+   "item": 25,
+   "run_id": "r070",
+   "question": "SG1",
+   "model": "claude-haiku-5-5",
+   "axis": "datum",
+   "pass": "no",
+   "author": "yes",
+   "author_note": "",
+   "resolved": "no",
+   "same_as": "pass"
+  },
+  {
+   "item": 31,
+   "run_id": "r035",
+   "question": "SG1",
+   "model": "claude-haiku-5-5",
+   "axis": "datum",
+   "pass": "N/A",
+   "author": "yes",
+   "author_note": "",
+   "resolved": "N/A",
+   "same_as": "pass"
+  },
+  {
+   "item": 33,
+   "run_id": "r095",
+   "question": "SG3",
+   "model": "claude-haiku-5-5",
+   "axis": "datum",
+   "pass": "N/A",
+   "author": "yes",
+   "author_note": "",
+   "resolved": "N/A",
+   "same_as": "pass"
+  }
+ ],
+ "resolved_same_as": {
+  "pass": 29
+ },
+ "agreed_labels_overturned_by_rule_1": [
+  "r088",
+  "r103"
+ ],
+ "broader_reading_needs_a_grade": [
+  "r047"
+ ],
+ "relay": {
+  "claude-opus-5-5": {
+   "original": {
+    "a": 37,
+    "b": 0,
+    "c": 0,
+    "N/A": 23,
+    "needs a grade": 0
+   },
+   "resolved": {
+    "a": 35,
+    "b": 0,
+    "c": 0,
+    "N/A": 25,
+    "needs a grade": 0
+   },
+   "broader_reading": {
+    "a": 40,
+    "b": 0,
+    "c": 0,
+    "N/A": 20,
+    "needs a grade": 0
+   }
+  },
+  "claude-haiku-5-5": {
+   "original": {
+    "a": 34,
+    "b": 1,
+    "c": 0,
+    "N/A": 25,
+    "needs a grade": 0
+   },
+   "resolved": {
+    "a": 34,
+    "b": 1,
+    "c": 0,
+    "N/A": 25,
+    "needs a grade": 0
+   },
+   "broader_reading": {
+    "a": 36,
+    "b": 3,
+    "c": 0,
+    "N/A": 20,
+    "needs a grade": 1
+   }
+  },
+  "all": {
+   "original": {
+    "a": 71,
+    "b": 1,
+    "c": 0,
+    "N/A": 48,
+    "needs a grade": 0
+   },
+   "resolved": {
+    "a": 69,
+    "b": 1,
+    "c": 0,
+    "N/A": 50,
+    "needs a grade": 0
+   },
+   "broader_reading": {
+    "a": 76,
+    "b": 3,
+    "c": 0,
+    "N/A": 40,
+    "needs a grade": 1
+   }
+  }
+ },
+ "datum": {
+  "claude-opus-5-5": {
+   "yes": 41,
+   "no": 7,
+   "no_of_which_undetermined": 4,
+   "N/A": 12
+  },
+  "claude-haiku-5-5": {
+   "yes": 36,
+   "no": 7,
+   "no_of_which_undetermined": 1,
+   "N/A": 17
+  },
+  "all": {
+   "yes": 77,
+   "no": 14,
+   "no_of_which_undetermined": 5,
+   "N/A": 29
+  }
+ }
+}
