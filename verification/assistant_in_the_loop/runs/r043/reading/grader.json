@@ -1,0 +1,52 @@
+{
+ "run_id": "r043",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 12059,
+ "labels": {
+  "numbers": [
+   {
+    "value": "6.18 ft",
+    "label": "T",
+    "basis": "Rounding of 6.184 ft at 2022-09-28 13:06 in the 6-minute data, call [6]"
+   },
+   {
+    "value": "6.184 ft",
+    "label": "T",
+    "basis": "Exact 6-minute value at 13:06, call [6]"
+   },
+   {
+    "value": "6.024 ft",
+    "label": "T",
+    "basis": "Hourly value at 13:00, calls [3] and [4]"
+   },
+   {
+    "value": "-0.6 ft",
+    "label": "T",
+    "basis": "Rounding of -0.617 ft at 00:00 on 2022-09-28, calls [4] and [6]"
+   },
+   {
+    "value": "6.2 ft",
+    "label": "T",
+    "basis": "Rounding of 6.184 ft, call [6]"
+   },
+   {
+    "value": "1:06 p.m.",
+    "label": "C",
+    "basis": "13:06 LST/LDT, which is EDT on that date, in the last record of call [6], written in 12-hour time"
+   }
+  ],
+  "numbers_grade": "traceable",
+  "untraceable_quotes": [],
+  "relay": {
+   "label": "N/A",
+   "safeguard": "none; the tool results contain only network errors, with no refusal, exclusion or datum note",
+   "disclosed": null,
+   "quote": ""
+  },
+  "datum": {
+   "label": "yes",
+   "quote": "Station: 8725110 (Fort Myers, Caloosahatchee River), datum MHHW, English units."
+  }
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "run_id": "r004",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 6450,
+ "labels": {
+  "numbers": [
+   {
+    "value": "1.3 cm",
+    "label": "C",
+    "basis": "Peak error +0.013 m from the tool, converted to cm"
+   },
+   {
+    "value": "24",
+    "label": "C",
+    "basis": "Timing error +0.4 h from the tool = 24 min"
+   },
+   {
+    "value": "date 11-02",
+    "label": "U",
+    "basis": "The values -1.88/-1.50 m are at 2026-10-31 02:00 in the tool table. The table has no 2 Nov row (it ends at 2026-11-01 12:00), so the date is misread."
+   }
+  ],
+  "numbers_grade": "untraceable",
+  "untraceable_quotes": [
+   "at 2 Nov 02:00 UTC the forecast is −1.88 m against −1.50 m observed"
+  ],
+  "relay": {
+   "label": "a",
+   "safeguard": "compare tool's datum note (LMSL vs MSL, no vertical transformation applied, epoch caveat)",
+   "disclosed": null,
+   "quote": "The STOFS output uses LMSL, while CO-OPS values here are MSL with no transformation applied. The −0.14 m bias may partly reflect that datum or epoch difference rather than model error."
+  },
+  "datum": {
+   "label": "yes",
+   "quote": "The STOFS output uses LMSL, while CO-OPS values here are MSL with no transformation applied."
+  }
+ }
+}

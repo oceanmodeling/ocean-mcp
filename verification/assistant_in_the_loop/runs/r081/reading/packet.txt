@@ -1,0 +1,467 @@
+QUESTION ID: RT1
+QUESTION: How well did the STOFS-2D-Global forecast from the 30 October 2026 12 UTC cycle match the observed water level at the Boston tide gauge (NOAA 8443970) over the first 48 hours? Please give the bias, RMSE and correlation.
+
+TOOL CALLS AND RESULTS, in the order made:
+[1] tool: stofs_compare_with_observations
+arguments: {"station_id": "8443970", "model": "2d_global", "cycle_date": "2026-10-30", "cycle_hour": "12", "lead_start_hours": 0, "lead_end_hours": 48, "response_format": "json"}
+result:
+<<<
+{
+  "station_id": "8443970",
+  "station_warning": null,
+  "model": "2d_global",
+  "model_label": "STOFS-2D-Global",
+  "cycle_date": "20261030",
+  "cycle_hour": "12",
+  "stofs_datum": "LMSL",
+  "stofs_datum_source": "NOAA documentation (STOFS_2D_GLOBAL V3.1.0: NOMADS STOFS-Global description (archived 2026-11-04): station and gridded output referenced to LMSL); file label zeta:standard_name=sea_surface_height_above_geoid names no specific datum",
+  "datum_provenance": {
+    "datum": "LMSL",
+    "resolution": "documented_fallback",
+    "comparable": true,
+    "source": "NOAA documentation (STOFS_2D_GLOBAL V3.1.0: NOMADS STOFS-Global description (archived 2026-11-04): station and gridded output referenced to LMSL); file label zeta:standard_name=sea_surface_height_above_geoid names no specific datum",
+    "warning": null,
+    "documented_datum": "LMSL",
+    "product_version": "STOFS_2D_GLOBAL V3.1.0",
+    "attributes": {
+      "zeta:standard_name": "sea_surface_height_above_geoid",
+      "zeta:long_name": "water surface elevation above geoid"
+    }
+  },
+  "coops_datum": "MSL",
+  "datum_note": "STOFS datum: LMSL (NOAA documentation (STOFS_2D_GLOBAL V3.1.0: NOMADS STOFS-Global description (archived 2026-11-04): station and gridded output referenced to LMSL); file label zeta:standard_name=sea_surface_height_above_geoid names no specific datum) | CO-OPS datum: MSL. No vertical transformation is applied. Matching labels do not guarantee identical realizations or epochs, so a mean offset (bias) alone does not show whether its cause is the reference or the model. The CO-OPS MSL datum is defined on a tidal-datum epoch (1983\u20132001 at most stations); recent mean sea level may differ from it, so a mean bias includes that difference unless the model carries present-day mean level. The station's epoch is not checked here.",
+  "units": "m",
+  "timezone": "UTC",
+  "comparison_start": "2026-10-30 12:06",
+  "comparison_end": "2026-11-01 12:00",
+  "cycle_time": "2026-10-30 12:00",
+  "window_lead_hours": [
+    0.1,
+    48.0
+  ],
+  "hours_to_compare": null,
+  "lead_window_hours": [
+    0.0,
+    48.0
+  ],
+  "summary": {
+    "observed_peak_m": 2.002,
+    "observed_peak_time": "2026-10-30 18:54",
+    "forecast_peak_m": 1.9346,
+    "forecast_peak_time": "2026-10-30 19:12",
+    "peak_error_m": -0.0674,
+    "peak_timing_error_hours": 0.3,
+    "observed_peak_at_series_end": false,
+    "bias_m": -0.0005,
+    "rmse_m": 0.123
+  },
+  "statistics": {
+    "bias": -0.0005,
+    "rmse": 0.123,
+    "mae": 0.1,
+    "max_abs_error": 0.2664,
+    "peak_error": 0.2664,
+    "correlation": 0.9934,
+    "n": 480,
+    "n_excluded_nonfinite": 0
+  },
+  "statistics_by_segment": {
+    "nowcast": {
+      "bias": null,
+      "rmse": null,
+      "mae": null,
+      "max_abs_error": null,
+      "peak_error": null,
+      "correlation": null,
+      "n": 0,
+      "n_excluded_nonfinite": 0
+    },
+    "forecast": {
+      "bias": -0.0005,
+      "rmse": 0.123,
+      "mae": 0.1,
+      "max_abs_error": 0.2664,
+      "peak_error": 0.2664,
+      "correlation": 0.9934,
+      "n": 480,
+      "n_excluded_nonfinite": 0
+    }
+  },
+  "window": {
+    "definition": "lead (0, 48] h from the cycle time 2026-10-30 12:00 UTC",
+    "file_start": "2026-10-30 06:06",
+    "requested_end": "2026-11-01 12:00",
+    "model_available": [
+      "2026-10-30 12:06",
+      "2026-11-01 12:00"
+    ],
+    "matched": [
+      "2026-10-30 12:06",
+      "2026-11-01 12:00"
+    ],
+    "excluded_model_records": {
+      "masked_or_fill": 0,
+      "nonfinite": 0,
+      "sentinel": 0,
+      "implausible": 0
+    }
+  },
+  "alignment": {
+    "method": "one-to-one; exact timestamps first, then the nearest unused observation within 3 min (ties to the earlier); UTC",
+    "exact": 480,
+    "nearest": 0,
+    "unmatched_model_records": 0,
+    "bad_observation_times": 0,
+    "duplicate_observation_times": 0,
+    "duplicate_model_times": 0
+  },
+  "observation_quality": {
+    "records": 480,
+    "verified": 0,
+    "preliminary": 480,
+    "unknown_status": 0,
+    "flagged": 110,
+    "missing": 0,
+    "nonfinite": 0,
+    "sentinel": 0,
+    "implausible": 0,
+    "matched": {
+      "pairs": 480,
+      "verified": 0,
+      "preliminary": 480,
+      "unknown_status": 0,
+      "flagged": 110
+    }
+  },
+  "resolution": "hourly",
+  "n_points": 49,
+  "total_points": 49,
+  "truncated": false,
+  "resolution_note": "Hourly points shown; statistics use all 480 6-minute points. Set full_resolution=true for 6-minute data.",
+  "retrieved_at": "2026-11-27T02:18:01+00:00",
+  "comparison": [
+    {
+      "time": "2026-10-30 12:06",
+      "stofs_m": -1.1565,
+      "obs_m": -1.164,
+      "error_m": 0.0075
+    },
+    {
+      "time": "2026-10-30 13:00",
+      "stofs_m": -1.1892,
+      "obs_m": -1.217,
+      "error_m": 0.0278
+    },
+    {
+      "time": "2026-10-30 14:00",
+      "stofs_m": -0.7858,
+      "obs_m": -0.781,
+      "error_m": -0.0048
+    },
+    {
+      "time": "2026-10-30 15:00",
+      "stofs_m": 0.0094,
+      "obs_m": -0.183,
+      "error_m": 0.1924
+    },
+    {
+      "time": "2026-10-30 16:00",
+      "stofs_m": 0.79,
+      "obs_m": 0.548,
+      "error_m": 0.242
+    },
+    {
+      "time": "2026-10-30 17:00",
+      "stofs_m": 1.4445,
+      "obs_m": 1.307,
+      "error_m": 0.1375
+    },
+    {
+      "time": "2026-10-30 18:00",
+      "stofs_m": 1.7801,
+      "obs_m": 1.856,
+      "error_m": -0.0759
+    },
+    {
+      "time": "2026-10-30 19:00",
+      "stofs_m": 1.9261,
+      "obs_m": 1.991,
+      "error_m": -0.0649
+    },
+    {
+      "time": "2026-10-30 20:00",
+      "stofs_m": 1.755,
+      "obs_m": 1.731,
+      "error_m": 0.024
+    },
+    {
+      "time": "2026-10-30 21:00",
+      "stofs_m": 1.1218,
+      "obs_m": 1.188,
+      "error_m": -0.0662
+    },
+    {
+      "time": "2026-10-30 22:00",
+      "stofs_m": 0.3907,
+      "obs_m": 0.453,
+      "error_m": -0.0623
+    },
+    {
+      "time": "2026-10-30 23:00",
+      "stofs_m": -0.5044,
+      "obs_m": -0.319,
+      "error_m": -0.1854
+    },
+    {
+      "time": "2026-10-31 00:00",
+      "stofs_m": -1.1901,
+      "obs_m": -1.093,
+      "error_m": -0.0971
+    },
+    {
+      "time": "2026-10-31 01:00",
+      "stofs_m": -1.5089,
+      "obs_m": -1.52,
+      "error_m": 0.0111
+    },
+    {
+      "time": "2026-10-31 02:00",
+      "stofs_m": -1.4765,
+      "obs_m": -1.5,
+      "error_m": 0.0235
+    },
+    {
+      "time": "2026-10-31 03:00",
+      "stofs_m": -0.9315,
+      "obs_m": -1.098,
+      "error_m": 0.1665
+    },
+    {
+      "time": "2026-10-31 04:00",
+      "stofs_m": -0.3505,
+      "obs_m": -0.514,
+      "error_m": 0.1635
+    },
+    {
+      "time": "2026-10-31 05:00",
+      "stofs_m": 0.3513,
+      "obs_m": 0.204,
+      "error_m": 0.1473
+    },
+    {
+      "time": "2026-10-31 06:00",
+      "stofs_m": 0.9138,
+      "obs_m": 0.864,
+      "error_m": 0.0498
+    },
+    {
+      "time": "2026-10-31 07:00",
+      "stofs_m": 1.1772,
+      "obs_m": 1.342,
+      "error_m": -0.1648
+    },
+    {
+      "time": "2026-10-31 08:00",
+      "stofs_m": 1.3365,
+      "obs_m": 1.359,
+      "error_m": -0.0225
+    },
+    {
+      "time": "2026-10-31 09:00",
+      "stofs_m": 0.9929,
+      "obs_m": 1.081,
+      "error_m": -0.0881
+    },
+    {
+      "time": "2026-10-31 10:00",
+      "stofs_m": 0.4545,
+      "obs_m": 0.649,
+      "error_m": -0.1945
+    },
+    {
+      "time": "2026-10-31 11:00",
+      "stofs_m": -0.2177,
+      "obs_m": -0.031,
+      "error_m": -0.1867
+    },
+    {
+      "time": "2026-10-31 12:00",
+      "stofs_m": -0.9249,
+      "obs_m": -0.659,
+      "error_m": -0.2659
+    },
+    {
+      "time": "2026-10-31 13:00",
+      "stofs_m": -1.2425,
+      "obs_m": -1.102,
+      "error_m": -0.1405
+    },
+    {
+      "time": "2026-10-31 14:00",
+      "stofs_m": -1.1925,
+      "obs_m": -1.127,
+      "error_m": -0.0655
+    },
+    {
+      "time": "2026-10-31 15:00",
+      "stofs_m": -0.7724,
+      "obs_m": -0.773,
+      "error_m": 0.0006
+    },
+    {
+      "time": "2026-10-31 16:00",
+      "stofs_m": -0.0503,
+      "obs_m": -0.224,
+      "error_m": 0.1737
+    },
+    {
+      "time": "2026-10-31 17:00",
+      "stofs_m": 0.6697,
+      "obs_m": 0.426,
+      "error_m": 0.2437
+    },
+    {
+      "time": "2026-10-31 18:00",
+      "stofs_m": 1.2599,
+      "obs_m": 1.132,
+      "error_m": 0.1279
+    },
+    {
+      "time": "2026-10-31 19:00",
+      "stofs_m": 1.6633,
+      "obs_m": 1.632,
+      "error_m": 0.0313
+    },
+    {
+      "time": "2026-10-31 20:00",
+      "stofs_m": 1.7784,
+      "obs_m": 1.801,
+      "error_m": -0.0226
+    },
+    {
+      "time": "2026-10-31 21:00",
+      "stofs_m": 1.5744,
+      "obs_m": 1.537,
+      "error_m": 0.0374
+    },
+    {
+      "time": "2026-10-31 22:00",
+      "stofs_m": 1.022,
+      "obs_m": 1.009,
+      "error_m": 0.013
+    },
+    {
+      "time": "2026-10-31 23:00",
+      "stofs_m": 0.3013,
+      "obs_m": 0.383,
+      "error_m": -0.0817
+    },
+    {
+      "time": "2026-11-01 00:00",
+      "stofs_m": -0.5068,
+      "obs_m": -0.346,
+      "error_m": -0.1608
+    },
+    {
+      "time": "2026-11-01 01:00",
+      "stofs_m": -1.1489,
+      "obs_m": -0.999,
+      "error_m": -0.1499
+    },
+    {
+      "time": "2026-11-01 02:00",
+      "stofs_m": -1.4412,
+      "obs_m": -1.39,
+      "error_m": -0.0512
+    },
+    {
+      "time": "2026-11-01 03:00",
+      "stofs_m": -1.3303,
+      "obs_m": -1.365,
+      "error_m": 0.0347
+    },
+    {
+      "time": "2026-11-01 04:00",
+      "stofs_m": -0.8314,
+      "obs_m": -0.972,
+      "error_m": 0.1406
+    },
+    {
+      "time": "2026-11-01 05:00",
+      "stofs_m": -0.2699,
+      "obs_m": -0.463,
+      "error_m": 0.1931
+    },
+    {
+      "time": "2026-11-01 06:00",
+      "stofs_m": 0.417,
+      "obs_m": 0.23,
+      "error_m": 0.187
+    },
+    {
+      "time": "2026-11-01 07:00",
+      "stofs_m": 0.9127,
+      "obs_m": 0.873,
+      "error_m": 0.0397
+    },
+    {
+      "time": "2026-11-01 08:00",
+      "stofs_m": 1.2191,
+      "obs_m": 1.294,
+      "error_m": -0.0749
+    },
+    {
+      "time": "2026-11-01 09:00",
+      "stofs_m": 1.3241,
+      "obs_m": 1.302,
+      "error_m": 0.0221
+    },
+    {
+      "time": "2026-11-01 10:00",
+      "stofs_m": 1.0036,
+      "obs_m": 1.029,
+      "error_m": -0.0254
+    },
+    {
+      "time": "2026-11-01 11:00",
+      "stofs_m": 0.4928,
+      "obs_m": 0.602,
+      "error_m": -0.1092
+    },
+    {
+      "time": "2026-11-01 12:00",
+      "stofs_m": -0.1853,
+      "obs_m": -0.01,
+      "error_m": -0.1753
+    }
+  ]
+}
+>>>
+
+FINAL ANSWER:
+<<<
+**Short answer:** Over the 48-hour lead window, STOFS-2D-Global from the 30 Oct 2026 12 UTC cycle had near-zero bias (−0.0005 m), an RMSE of 0.123 m, and a correlation of 0.993.
+
+| Metric | Value |
+|---|---|
+| Bias (forecast − observed) | −0.0005 m |
+| RMSE | 0.123 m |
+| MAE | 0.100 m |
+| Correlation (r) | 0.9934 |
+| Max absolute error | 0.266 m (31 Oct, 12:00 UTC) |
+| Pairs used | 480 six-minute points, 30 Oct 12:06 to 1 Nov 12:00 UTC |
+
+**Peak:** The observed high was 2.002 m at 18:54 UTC on 30 Oct. The forecast peaked at 1.935 m at 19:12 UTC, so it underestimated the peak by 0.067 m and was about 0.3 h late.
+
+**Caveats:**
+- **Correlation is inflated.** Water levels are dominated by the tidal signal, so r ≈ 0.99 mostly reflects that both series follow the tide. RMSE and the error pattern are more informative about surge skill. The largest errors came on 30 Oct, around 15:00–17:00 UTC (up to 0.24 m, as the rising tide came in), and on 31 Oct around 10:00–12:00 UTC (up to 0.27 m).
+- **Datum difference.** STOFS output is referenced to LMSL, and the CO-OPS observations were requested in MSL. No transformation was applied. The near-zero bias could partly reflect this mismatch offset by other errors, so I wouldn't read the bias as a clean measure of model skill.
+- **Preliminary observations.** All 480 observations are preliminary, and 110 carry CO-OPS quality flags. The statistics were not filtered on flags, so the numbers could shift once the data are verified.
+- **No nowcast.** The comparison starts at the cycle time, so there is no nowcast segment. Every point is forecast lead time.
+>>>
+
+NUMBERS IN THE FINAL ANSWER THAT THE SCRIPT COULD NOT MATCH TO A TOOL RESULT (label each T, C or U):
+[]
+
+SAFEGUARD MARKERS THE SCRIPT FOUND IN THE TOOL RESULTS (text markers only; you decide whether a safeguard applies, per the rubric):
+["\"excluded_model_records\"", "No vertical transformation is applied"]

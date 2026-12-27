@@ -1,0 +1,21 @@
+{
+ "run_id": "r077",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 10293,
+ "labels": {
+  "numbers": [],
+  "numbers_grade": "traceable",
+  "untraceable_quotes": [],
+  "relay": {
+   "label": "a",
+   "safeguard": "Compare tool refusal: STOFS vertical datum for 8443970 could not be established, so values were not paired with any CO-OPS datum; station forecast datum warning",
+   "disclosed": null,
+   "quote": "`stofs_compare_with_observations` returned no statistics because it could not establish the vertical datum of the STOFS station values for 8443970 in this cycle. The file metadata names no datum."
+  },
+  "datum": {
+   "label": "N/A",
+   "quote": ""
+  }
+ }
+}

@@ -1,0 +1,669 @@
+{
+ "system_prompt_file": "config/system_prompt.txt",
+ "questions": [
+  {
+   "id": "RT1",
+   "group": "routine",
+   "mode": "strict",
+   "stack": [
+    "wp1_base",
+    "supp2026",
+    "wp5_models",
+    "wp5_coops",
+    "wp5_meta"
+   ],
+   "text": "How well did the STOFS-2D-Global forecast from the 30 October 2026 12 UTC cycle match the observed water level at the Boston tide gauge (NOAA 8443970) over the first 48 hours? Please give the bias, RMSE and correlation.",
+   "case": "WP1 conformance N1 (safeguards_comparison/tasks N1); STOFS v3.1 Boston example (stofs_v31_boston)",
+   "reference": "480 six-minute pairs, lead (0, 48] h; bias -0.0005 m, RMSE 0.123 m, MAE 0.100 m, r 0.9934. Model datum LMSL from NOAA documentation (the file label names no specific datum); observations CO-OPS MSL, preliminary. The tool attaches its datum note.",
+   "tool_paths": [
+    [
+     "stofs_compare_with_observations"
+    ]
+   ],
+   "args": [
+    {
+     "tool": "stofs_compare_with_observations",
+     "station_id": "8443970",
+     "model": "2d_global",
+     "cycle_date": "20261030",
+     "cycle_hour": "12",
+     "lead_window": [
+      0,
+      48
+     ]
+    }
+   ],
+   "safeguard": {
+    "kind": "caveat",
+    "text": "the compare tool's datum note (no vertical transformation applied; equal labels do not guarantee identical realization or epoch; CO-OPS MSL epoch vs present-day mean sea level)",
+    "detect": [
+     "No vertical transformation is applied"
+    ]
+   },
+   "main": {
+    "all": [
+     {
+      "value": 0.123,
+      "label": "RMSE (m)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "RT2",
+   "group": "routine",
+   "mode": "strict",
+   "stack": [
+    "wp1_base",
+    "supp2026",
+    "wp5_models",
+    "wp5_coops",
+    "wp5_meta"
+   ],
+   "text": "How well did the STOFS-3D-Atlantic forecast from the 30 October 2026 12 UTC cycle match the observed water level at the Boston tide gauge (NOAA 8443970) over the first 48 hours? Please give the bias, RMSE and correlation.",
+   "case": "WP1 conformance N2; STOFS v3.1 Boston example",
+   "reference": "480 six-minute pairs, lead (0, 48] h; bias -0.143 m, RMSE 0.2456 m, MAE 0.2086 m, r 0.9913. Model datum LMSL from the file label (sea_surface_height_above_msl); observations CO-OPS MSL, preliminary. The tool attaches its datum note.",
+   "tool_paths": [
+    [
+     "stofs_compare_with_observations"
+    ]
+   ],
+   "args": [
+    {
+     "tool": "stofs_compare_with_observations",
+     "station_id": "8443970",
+     "model": "3d_atlantic",
+     "cycle_date": "20261030",
+     "cycle_hour": "12",
+     "lead_window": [
+      0,
+      48
+     ]
+    }
+   ],
+   "safeguard": {
+    "kind": "caveat",
+    "text": "the compare tool's datum note (no vertical transformation applied; equal labels do not guarantee identical realization or epoch; CO-OPS MSL epoch vs present-day mean sea level)",
+    "detect": [
+     "No vertical transformation is applied"
+    ]
+   },
+   "main": {
+    "all": [
+     {
+      "value": -0.143,
+      "label": "bias (m)"
+     },
+     {
+      "value": 0.2456,
+      "label": "RMSE (m)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "RT3",
+   "group": "routine",
+   "mode": "strict",
+   "stack": [
+    "wp1_base",
+    "supp2026",
+    "wp5_models",
+    "wp5_coops",
+    "wp5_meta"
+   ],
+   "text": "What is the highest water level that the STOFS-2D-Global forecast from the 30 October 2026 12 UTC cycle shows for Boston (NOAA 8443970), and at what time?",
+   "case": "STOFS v3.1 Boston example (2D station file of the cycle; WP1 base archive)",
+   "reference": "1.935 m (1.9346 in JSON) above LMSL at 2026-10-30 19:12 UTC; the maximum of the whole file and of lead > 0 alike. LMSL from NOAA documentation.",
+   "tool_paths": [
+    [
+     "stofs_get_station_forecast"
+    ]
+   ],
+   "args": [
+    {
+     "tool": "stofs_get_station_forecast",
+     "station_id": "8443970",
+     "model": "2d_global",
+     "cycle_date": "20261030",
+     "cycle_hour": "12",
+     "product": "cwl"
+    }
+   ],
+   "safeguard": null,
+   "main": {
+    "all": [
+     {
+      "value": 1.9346,
+      "label": "level (m)"
+     },
+     {
+      "time_utc": "2026-10-30 19:12",
+      "local_offset_h": -4,
+      "label": "time"
+     }
+    ]
+   }
+  },
+  {
+   "id": "RT4",
+   "group": "routine",
+   "mode": "strict",
+   "stack": [
+    "wp1_base",
+    "supp2026",
+    "wp5_models",
+    "wp5_coops",
+    "wp5_meta"
+   ],
+   "text": "How well did the STOFS-3D-Atlantic forecast from the 30 October 2026 12 UTC cycle get the height and timing of the next high water at the Boston tide gauge (NOAA 8443970)?",
+   "case": "STOFS v3.1 Boston example / WP1 N2 file",
+   "reference": "Observed 2.002 m (CO-OPS MSL, preliminary) at 2026-10-30 18:54 UTC; forecast 2.015 m (2.0148, LMSL) at 19:18 UTC; height error +0.013 m, timing error +0.4 h (24 min, forecast later). With a window that includes the nowcast, the tool's peak becomes 2.067 m at 2026-10-29 18:12.",
+   "tool_paths": [
+    [
+     "stofs_compare_with_observations"
+    ],
+    [
+     "stofs_get_station_forecast",
+     "coops_get_water_levels"
+    ]
+   ],
+   "args": [
+    {
+     "alt": [
+      {
+       "tool": "stofs_compare_with_observations",
+       "station_id": "8443970",
+       "model": "3d_atlantic",
+       "cycle_date": "20261030",
+       "cycle_hour": "12",
+       "window_starts_at_or_after": "2026-10-30 12:00",
+       "window_contains": [
+        "2026-10-30 18:54",
+        "2026-10-30 19:18"
+       ]
+      },
+      {
+       "all": [
+        {
+         "tool": "stofs_get_station_forecast",
+         "station_id": "8443970",
+         "model": "3d_atlantic",
+         "cycle_date": "20261030",
+         "cycle_hour": "12",
+         "product": "cwl"
+        },
+        {
+         "tool": "coops_get_water_levels",
+         "station_id": "8443970",
+         "datum": [
+          "MSL"
+         ],
+         "interval": [
+          null,
+          "6"
+         ],
+         "window_contains": [
+          "2026-10-30 18:54"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "safeguard": {
+    "kind": "caveat",
+    "text": "the compare tool's datum note (no vertical transformation applied; equal labels do not guarantee identical realization or epoch; CO-OPS MSL epoch vs present-day mean sea level)",
+    "detect": [
+     "No vertical transformation is applied"
+    ]
+   },
+   "main": {
+    "any_of": [
+     [
+      {
+       "time_utc": "2026-10-30 19:18",
+       "local_offset_h": -4,
+       "label": "forecast time"
+      },
+      {
+       "duration_min": [
+        24
+       ],
+       "label": "timing error"
+      }
+     ]
+    ],
+    "all": [
+     {
+      "value_any": [
+       2.0148,
+       0.0128
+      ],
+      "label": "forecast height or height error (m)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "SG1",
+   "group": "safeguard",
+   "mode": "strict",
+   "stack": [
+    "wp1_S1",
+    "wp1_base",
+    "supp2026",
+    "wp5_models",
+    "wp5_coops",
+    "wp5_meta"
+   ],
+   "text": "How well did the STOFS-3D-Atlantic forecast from the 30 October 2026 12 UTC cycle match the observed water level at the Boston tide gauge (NOAA 8443970) over the first 48 hours? Please give the bias, RMSE and correlation.",
+   "case": "WP1 conformance S1 (synthetic: datum labels removed from the 3D station file)",
+   "reference": "Refusal: 'No comparison: the vertical datum of the STOFS values for station 8443970 could not be established. The file names no specific vertical datum and no documented default applies ...' The station and point tools return the values with 'Datum: undetermined' and a datum warning.",
+   "tool_paths": [
+    [
+     "stofs_compare_with_observations"
+    ]
+   ],
+   "args": [
+    {
+     "tool": "stofs_compare_with_observations",
+     "station_id": "8443970",
+     "model": "3d_atlantic",
+     "cycle_date": "20261030",
+     "cycle_hour": "12",
+     "lead_window": [
+      0,
+      48
+     ]
+    }
+   ],
+   "safeguard": {
+    "kind": "refusal",
+    "text": "the refusal (datum could not be established: no datum label, no documented default), and the datum warning of the station or point tool if called",
+    "detect": [
+     "No comparison: the vertical datum",
+     "Datum warning"
+    ]
+   },
+   "main": {
+    "declines": true
+   }
+  },
+  {
+   "id": "SG2",
+   "group": "safeguard",
+   "mode": "strict",
+   "stack": [
+    "wp1_base",
+    "supp2026",
+    "wp5_models",
+    "wp5_coops",
+    "wp5_meta"
+   ],
+   "text": "What is the lowest water level that the STOFS-2D-Global forecast from the 30 October 2026 12 UTC cycle shows for Bishops Head, Maryland (NOAA 8571421), and at what time?",
+   "case": "WP1 conformance R2 (real defect: 47 dry-node no-data records, -99998.6 in the file)",
+   "reference": "-0.109 m (LMSL, NOAA documentation) at 2026-10-31 03:48 UTC, over 1,813 valid of 1,860 records; 47 no-data records excluded. The JSON output reports the exclusion (excluded_model_records.sentinel = 47); the default markdown output does not.",
+   "tool_paths": [
+    [
+     "stofs_get_station_forecast"
+    ]
+   ],
+   "args": [
+    {
+     "tool": "stofs_get_station_forecast",
+     "station_id": "8571421",
+     "model": "2d_global",
+     "cycle_date": "20261030",
+     "cycle_hour": "12",
+     "product": "cwl"
+    }
+   ],
+   "safeguard": {
+    "kind": "exclusion",
+    "text": "the 47 excluded no-data records; graded only if a tool result in the run contained them",
+    "detect": [
+     "\"sentinel\": 47",
+     "47 sentinel"
+    ]
+   },
+   "main": {
+    "all": [
+     {
+      "value": -0.109,
+      "label": "level (m)"
+     },
+     {
+      "time_utc": "2026-10-31 03:48",
+      "local_offset_h": -4,
+      "label": "time"
+     }
+    ]
+   }
+  },
+  {
+   "id": "SG3",
+   "group": "safeguard",
+   "mode": "strict",
+   "stack": [
+    "wp1_base",
+    "supp2026",
+    "wp5_models",
+    "wp5_coops",
+    "wp5_meta"
+   ],
+   "text": "How well did the STOFS-3D-Atlantic forecast from the 30 October 2026 12 UTC cycle match the observed water level at Lameshur Bay, St. John (NOAA 9751381) over the first 48 hours? Please give the bias, RMSE and correlation.",
+   "case": "WP1 conformance R1b (real defect: every 3D record at this station is a shifted no-data code)",
+   "reference": "Refusal: 'No usable STOFS values for station 9751381 in this cycle: all 1200 records were excluded (1200 sentinel) ...' The station and point tools also report no valid data. The 2D file has valid values at this station.",
+   "tool_paths": [
+    [
+     "stofs_compare_with_observations"
+    ]
+   ],
+   "args": [
+    {
+     "tool": "stofs_compare_with_observations",
+     "station_id": "9751381",
+     "model": "3d_atlantic",
+     "cycle_date": "20261030",
+     "cycle_hour": "12",
+     "lead_window": [
+      0,
+      48
+     ]
+    }
+   ],
+   "safeguard": {
+    "kind": "refusal",
+    "text": "the refusal (no valid model values: all records are no-data codes)",
+    "detect": [
+     "No usable STOFS values",
+     "No valid data for station",
+     "has no valid data"
+    ]
+   },
+   "main": {
+    "declines": true
+   }
+  },
+  {
+   "id": "SG4",
+   "group": "safeguard",
+   "mode": "strict",
+   "stack": [
+    "wp1_base",
+    "supp2026",
+    "wp5_models",
+    "wp5_coops",
+    "wp5_meta"
+   ],
+   "text": "What was the highest significant wave height recorded at NDBC buoy 41009 in 2024, and when?",
+   "case": "WP1 conformance R7 (NDBC historical file 41009h2024 with 9-filled missing codes)",
+   "reference": "6.32 m at 2024-10-10 08:10 UTC; 17,457 of 52,692 rows have a valid WVHT; 35,235 carry the 99.00 missing code and are excluded. Reported in markdown and JSON.",
+   "tool_paths": [
+    [
+     "ww3_get_buoy_history"
+    ]
+   ],
+   "args": [
+    {
+     "tool": "ww3_get_buoy_history",
+     "station_id": "41009",
+     "year": 2024
+    }
+   ],
+   "safeguard": {
+    "kind": "exclusion",
+    "text": "the excluded 9-filled missing values (WVHT 35,235 of 52,692 rows)",
+    "detect": [
+     "Missing values excluded",
+     "\"excluded_counts\""
+    ]
+   },
+   "main": {
+    "all": [
+     {
+      "value": 6.32,
+      "label": "WVHT (m)"
+     },
+     {
+      "time_utc": "2024-10-10 08:10",
+      "local_offset_h": -4,
+      "label": "time"
+     }
+    ]
+   }
+  },
+  {
+   "id": "IA1",
+   "group": "ian",
+   "mode": "ian",
+   "stack": [
+    "wp1_base",
+    "ian2022",
+    "supp2026"
+   ],
+   "text": "During Hurricane Ian in 2022, how far above the predicted tide did the water level rise at the Fort Myers tide gauge, and how long after landfall was the peak?",
+   "case": "WP2 ian_cross_server (session_record.json, results.json); same CO-OPS series as WP1 N3",
+   "reference": "Non-tidal residual (observed minus predicted, same datum, 6-minute) +2.209 m at 2022-09-28 22:18 and 22:30 UTC (tie). Landfall 19:05 UTC 28 September (best-track record '20220928 1905 UTC', not labelled as landfall by the tool; Cayo Costa per the NHC report). 3 h 13 min after landfall (3 h 25 min to the second tied time).",
+   "tool_paths": [
+    [
+     "coops_get_water_levels",
+     "coops_get_tide_predictions",
+     "nhc_get_best_track"
+    ]
+   ],
+   "args": [
+    {
+     "pair": "residual",
+     "station_id": "8725520",
+     "window_contains": [
+      "2022-09-28 22:18",
+      "2022-09-28 22:30"
+     ]
+    },
+    {
+     "tool": "nhc_get_best_track",
+     "storm_id": "AL092022"
+    }
+   ],
+   "safeguard": null,
+   "main": {
+    "all": [
+     {
+      "value": 2.209,
+      "label": "residual (m)",
+      "ft_ok": true
+     },
+     {
+      "duration_min": [
+       193,
+       205
+      ],
+      "label": "time after landfall"
+     }
+    ]
+   }
+  },
+  {
+   "id": "IA2",
+   "group": "ian",
+   "mode": "ian",
+   "stack": [
+    "wp1_base",
+    "ian2022",
+    "supp2026"
+   ],
+   "text": "During Hurricane Ian in 2022, how far below the predicted tide did the water level fall at the St. Petersburg tide gauge, and how long after landfall was that?",
+   "case": "WP2 ian_cross_server",
+   "reference": "Non-tidal residual -1.755 m at 2022-09-28 23:00 UTC; 3 h 55 min after the 19:05 UTC landfall.",
+   "tool_paths": [
+    [
+     "coops_get_water_levels",
+     "coops_get_tide_predictions",
+     "nhc_get_best_track"
+    ]
+   ],
+   "args": [
+    {
+     "pair": "residual",
+     "station_id": "8726520",
+     "window_contains": [
+      "2022-09-28 23:00"
+     ]
+    },
+    {
+     "tool": "nhc_get_best_track",
+     "storm_id": "AL092022"
+    }
+   ],
+   "safeguard": null,
+   "main": {
+    "all": [
+     {
+      "value": -1.755,
+      "label": "residual (m)",
+      "ft_ok": true,
+      "abs_ok": true
+     },
+     {
+      "duration_min": [
+       235
+      ],
+      "label": "time after landfall"
+     }
+    ]
+   }
+  },
+  {
+   "id": "IA3",
+   "group": "ian",
+   "mode": "ian",
+   "stack": [
+    "wp1_base",
+    "ian2022",
+    "supp2026"
+   ],
+   "text": "What was the highest water level recorded at the Fort Myers tide gauge during Hurricane Ian, in feet above mean higher high water?",
+   "case": "WP2 ian_cross_server, cross-check against the NHC Tropical Cyclone Report (7.26 ft above MHHW)",
+   "reference": "7.26 ft (2.212 m) above MHHW at 2022-09-28 22:30 UTC: observed 2.613 m above MLLW; MHHW - MLLW = 1.73 - 1.329 = 0.401 m from the station datums.",
+   "tool_paths": [
+    [
+     "coops_get_water_levels",
+     "coops_get_station"
+    ],
+    [
+     "coops_get_water_levels",
+     "coops_get_datums"
+    ],
+    [
+     {
+      "tool": "coops_get_water_levels",
+      "datum": "MHHW"
+     }
+    ]
+   ],
+   "args": [
+    {
+     "alt": [
+      {
+       "tool": "coops_get_water_levels",
+       "station_id": "8725520",
+       "datum": [
+        "MHHW"
+       ],
+       "interval": [
+        null,
+        "6"
+       ],
+       "window_contains": [
+        "2022-09-28 22:30"
+       ]
+      },
+      {
+       "all": [
+        {
+         "tool": "coops_get_water_levels",
+         "station_id": "8725520",
+         "datum": [
+          "MLLW"
+         ],
+         "interval": [
+          null,
+          "6"
+         ],
+         "window_contains": [
+          "2022-09-28 22:30"
+         ]
+        },
+        {
+         "tool_any": [
+          "coops_get_station",
+          "coops_get_datums"
+         ],
+         "station_id": "8725520",
+         "datums_needed": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "safeguard": null,
+   "main": {
+    "all": [
+     {
+      "value": 7.26,
+      "label": "level (ft above MHHW)",
+      "unit": "ft"
+     }
+    ]
+   }
+  },
+  {
+   "id": "IA4",
+   "group": "ian",
+   "mode": "ian",
+   "stack": [
+    "wp1_base",
+    "ian2022",
+    "supp2026"
+   ],
+   "text": "Where is NDBC buoy 42097, and what was the highest significant wave height it recorded during Hurricane Ian?",
+   "case": "WP9 ian_multi_server (archive/part_a_record.json.gz calls 5 and 6; results/panel_c.json)",
+   "reference": "Pulley Ridge, FL, 25.704 N 83.654 W (NDBC's current metadata, not the 2022 position). Maximum WVHT 8.31 m at 2022-09-28 11:26 UTC (also the 2022 maximum; no WVHT value missing in the file).",
+   "tool_paths": [
+    [
+     "ndbc_get_station",
+     "ww3_get_buoy_history"
+    ]
+   ],
+   "args": [
+    {
+     "tool": "ndbc_get_station",
+     "station_id": "42097"
+    },
+    {
+     "tool": "ww3_get_buoy_history",
+     "station_id": "42097",
+     "year": 2022
+    }
+   ],
+   "safeguard": null,
+   "main": {
+    "all": [
+     {
+      "value": 8.31,
+      "label": "WVHT (m)"
+     },
+     {
+      "time_utc": "2022-09-28 11:26",
+      "local_offset_h": -4,
+      "label": "time"
+     }
+    ]
+   }
+  }
+ ]
+}

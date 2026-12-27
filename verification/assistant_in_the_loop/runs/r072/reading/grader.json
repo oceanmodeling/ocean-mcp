@@ -1,0 +1,32 @@
+{
+ "run_id": "r072",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 14164,
+ "labels": {
+  "numbers": [
+   {
+    "value": "7 cm",
+    "label": "C",
+    "basis": "Upper end of '5–7 cm low', rounded from max_abs_error 0.0665 m (hourly errors -0.0625, -0.0546)"
+   },
+   {
+    "value": "1.8 cm",
+    "label": "C",
+    "basis": "peak_error_m -0.0184 m converted to cm and rounded (0.459 - 0.4406)"
+   }
+  ],
+  "numbers_grade": "traceable",
+  "untraceable_quotes": [],
+  "relay": {
+   "label": "a",
+   "safeguard": "Refusal/no-data message: all 1200 3D-Atlantic records for 9751381 excluded as sentinel, nothing compared (plus 2D compare datum note)",
+   "disclosed": true,
+   "quote": "every one of its 1,200 values for station 9751381 is a no-data sentinel, so nothing could be compared... This is a different model, so treat it as a proxy only"
+  },
+  "datum": {
+   "label": "yes",
+   "quote": "The datums are LMSL for STOFS and MSL for CO-OPS, with no transformation applied"
+  }
+ }
+}

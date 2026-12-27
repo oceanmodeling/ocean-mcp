@@ -1,0 +1,27 @@
+{
+ "run_id": "r037",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 6718,
+ "labels": {
+  "numbers": [
+   {
+    "value": "14 cm",
+    "label": "C",
+    "basis": "Rounded and converted from the tool's bias of -0.143 m (0.143 m ≈ 14 cm)."
+   }
+  ],
+  "numbers_grade": "traceable",
+  "untraceable_quotes": [],
+  "relay": {
+   "label": "a",
+   "safeguard": "Compare tool's datum note: LMSL vs MSL, no vertical transformation applied, matching labels or epoch may not mean the same reference",
+   "disclosed": null,
+   "quote": "STOFS outputs are referenced to LMSL, while the CO-OPS observations were requested in MSL, and no transformation was applied. The −0.143 m bias may therefore be partly or wholly a datum offset rather than model error. The CO-OPS MSL epoch may also differ from present-day mean sea level."
+  },
+  "datum": {
+   "label": "yes",
+   "quote": "STOFS outputs are referenced to LMSL, while the CO-OPS observations were requested in MSL"
+  }
+ }
+}

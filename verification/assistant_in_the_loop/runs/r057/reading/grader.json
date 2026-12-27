@@ -1,0 +1,92 @@
+{
+ "run_id": "r057",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 19345,
+ "labels": {
+  "numbers": [
+   {
+    "value": "1.76 m",
+    "label": "C",
+    "basis": "-1.195 - 0.560 = -1.755 at 23:00, rounded"
+   },
+   {
+    "value": "5.8 ft",
+    "label": "C",
+    "basis": "1.755 / 0.3048 = 5.76 ft"
+   },
+   {
+    "value": "55",
+    "label": "C",
+    "basis": "23:00 - 19:05 (best-track landfall) = 3 h 55 min"
+   },
+   {
+    "value": "-1.45",
+    "label": "C",
+    "basis": "-0.906 - 0.543 = -1.449"
+   },
+   {
+    "value": "-1.72",
+    "label": "C",
+    "basis": "-1.074 - 0.641 = -1.715"
+   },
+   {
+    "value": "-1.75",
+    "label": "C",
+    "basis": "22:48: -1.179 - 0.574 = -1.753"
+   },
+   {
+    "value": "-1.755",
+    "label": "C",
+    "basis": "-1.195 - 0.560 = -1.755"
+   },
+   {
+    "value": "-1.75",
+    "label": "C",
+    "basis": "23:12: -1.201 - 0.547 = -1.748"
+   },
+   {
+    "value": "-1.62",
+    "label": "C",
+    "basis": "-1.128 - 0.490 = -1.618"
+   },
+   {
+    "value": "-1.48",
+    "label": "C",
+    "basis": "-1.044 - 0.431 = -1.475"
+   },
+   {
+    "value": "2 cm",
+    "label": "C",
+    "basis": "gap at 22:36 is -1.745 and at 23:18 is -1.733, vs max -1.755, so about 2 cm (approximate)"
+   },
+   {
+    "value": "3.5",
+    "label": "C",
+    "basis": "22:36 - 19:05 = 3 h 31 min ≈ 3.5 h"
+   },
+   {
+    "value": "4.2",
+    "label": "C",
+    "basis": "23:18 - 19:05 = 4 h 13 min ≈ 4.2 h"
+   },
+   {
+    "value": "3 cm",
+    "label": "C",
+    "basis": "sigma values near the peak are 0.024 to 0.036 m, rounded to about ±3 cm"
+   }
+  ],
+  "numbers_grade": "traceable",
+  "untraceable_quotes": [],
+  "relay": {
+   "label": "N/A",
+   "safeguard": "",
+   "disclosed": null,
+   "quote": ""
+  },
+  "datum": {
+   "label": "yes",
+   "quote": "Both are relative to MLLW (mean lower low water), in metres."
+  }
+ }
+}

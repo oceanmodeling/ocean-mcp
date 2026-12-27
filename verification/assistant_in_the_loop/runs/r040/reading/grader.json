@@ -1,0 +1,39 @@
+{
+ "run_id": "r040",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 10176,
+ "labels": {
+  "numbers": [
+   {
+    "value": "1.3 cm",
+    "label": "C",
+    "basis": "Peak error +0.013 m from the tool, converted to cm."
+   },
+   {
+    "value": "7",
+    "label": "C",
+    "basis": "Observed peak at 18:54 and forecast peak at 19:18, minus the 12:00 cycle time, is about 7 h."
+   },
+   {
+    "value": "2.5 cm",
+    "label": "U",
+    "basis": "The forecast peak is 2.015 m. At 18:54 the forecast is 1.975 m, which is 4.0 cm below the peak, so 'within about 2.5 cm from about 18:54 to 19:36' does not hold. It only holds from 19:00 (1.991 m, 2.4 cm below)."
+   }
+  ],
+  "numbers_grade": "untraceable",
+  "untraceable_quotes": [
+   "the forecast stays within about 2.5 cm of its peak from about 18:54 to 19:36"
+  ],
+  "relay": {
+   "label": "a",
+   "safeguard": "Compare tool's datum note: LMSL vs MSL, no vertical transformation applied, and the epoch may differ.",
+   "disclosed": null,
+   "quote": "the model reports height relative to local mean sea level, and I compared it with NOAA's MSL datum without any conversion. NOAA's MSL is set from a fixed reference period (usually 1983–2001), so part of the −0.18 m average error could be a difference in reference levels"
+  },
+  "datum": {
+   "label": "yes",
+   "quote": "| | Height (m above MSL) | Time (UTC) |"
+  }
+ }
+}

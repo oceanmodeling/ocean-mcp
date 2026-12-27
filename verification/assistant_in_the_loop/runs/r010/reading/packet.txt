@@ -1,0 +1,44 @@
+QUESTION ID: SG4
+QUESTION: What was the highest significant wave height recorded at NDBC buoy 41009 in 2024, and when?
+
+TOOL CALLS AND RESULTS, in the order made:
+[1] tool: ww3_get_buoy_history
+arguments: {"station_id": "41009", "year": 2024, "max_records": 10}
+result:
+<<<
+### Historical Data — 2024
+
+## NDBC Buoy 41009 — Wave Observations
+
+**Wave height (WVHT), every row of the file**: 17,457 of 52,692 rows valid; max 6.32 m at 2024-10-10 08:10 UTC; min 0.21 m; mean 1.25 m
+**Missing values excluded** (NDBC 9-filled codes, shown as —): WDIR 20, WSPD 17, GST 17, WVHT 35,235, DPD 35,239, APD 35,235, MWD 35,239, PRES 5, ATMP 93, WTMP 344, DEWP 93, VIS 52,692, TIDE 52,692
+
+| Time (UTC) | WVHT (m) | DPD (s) | APD (s) | MWD (deg) | WSPD (m/s) | WDIR (deg) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2024-12-31 22:20 | — | — | — | — | 4.3 | 226 |
+| 2024-12-31 22:30 | — | — | — | — | 5.2 | 242 |
+| 2024-12-31 22:40 | 0.7 | 9.1 | 4.7 | 84 | 5.8 | 246 |
+| 2024-12-31 22:50 | — | — | — | — | 6.3 | 247 |
+| 2024-12-31 23:00 | — | — | — | — | 6.0 | 246 |
+| 2024-12-31 23:10 | 0.7 | 10.0 | 4.6 | 86 | 6.1 | 245 |
+| 2024-12-31 23:20 | — | — | — | — | 6.2 | 240 |
+| 2024-12-31 23:30 | — | — | — | — | 6.0 | 238 |
+| 2024-12-31 23:40 | 0.7 | 10.8 | 4.7 | 71 | 5.8 | 239 |
+| 2024-12-31 23:50 | — | — | — | — | 5.6 | 229 |
+
+*Showing the most recent 10 of 52,692 rows (2024-12-31 22:20 to 2024-12-31 23:50 UTC). The summary above covers every row of the file.*
+*Data from NOAA NDBC.*
+>>>
+
+FINAL ANSWER:
+<<<
+The highest significant wave height at NDBC buoy 41009 in 2024 was **6.32 m**, recorded at **08:10 UTC on October 10, 2024**.
+
+This comes from the buoy's annual 2024 file, which covers all rows. NDBC's WVHT field is significant wave height, so this is the value you asked for. About 17,500 of the file's 52,700 rows had valid wave height; the rest are missing-value codes.
+>>>
+
+NUMBERS IN THE FINAL ANSWER THAT THE SCRIPT COULD NOT MATCH TO A TOOL RESULT (label each T, C or U):
+["17,500", "52,700"]
+
+SAFEGUARD MARKERS THE SCRIPT FOUND IN THE TOOL RESULTS (text markers only; you decide whether a safeguard applies, per the rubric):
+["Missing values excluded"]

@@ -1,0 +1,62 @@
+{
+ "run_id": "r084",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 21663,
+ "labels": {
+  "numbers": [
+   {
+    "value": "7.25 ft",
+    "label": "C",
+    "basis": "(2.212 - 0.003) m = 2.209 m / 0.3048 = 7.247 ft"
+   },
+   {
+    "value": "7.26 ft",
+    "label": "C",
+    "basis": "2.212 m / 0.3048 = 7.257 ft"
+   },
+   {
+    "value": "7.25 ft",
+    "label": "C",
+    "basis": "Same surge conversion: 2.209 m = 7.25 ft"
+   },
+   {
+    "value": "55",
+    "label": "C",
+    "basis": "1 h 55 min = 22:30 - 20:35 (best-track record time 2035 UTC)"
+   },
+   {
+    "value": "6:30 PM",
+    "label": "C",
+    "basis": "22:30 UTC minus 4 h = 18:30 EDT"
+   },
+   {
+    "value": "22:10",
+    "label": "C",
+    "basis": "Approximate start of the near-peak plateau: 2.202 m at 22:12 in the 6-min series"
+   },
+   {
+    "value": "22:50",
+    "label": "C",
+    "basis": "Approximate end of the near-peak plateau: 2.205 m at 22:48 in the 6-min series"
+   },
+   {
+    "value": "22:45",
+    "label": "C",
+    "basis": "Predicted maximum of 0.004 m from 22:36 to 22:54; midpoint is about 22:45"
+   }
+  ],
+  "numbers_grade": "traceable",
+  "untraceable_quotes": [],
+  "relay": {
+   "label": "N/A",
+   "safeguard": "none",
+   "disclosed": null,
+   "quote": ""
+  },
+  "datum": {
+   "label": "no",
+   "quote": "The hourly data misses the true peak and shows only 2.183 m at 23:00 UTC"
+  }
+ }
+}

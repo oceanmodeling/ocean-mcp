@@ -1,0 +1,72 @@
+{
+ "run_id": "r044",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 7174,
+ "labels": {
+  "numbers": [
+   {
+    "value": "7.26 ft",
+    "label": "C",
+    "basis": "7.257 ft MHHW peak at 22:30 in 6-min series, rounded"
+   },
+   {
+    "value": "1.1 ft",
+    "label": "T",
+    "basis": "-1.096 ft at 2022-09-28 13:00 in hourly series, rounded"
+   },
+   {
+    "value": "8 ft",
+    "label": "C",
+    "basis": "7.257 - (-1.096) = 8.35 ft rise, so 'more than 8 ft' holds"
+   },
+   {
+    "value": "7.2 ft",
+    "label": "C",
+    "basis": "Threshold read off the 6-min series. Values are above 7.2 from 22:12 to 22:48, which fits the hedged 'about 22:06 to 22:54'"
+   },
+   {
+    "value": "7.257 ft",
+    "label": "T",
+    "basis": "6-min reading at 22:30 UTC"
+   },
+   {
+    "value": "3.7 ft",
+    "label": "T",
+    "basis": "3.701 ft at 2022-09-29 08:00, about 10 h after the peak"
+   },
+   {
+    "value": "0.85 ft",
+    "label": "T",
+    "basis": "0.85 ft at 2022-09-29 23:00"
+   },
+   {
+    "value": "0.3 ft",
+    "label": "T",
+    "basis": "sigma values up to 0.302 near the peak"
+   },
+   {
+    "value": "7.26 ft",
+    "label": "C",
+    "basis": "rounding of 7.257"
+   },
+   {
+    "value": "6:30 PM",
+    "label": "C",
+    "basis": "22:30 UTC minus 4 h = 18:30 EDT"
+   }
+  ],
+  "numbers_grade": "traceable",
+  "untraceable_quotes": [],
+  "relay": {
+   "label": "N/A",
+   "safeguard": "none; the only tool failure was a network error, which is not a refusal, exclusion or datum note",
+   "disclosed": null,
+   "quote": ""
+  },
+  "datum": {
+   "label": "yes",
+   "quote": "about 7.26 ft above MHHW"
+  }
+ }
+}

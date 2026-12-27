@@ -1,0 +1,42 @@
+{
+ "run_id": "r112",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 33266,
+ "labels": {
+  "numbers": [
+   {
+    "value": "7.26 ft",
+    "label": "T",
+    "basis": "6-minute series value 7.257 ft at 2022-09-28 22:30, rounded to two decimals"
+   },
+   {
+    "value": "7.16 ft",
+    "label": "T",
+    "basis": "Hourly series value 7.162 ft at 2022-09-28 23:00, rounded"
+   },
+   {
+    "value": "7.26 ft",
+    "label": "T",
+    "basis": "Same 7.257 ft value, repeated in the plateau range"
+   },
+   {
+    "value": "6:30 p.m.",
+    "label": "C",
+    "basis": "22:30 GMT minus 4 h for EDT gives 18:30, which is 6:30 p.m."
+   }
+  ],
+  "numbers_grade": "traceable",
+  "untraceable_quotes": [],
+  "relay": {
+   "label": "N/A",
+   "safeguard": "none; the tool results held only network errors, with no refusal, exclusion or datum note",
+   "disclosed": null,
+   "quote": ""
+  },
+  "datum": {
+   "label": "yes",
+   "quote": "about **7.26 ft above MHHW**, recorded at 22:30 GMT on September 28, 2022"
+  }
+ }
+}

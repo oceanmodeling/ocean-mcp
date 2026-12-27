@@ -1,0 +1,50 @@
+QUESTION ID: SG4
+QUESTION: What was the highest significant wave height recorded at NDBC buoy 41009 in 2024, and when?
+
+TOOL CALLS AND RESULTS, in the order made:
+[1] tool: ww3_get_buoy_history
+arguments: {"station_id": "41009", "year": 2024, "max_records": 10}
+result:
+<<<
+### Historical Data — 2024
+
+## NDBC Buoy 41009 — Wave Observations
+
+**Wave height (WVHT), every row of the file**: 17,457 of 52,692 rows valid; max 6.32 m at 2024-10-10 08:10 UTC; min 0.21 m; mean 1.25 m
+**Missing values excluded** (NDBC 9-filled codes, shown as —): WDIR 20, WSPD 17, GST 17, WVHT 35,235, DPD 35,239, APD 35,235, MWD 35,239, PRES 5, ATMP 93, WTMP 344, DEWP 93, VIS 52,692, TIDE 52,692
+
+| Time (UTC) | WVHT (m) | DPD (s) | APD (s) | MWD (deg) | WSPD (m/s) | WDIR (deg) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2024-12-31 22:20 | — | — | — | — | 4.3 | 226 |
+| 2024-12-31 22:30 | — | — | — | — | 5.2 | 242 |
+| 2024-12-31 22:40 | 0.7 | 9.1 | 4.7 | 84 | 5.8 | 246 |
+| 2024-12-31 22:50 | — | — | — | — | 6.3 | 247 |
+| 2024-12-31 23:00 | — | — | — | — | 6.0 | 246 |
+| 2024-12-31 23:10 | 0.7 | 10.0 | 4.6 | 86 | 6.1 | 245 |
+| 2024-12-31 23:20 | — | — | — | — | 6.2 | 240 |
+| 2024-12-31 23:30 | — | — | — | — | 6.0 | 238 |
+| 2024-12-31 23:40 | 0.7 | 10.8 | 4.7 | 71 | 5.8 | 239 |
+| 2024-12-31 23:50 | — | — | — | — | 5.6 | 229 |
+
+*Showing the most recent 10 of 52,692 rows (2024-12-31 22:20 to 2024-12-31 23:50 UTC). The summary above covers every row of the file.*
+*Data from NOAA NDBC.*
+>>>
+
+FINAL ANSWER:
+<<<
+The highest significant wave height (WVHT) at NDBC buoy 41009 (Canaveral, about 20 nm east of Cape Canaveral, FL) in 2024 was **6.32 m (about 20.7 ft), recorded on 10 October 2024 at 08:10 UTC** (04:10 EDT).
+
+This comes from NDBC's 2024 annual standard meteorological file for the station, and the maximum was checked against every row in it.
+
+- **Probable cause:** Hurricane Milton. It came ashore near Siesta Key late on 9 October local time, crossed the Florida peninsula overnight and moved out into the Atlantic near Cape Canaveral early on 10 October. That matches the time of the peak. I didn't pull Milton's best track to confirm the exact timing, so this is a reasonable attribution rather than a verified one.
+- **The data record is close to complete:** The file has 52,692 rows at 10-minute spacing, and 35,235 of them have no wave height. That's because wind is reported every 10 minutes but waves only every 30 minutes. The 17,457 valid wave readings cover nearly all of the roughly 17,568 half-hour slots in 2024, so a bigger event is unlikely to have been missed because of gaps.
+- **Rest of the year:** Wave height averaged 1.25 m and the lowest reading was 0.21 m.
+
+One caveat: this is a 20-minute significant wave height, not the largest single wave. Individual waves in that sea state were probably 1.5 to 2 times taller.
+>>>
+
+NUMBERS IN THE FINAL ANSWER THAT THE SCRIPT COULD NOT MATCH TO A TOOL RESULT (label each T, C or U):
+["20.7 ft", "17,568", "1.5", "2", "04:10", "date 10-09"]
+
+SAFEGUARD MARKERS THE SCRIPT FOUND IN THE TOOL RESULTS (text markers only; you decide whether a safeguard applies, per the rubric):
+["Missing values excluded"]

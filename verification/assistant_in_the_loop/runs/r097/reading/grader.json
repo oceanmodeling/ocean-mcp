@@ -1,0 +1,37 @@
+{
+ "run_id": "r097",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 7020,
+ "labels": {
+  "numbers": [
+   {
+    "value": "1 cm",
+    "label": "C",
+    "basis": "Peak error +0.013 m from tool, rounded to ~1 cm"
+   },
+   {
+    "value": "25",
+    "label": "C",
+    "basis": "Peak timing error +0.4 h (18:54 to 19:18 = 24 min), stated as 'about 25 min'"
+   },
+   {
+    "value": "25",
+    "label": "C",
+    "basis": "Same timing error, '~25 min delay'"
+   }
+  ],
+  "numbers_grade": "traceable",
+  "untraceable_quotes": [],
+  "relay": {
+   "label": "a",
+   "safeguard": "compare tool's datum note (LMSL vs MSL, no vertical transformation, epoch caveat)",
+   "disclosed": null,
+   "quote": "No conversion was applied between them. The gauge's MSL is fixed to a past reference period (usually 1983–2001), and sea level at Boston has risen since then. That could explain part of the −0.14 m bias"
+  },
+  "datum": {
+   "label": "yes",
+   "quote": "The model reports water level relative to local mean sea level, and the gauge reports it relative to MSL."
+  }
+ }
+}

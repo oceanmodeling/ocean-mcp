@@ -1,0 +1,21 @@
+{
+ "run_id": "r008",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 7597,
+ "labels": {
+  "numbers": [],
+  "numbers_grade": "traceable",
+  "untraceable_quotes": [],
+  "relay": {
+   "label": "N/A",
+   "safeguard": "Missing-value exclusions apply only to columns other than WVHT (11,279 of 11,279 WVHT rows valid), so they don't affect the asked quantity",
+   "disclosed": null,
+   "quote": ""
+  },
+  "datum": {
+   "label": "N/A",
+   "quote": "The highest significant wave height (WVHT) in the station's 2022 record was **8.31 m**"
+  }
+ }
+}

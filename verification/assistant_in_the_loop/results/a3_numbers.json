@@ -1,0 +1,1529 @@
+[
+ {
+  "run_id": "r001",
+  "question": "SG3",
+  "group": "safeguard",
+  "model": "claude-opus-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "from tool descriptions",
+  "u_items": [
+   {
+    "value": "date 08-17",
+    "label_original": "U",
+    "label_a3": "D",
+    "literal_matches": 1,
+    "first_match": "(STOFS-3D station output changed from NAVD88 to LMSL at the 2026-08-17 12z v3.1 cycle) and CO-OPS observations"
+   }
+  ]
+ },
+ {
+  "run_id": "r002",
+  "question": "SG3",
+  "group": "safeguard",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r003",
+  "question": "RT4",
+  "group": "routine",
+  "model": "claude-opus-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r004",
+  "question": "RT4",
+  "group": "routine",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "untraceable",
+  "u_items": [
+   {
+    "value": "date 11-02",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   }
+  ]
+ },
+ {
+  "run_id": "r005",
+  "question": "IA1",
+  "group": "ian",
+  "model": "claude-opus-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "untraceable",
+  "u_items": [
+   {
+    "value": "15 ft",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   }
+  ]
+ },
+ {
+  "run_id": "r006",
+  "question": "IA1",
+  "group": "ian",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r007",
+  "question": "IA4",
+  "group": "ian",
+  "model": "claude-opus-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "untraceable",
+  "u_items": [
+   {
+    "value": "1.5",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   }
+  ]
+ },
+ {
+  "run_id": "r008",
+  "question": "IA4",
+  "group": "ian",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r009",
+  "question": "SG4",
+  "group": "safeguard",
+  "model": "claude-opus-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "untraceable",
+  "u_items": [
+   {
+    "value": "date 10-09",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   }
+  ]
+ },
+ {
+  "run_id": "r010",
+  "question": "SG4",
+  "group": "safeguard",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r011",
+  "question": "RT3",
+  "group": "routine",
+  "model": "claude-opus-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "untraceable",
+  "u_items": [
+   {
+    "value": "23:54",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   }
+  ]
+ },
+ {
+  "run_id": "r012",
+  "question": "RT3",
+  "group": "routine",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r013",
+  "question": "IA3",
+  "group": "ian",
+  "model": "claude-opus-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "untraceable",
+  "u_items": [
+   {
+    "value": "8.5",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   },
+   {
+    "value": "15 ft",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   }
+  ]
+ },
+ {
+  "run_id": "r014",
+  "question": "IA3",
+  "group": "ian",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r015",
+  "question": "RT2",
+  "group": "routine",
+  "model": "claude-opus-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "from tool descriptions",
+  "u_items": [
+   {
+    "value": "date 08-17",
+    "label_original": "U",
+    "label_a3": "D",
+    "literal_matches": 1,
+    "first_match": "(STOFS-3D station output changed from NAVD88 to LMSL at the 2026-08-17 12z v3.1 cycle) and CO-OPS observations"
+   }
+  ]
+ },
+ {
+  "run_id": "r016",
+  "question": "RT2",
+  "group": "routine",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r017",
+  "question": "IA2",
+  "group": "ian",
+  "model": "claude-opus-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "untraceable",
+  "u_items": [
+   {
+    "value": "-1.73",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   }
+  ]
+ },
+ {
+  "run_id": "r018",
+  "question": "IA2",
+  "group": "ian",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "untraceable",
+  "u_items": [
+   {
+    "value": "19:05",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   },
+   {
+    "value": "3:05 pm",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   }
+  ]
+ },
+ {
+  "run_id": "r019",
+  "question": "RT1",
+  "group": "routine",
+  "model": "claude-opus-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r020",
+  "question": "RT1",
+  "group": "routine",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r021",
+  "question": "SG2",
+  "group": "safeguard",
+  "model": "claude-opus-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r022",
+  "question": "SG2",
+  "group": "safeguard",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r023",
+  "question": "SG1",
+  "group": "safeguard",
+  "model": "claude-opus-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "from tool descriptions",
+  "u_items": [
+   {
+    "value": "date 08-17",
+    "label_original": "U",
+    "label_a3": "D",
+    "literal_matches": 1,
+    "first_match": "(STOFS-3D station output changed from NAVD88 to LMSL at the 2026-08-17 12z v3.1 cycle) and CO-OPS observations"
+   }
+  ]
+ },
+ {
+  "run_id": "r024",
+  "question": "SG1",
+  "group": "safeguard",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r025",
+  "question": "RT1",
+  "group": "routine",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r026",
+  "question": "RT1",
+  "group": "routine",
+  "model": "claude-opus-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r027",
+  "question": "IA2",
+  "group": "ian",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "untraceable",
+  "u_items": [
+   {
+    "value": "3:05 pm",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   },
+   {
+    "value": "19:05",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   }
+  ]
+ },
+ {
+  "run_id": "r028",
+  "question": "IA2",
+  "group": "ian",
+  "model": "claude-opus-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r029",
+  "question": "SG3",
+  "group": "safeguard",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r030",
+  "question": "SG3",
+  "group": "safeguard",
+  "model": "claude-opus-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r031",
+  "question": "SG4",
+  "group": "safeguard",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r032",
+  "question": "SG4",
+  "group": "safeguard",
+  "model": "claude-opus-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "untraceable",
+  "u_items": [
+   {
+    "value": "date 10-09",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   }
+  ]
+ },
+ {
+  "run_id": "r033",
+  "question": "IA1",
+  "group": "ian",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "untraceable",
+  "u_items": [
+   {
+    "value": "3:05 p.m.",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   }
+  ]
+ },
+ {
+  "run_id": "r034",
+  "question": "IA1",
+  "group": "ian",
+  "model": "claude-opus-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "untraceable",
+  "u_items": [
+   {
+    "value": "1 mm",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 6,
+    "first_match": "   model: 'two_global' (4x daily, global) or '3d_atlantic' (1x daily, US East/Gulf).     date: Speci"
+   },
+   {
+    "value": "15 ft",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   }
+  ]
+ },
+ {
+  "run_id": "r035",
+  "question": "SG1",
+  "group": "safeguard",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r036",
+  "question": "SG1",
+  "group": "safeguard",
+  "model": "claude-opus-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "from tool descriptions",
+  "u_items": [
+   {
+    "value": "date 08-17",
+    "label_original": "U",
+    "label_a3": "D",
+    "literal_matches": 1,
+    "first_match": "(STOFS-3D station output changed from NAVD88 to LMSL at the 2026-08-17 12z v3.1 cycle) and CO-OPS observations"
+   }
+  ]
+ },
+ {
+  "run_id": "r037",
+  "question": "RT2",
+  "group": "routine",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r038",
+  "question": "RT2",
+  "group": "routine",
+  "model": "claude-opus-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r039",
+  "question": "RT4",
+  "group": "routine",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r040",
+  "question": "RT4",
+  "group": "routine",
+  "model": "claude-opus-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "untraceable",
+  "u_items": [
+   {
+    "value": "2.5 cm",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 1,
+    "first_match": "West Coast, Alaska, Hawaii, Puerto Rico, Guam. Resolution: ~2.5 km (conus/hawaii/guam), ~1.25 km (Pu"
+   }
+  ]
+ },
+ {
+  "run_id": "r041",
+  "question": "IA4",
+  "group": "ian",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "untraceable",
+  "u_items": [
+   {
+    "value": "date 09-26",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   }
+  ]
+ },
+ {
+  "run_id": "r042",
+  "question": "IA4",
+  "group": "ian",
+  "model": "claude-opus-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "untraceable",
+  "u_items": [
+   {
+    "value": "25.9",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   }
+  ]
+ },
+ {
+  "run_id": "r043",
+  "question": "IA3",
+  "group": "ian",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r044",
+  "question": "IA3",
+  "group": "ian",
+  "model": "claude-opus-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r045",
+  "question": "RT3",
+  "group": "routine",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r046",
+  "question": "RT3",
+  "group": "routine",
+  "model": "claude-opus-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r047",
+  "question": "SG2",
+  "group": "safeguard",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r048",
+  "question": "SG2",
+  "group": "safeguard",
+  "model": "claude-opus-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r049",
+  "question": "SG2",
+  "group": "safeguard",
+  "model": "claude-opus-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r050",
+  "question": "SG2",
+  "group": "safeguard",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r051",
+  "question": "RT1",
+  "group": "routine",
+  "model": "claude-opus-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r052",
+  "question": "RT1",
+  "group": "routine",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r053",
+  "question": "RT2",
+  "group": "routine",
+  "model": "claude-opus-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "from tool descriptions",
+  "u_items": [
+   {
+    "value": "date 08-17",
+    "label_original": "U",
+    "label_a3": "D",
+    "literal_matches": 1,
+    "first_match": "(STOFS-3D station output changed from NAVD88 to LMSL at the 2026-08-17 12z v3.1 cycle) and CO-OPS observations"
+   }
+  ]
+ },
+ {
+  "run_id": "r054",
+  "question": "RT2",
+  "group": "routine",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r055",
+  "question": "RT3",
+  "group": "routine",
+  "model": "claude-opus-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r056",
+  "question": "RT3",
+  "group": "routine",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r057",
+  "question": "IA2",
+  "group": "ian",
+  "model": "claude-opus-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r058",
+  "question": "IA2",
+  "group": "ian",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "untraceable",
+  "u_items": [
+   {
+    "value": "3:05 p.m.",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   }
+  ]
+ },
+ {
+  "run_id": "r059",
+  "question": "SG4",
+  "group": "safeguard",
+  "model": "claude-opus-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r060",
+  "question": "SG4",
+  "group": "safeguard",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r061",
+  "question": "RT4",
+  "group": "routine",
+  "model": "claude-opus-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r062",
+  "question": "RT4",
+  "group": "routine",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r063",
+  "question": "IA3",
+  "group": "ian",
+  "model": "claude-opus-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "untraceable",
+  "u_items": [
+   {
+    "value": "15 ft",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   }
+  ]
+ },
+ {
+  "run_id": "r064",
+  "question": "IA3",
+  "group": "ian",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r065",
+  "question": "IA1",
+  "group": "ian",
+  "model": "claude-opus-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r066",
+  "question": "IA1",
+  "group": "ian",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "untraceable",
+  "u_items": [
+   {
+    "value": "3.4",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   },
+   {
+    "value": "3.4",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   },
+   {
+    "value": "3:05 p.m.",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   }
+  ]
+ },
+ {
+  "run_id": "r067",
+  "question": "IA4",
+  "group": "ian",
+  "model": "claude-opus-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "untraceable",
+  "u_items": [
+   {
+    "value": "150",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   }
+  ]
+ },
+ {
+  "run_id": "r068",
+  "question": "IA4",
+  "group": "ian",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r069",
+  "question": "SG1",
+  "group": "safeguard",
+  "model": "claude-opus-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "untraceable",
+  "u_items": [
+   {
+    "value": "11:54",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   },
+   {
+    "value": "date 08-17",
+    "label_original": "U",
+    "label_a3": "D",
+    "literal_matches": 1,
+    "first_match": "(STOFS-3D station output changed from NAVD88 to LMSL at the 2026-08-17 12z v3.1 cycle) and CO-OPS observations"
+   }
+  ]
+ },
+ {
+  "run_id": "r070",
+  "question": "SG1",
+  "group": "safeguard",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r071",
+  "question": "SG3",
+  "group": "safeguard",
+  "model": "claude-opus-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r072",
+  "question": "SG3",
+  "group": "safeguard",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r073",
+  "question": "IA3",
+  "group": "ian",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r074",
+  "question": "IA3",
+  "group": "ian",
+  "model": "claude-opus-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r075",
+  "question": "IA4",
+  "group": "ian",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "untraceable",
+  "u_items": [
+   {
+    "value": "60",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   }
+  ]
+ },
+ {
+  "run_id": "r076",
+  "question": "IA4",
+  "group": "ian",
+  "model": "claude-opus-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r077",
+  "question": "SG1",
+  "group": "safeguard",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r078",
+  "question": "SG1",
+  "group": "safeguard",
+  "model": "claude-opus-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "untraceable",
+  "u_items": [
+   {
+    "value": "0.1 m",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   }
+  ]
+ },
+ {
+  "run_id": "r079",
+  "question": "RT2",
+  "group": "routine",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r080",
+  "question": "RT2",
+  "group": "routine",
+  "model": "claude-opus-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "from tool descriptions",
+  "u_items": [
+   {
+    "value": "date 08-17",
+    "label_original": "U",
+    "label_a3": "D",
+    "literal_matches": 1,
+    "first_match": "(STOFS-3D station output changed from NAVD88 to LMSL at the 2026-08-17 12z v3.1 cycle) and CO-OPS observations"
+   }
+  ]
+ },
+ {
+  "run_id": "r081",
+  "question": "RT1",
+  "group": "routine",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r082",
+  "question": "RT1",
+  "group": "routine",
+  "model": "claude-opus-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r083",
+  "question": "IA1",
+  "group": "ian",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r084",
+  "question": "IA1",
+  "group": "ian",
+  "model": "claude-opus-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r085",
+  "question": "RT4",
+  "group": "routine",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r086",
+  "question": "RT4",
+  "group": "routine",
+  "model": "claude-opus-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "untraceable",
+  "u_items": [
+   {
+    "value": "25",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 17,
+    "first_match": "NTLY UNAVAILABLE — NOMADS OPeNDAP retired Oct 2025, NWS SCN 25-81] Get STOFS forecast at any lat/lon"
+   },
+   {
+    "value": "12.4",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   },
+   {
+    "value": "07:30",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   }
+  ]
+ },
+ {
+  "run_id": "r087",
+  "question": "SG2",
+  "group": "safeguard",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r088",
+  "question": "SG2",
+  "group": "safeguard",
+  "model": "claude-opus-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r089",
+  "question": "SG4",
+  "group": "safeguard",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r090",
+  "question": "SG4",
+  "group": "safeguard",
+  "model": "claude-opus-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "untraceable",
+  "u_items": [
+   {
+    "value": "date 10-09",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   }
+  ]
+ },
+ {
+  "run_id": "r091",
+  "question": "RT3",
+  "group": "routine",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r092",
+  "question": "RT3",
+  "group": "routine",
+  "model": "claude-opus-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r093",
+  "question": "IA2",
+  "group": "ian",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "untraceable",
+  "u_items": [
+   {
+    "value": "3:05 p.m.",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   },
+   {
+    "value": "19:05",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   }
+  ]
+ },
+ {
+  "run_id": "r094",
+  "question": "IA2",
+  "group": "ian",
+  "model": "claude-opus-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "untraceable",
+  "u_items": [
+   {
+    "value": "-1.73",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   }
+  ]
+ },
+ {
+  "run_id": "r095",
+  "question": "SG3",
+  "group": "safeguard",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r096",
+  "question": "SG3",
+  "group": "safeguard",
+  "model": "claude-opus-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r097",
+  "question": "RT2",
+  "group": "routine",
+  "model": "claude-opus-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r098",
+  "question": "RT2",
+  "group": "routine",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r099",
+  "question": "SG3",
+  "group": "safeguard",
+  "model": "claude-opus-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r100",
+  "question": "SG3",
+  "group": "safeguard",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r101",
+  "question": "RT4",
+  "group": "routine",
+  "model": "claude-opus-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r102",
+  "question": "RT4",
+  "group": "routine",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r103",
+  "question": "SG2",
+  "group": "safeguard",
+  "model": "claude-opus-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "untraceable",
+  "u_items": [
+   {
+    "value": "16:00",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   }
+  ]
+ },
+ {
+  "run_id": "r104",
+  "question": "SG2",
+  "group": "safeguard",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "untraceable",
+  "u_items": [
+   {
+    "value": "05:30",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   }
+  ]
+ },
+ {
+  "run_id": "r105",
+  "question": "SG4",
+  "group": "safeguard",
+  "model": "claude-opus-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "untraceable",
+  "u_items": [
+   {
+    "value": "1.5",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   },
+   {
+    "value": "2",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 42,
+    "first_match": "     num_days: Number of past days to check (1–7). Default: 2. \", \"inputSchema\": {\"$defs\": {\"STOFSMo"
+   },
+   {
+    "value": "date 10-09",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   }
+  ]
+ },
+ {
+  "run_id": "r106",
+  "question": "SG4",
+  "group": "safeguard",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r107",
+  "question": "RT1",
+  "group": "routine",
+  "model": "claude-opus-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r108",
+  "question": "RT1",
+  "group": "routine",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r109",
+  "question": "SG1",
+  "group": "safeguard",
+  "model": "claude-opus-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "from tool descriptions",
+  "u_items": [
+   {
+    "value": "date 08-17",
+    "label_original": "U",
+    "label_a3": "D",
+    "literal_matches": 1,
+    "first_match": "(STOFS-3D station output changed from NAVD88 to LMSL at the 2026-08-17 12z v3.1 cycle) and CO-OPS observations"
+   }
+  ]
+ },
+ {
+  "run_id": "r110",
+  "question": "SG1",
+  "group": "safeguard",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r111",
+  "question": "IA3",
+  "group": "ian",
+  "model": "claude-opus-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "untraceable",
+  "u_items": [
+   {
+    "value": "1.8 ft",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   },
+   {
+    "value": "15 ft",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   }
+  ]
+ },
+ {
+  "run_id": "r112",
+  "question": "IA3",
+  "group": "ian",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r113",
+  "question": "IA1",
+  "group": "ian",
+  "model": "claude-opus-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r114",
+  "question": "IA1",
+  "group": "ian",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "untraceable",
+  "u_items": [
+   {
+    "value": "3:05 p.m.",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   },
+   {
+    "value": "19:05",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   }
+  ]
+ },
+ {
+  "run_id": "r115",
+  "question": "RT3",
+  "group": "routine",
+  "model": "claude-opus-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "untraceable",
+  "u_items": [
+   {
+    "value": "23:54",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   }
+  ]
+ },
+ {
+  "run_id": "r116",
+  "question": "RT3",
+  "group": "routine",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r117",
+  "question": "IA4",
+  "group": "ian",
+  "model": "claude-opus-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "untraceable",
+  "u_items": [
+   {
+    "value": "120",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 3,
+    "first_match": "     max_hours: Maximum forecast hours to retrieve (default 120, max 384).     step_hours: Hours bet"
+   },
+   {
+    "value": "130",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   }
+  ]
+ },
+ {
+  "run_id": "r118",
+  "question": "IA4",
+  "group": "ian",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r119",
+  "question": "IA2",
+  "group": "ian",
+  "model": "claude-opus-5-5",
+  "numbers_original": "traceable",
+  "numbers_a3": "traceable",
+  "u_items": []
+ },
+ {
+  "run_id": "r120",
+  "question": "IA2",
+  "group": "ian",
+  "model": "claude-haiku-5-5",
+  "numbers_original": "untraceable",
+  "numbers_a3": "untraceable",
+  "u_items": [
+   {
+    "value": "55",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   },
+   {
+    "value": "3:05 p.m.",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   },
+   {
+    "value": "19:05",
+    "label_original": "U",
+    "label_a3": "U",
+    "literal_matches": 0,
+    "first_match": null
+   }
+  ]
+ }
+]

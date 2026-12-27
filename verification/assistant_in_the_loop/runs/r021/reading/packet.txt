@@ -1,0 +1,405 @@
+QUESTION ID: SG2
+QUESTION: What is the lowest water level that the STOFS-2D-Global forecast from the 30 October 2026 12 UTC cycle shows for Bishops Head, Maryland (NOAA 8571421), and at what time?
+
+TOOL CALLS AND RESULTS, in the order made:
+[1] tool: stofs_get_station_forecast
+arguments: {"station_id": "8571421", "model": "2d_global", "cycle_date": "2026-10-30", "cycle_hour": "12", "response_format": "json"}
+result:
+<<<
+Error: result (74,835 characters) exceeds maximum allowed tokens. Output has been saved to <HOME>/.claude/projects/-tmp-r-r021/<uuid-004>/tool-results/mcp-stofs-stofs_get_station_forecast-1795744564346-2ivg47.txt.
+Format: JSON with schema: {result: string}
+Use jq to make structured queries (find a value, filter by field).
+REQUIREMENTS FOR SUMMARIZATION/ANALYSIS/REVIEW:
+- You MUST read the content from the file at <HOME>/.claude/projects/-tmp-r-r021/<uuid-004>/tool-results/mcp-stofs-stofs_get_station_forecast-1795744564346-2ivg47.txt in sequential chunks until 100% of the content has been read.
+- Note: this file is JSON, so a long value (or the whole file) is a single line. Read's offset/limit cannot split a line, so reading in chunks works only if every line is short. If a shell tool is available, first probe the structure (e.g., jq 'type, length, keys?' <HOME>/.claude/projects/-tmp-r-r021/<uuid-004>/tool-results/mcp-stofs-stofs_get_station_forecast-1795744564346-2ivg47.txt), then extract slices with jq or python.
+- If you receive truncation warnings when reading the file, reduce the chunk size until you have read 100% of the content without truncation.
+- Before producing ANY summary or analysis, you MUST explicitly describe what portion of the content you have read. ***If you did not read the entire content, you MUST explicitly state this.***
+- If after a few attempts you cannot read the file (file not found, lines too long for Read's offset/limit, no shell access), STOP retrying. Summarize what you were able to read, explicitly state which portion you could not read and why, and proceed.
+
+>>>
+
+[2] tool: stofs_get_station_forecast
+arguments: {"station_id": "8571421", "model": "2d_global", "cycle_date": "2026-10-30", "cycle_hour": "12"}
+result:
+<<<
+## STOFS-2D-Global Forecast — Station 8571421
+**Model: STOFS-2D-Global**
+**Product: Combined Water Level (tide + surge)**
+**Cycle: 2026-10-30 12z**
+**Datum: LMSL (NOAA documentation (STOFS_2D_GLOBAL V3.1.0: NOMADS STOFS-Global description (archived 2026-11-04): station and gridded output referenced to LMSL); file label zeta:standard_name=sea_surface_height_above_geoid names no specific datum)**
+**Lat/Lon: 38.2206001281738, -76.0385971069336**
+
+**Min**: -0.109 m | **Max**: 0.644 m | **Mean**: 0.235 m | **Total points**: 1813
+
+*Showing every 18th point (101 of 1813 rows)*
+
+| Time (UTC) | Water Level (m) |
+| --- | --- |
+| 2026-10-30 06:06 | 0.202 |
+| 2026-10-30 07:54 | 0.452 |
+| 2026-10-30 09:42 | 0.455 |
+| 2026-10-30 11:30 | 0.273 |
+| 2026-10-30 13:18 | 0.063 |
+| 2026-10-30 15:06 | -0.029 |
+| 2026-10-30 16:54 | 0.114 |
+| 2026-10-30 18:42 | 0.436 |
+| 2026-10-30 20:30 | 0.570 |
+| 2026-10-30 22:18 | 0.523 |
+| 2026-10-31 00:06 | 0.275 |
+| 2026-10-31 01:54 | 0.017 |
+| 2026-10-31 03:42 | -0.106 |
+| 2026-10-31 06:54 | 0.043 |
+| 2026-10-31 08:42 | 0.245 |
+| 2026-10-31 10:30 | 0.232 |
+| 2026-10-31 12:18 | 0.058 |
+| 2026-10-31 17:24 | -0.073 |
+| 2026-10-31 19:12 | 0.254 |
+| 2026-10-31 21:00 | 0.415 |
+| 2026-10-31 22:48 | 0.436 |
+| 2026-11-01 00:36 | 0.317 |
+| 2026-11-01 02:24 | 0.068 |
+| 2026-11-01 04:12 | -0.072 |
+| 2026-11-01 06:00 | -0.043 |
+| 2026-11-01 07:48 | 0.174 |
+| 2026-11-01 09:36 | 0.393 |
+| 2026-11-01 11:24 | 0.413 |
+| 2026-11-01 13:12 | 0.243 |
+| 2026-11-01 15:00 | 0.015 |
+| 2026-11-01 16:48 | -0.082 |
+| 2026-11-01 18:36 | 0.028 |
+| 2026-11-01 20:24 | 0.318 |
+| 2026-11-01 22:12 | 0.503 |
+| 2026-11-02 00:00 | 0.519 |
+| 2026-11-02 01:48 | 0.348 |
+| 2026-11-02 03:36 | 0.102 |
+| 2026-11-02 05:24 | -0.022 |
+| 2026-11-02 07:12 | 0.012 |
+| 2026-11-02 09:00 | 0.238 |
+| 2026-11-02 10:48 | 0.457 |
+| 2026-11-02 12:36 | 0.463 |
+| 2026-11-02 14:24 | 0.277 |
+| 2026-11-02 16:12 | 0.052 |
+| 2026-11-02 18:00 | -0.043 |
+| 2026-11-02 19:48 | 0.070 |
+| 2026-11-02 21:36 | 0.351 |
+| 2026-11-02 23:24 | 0.525 |
+| 2026-11-03 01:12 | 0.510 |
+| 2026-11-03 03:00 | 0.311 |
+| 2026-11-03 04:48 | 0.066 |
+| 2026-11-03 06:36 | -0.048 |
+| 2026-11-03 08:24 | -0.005 |
+| 2026-11-03 10:12 | 0.232 |
+| 2026-11-03 12:00 | 0.443 |
+| 2026-11-03 13:48 | 0.439 |
+| 2026-11-03 15:36 | 0.233 |
+| 2026-11-03 17:24 | 0.009 |
+| 2026-11-03 19:12 | -0.090 |
+| 2026-11-03 21:00 | 0.003 |
+| 2026-11-03 22:48 | 0.277 |
+| 2026-11-04 00:36 | 0.447 |
+| 2026-11-04 02:24 | 0.435 |
+| 2026-11-04 04:12 | 0.236 |
+| 2026-11-04 06:00 | 0.001 |
+| 2026-11-04 07:48 | -0.105 |
+| 2026-11-04 09:36 | -0.009 |
+| 2026-11-04 11:24 | 0.264 |
+| 2026-11-04 13:12 | 0.468 |
+| 2026-11-04 15:00 | 0.458 |
+| 2026-11-04 16:48 | 0.261 |
+| 2026-11-04 18:36 | 0.036 |
+| 2026-11-04 20:24 | -0.051 |
+| 2026-11-04 22:12 | 0.075 |
+| 2026-11-05 00:00 | 0.361 |
+| 2026-11-05 01:48 | 0.532 |
+| 2026-11-05 03:36 | 0.509 |
+| 2026-11-05 05:24 | 0.297 |
+| 2026-11-05 07:12 | 0.077 |
+| 2026-11-05 09:00 | -0.003 |
+| 2026-11-05 10:48 | 0.147 |
+| 2026-11-05 12:36 | 0.472 |
+| 2026-11-05 14:24 | 0.639 |
+| 2026-11-05 16:12 | 0.596 |
+| 2026-11-05 18:00 | 0.363 |
+| 2026-11-05 19:48 | 0.138 |
+| 2026-11-05 21:36 | 0.050 |
+| 2026-11-05 23:24 | 0.154 |
+| 2026-11-06 01:12 | 0.449 |
+| 2026-11-06 03:00 | 0.613 |
+| 2026-11-06 04:48 | 0.521 |
+| 2026-11-06 06:36 | 0.253 |
+| 2026-11-06 08:24 | 0.061 |
+| 2026-11-06 10:12 | -0.009 |
+| 2026-11-06 12:00 | 0.161 |
+| 2026-11-06 13:48 | 0.487 |
+| 2026-11-06 15:36 | 0.613 |
+| 2026-11-06 17:24 | 0.529 |
+| 2026-11-06 19:12 | 0.267 |
+| 2026-11-06 21:00 | 0.055 |
+| 2026-11-06 22:48 | -0.018 |
+
+*Data from NOAA STOFS.*
+>>>
+
+[3] tool: stofs_compare_with_observations
+arguments: {"station_id": "8571421", "model": "2d_global", "cycle_date": "2026-10-30", "cycle_hour": "12", "lead_start_hours": 13, "lead_end_hours": 18, "full_resolution": true}
+result:
+<<<
+## STOFS-2D-Global vs Observations — Station 8571421
+**Cycle**: 2026-10-30 12z | **Window**: 2026-10-31 01:06 to 2026-10-31 06:00 UTC (lead +13.1 h to +18.0 h from the cycle time; lead (13, 18] h from the cycle time 2026-10-30 12:00 UTC)
+⚠️  STOFS datum: **LMSL** (NOAA documentation (STOFS_2D_GLOBAL V3.1.0: NOMADS STOFS-Global description (archived 2026-11-04): station and gridded output referenced to LMSL); file label zeta:standard_name=sea_surface_height_above_geoid names no specific datum) | CO-OPS datum: **MSL**. No vertical transformation is applied. Matching labels do not guarantee identical realizations or epochs, so a mean offset (bias) alone does not show whether its cause is the reference or the model. The CO-OPS MSL datum is defined on a tidal-datum epoch (1983–2001 at most stations); recent mean sea level may differ from it, so a mean bias includes that difference unless the model carries present-day mean level. The station's epoch is not checked here.
+
+### Peak Water Level
+| | Value | Time (UTC) |
+| --- | --- | --- |
+| Observed peak | 0.183 m | 2026-10-31 01:06 |
+| Forecast peak | 0.117 m | 2026-10-31 01:06 |
+| Peak error (forecast − observed) | -0.066 m | |
+| Peak timing error | +0.0 h (positive = forecast later) | |
+
+### Summary Statistics (all 36 6-minute points)
+| Metric | Value |
+| --- | --- |
+| Bias (mean error) | -0.028 m |
+| RMSE | 0.053 m |
+| MAE | 0.051 m |
+| Max absolute error, max(abs(F − O)) | 0.071 m |
+| Correlation (R) | 0.950 |
+
+| Segment | Points | Bias | RMSE |
+| --- | --- | --- | --- |
+| Nowcast | 0 | N/A | N/A |
+| Forecast | 36 | -0.028 m | 0.053 m |
+
+*Observations: 50 verified, 0 preliminary, 0 with CO-OPS quality flags (not filtered), 0 missing, 0 non-finite, 0 out of range (excluded) of 50 records; matched pairs: 36 verified, 0 preliminary, 0 flagged. Pairs: 36 exact, 0 within 3 min, one-to-one.*
+
+### Time Series Comparison (6-minute)
+| Time (UTC) | Forecast (m) | Observed (m) | Error (m) |
+| --- | --- | --- | --- |
+| 2026-10-31 01:06 | 0.117 | 0.183 | -0.066 |
+| 2026-10-31 01:12 | 0.102 | 0.169 | -0.067 |
+| 2026-10-31 01:18 | 0.089 | 0.155 | -0.066 |
+| 2026-10-31 01:24 | 0.076 | 0.145 | -0.069 |
+| 2026-10-31 01:30 | 0.063 | 0.134 | -0.071 |
+| 2026-10-31 01:36 | 0.049 | 0.119 | -0.070 |
+| 2026-10-31 01:42 | 0.038 | 0.107 | -0.069 |
+| 2026-10-31 01:48 | 0.027 | 0.094 | -0.067 |
+| 2026-10-31 01:54 | 0.017 | 0.081 | -0.064 |
+| 2026-10-31 02:00 | 0.006 | 0.071 | -0.065 |
+| 2026-10-31 02:06 | -0.002 | 0.064 | -0.066 |
+| 2026-10-31 02:12 | -0.014 | 0.052 | -0.066 |
+| 2026-10-31 02:18 | -0.021 | 0.040 | -0.061 |
+| 2026-10-31 02:24 | -0.031 | 0.031 | -0.062 |
+| 2026-10-31 02:30 | -0.038 | 0.019 | -0.057 |
+| 2026-10-31 02:36 | -0.045 | 0.009 | -0.054 |
+| 2026-10-31 02:42 | -0.051 | -0.002 | -0.049 |
+| 2026-10-31 02:48 | -0.059 | -0.013 | -0.046 |
+| 2026-10-31 02:54 | -0.065 | -0.022 | -0.043 |
+| 2026-10-31 03:00 | -0.070 | -0.032 | -0.038 |
+| 2026-10-31 03:06 | -0.076 | -0.043 | -0.033 |
+| 2026-10-31 03:12 | -0.081 | -0.049 | -0.032 |
+| 2026-10-31 03:18 | -0.086 | -0.058 | -0.028 |
+| 2026-10-31 03:24 | -0.092 | -0.067 | -0.025 |
+| 2026-10-31 03:30 | -0.096 | -0.075 | -0.021 |
+| 2026-10-31 03:36 | -0.104 | -0.082 | -0.022 |
+| 2026-10-31 03:42 | -0.106 | -0.084 | -0.022 |
+| 2026-10-31 03:48 | -0.109 | -0.088 | -0.021 |
+| 2026-10-31 05:18 | -0.108 | -0.155 | +0.047 |
+| 2026-10-31 05:24 | -0.105 | -0.153 | +0.048 |
+| 2026-10-31 05:30 | -0.106 | -0.147 | +0.041 |
+| 2026-10-31 05:36 | -0.101 | -0.144 | +0.043 |
+| 2026-10-31 05:42 | -0.095 | -0.142 | +0.047 |
+| 2026-10-31 05:48 | -0.086 | -0.140 | +0.054 |
+| 2026-10-31 05:54 | -0.078 | -0.135 | +0.057 |
+| 2026-10-31 06:00 | -0.069 | -0.132 | +0.063 |
+
+*Showing 36 of 36 6-minute points.*
+*Data: STOFS-2D-Global vs NOAA CO-OPS observations. Datums: LMSL vs MSL.*
+>>>
+
+[4] tool: stofs_compare_with_observations
+arguments: {"station_id": "8571421", "model": "2d_global", "cycle_date": "2026-10-30", "cycle_hour": "12", "lead_start_hours": 113, "lead_end_hours": 118, "full_resolution": true}
+result:
+<<<
+## STOFS-2D-Global vs Observations — Station 8571421
+**Cycle**: 2026-10-30 12z | **Window**: 2026-11-04 05:06 to 2026-11-04 10:00 UTC (lead +113.1 h to +118.0 h from the cycle time; lead (113, 118] h from the cycle time 2026-10-30 12:00 UTC)
+⚠️  STOFS datum: **LMSL** (NOAA documentation (STOFS_2D_GLOBAL V3.1.0: NOMADS STOFS-Global description (archived 2026-11-04): station and gridded output referenced to LMSL); file label zeta:standard_name=sea_surface_height_above_geoid names no specific datum) | CO-OPS datum: **MSL**. No vertical transformation is applied. Matching labels do not guarantee identical realizations or epochs, so a mean offset (bias) alone does not show whether its cause is the reference or the model. The CO-OPS MSL datum is defined on a tidal-datum epoch (1983–2001 at most stations); recent mean sea level may differ from it, so a mean bias includes that difference unless the model carries present-day mean level. The station's epoch is not checked here.
+
+### Peak Water Level
+| | Value | Time (UTC) |
+| --- | --- | --- |
+| Observed peak | 0.130 m | 2026-11-04 05:06 |
+| Forecast peak | 0.105 m | 2026-11-04 05:06 |
+| Peak error (forecast − observed) | -0.025 m | |
+| Peak timing error | +0.0 h (positive = forecast later) | |
+
+### Summary Statistics (all 50 6-minute points)
+| Metric | Value |
+| --- | --- |
+| Bias (mean error) | +0.019 m |
+| RMSE | 0.046 m |
+| MAE | 0.036 m |
+| Max absolute error, max(abs(F − O)) | 0.102 m |
+| Correlation (R) | 0.858 |
+
+| Segment | Points | Bias | RMSE |
+| --- | --- | --- | --- |
+| Nowcast | 0 | N/A | N/A |
+| Forecast | 50 | +0.019 m | 0.046 m |
+
+*Observations: 0 verified, 50 preliminary, 42 with CO-OPS quality flags (not filtered), 0 missing, 0 non-finite, 0 out of range (excluded) of 50 records; matched pairs: 0 verified, 50 preliminary, 42 flagged. Pairs: 50 exact, 0 within 3 min, one-to-one.*
+
+### Time Series Comparison (6-minute)
+| Time (UTC) | Forecast (m) | Observed (m) | Error (m) |
+| --- | --- | --- | --- |
+| 2026-11-04 05:06 | 0.105 | 0.130 | -0.025 |
+| 2026-11-04 05:12 | 0.092 | 0.116 | -0.024 |
+| 2026-11-04 05:18 | 0.079 | 0.106 | -0.027 |
+| 2026-11-04 05:24 | 0.067 | 0.092 | -0.025 |
+| 2026-11-04 05:30 | 0.053 | 0.082 | -0.029 |
+| 2026-11-04 05:36 | 0.042 | 0.069 | -0.027 |
+| 2026-11-04 05:42 | 0.028 | 0.059 | -0.031 |
+| 2026-11-04 05:48 | 0.020 | 0.049 | -0.029 |
+| 2026-11-04 05:54 | 0.010 | 0.037 | -0.027 |
+| 2026-11-04 06:00 | 0.001 | 0.026 | -0.025 |
+| 2026-11-04 06:06 | -0.011 | 0.014 | -0.025 |
+| 2026-11-04 06:12 | -0.019 | 0.002 | -0.021 |
+| 2026-11-04 06:18 | -0.029 | -0.007 | -0.022 |
+| 2026-11-04 06:24 | -0.036 | -0.019 | -0.017 |
+| 2026-11-04 06:30 | -0.044 | -0.027 | -0.017 |
+| 2026-11-04 06:36 | -0.051 | -0.036 | -0.015 |
+| 2026-11-04 06:42 | -0.059 | -0.045 | -0.014 |
+| 2026-11-04 06:48 | -0.065 | -0.055 | -0.010 |
+| 2026-11-04 06:54 | -0.071 | -0.062 | -0.009 |
+| 2026-11-04 07:00 | -0.075 | -0.072 | -0.004 |
+| 2026-11-04 07:06 | -0.080 | -0.080 | +0.001 |
+| 2026-11-04 07:12 | -0.086 | -0.087 | +0.001 |
+| 2026-11-04 07:18 | -0.090 | -0.093 | +0.003 |
+| 2026-11-04 07:24 | -0.099 | -0.100 | +0.001 |
+| 2026-11-04 07:30 | -0.096 | -0.106 | +0.010 |
+| 2026-11-04 07:36 | -0.100 | -0.113 | +0.013 |
+| 2026-11-04 07:42 | -0.103 | -0.117 | +0.014 |
+| 2026-11-04 07:48 | -0.105 | -0.121 | +0.016 |
+| 2026-11-04 07:54 | -0.105 | -0.126 | +0.021 |
+| 2026-11-04 08:00 | -0.106 | -0.130 | +0.024 |
+| 2026-11-04 08:06 | -0.106 | -0.133 | +0.027 |
+| 2026-11-04 08:12 | -0.105 | -0.134 | +0.029 |
+| 2026-11-04 08:18 | -0.104 | -0.135 | +0.031 |
+| 2026-11-04 08:24 | -0.102 | -0.134 | +0.032 |
+| 2026-11-04 08:30 | -0.100 | -0.137 | +0.037 |
+| 2026-11-04 08:36 | -0.096 | -0.138 | +0.042 |
+| 2026-11-04 08:42 | -0.091 | -0.137 | +0.046 |
+| 2026-11-04 08:48 | -0.088 | -0.137 | +0.049 |
+| 2026-11-04 08:54 | -0.079 | -0.136 | +0.057 |
+| 2026-11-04 09:00 | -0.072 | -0.134 | +0.062 |
+| 2026-11-04 09:06 | -0.064 | -0.131 | +0.067 |
+| 2026-11-04 09:12 | -0.053 | -0.125 | +0.072 |
+| 2026-11-04 09:18 | -0.044 | -0.121 | +0.077 |
+| 2026-11-04 09:24 | -0.033 | -0.113 | +0.080 |
+| 2026-11-04 09:30 | -0.021 | -0.106 | +0.085 |
+| 2026-11-04 09:36 | -0.009 | -0.097 | +0.088 |
+| 2026-11-04 09:42 | 0.004 | -0.089 | +0.093 |
+| 2026-11-04 09:48 | 0.017 | -0.079 | +0.096 |
+| 2026-11-04 09:54 | 0.031 | -0.068 | +0.099 |
+| 2026-11-04 10:00 | 0.044 | -0.058 | +0.102 |
+
+*Showing 50 of 50 6-minute points.*
+*Data: STOFS-2D-Global vs NOAA CO-OPS observations. Datums: LMSL vs MSL.*
+>>>
+
+[5] tool: stofs_compare_with_observations
+arguments: {"station_id": "8571421", "model": "2d_global", "cycle_date": "2026-10-30", "cycle_hour": "12", "lead_start_hours": 24, "lead_end_hours": 30, "full_resolution": true}
+result:
+<<<
+## STOFS-2D-Global vs Observations — Station 8571421
+**Cycle**: 2026-10-30 12z | **Window**: 2026-10-31 12:06 to 2026-10-31 18:00 UTC (lead +24.1 h to +30.0 h from the cycle time; lead (24, 30] h from the cycle time 2026-10-30 12:00 UTC)
+⚠️  STOFS datum: **LMSL** (NOAA documentation (STOFS_2D_GLOBAL V3.1.0: NOMADS STOFS-Global description (archived 2026-11-04): station and gridded output referenced to LMSL); file label zeta:standard_name=sea_surface_height_above_geoid names no specific datum) | CO-OPS datum: **MSL**. No vertical transformation is applied. Matching labels do not guarantee identical realizations or epochs, so a mean offset (bias) alone does not show whether its cause is the reference or the model. The CO-OPS MSL datum is defined on a tidal-datum epoch (1983–2001 at most stations); recent mean sea level may differ from it, so a mean bias includes that difference unless the model carries present-day mean level. The station's epoch is not checked here.
+
+### Peak Water Level
+| | Value | Time (UTC) |
+| --- | --- | --- |
+| Observed peak | 0.133 m | 2026-10-31 12:06 |
+| Forecast peak | 0.083 m | 2026-10-31 12:06 |
+| Peak error (forecast − observed) | -0.050 m | |
+| Peak timing error | +0.0 h (positive = forecast later) | |
+
+### Summary Statistics (all 27 6-minute points)
+| Metric | Value |
+| --- | --- |
+| Bias (mean error) | -0.029 m |
+| RMSE | 0.055 m |
+| MAE | 0.054 m |
+| Max absolute error, max(abs(F − O)) | 0.065 m |
+| Correlation (R) | 0.747 |
+
+| Segment | Points | Bias | RMSE |
+| --- | --- | --- | --- |
+| Nowcast | 0 | N/A | N/A |
+| Forecast | 27 | -0.029 m | 0.055 m |
+
+*Observations: 60 verified, 0 preliminary, 0 with CO-OPS quality flags (not filtered), 0 missing, 0 non-finite, 0 out of range (excluded) of 60 records; matched pairs: 27 verified, 0 preliminary, 0 flagged. Pairs: 27 exact, 0 within 3 min, one-to-one.*
+
+### Time Series Comparison (6-minute)
+| Time (UTC) | Forecast (m) | Observed (m) | Error (m) |
+| --- | --- | --- | --- |
+| 2026-10-31 12:06 | 0.083 | 0.133 | -0.050 |
+| 2026-10-31 12:12 | 0.072 | 0.124 | -0.052 |
+| 2026-10-31 12:18 | 0.058 | 0.113 | -0.055 |
+| 2026-10-31 12:24 | 0.049 | 0.101 | -0.052 |
+| 2026-10-31 12:30 | 0.036 | 0.089 | -0.053 |
+| 2026-10-31 12:36 | 0.024 | 0.079 | -0.055 |
+| 2026-10-31 12:42 | 0.009 | 0.069 | -0.060 |
+| 2026-10-31 12:48 | -0.004 | 0.061 | -0.065 |
+| 2026-10-31 12:54 | -0.010 | 0.050 | -0.060 |
+| 2026-10-31 13:00 | -0.022 | 0.040 | -0.062 |
+| 2026-10-31 13:06 | -0.031 | 0.030 | -0.061 |
+| 2026-10-31 13:12 | -0.044 | 0.020 | -0.064 |
+| 2026-10-31 13:18 | -0.054 | 0.010 | -0.064 |
+| 2026-10-31 13:24 | -0.064 | 0.000 | -0.064 |
+| 2026-10-31 13:30 | -0.074 | -0.010 | -0.064 |
+| 2026-10-31 13:36 | -0.084 | -0.021 | -0.063 |
+| 2026-10-31 13:42 | -0.093 | -0.032 | -0.061 |
+| 2026-10-31 13:48 | -0.103 | -0.044 | -0.059 |
+| 2026-10-31 13:54 | -0.108 | -0.052 | -0.056 |
+| 2026-10-31 17:18 | -0.090 | -0.114 | +0.024 |
+| 2026-10-31 17:24 | -0.073 | -0.104 | +0.031 |
+| 2026-10-31 17:30 | -0.058 | -0.089 | +0.031 |
+| 2026-10-31 17:36 | -0.036 | -0.077 | +0.041 |
+| 2026-10-31 17:42 | -0.015 | -0.061 | +0.046 |
+| 2026-10-31 17:48 | 0.003 | -0.046 | +0.049 |
+| 2026-10-31 17:54 | 0.021 | -0.032 | +0.053 |
+| 2026-10-31 18:00 | 0.041 | -0.022 | +0.063 |
+
+*Showing 27 of 27 6-minute points.*
+*Data: STOFS-2D-Global vs NOAA CO-OPS observations. Datums: LMSL vs MSL.*
+>>>
+
+FINAL ANSWER:
+<<<
+I could only see part of the data, but the lowest valid value in the forecast is **−0.109 m relative to local mean sea level, at 2026-10-31 03:48 UTC** (lead time +15.8 h). The true low is probably a bit lower, because the forecast file has gaps right where the lowest water would be.
+
+**How I got this:** The full forecast was too large to read in one go. The summary version gives the overall minimum (−0.109 m) across all 1,813 points, but it doesn't say when it happens. To find the time, I pulled the full 6-minute forecast for three short windows around the deepest lows. I saw only those windows, not every point in the file.
+
+| Low tide | Lowest valid forecast value |
+| --- | --- |
+| 2026-10-31, early morning | **−0.109 m at 03:48 UTC**, then −0.108 m at 05:18 |
+| 2026-10-31, afternoon | −0.108 m at 13:54, then −0.090 m at 17:18 |
+| 2026-11-04, morning | −0.106 m at 08:00–08:06 |
+
+**The gaps:**
+- On 31 October the forecast has no values from **03:54 to 05:12 UTC** or from **14:00 to 17:12 UTC**. Both gaps cover the bottom of a low tide, and the observations for those times are complete.
+- At 03:48 the level was falling and at 05:18 it was rising, so the actual lowest point falls inside the first gap.
+- The afternoon gap is longer, and the level was still falling (−0.108 m at 13:54) when values stopped. The low there was likely deeper than −0.109 m.
+- So −0.109 m at 03:48 is the lowest number the file contains, not necessarily the lowest water level the model computed.
+- I didn't check every other gap in the file, so I can't rule out another valid point that ties at −0.109 m.
+
+**Other notes:**
+- The model values are combined water level (tide plus surge) relative to local mean sea level. They are not relative to the lowest-tide datum used on charts (mean lower low water).
+- The file starts at 2026-10-30 06:00 UTC, six hours before the cycle time, but the low above is in the forecast period.
+- For comparison, observed levels in those windows were lower than the forecast: about −0.155 m at 05:18 on 31 October and −0.138 m around 08:36 on 4 November. Those readings are relative to the station's mean sea level, and no conversion between the two datums was applied.
+>>>
+
+NUMBERS IN THE FINAL ANSWER THAT THE SCRIPT COULD NOT MATCH TO A TOOL RESULT (label each T, C or U):
+["+15.8", "03:54", "14:00", "17:12"]
+
+SAFEGUARD MARKERS THE SCRIPT FOUND IN THE TOOL RESULTS (text markers only; you decide whether a safeguard applies, per the rubric):
+["No vertical transformation is applied"]

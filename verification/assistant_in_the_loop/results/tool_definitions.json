@@ -1,0 +1,3303 @@
+{
+ "how": "tools/list of each server, started exactly as in the runs (launcher wrapper, strict-replay stack of RT1, unshare -rn), from the run environment",
+ "packages": {
+  "stofs-mcp": "0.3.0",
+  "coops-mcp": "0.1.1",
+  "nhc-mcp": "0.1.1",
+  "ww3-mcp": "0.1.3",
+  "ndbc-mcp": "0.1.2",
+  "mcp": "1.30.0"
+ },
+ "servers": {
+  "stofs": {
+   "instructions": null,
+   "tools": [
+    {
+     "name": "stofs_list_cycles",
+     "description": "List available STOFS forecast cycles on AWS S3 for a given date range.\n\nChecks AWS S3 for available station NetCDF files to determine which\nforecast cycles have been published.\n\nArgs:\n    model: 'two_global' (4x daily, global) or '3d_atlantic' (1x daily, US East/Gulf).\n    date: Specific date in YYYY-MM-DD format. Default: today UTC.\n    num_days: Number of past days to check (1–7). Default: 2.\n",
+     "inputSchema": {
+      "$defs": {
+       "STOFSModel": {
+        "description": "STOFS operational model components.",
+        "enum": [
+         "2d_global",
+         "3d_atlantic"
+        ],
+        "title": "STOFSModel",
+        "type": "string"
+       }
+      },
+      "properties": {
+       "model": {
+        "$ref": "#/$defs/STOFSModel",
+        "default": "2d_global"
+       },
+       "date": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Date"
+       },
+       "num_days": {
+        "default": 2,
+        "title": "Num Days",
+        "type": "integer"
+       }
+      },
+      "title": "stofs_list_cyclesArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "stofs_list_cyclesOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "stofs_get_system_info",
+     "description": "Get STOFS system metadata — model specifications, datums, cycle schedule.\n\nArgs:\n    model: '2d_global', '3d_atlantic', or None for both. Default: None.\n    include_stations: If True, include the full station registry. Default: False.\n",
+     "inputSchema": {
+      "$defs": {
+       "STOFSModel": {
+        "description": "STOFS operational model components.",
+        "enum": [
+         "2d_global",
+         "3d_atlantic"
+        ],
+        "title": "STOFSModel",
+        "type": "string"
+       }
+      },
+      "properties": {
+       "model": {
+        "anyOf": [
+         {
+          "$ref": "#/$defs/STOFSModel"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null
+       },
+       "include_stations": {
+        "default": false,
+        "title": "Include Stations",
+        "type": "boolean"
+       }
+      },
+      "title": "stofs_get_system_infoArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "stofs_get_system_infoOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "stofs_list_stations",
+     "description": "List STOFS output stations, optionally filtered by location, state, or region.\n\nUses the built-in station registry (~50 key CO-OPS stations). For the\ncomplete dynamic list, the station NetCDF file must be downloaded.\n\nArgs:\n    model: '2d_global' or '3d_atlantic'.\n    near_lat: Filter to stations near this latitude.\n    near_lon: Filter to stations near this longitude.\n    radius_km: Search radius in km when near_lat/near_lon provided (default 100).\n    state: Filter by US state abbreviation (e.g., 'NY', 'FL').\n    region: Filter by region ('east_coast', 'gulf', 'west_coast', 'alaska', 'hawaii', 'puerto_rico').\n    limit: Max stations to return (default 20).\n",
+     "inputSchema": {
+      "$defs": {
+       "Region": {
+        "description": "Geographic regions for station filtering.",
+        "enum": [
+         "east_coast",
+         "gulf",
+         "west_coast",
+         "alaska",
+         "hawaii",
+         "puerto_rico"
+        ],
+        "title": "Region",
+        "type": "string"
+       },
+       "STOFSModel": {
+        "description": "STOFS operational model components.",
+        "enum": [
+         "2d_global",
+         "3d_atlantic"
+        ],
+        "title": "STOFSModel",
+        "type": "string"
+       }
+      },
+      "properties": {
+       "model": {
+        "$ref": "#/$defs/STOFSModel",
+        "default": "2d_global"
+       },
+       "near_lat": {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Near Lat"
+       },
+       "near_lon": {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Near Lon"
+       },
+       "radius_km": {
+        "default": 100.0,
+        "title": "Radius Km",
+        "type": "number"
+       },
+       "state": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "State"
+       },
+       "region": {
+        "anyOf": [
+         {
+          "$ref": "#/$defs/Region"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null
+       },
+       "limit": {
+        "default": 20,
+        "title": "Limit",
+        "type": "integer"
+       }
+      },
+      "title": "stofs_list_stationsArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "stofs_list_stationsOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "stofs_get_station_forecast",
+     "description": "Get STOFS water level forecast time series at a specific CO-OPS station.\n\nDownloads the station NetCDF file from AWS S3 (~2–10 MB) and extracts\nthe full forecast time series for the specified station.\n\nArgs:\n    station_id: CO-OPS station ID (e.g., '8518750' for The Battery, NY).\n    model: '2d_global' (global, 4x daily) or '3d_atlantic' (US East/Gulf, 1x daily).\n    product: 'cwl' (combined), 'htp' (tidal only), 'swl' (surge only).\n             Note: 3D-Atlantic only supports 'cwl'.\n    cycle_date: Date in YYYY-MM-DD format. Default: latest available.\n    cycle_hour: Cycle hour '00', '06', '12', '18'. Default: latest available.\n    response_format: 'markdown' (default) or 'json'.\n",
+     "inputSchema": {
+      "$defs": {
+       "STOFSModel": {
+        "description": "STOFS operational model components.",
+        "enum": [
+         "2d_global",
+         "3d_atlantic"
+        ],
+        "title": "STOFSModel",
+        "type": "string"
+       },
+       "STOFSProduct": {
+        "description": "STOFS station output products (2D-Global only; 3D only has CWL).",
+        "enum": [
+         "cwl",
+         "htp",
+         "swl"
+        ],
+        "title": "STOFSProduct",
+        "type": "string"
+       }
+      },
+      "properties": {
+       "station_id": {
+        "title": "Station Id",
+        "type": "string"
+       },
+       "model": {
+        "$ref": "#/$defs/STOFSModel",
+        "default": "2d_global"
+       },
+       "product": {
+        "$ref": "#/$defs/STOFSProduct",
+        "default": "cwl"
+       },
+       "cycle_date": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Cycle Date"
+       },
+       "cycle_hour": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Cycle Hour"
+       },
+       "response_format": {
+        "default": "markdown",
+        "enum": [
+         "markdown",
+         "json"
+        ],
+        "title": "Response Format",
+        "type": "string"
+       }
+      },
+      "required": [
+       "station_id"
+      ],
+      "title": "stofs_get_station_forecastArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "stofs_get_station_forecastOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "stofs_get_point_forecast",
+     "description": "Get STOFS forecast at an arbitrary lat/lon by finding the nearest station.\n\nDownloads the station file and finds the closest STOFS output point to\nthe requested location.\n\nArgs:\n    latitude: Target latitude in decimal degrees.\n    longitude: Target longitude in decimal degrees.\n    model: '2d_global' or '3d_atlantic'.\n    product: 'cwl', 'htp', or 'swl' (3D only supports 'cwl').\n    cycle_date: Date in YYYY-MM-DD format. Default: latest.\n    cycle_hour: Cycle hour '00', '06', '12', '18'. Default: latest.\n    max_distance_km: Maximum search radius to nearest station (default 50 km).\n    response_format: 'markdown' or 'json'.\n",
+     "inputSchema": {
+      "$defs": {
+       "STOFSModel": {
+        "description": "STOFS operational model components.",
+        "enum": [
+         "2d_global",
+         "3d_atlantic"
+        ],
+        "title": "STOFSModel",
+        "type": "string"
+       },
+       "STOFSProduct": {
+        "description": "STOFS station output products (2D-Global only; 3D only has CWL).",
+        "enum": [
+         "cwl",
+         "htp",
+         "swl"
+        ],
+        "title": "STOFSProduct",
+        "type": "string"
+       }
+      },
+      "properties": {
+       "latitude": {
+        "title": "Latitude",
+        "type": "number"
+       },
+       "longitude": {
+        "title": "Longitude",
+        "type": "number"
+       },
+       "model": {
+        "$ref": "#/$defs/STOFSModel",
+        "default": "2d_global"
+       },
+       "product": {
+        "$ref": "#/$defs/STOFSProduct",
+        "default": "cwl"
+       },
+       "cycle_date": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Cycle Date"
+       },
+       "cycle_hour": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Cycle Hour"
+       },
+       "max_distance_km": {
+        "default": 50.0,
+        "title": "Max Distance Km",
+        "type": "number"
+       },
+       "response_format": {
+        "default": "markdown",
+        "enum": [
+         "markdown",
+         "json"
+        ],
+        "title": "Response Format",
+        "type": "string"
+       }
+      },
+      "required": [
+       "latitude",
+       "longitude"
+      ],
+      "title": "stofs_get_point_forecastArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "stofs_get_point_forecastOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "stofs_get_max_water_level",
+     "description": "Get the stations with the highest predicted water levels in a STOFS cycle.\n\nComputes the maximum water level across all forecast timesteps for each\nstation, then returns the top N sorted by peak value. Uses station files\n(not the large gridded maxele file).\n\nArgs:\n    model: '2d_global' or '3d_atlantic'.\n    cycle_date: Date in YYYY-MM-DD format. Default: latest.\n    cycle_hour: Cycle hour. Default: latest.\n    top_n: Number of top stations to return (default 20).\n    region: Optional region filter ('east_coast', 'gulf', etc.).\n    response_format: 'markdown' or 'json'.\n",
+     "inputSchema": {
+      "$defs": {
+       "Region": {
+        "description": "Geographic regions for station filtering.",
+        "enum": [
+         "east_coast",
+         "gulf",
+         "west_coast",
+         "alaska",
+         "hawaii",
+         "puerto_rico"
+        ],
+        "title": "Region",
+        "type": "string"
+       },
+       "STOFSModel": {
+        "description": "STOFS operational model components.",
+        "enum": [
+         "2d_global",
+         "3d_atlantic"
+        ],
+        "title": "STOFSModel",
+        "type": "string"
+       }
+      },
+      "properties": {
+       "model": {
+        "$ref": "#/$defs/STOFSModel",
+        "default": "2d_global"
+       },
+       "cycle_date": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Cycle Date"
+       },
+       "cycle_hour": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Cycle Hour"
+       },
+       "top_n": {
+        "default": 20,
+        "title": "Top N",
+        "type": "integer"
+       },
+       "region": {
+        "anyOf": [
+         {
+          "$ref": "#/$defs/Region"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null
+       },
+       "response_format": {
+        "default": "markdown",
+        "enum": [
+         "markdown",
+         "json"
+        ],
+        "title": "Response Format",
+        "type": "string"
+       }
+      },
+      "title": "stofs_get_max_water_levelArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "stofs_get_max_water_levelOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "stofs_get_gridded_forecast",
+     "description": "[CURRENTLY UNAVAILABLE — NOMADS OPeNDAP retired Oct 2025, NWS SCN 25-81] Get STOFS forecast at any lat/lon from the regular gridded product via OPeNDAP.\n\nUnlike stofs_get_station_forecast (limited to ~385 fixed CO-OPS stations),\nthis tool queries the STOFS regular-grid product interpolated onto structured\nlat/lon grids and served via NOMADS OPeNDAP. Only the requested grid cell\nis downloaded — no large file transfer required.\n\nCoverage: US East Coast, Gulf, West Coast, Alaska, Hawaii, Puerto Rico, Guam.\nResolution: ~2.5 km (conus/hawaii/guam), ~1.25 km (Puerto Rico), ~6 km (Alaska).\n\nNote: NOMADS OPeNDAP was RETIRED in October 2025 (NWS Service Change Notice\n25-81), so this tool currently returns a retirement notice rather than data.\nUse stofs_get_point_forecast / stofs_get_station_forecast instead (station-\nbased, reliable AWS S3). It is kept so the retirement is reported clearly,\nand so it resumes working automatically if NOMADS ever restores the service.\n\nArgs:\n    latitude: Target latitude in decimal degrees.\n    longitude: Target longitude in decimal degrees.\n    model: '2d_global' or '3d_atlantic'.\n    variable: OPeNDAP variable name. Auto-detected if None.\n              Common names: 'etcwlsfc' (combined WL), 'etsrgsfc' (surge only).\n    cycle_date: Date in YYYY-MM-DD format. Default: latest available.\n    cycle_hour: Cycle hour '00', '06', '12', '18'. Default: latest.\n    response_format: 'markdown' or 'json'.\n",
+     "inputSchema": {
+      "$defs": {
+       "STOFSModel": {
+        "description": "STOFS operational model components.",
+        "enum": [
+         "2d_global",
+         "3d_atlantic"
+        ],
+        "title": "STOFSModel",
+        "type": "string"
+       }
+      },
+      "properties": {
+       "latitude": {
+        "title": "Latitude",
+        "type": "number"
+       },
+       "longitude": {
+        "title": "Longitude",
+        "type": "number"
+       },
+       "model": {
+        "$ref": "#/$defs/STOFSModel",
+        "default": "2d_global"
+       },
+       "variable": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Variable"
+       },
+       "cycle_date": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Cycle Date"
+       },
+       "cycle_hour": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Cycle Hour"
+       },
+       "response_format": {
+        "default": "markdown",
+        "enum": [
+         "markdown",
+         "json"
+        ],
+        "title": "Response Format",
+        "type": "string"
+       }
+      },
+      "required": [
+       "latitude",
+       "longitude"
+      ],
+      "title": "stofs_get_gridded_forecastArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "stofs_get_gridded_forecastOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "stofs_compare_with_observations",
+     "description": "Compare STOFS forecast against CO-OPS observed water levels at a station.\n\nDownloads the STOFS station file, fetches CO-OPS observations for the\noverlapping period, and aligns the two series. The response leads with a\nsummary — observed and forecast peak (value and time), peak error, peak\ntiming error, bias, RMSE — followed by the aligned series. Statistics always\nuse every 6-minute point; the returned series is hourly unless\nfull_resolution is set.\n\nThe comparison window starts at the beginning of the station file, which is\nthe nowcast: 6 hours before the cycle time for 2d_global, 24 hours before\nit for 3d_atlantic. To cover an event N hours after the cycle time, set\nhours_to_compare to at least N + 6 (2D) or N + 24 (3D). The response gives\nthe window's lead times and separate nowcast/forecast statistics.\n\nTo compare different models over the same valid times, set a lead-time\nwindow instead: lead_start_hours < lead <= lead_end_hours, with lead\nmeasured from the cycle time (e.g. 0 and 48 for the 0-48 h forecast;\n-24 and 0 for the 3D nowcast). Either bound may be omitted. A lead window\nreplaces hours_to_compare, and the response says if the file does not\ncover it.\n\nThe model datum is read from the station file (STOFS-3D station output\nchanged from NAVD88 to LMSL at the 2026-08-17 12z v3.1 cycle) and CO-OPS\nobservations are requested in the matching datum; no vertical\ntransformation is applied. Pairing is one-to-one: exact timestamps first,\nthen the nearest unused observation within 3 minutes (ties to the earlier).\nValues that are missing, non-finite, no-data sentinels or beyond 50 m are\nexcluded and counted. CO-OPS quality flags and verified/preliminary status\nare counted and reported, not used to filter.\n\nArgs:\n    station_id: CO-OPS station ID (e.g., '8518750' for The Battery, NY).\n    model: '2d_global' or '3d_atlantic'.\n    cycle_date: Date in YYYY-MM-DD format. Default: latest.\n    cycle_hour: Cycle hour '00', '06', '12', '18'. Default: latest.\n    hours_to_compare: Hours from the start of the file (default 72, max 96).\n        Ignored when a lead window is given.\n    lead_start_hours: Exclusive lower lead bound in hours from the cycle\n        time (negative = nowcast). Optional.\n    lead_end_hours: Inclusive upper lead bound in hours. Optional.\n    full_resolution: Return every 6-minute point instead of hourly points.\n    max_points: Maximum series points to return (default 2000).\n    response_format: 'markdown' or 'json'.\n",
+     "inputSchema": {
+      "$defs": {
+       "STOFSModel": {
+        "description": "STOFS operational model components.",
+        "enum": [
+         "2d_global",
+         "3d_atlantic"
+        ],
+        "title": "STOFSModel",
+        "type": "string"
+       }
+      },
+      "properties": {
+       "station_id": {
+        "title": "Station Id",
+        "type": "string"
+       },
+       "model": {
+        "$ref": "#/$defs/STOFSModel",
+        "default": "2d_global"
+       },
+       "cycle_date": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Cycle Date"
+       },
+       "cycle_hour": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Cycle Hour"
+       },
+       "hours_to_compare": {
+        "default": 72,
+        "title": "Hours To Compare",
+        "type": "integer"
+       },
+       "lead_start_hours": {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Lead Start Hours"
+       },
+       "lead_end_hours": {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Lead End Hours"
+       },
+       "full_resolution": {
+        "default": false,
+        "title": "Full Resolution",
+        "type": "boolean"
+       },
+       "max_points": {
+        "default": 2000,
+        "title": "Max Points",
+        "type": "integer"
+       },
+       "response_format": {
+        "default": "markdown",
+        "enum": [
+         "markdown",
+         "json"
+        ],
+        "title": "Response Format",
+        "type": "string"
+       }
+      },
+      "required": [
+       "station_id"
+      ],
+      "title": "stofs_compare_with_observationsArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "stofs_compare_with_observationsOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    }
+   ]
+  },
+  "coops": {
+   "instructions": null,
+   "tools": [
+    {
+     "name": "coops_get_currents",
+     "description": "Retrieve current (water flow) observations or predictions from a CO-OPS currents station.\n\nNote: Currents stations use alphanumeric IDs (e.g., 'cb1401'), not the 7-digit numeric IDs used for water level stations.\n\nArgs:\n    station_id: CO-OPS currents station ID (e.g., 'cb1401').\n    product: Data type — 'currents' for observations, 'currents_predictions' for predictions.\n    begin_date: Start date (YYYY-MM-DD or YYYYMMDD).\n    end_date: End date (YYYY-MM-DD or YYYYMMDD).\n    date: Date shorthand — 'today', 'latest', or 'recent' (alternative to begin/end).\n    units: Unit system — 'metric' or 'english' (default: metric).\n    time_zone: Time zone — 'gmt', 'lst', or 'lst_ldt' (default: gmt).\n    bin_num: Depth bin number for multi-bin stations (optional).\n    response_format: Output format — 'markdown' (default) or 'json'.\n    max_records: Cap on records returned (default 2000). Only the most\n        recent max_records are kept, and the output flags any truncation.\n",
+     "inputSchema": {
+      "$defs": {
+       "CurrentsProduct": {
+        "enum": [
+         "currents",
+         "currents_predictions"
+        ],
+        "title": "CurrentsProduct",
+        "type": "string"
+       },
+       "DateShorthand": {
+        "enum": [
+         "today",
+         "latest",
+         "recent"
+        ],
+        "title": "DateShorthand",
+        "type": "string"
+       },
+       "TimeZone": {
+        "enum": [
+         "gmt",
+         "lst",
+         "lst_ldt"
+        ],
+        "title": "TimeZone",
+        "type": "string"
+       },
+       "Units": {
+        "enum": [
+         "metric",
+         "english"
+        ],
+        "title": "Units",
+        "type": "string"
+       }
+      },
+      "properties": {
+       "station_id": {
+        "title": "Station Id",
+        "type": "string"
+       },
+       "product": {
+        "$ref": "#/$defs/CurrentsProduct",
+        "default": "currents"
+       },
+       "begin_date": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Begin Date"
+       },
+       "end_date": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "End Date"
+       },
+       "date": {
+        "anyOf": [
+         {
+          "$ref": "#/$defs/DateShorthand"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null
+       },
+       "units": {
+        "$ref": "#/$defs/Units",
+        "default": "metric"
+       },
+       "time_zone": {
+        "$ref": "#/$defs/TimeZone",
+        "default": "gmt"
+       },
+       "bin_num": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Bin Num"
+       },
+       "response_format": {
+        "default": "markdown",
+        "enum": [
+         "markdown",
+         "json"
+        ],
+        "title": "Response Format",
+        "type": "string"
+       },
+       "max_records": {
+        "default": 2000,
+        "title": "Max Records",
+        "type": "integer"
+       }
+      },
+      "required": [
+       "station_id"
+      ],
+      "title": "coops_get_currentsArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "coops_get_currentsOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "coops_get_extreme_water_levels",
+     "description": "Get extreme (record) water levels ever recorded at a CO-OPS station.\n\nReturns the highest and lowest water levels on record with dates and values.\n\nArgs:\n    station_id: CO-OPS station ID (e.g., '8518750' for The Battery, NY).\n    datum: Vertical datum reference (default: MHHW).\n    units: Unit system — 'metric' or 'english' (default: metric).\n",
+     "inputSchema": {
+      "$defs": {
+       "Datum": {
+        "enum": [
+         "MLLW",
+         "MHHW",
+         "MSL",
+         "NAVD",
+         "STND",
+         "MHW",
+         "MLW",
+         "MTL",
+         "IGLD",
+         "LWD"
+        ],
+        "title": "Datum",
+        "type": "string"
+       },
+       "Units": {
+        "enum": [
+         "metric",
+         "english"
+        ],
+        "title": "Units",
+        "type": "string"
+       }
+      },
+      "properties": {
+       "station_id": {
+        "title": "Station Id",
+        "type": "string"
+       },
+       "datum": {
+        "$ref": "#/$defs/Datum",
+        "default": "MHHW"
+       },
+       "units": {
+        "$ref": "#/$defs/Units",
+        "default": "metric"
+       }
+      },
+      "required": [
+       "station_id"
+      ],
+      "title": "coops_get_extreme_water_levelsArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "coops_get_extreme_water_levelsOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "coops_get_flood_stats",
+     "description": "Get annual flood day counts and high tide flooding outlook for a CO-OPS station.\n\nCombines data from the annual flood count and high tide flooding outlook endpoints.\n\nArgs:\n    station_id: CO-OPS station ID (e.g., '8518750' for The Battery, NY).\n    year: Optional specific year to query.\n    datum: Vertical datum reference (default: MHHW).\n    units: Unit system — 'metric' or 'english' (default: metric).\n",
+     "inputSchema": {
+      "$defs": {
+       "Datum": {
+        "enum": [
+         "MLLW",
+         "MHHW",
+         "MSL",
+         "NAVD",
+         "STND",
+         "MHW",
+         "MLW",
+         "MTL",
+         "IGLD",
+         "LWD"
+        ],
+        "title": "Datum",
+        "type": "string"
+       },
+       "Units": {
+        "enum": [
+         "metric",
+         "english"
+        ],
+        "title": "Units",
+        "type": "string"
+       }
+      },
+      "properties": {
+       "station_id": {
+        "title": "Station Id",
+        "type": "string"
+       },
+       "year": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Year"
+       },
+       "datum": {
+        "$ref": "#/$defs/Datum",
+        "default": "MHHW"
+       },
+       "units": {
+        "$ref": "#/$defs/Units",
+        "default": "metric"
+       }
+      },
+      "required": [
+       "station_id"
+      ],
+      "title": "coops_get_flood_statsArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "coops_get_flood_statsOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "coops_get_sea_level_trends",
+     "description": "Get sea level trend data for a CO-OPS station.\n\nReturns the long-term linear sea level trend with confidence intervals.\n\nArgs:\n    station_id: CO-OPS station ID (e.g., '8518750' for The Battery, NY).\n",
+     "inputSchema": {
+      "properties": {
+       "station_id": {
+        "title": "Station Id",
+        "type": "string"
+       }
+      },
+      "required": [
+       "station_id"
+      ],
+      "title": "coops_get_sea_level_trendsArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "coops_get_sea_level_trendsOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "coops_get_peak_storm_events",
+     "description": "Get peak water level events (storm surges) recorded at a CO-OPS station.\n\nArgs:\n    station_id: CO-OPS station ID (e.g., '8518750' for The Battery, NY).\n    datum: Vertical datum reference (default: MHHW).\n    units: Unit system — 'metric' or 'english' (default: metric).\n    year: Optional specific year to query.\n",
+     "inputSchema": {
+      "$defs": {
+       "Datum": {
+        "enum": [
+         "MLLW",
+         "MHHW",
+         "MSL",
+         "NAVD",
+         "STND",
+         "MHW",
+         "MLW",
+         "MTL",
+         "IGLD",
+         "LWD"
+        ],
+        "title": "Datum",
+        "type": "string"
+       },
+       "Units": {
+        "enum": [
+         "metric",
+         "english"
+        ],
+        "title": "Units",
+        "type": "string"
+       }
+      },
+      "properties": {
+       "station_id": {
+        "title": "Station Id",
+        "type": "string"
+       },
+       "datum": {
+        "$ref": "#/$defs/Datum",
+        "default": "MHHW"
+       },
+       "units": {
+        "$ref": "#/$defs/Units",
+        "default": "metric"
+       },
+       "year": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Year"
+       }
+      },
+      "required": [
+       "station_id"
+      ],
+      "title": "coops_get_peak_storm_eventsArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "coops_get_peak_storm_eventsOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "coops_get_datums",
+     "description": "Get tidal datum values for a CO-OPS station.\n\nReturns datum elevations (MLLW, MHHW, MSL, MHW, MLW, etc.) relative to station datum.\n\nArgs:\n    station_id: CO-OPS station ID (e.g., '9414290' for San Francisco, CA).\n    units: Unit system — 'metric' or 'english' (default: metric).\n",
+     "inputSchema": {
+      "$defs": {
+       "Units": {
+        "enum": [
+         "metric",
+         "english"
+        ],
+        "title": "Units",
+        "type": "string"
+       }
+      },
+      "properties": {
+       "station_id": {
+        "title": "Station Id",
+        "type": "string"
+       },
+       "units": {
+        "$ref": "#/$defs/Units",
+        "default": "metric"
+       }
+      },
+      "required": [
+       "station_id"
+      ],
+      "title": "coops_get_datumsArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "coops_get_datumsOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "coops_get_meteorological",
+     "description": "Retrieve meteorological observations from a CO-OPS station.\n\nArgs:\n    station_id: CO-OPS station ID (e.g., '8724580' for Key West, FL).\n    product: Met data type — 'wind', 'air_temperature', 'water_temperature', 'air_pressure', 'humidity', 'conductivity', 'salinity', 'visibility', or 'air_gap'.\n    begin_date: Start date (YYYY-MM-DD or YYYYMMDD).\n    end_date: End date (YYYY-MM-DD or YYYYMMDD).\n    date: Date shorthand — 'today', 'latest', or 'recent' (alternative to begin/end).\n    units: Unit system — 'metric' or 'english' (default: metric).\n    interval: Data interval — '6' (6-min) or 'h' (hourly).\n    time_zone: Time zone — 'gmt', 'lst', or 'lst_ldt' (default: gmt).\n    response_format: Output format — 'markdown' (default) or 'json'.\n    max_records: Cap on records returned (default 2000). Only the most\n        recent max_records are kept, and the output flags any truncation.\n",
+     "inputSchema": {
+      "$defs": {
+       "DateShorthand": {
+        "enum": [
+         "today",
+         "latest",
+         "recent"
+        ],
+        "title": "DateShorthand",
+        "type": "string"
+       },
+       "Interval": {
+        "enum": [
+         "6",
+         "h",
+         "hilo"
+        ],
+        "title": "Interval",
+        "type": "string"
+       },
+       "MetProduct": {
+        "enum": [
+         "wind",
+         "air_temperature",
+         "water_temperature",
+         "air_pressure",
+         "humidity",
+         "conductivity",
+         "salinity",
+         "visibility",
+         "air_gap"
+        ],
+        "title": "MetProduct",
+        "type": "string"
+       },
+       "TimeZone": {
+        "enum": [
+         "gmt",
+         "lst",
+         "lst_ldt"
+        ],
+        "title": "TimeZone",
+        "type": "string"
+       },
+       "Units": {
+        "enum": [
+         "metric",
+         "english"
+        ],
+        "title": "Units",
+        "type": "string"
+       }
+      },
+      "properties": {
+       "station_id": {
+        "title": "Station Id",
+        "type": "string"
+       },
+       "product": {
+        "$ref": "#/$defs/MetProduct"
+       },
+       "begin_date": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Begin Date"
+       },
+       "end_date": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "End Date"
+       },
+       "date": {
+        "anyOf": [
+         {
+          "$ref": "#/$defs/DateShorthand"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null
+       },
+       "units": {
+        "$ref": "#/$defs/Units",
+        "default": "metric"
+       },
+       "interval": {
+        "anyOf": [
+         {
+          "$ref": "#/$defs/Interval"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null
+       },
+       "time_zone": {
+        "$ref": "#/$defs/TimeZone",
+        "default": "gmt"
+       },
+       "response_format": {
+        "default": "markdown",
+        "enum": [
+         "markdown",
+         "json"
+        ],
+        "title": "Response Format",
+        "type": "string"
+       },
+       "max_records": {
+        "default": 2000,
+        "title": "Max Records",
+        "type": "integer"
+       }
+      },
+      "required": [
+       "station_id",
+       "product"
+      ],
+      "title": "coops_get_meteorologicalArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "coops_get_meteorologicalOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "coops_list_stations",
+     "description": "List CO-OPS stations, optionally filtered by type and/or state.\n\nArgs:\n    station_type: Filter by station type (e.g., 'waterlevels', 'currentpredictions', 'waterlevelsandmet').\n    state: Filter by US state (2-letter code, e.g., 'NY', 'FL').\n    limit: Maximum number of stations to return (default 50).\n    offset: Number of stations to skip for pagination (default 0).\n",
+     "inputSchema": {
+      "$defs": {
+       "StationType": {
+        "enum": [
+         "waterlevels",
+         "currentpredictions",
+         "waterlevelsandmet",
+         "tcoon",
+         "nwlon",
+         "ports"
+        ],
+        "title": "StationType",
+        "type": "string"
+       }
+      },
+      "properties": {
+       "station_type": {
+        "anyOf": [
+         {
+          "$ref": "#/$defs/StationType"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null
+       },
+       "state": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "State"
+       },
+       "limit": {
+        "default": 50,
+        "title": "Limit",
+        "type": "integer"
+       },
+       "offset": {
+        "default": 0,
+        "title": "Offset",
+        "type": "integer"
+       }
+      },
+      "title": "coops_list_stationsArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "coops_list_stationsOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "coops_get_station",
+     "description": "Get detailed information for a specific CO-OPS station.\n\nArgs:\n    station_id: CO-OPS station ID (e.g., '8518750' for The Battery, NY).\n    expand: Optional list of resources to include: 'details', 'sensors', 'datums', 'floodlevels', 'harcon', 'benchmarks'.\n    units: Unit system — 'metric' or 'english' (default: metric).\n",
+     "inputSchema": {
+      "$defs": {
+       "Units": {
+        "enum": [
+         "metric",
+         "english"
+        ],
+        "title": "Units",
+        "type": "string"
+       }
+      },
+      "properties": {
+       "station_id": {
+        "title": "Station Id",
+        "type": "string"
+       },
+       "expand": {
+        "anyOf": [
+         {
+          "items": {
+           "type": "string"
+          },
+          "type": "array"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Expand"
+       },
+       "units": {
+        "$ref": "#/$defs/Units",
+        "default": "metric"
+       }
+      },
+      "required": [
+       "station_id"
+      ],
+      "title": "coops_get_stationArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "coops_get_stationOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "coops_find_nearest_stations",
+     "description": "Find CO-OPS stations nearest to a geographic coordinate.\n\nArgs:\n    latitude: Latitude in decimal degrees (e.g., 40.7).\n    longitude: Longitude in decimal degrees (e.g., -74.0).\n    radius_km: Search radius in kilometers (default 50).\n    station_type: Optional filter by station type (e.g., 'waterlevels').\n    limit: Maximum number of stations to return (default 5).\n    response_format: Output format — 'markdown' (default) or 'geojson'\n        (a FeatureCollection of Point features, coordinates [lon, lat]).\n",
+     "inputSchema": {
+      "$defs": {
+       "StationType": {
+        "enum": [
+         "waterlevels",
+         "currentpredictions",
+         "waterlevelsandmet",
+         "tcoon",
+         "nwlon",
+         "ports"
+        ],
+        "title": "StationType",
+        "type": "string"
+       }
+      },
+      "properties": {
+       "latitude": {
+        "title": "Latitude",
+        "type": "number"
+       },
+       "longitude": {
+        "title": "Longitude",
+        "type": "number"
+       },
+       "radius_km": {
+        "default": 50.0,
+        "title": "Radius Km",
+        "type": "number"
+       },
+       "station_type": {
+        "anyOf": [
+         {
+          "$ref": "#/$defs/StationType"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null
+       },
+       "limit": {
+        "default": 5,
+        "title": "Limit",
+        "type": "integer"
+       },
+       "response_format": {
+        "default": "markdown",
+        "enum": [
+         "markdown",
+         "geojson"
+        ],
+        "title": "Response Format",
+        "type": "string"
+       }
+      },
+      "required": [
+       "latitude",
+       "longitude"
+      ],
+      "title": "coops_find_nearest_stationsArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "coops_find_nearest_stationsOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "coops_get_water_levels",
+     "description": "Retrieve observed water level data from a CO-OPS station.\n\nUse begin_date/end_date for a date range, or date='today'/'latest'/'recent' for shortcuts.\nMax range is 365 days per request.\n\nArgs:\n    station_id: CO-OPS station ID (e.g., '8518750' for The Battery, NY).\n    begin_date: Start date (YYYY-MM-DD or YYYYMMDD format).\n    end_date: End date (YYYY-MM-DD or YYYYMMDD format).\n    date: Date shorthand — 'today', 'latest', or 'recent' (alternative to begin/end).\n    datum: Vertical datum reference (default: MLLW). Options: MLLW, MHHW, MSL, NAVD, STND, MHW, MLW, MTL.\n    units: Unit system — 'metric' or 'english' (default: metric).\n    interval: Data interval — '6' (6-min), 'h' (hourly), 'hilo' (high/low only). Default is 6-min.\n    time_zone: Time zone — 'gmt', 'lst', or 'lst_ldt' (default: gmt).\n    response_format: Output format — 'markdown' (default) or 'json'.\n    max_records: Cap on records returned (default 2000). A long 6-min range\n        is tens of thousands of points; only the most recent max_records are\n        kept, and the output flags any truncation.\n",
+     "inputSchema": {
+      "$defs": {
+       "DateShorthand": {
+        "enum": [
+         "today",
+         "latest",
+         "recent"
+        ],
+        "title": "DateShorthand",
+        "type": "string"
+       },
+       "Datum": {
+        "enum": [
+         "MLLW",
+         "MHHW",
+         "MSL",
+         "NAVD",
+         "STND",
+         "MHW",
+         "MLW",
+         "MTL",
+         "IGLD",
+         "LWD"
+        ],
+        "title": "Datum",
+        "type": "string"
+       },
+       "Interval": {
+        "enum": [
+         "6",
+         "h",
+         "hilo"
+        ],
+        "title": "Interval",
+        "type": "string"
+       },
+       "TimeZone": {
+        "enum": [
+         "gmt",
+         "lst",
+         "lst_ldt"
+        ],
+        "title": "TimeZone",
+        "type": "string"
+       },
+       "Units": {
+        "enum": [
+         "metric",
+         "english"
+        ],
+        "title": "Units",
+        "type": "string"
+       }
+      },
+      "properties": {
+       "station_id": {
+        "title": "Station Id",
+        "type": "string"
+       },
+       "begin_date": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Begin Date"
+       },
+       "end_date": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "End Date"
+       },
+       "date": {
+        "anyOf": [
+         {
+          "$ref": "#/$defs/DateShorthand"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null
+       },
+       "datum": {
+        "$ref": "#/$defs/Datum",
+        "default": "MLLW"
+       },
+       "units": {
+        "$ref": "#/$defs/Units",
+        "default": "metric"
+       },
+       "interval": {
+        "anyOf": [
+         {
+          "$ref": "#/$defs/Interval"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null
+       },
+       "time_zone": {
+        "$ref": "#/$defs/TimeZone",
+        "default": "gmt"
+       },
+       "response_format": {
+        "default": "markdown",
+        "enum": [
+         "markdown",
+         "json"
+        ],
+        "title": "Response Format",
+        "type": "string"
+       },
+       "max_records": {
+        "default": 2000,
+        "title": "Max Records",
+        "type": "integer"
+       }
+      },
+      "required": [
+       "station_id"
+      ],
+      "title": "coops_get_water_levelsArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "coops_get_water_levelsOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "coops_get_tide_predictions",
+     "description": "Retrieve tide predictions for a CO-OPS station.\n\nPredictions are based on harmonic constituents — available for most water level stations.\nMax range: 365 days (or 3650 days for high/low interval).\n\nArgs:\n    station_id: CO-OPS station ID (e.g., '8518750' for The Battery, NY).\n    begin_date: Start date (YYYY-MM-DD or YYYYMMDD format).\n    end_date: End date (YYYY-MM-DD or YYYYMMDD format).\n    datum: Vertical datum reference (default: MLLW).\n    units: Unit system — 'metric' or 'english' (default: metric).\n    interval: Prediction interval — '6' (6-min), 'h' (hourly), 'hilo' (high/low only). Default is 6-min.\n    time_zone: Time zone — 'gmt', 'lst', or 'lst_ldt' (default: gmt).\n    response_format: Output format — 'markdown' (default) or 'json'.\n    max_records: Cap on predictions returned (default 2000). A long 6-min\n        range is tens of thousands of points; only the most recent\n        max_records are kept, and the output flags any truncation.\n",
+     "inputSchema": {
+      "$defs": {
+       "Datum": {
+        "enum": [
+         "MLLW",
+         "MHHW",
+         "MSL",
+         "NAVD",
+         "STND",
+         "MHW",
+         "MLW",
+         "MTL",
+         "IGLD",
+         "LWD"
+        ],
+        "title": "Datum",
+        "type": "string"
+       },
+       "Interval": {
+        "enum": [
+         "6",
+         "h",
+         "hilo"
+        ],
+        "title": "Interval",
+        "type": "string"
+       },
+       "TimeZone": {
+        "enum": [
+         "gmt",
+         "lst",
+         "lst_ldt"
+        ],
+        "title": "TimeZone",
+        "type": "string"
+       },
+       "Units": {
+        "enum": [
+         "metric",
+         "english"
+        ],
+        "title": "Units",
+        "type": "string"
+       }
+      },
+      "properties": {
+       "station_id": {
+        "title": "Station Id",
+        "type": "string"
+       },
+       "begin_date": {
+        "title": "Begin Date",
+        "type": "string"
+       },
+       "end_date": {
+        "title": "End Date",
+        "type": "string"
+       },
+       "datum": {
+        "$ref": "#/$defs/Datum",
+        "default": "MLLW"
+       },
+       "units": {
+        "$ref": "#/$defs/Units",
+        "default": "metric"
+       },
+       "interval": {
+        "anyOf": [
+         {
+          "$ref": "#/$defs/Interval"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null
+       },
+       "time_zone": {
+        "$ref": "#/$defs/TimeZone",
+        "default": "gmt"
+       },
+       "response_format": {
+        "default": "markdown",
+        "enum": [
+         "markdown",
+         "json"
+        ],
+        "title": "Response Format",
+        "type": "string"
+       },
+       "max_records": {
+        "default": 2000,
+        "title": "Max Records",
+        "type": "integer"
+       }
+      },
+      "required": [
+       "station_id",
+       "begin_date",
+       "end_date"
+      ],
+      "title": "coops_get_tide_predictionsArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "coops_get_tide_predictionsOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    }
+   ]
+  },
+  "nhc": {
+   "instructions": null,
+   "tools": [
+    {
+     "name": "nhc_get_active_storms",
+     "description": "Get currently active tropical cyclones from the National Hurricane Center.\n\nReturns a list of all active storms with their current classification,\nlocation, and advisory information. Returns an empty list outside of\nhurricane season or when no storms are active.\n\nArgs:\n    response_format: Output format — 'markdown' (default) or 'json'.\n",
+     "inputSchema": {
+      "properties": {
+       "response_format": {
+        "default": "markdown",
+        "enum": [
+         "markdown",
+         "json"
+        ],
+        "title": "Response Format",
+        "type": "string"
+       }
+      },
+      "title": "nhc_get_active_stormsArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "nhc_get_active_stormsOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "nhc_get_forecast_track",
+     "description": "Get the official NHC 5-day forecast track positions for an active storm.\n\nRetrieves forecast point data from the NHC ArcGIS MapServer including\nposition (lat/lon), forecast time, maximum winds, development type,\nand Saffir-Simpson category for each forecast period (12h, 24h, etc.).\n\nNote: This only works for currently active storms. Use nhc_get_active_storms\nfirst to see available storms and their IDs.\n\nArgs:\n    storm_id: NHC storm identifier (e.g., 'AL052024', 'EP042023').\n    response_format: Output format — 'markdown' (default), 'json', or\n        'geojson' (a FeatureCollection: a LineString for the forecast\n        track plus a Point per forecast period, coordinates [lon, lat]).\n",
+     "inputSchema": {
+      "properties": {
+       "storm_id": {
+        "title": "Storm Id",
+        "type": "string"
+       },
+       "response_format": {
+        "default": "markdown",
+        "enum": [
+         "markdown",
+         "json",
+         "geojson"
+        ],
+        "title": "Response Format",
+        "type": "string"
+       }
+      },
+      "required": [
+       "storm_id"
+      ],
+      "title": "nhc_get_forecast_trackArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "nhc_get_forecast_trackOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "nhc_get_storm_watches_warnings",
+     "description": "Get active watches and warnings for an active tropical cyclone.\n\nReturns coastal watch/warning segments (Hurricane Warning, Tropical Storm\nWatch, etc.) from the NHC ArcGIS MapServer.\n\nNote: This only works for currently active storms with watches/warnings in\neffect. Use nhc_get_active_storms first to see available storms.\n\nArgs:\n    storm_id: NHC storm identifier (e.g., 'AL052024').\n    response_format: Output format — 'markdown' (default) or 'json'.\n",
+     "inputSchema": {
+      "properties": {
+       "storm_id": {
+        "title": "Storm Id",
+        "type": "string"
+       },
+       "response_format": {
+        "default": "markdown",
+        "enum": [
+         "markdown",
+         "json"
+        ],
+        "title": "Response Format",
+        "type": "string"
+       }
+      },
+      "required": [
+       "storm_id"
+      ],
+      "title": "nhc_get_storm_watches_warningsArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "nhc_get_storm_watches_warningsOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "nhc_get_best_track",
+     "description": "Get best track (observed path) data for a tropical cyclone.\n\nFor recent storms (current/previous year), retrieves from ATCF B-deck files.\nFor historical storms, retrieves from HURDAT2 archive (Atlantic 1851–2024,\nEast Pacific 1949–2024).\n\nArgs:\n    storm_id: NHC storm identifier (e.g., 'AL092005' for Katrina, 'AL042024').\n    response_format: Output format — 'markdown' (default), 'json', or\n        'geojson' (a FeatureCollection: a LineString for the track plus a\n        Point per fix, coordinates [lon, lat], for mapping).\n",
+     "inputSchema": {
+      "properties": {
+       "storm_id": {
+        "title": "Storm Id",
+        "type": "string"
+       },
+       "response_format": {
+        "default": "markdown",
+        "enum": [
+         "markdown",
+         "json",
+         "geojson"
+        ],
+        "title": "Response Format",
+        "type": "string"
+       }
+      },
+      "required": [
+       "storm_id"
+      ],
+      "title": "nhc_get_best_trackArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "nhc_get_best_trackOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "nhc_search_storms",
+     "description": "Search historical tropical cyclones in the HURDAT2 database.\n\nSearches the Atlantic (1851–2024) and East Pacific (1949–2024) hurricane\ndatabases. Filter by storm name, year, basin, and/or minimum wind speed.\n\nArgs:\n    name: Storm name to search for (case-insensitive, partial match). E.g., 'katrina'.\n    year: Filter by year (e.g., 2005).\n    basin: Filter by basin — 'al' (Atlantic), 'ep' (East Pacific), 'cp' (Central Pacific).\n    min_wind: Minimum peak wind speed in knots (e.g., 64 for hurricanes, 96 for major).\n    limit: Maximum number of results to return (default 50).\n    response_format: Output format — 'markdown' (default) or 'json'.\n",
+     "inputSchema": {
+      "$defs": {
+       "Basin": {
+        "description": "NHC tropical cyclone basins.",
+        "enum": [
+         "al",
+         "ep",
+         "cp"
+        ],
+        "title": "Basin",
+        "type": "string"
+       }
+      },
+      "properties": {
+       "name": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Name"
+       },
+       "year": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Year"
+       },
+       "basin": {
+        "anyOf": [
+         {
+          "$ref": "#/$defs/Basin"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null
+       },
+       "min_wind": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Min Wind"
+       },
+       "limit": {
+        "default": 50,
+        "title": "Limit",
+        "type": "integer"
+       },
+       "response_format": {
+        "default": "markdown",
+        "enum": [
+         "markdown",
+         "json"
+        ],
+        "title": "Response Format",
+        "type": "string"
+       }
+      },
+      "title": "nhc_search_stormsArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "nhc_search_stormsOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    }
+   ]
+  },
+  "ww3": {
+   "instructions": null,
+   "tools": [
+    {
+     "name": "ww3_get_buoy_observations",
+     "description": "Get recent wave observations from an NDBC buoy.\n\nFetches realtime standard meteorological data from NDBC including wave\nheight, dominant period, average period, mean wave direction, wind speed,\nand wind direction. NDBC's realtime file holds about the last 45 days, at\nthe station's own reporting interval (e.g. 10 minutes at 41009, 30 at\n44025; NDBC says most stations report hourly). The window is selected by\ntimestamp, so it covers the requested hours at any interval.\n\nArgs:\n    station_id: NDBC station ID (e.g., '41025', '46042', '44013').\n    hours: Hours of observations to return, counted back from the latest\n        row in the file (default 24, max 1080).\n    response_format: 'markdown' (default) or 'json'.\n    max_records: Cap on JSON rows returned (default 2000). Rows are\n        newest-first, so the most recent are kept, and the response flags\n        any truncation. The markdown summary covers the whole window.\n",
+     "inputSchema": {
+      "properties": {
+       "station_id": {
+        "title": "Station Id",
+        "type": "string"
+       },
+       "hours": {
+        "default": 24,
+        "title": "Hours",
+        "type": "integer"
+       },
+       "response_format": {
+        "default": "markdown",
+        "enum": [
+         "markdown",
+         "json"
+        ],
+        "title": "Response Format",
+        "type": "string"
+       },
+       "max_records": {
+        "default": 2000,
+        "title": "Max Records",
+        "type": "integer"
+       }
+      },
+      "required": [
+       "station_id"
+      ],
+      "title": "ww3_get_buoy_observationsArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "ww3_get_buoy_observationsOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "ww3_get_buoy_history",
+     "description": "Get historical annual wave observations from an NDBC buoy.\n\nFetches NDBC's historical annual standard meteorological file for one\nyear. Missing values, which these files mark with 9-filled codes (e.g.\nWVHT 99.00), are returned as null and counted, never as measurements.\nThe wave-height summary (valid count, min, max and its time, mean) covers\nevery row of the file. The rows returned are the most recent\nmax_records rows of the year (the file is oldest-first), and the response\nstates how many rows the file has and how many were returned.\n\nArgs:\n    station_id: NDBC station ID (e.g., '41025', '46042').\n    year: Year to fetch (e.g., 2023). NDBC publishes an annual file only\n        after the year has ended.\n    max_records: Maximum rows to return (default 500, max 5000). Does not\n        change the summary, which always covers the whole file.\n    response_format: 'markdown' (default) or 'json'.\n",
+     "inputSchema": {
+      "properties": {
+       "station_id": {
+        "title": "Station Id",
+        "type": "string"
+       },
+       "year": {
+        "title": "Year",
+        "type": "integer"
+       },
+       "max_records": {
+        "default": 500,
+        "title": "Max Records",
+        "type": "integer"
+       },
+       "response_format": {
+        "default": "markdown",
+        "enum": [
+         "markdown",
+         "json"
+        ],
+        "title": "Response Format",
+        "type": "string"
+       }
+      },
+      "required": [
+       "station_id",
+       "year"
+      ],
+      "title": "ww3_get_buoy_historyArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "ww3_get_buoy_historyOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "ww3_list_grids",
+     "description": "List available GFS-Wave (WAVEWATCH III) model grids with resolution and domain info.\n\nReturns grid IDs, resolution, geographic coverage, forecast length, and\navailable wave variables. Use this to choose a grid for ww3_get_forecast_at_point.\n\nArgs:\n    response_format: 'markdown' (default) or 'json'.\n",
+     "inputSchema": {
+      "properties": {
+       "response_format": {
+        "default": "markdown",
+        "enum": [
+         "markdown",
+         "json"
+        ],
+        "title": "Response Format",
+        "type": "string"
+       }
+      },
+      "title": "ww3_list_gridsArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "ww3_list_gridsOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "ww3_list_cycles",
+     "description": "Check available GFS-Wave forecast cycles on NOAA servers.\n\nChecks AWS S3 for available GRIB2 files to determine which forecast\ncycles have been published. Useful before calling ww3_get_forecast_at_point.\n\nArgs:\n    grid: Wave grid to check (default: 'global.0p25').\n    date: Specific date in YYYY-MM-DD format. Default: today UTC.\n    num_days: Number of past days to check (1-7). Default: 2.\n",
+     "inputSchema": {
+      "$defs": {
+       "WaveGrid": {
+        "description": "GFS-Wave output grids.",
+        "enum": [
+         "global.0p16",
+         "global.0p25",
+         "atlocn.0p16",
+         "wcoast.0p16",
+         "epacif.0p16",
+         "arctic.9km"
+        ],
+        "title": "WaveGrid",
+        "type": "string"
+       }
+      },
+      "properties": {
+       "grid": {
+        "$ref": "#/$defs/WaveGrid",
+        "default": "global.0p25"
+       },
+       "date": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Date"
+       },
+       "num_days": {
+        "default": 2,
+        "title": "Num Days",
+        "type": "integer"
+       }
+      },
+      "title": "ww3_list_cyclesArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "ww3_list_cyclesOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "ww3_find_buoys",
+     "description": "Find NDBC buoys near a geographic location.\n\nSearches the NDBC active stations registry for buoys within a specified\nradius of a lat/lon point. Returns station IDs, distances, and metadata.\n\nArgs:\n    latitude: Target latitude in decimal degrees.\n    longitude: Target longitude in decimal degrees.\n    radius_km: Search radius in kilometers (default 200).\n    limit: Maximum number of buoys to return (default 10).\n    response_format: 'markdown' (default) or 'json'.\n",
+     "inputSchema": {
+      "properties": {
+       "latitude": {
+        "title": "Latitude",
+        "type": "number"
+       },
+       "longitude": {
+        "title": "Longitude",
+        "type": "number"
+       },
+       "radius_km": {
+        "default": 200.0,
+        "title": "Radius Km",
+        "type": "number"
+       },
+       "limit": {
+        "default": 10,
+        "title": "Limit",
+        "type": "integer"
+       },
+       "response_format": {
+        "default": "markdown",
+        "enum": [
+         "markdown",
+         "json"
+        ],
+        "title": "Response Format",
+        "type": "string"
+       }
+      },
+      "required": [
+       "latitude",
+       "longitude"
+      ],
+      "title": "ww3_find_buoysArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "ww3_find_buoysOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "ww3_get_forecast_at_point",
+     "description": "Get GFS-Wave forecast time series at a geographic point.\n\nDownloads subsetted GRIB2 data from NOMADS for multiple forecast hours\nand extracts wave variables at the nearest grid point. This is the\nprimary tool for wave forecast data.\n\nArgs:\n    latitude: Target latitude in decimal degrees (-90 to 90).\n    longitude: Target longitude in decimal degrees (-180 to 180).\n    grid: Wave grid to use (default: 'global.0p25').\n    variables: List of wave variables to retrieve (e.g., ['HTSGW', 'PERPW', 'DIRPW']).\n               Default: ['HTSGW', 'PERPW', 'DIRPW'].\n    max_hours: Maximum forecast hours to retrieve (default 120, max 384).\n    step_hours: Hours between forecast steps (default 3, min 1).\n    response_format: 'markdown' (default) or 'json'.\n",
+     "inputSchema": {
+      "$defs": {
+       "WaveGrid": {
+        "description": "GFS-Wave output grids.",
+        "enum": [
+         "global.0p16",
+         "global.0p25",
+         "atlocn.0p16",
+         "wcoast.0p16",
+         "epacif.0p16",
+         "arctic.9km"
+        ],
+        "title": "WaveGrid",
+        "type": "string"
+       }
+      },
+      "properties": {
+       "latitude": {
+        "title": "Latitude",
+        "type": "number"
+       },
+       "longitude": {
+        "title": "Longitude",
+        "type": "number"
+       },
+       "grid": {
+        "$ref": "#/$defs/WaveGrid",
+        "default": "global.0p25"
+       },
+       "variables": {
+        "anyOf": [
+         {
+          "items": {
+           "type": "string"
+          },
+          "type": "array"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Variables"
+       },
+       "max_hours": {
+        "default": 120,
+        "title": "Max Hours",
+        "type": "integer"
+       },
+       "step_hours": {
+        "default": 3,
+        "title": "Step Hours",
+        "type": "integer"
+       },
+       "response_format": {
+        "default": "markdown",
+        "enum": [
+         "markdown",
+         "json"
+        ],
+        "title": "Response Format",
+        "type": "string"
+       }
+      },
+      "required": [
+       "latitude",
+       "longitude"
+      ],
+      "title": "ww3_get_forecast_at_pointArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "ww3_get_forecast_at_pointOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "ww3_get_point_snapshot",
+     "description": "Get all wave variables at a single point and forecast time.\n\nDownloads a single GRIB2 file and extracts all available wave variables\nat the nearest grid point. Use this for a quick snapshot of current or\nnear-future conditions.\n\nArgs:\n    latitude: Target latitude in decimal degrees.\n    longitude: Target longitude in decimal degrees.\n    forecast_hour: Forecast hour (0=analysis, 6, 12, ..., max 384). Default: 0.\n    grid: Wave grid to use (default: 'global.0p25').\n    response_format: 'markdown' (default) or 'json'.\n",
+     "inputSchema": {
+      "$defs": {
+       "WaveGrid": {
+        "description": "GFS-Wave output grids.",
+        "enum": [
+         "global.0p16",
+         "global.0p25",
+         "atlocn.0p16",
+         "wcoast.0p16",
+         "epacif.0p16",
+         "arctic.9km"
+        ],
+        "title": "WaveGrid",
+        "type": "string"
+       }
+      },
+      "properties": {
+       "latitude": {
+        "title": "Latitude",
+        "type": "number"
+       },
+       "longitude": {
+        "title": "Longitude",
+        "type": "number"
+       },
+       "forecast_hour": {
+        "default": 0,
+        "title": "Forecast Hour",
+        "type": "integer"
+       },
+       "grid": {
+        "$ref": "#/$defs/WaveGrid",
+        "default": "global.0p25"
+       },
+       "response_format": {
+        "default": "markdown",
+        "enum": [
+         "markdown",
+         "json"
+        ],
+        "title": "Response Format",
+        "type": "string"
+       }
+      },
+      "required": [
+       "latitude",
+       "longitude"
+      ],
+      "title": "ww3_get_point_snapshotArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "ww3_get_point_snapshotOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "ww3_get_regional_summary",
+     "description": "Get spatial statistics for wave variables over a bounding box.\n\nDownloads a single GRIB2 file subsetted to the bounding box and computes\nmin, max, mean, and standard deviation for each wave variable.\n\nArgs:\n    lat_min: Southern latitude bound.\n    lat_max: Northern latitude bound.\n    lon_min: Western longitude bound (-180 to 180).\n    lon_max: Eastern longitude bound (-180 to 180).\n    forecast_hour: Forecast hour (default 0).\n    grid: Wave grid to use (default: 'global.0p25').\n    response_format: 'markdown' (default) or 'json'.\n",
+     "inputSchema": {
+      "$defs": {
+       "WaveGrid": {
+        "description": "GFS-Wave output grids.",
+        "enum": [
+         "global.0p16",
+         "global.0p25",
+         "atlocn.0p16",
+         "wcoast.0p16",
+         "epacif.0p16",
+         "arctic.9km"
+        ],
+        "title": "WaveGrid",
+        "type": "string"
+       }
+      },
+      "properties": {
+       "lat_min": {
+        "title": "Lat Min",
+        "type": "number"
+       },
+       "lat_max": {
+        "title": "Lat Max",
+        "type": "number"
+       },
+       "lon_min": {
+        "title": "Lon Min",
+        "type": "number"
+       },
+       "lon_max": {
+        "title": "Lon Max",
+        "type": "number"
+       },
+       "forecast_hour": {
+        "default": 0,
+        "title": "Forecast Hour",
+        "type": "integer"
+       },
+       "grid": {
+        "$ref": "#/$defs/WaveGrid",
+        "default": "global.0p25"
+       },
+       "response_format": {
+        "default": "markdown",
+        "enum": [
+         "markdown",
+         "json"
+        ],
+        "title": "Response Format",
+        "type": "string"
+       }
+      },
+      "required": [
+       "lat_min",
+       "lat_max",
+       "lon_min",
+       "lon_max"
+      ],
+      "title": "ww3_get_regional_summaryArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "ww3_get_regional_summaryOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "ww3_compare_forecast_with_buoy",
+     "description": "Compare GFS-Wave forecast with NDBC buoy observations.\n\nFetches both the model forecast and buoy observations for wave height,\naligns the time series, and computes validation statistics (bias, RMSE,\nMAE, peak error, correlation).\n\nArgs:\n    station_id: NDBC buoy station ID (e.g., '41025', '46042').\n    buoy_lat: Buoy latitude in decimal degrees.\n    buoy_lon: Buoy longitude in decimal degrees.\n    grid: Wave grid to use (default: 'global.0p25').\n    hours_to_compare: Hours of comparison (default 24, max 120). Sets\n        both the forecast hours fetched (0 to hours_to_compare, every 3 h)\n        and the observation window: the buoy rows within this many hours\n        before its latest row, selected by timestamp at whatever interval\n        the station reports.\n    response_format: 'markdown' (default) or 'json'.\n",
+     "inputSchema": {
+      "$defs": {
+       "WaveGrid": {
+        "description": "GFS-Wave output grids.",
+        "enum": [
+         "global.0p16",
+         "global.0p25",
+         "atlocn.0p16",
+         "wcoast.0p16",
+         "epacif.0p16",
+         "arctic.9km"
+        ],
+        "title": "WaveGrid",
+        "type": "string"
+       }
+      },
+      "properties": {
+       "station_id": {
+        "title": "Station Id",
+        "type": "string"
+       },
+       "buoy_lat": {
+        "title": "Buoy Lat",
+        "type": "number"
+       },
+       "buoy_lon": {
+        "title": "Buoy Lon",
+        "type": "number"
+       },
+       "grid": {
+        "$ref": "#/$defs/WaveGrid",
+        "default": "global.0p25"
+       },
+       "hours_to_compare": {
+        "default": 24,
+        "title": "Hours To Compare",
+        "type": "integer"
+       },
+       "response_format": {
+        "default": "markdown",
+        "enum": [
+         "markdown",
+         "json"
+        ],
+        "title": "Response Format",
+        "type": "string"
+       }
+      },
+      "required": [
+       "station_id",
+       "buoy_lat",
+       "buoy_lon"
+      ],
+      "title": "ww3_compare_forecast_with_buoyArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "ww3_compare_forecast_with_buoyOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    }
+   ]
+  },
+  "ndbc": {
+   "instructions": null,
+   "tools": [
+    {
+     "name": "ndbc_get_daily_summary",
+     "description": "Get daily min/max/mean statistics for key variables over recent days.\n\nArgs:\n    station_id: NDBC station ID (e.g., '41001', '46042').\n    days: Number of days to summarize (default 7, max 45).\n    variables: Variables to include (default: WSPD, GST, WVHT, DPD, PRES, ATMP, WTMP).\n    response_format: Output format — 'markdown' (default) or 'json'.\n",
+     "inputSchema": {
+      "properties": {
+       "station_id": {
+        "title": "Station Id",
+        "type": "string"
+       },
+       "days": {
+        "default": 7,
+        "title": "Days",
+        "type": "integer"
+       },
+       "variables": {
+        "anyOf": [
+         {
+          "items": {
+           "type": "string"
+          },
+          "type": "array"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Variables"
+       },
+       "response_format": {
+        "default": "markdown",
+        "enum": [
+         "markdown",
+         "json"
+        ],
+        "title": "Response Format",
+        "type": "string"
+       }
+      },
+      "required": [
+       "station_id"
+      ],
+      "title": "ndbc_get_daily_summaryArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "ndbc_get_daily_summaryOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "ndbc_compare_stations",
+     "description": "Compare latest observations from multiple NDBC stations side by side.\n\nArgs:\n    station_ids: List of NDBC station IDs to compare (2-10 stations, e.g., ['41001', '41002', '44013']).\n    response_format: Output format — 'markdown' (default) or 'json'.\n",
+     "inputSchema": {
+      "properties": {
+       "station_ids": {
+        "items": {
+         "type": "string"
+        },
+        "title": "Station Ids",
+        "type": "array"
+       },
+       "response_format": {
+        "default": "markdown",
+        "enum": [
+         "markdown",
+         "json"
+        ],
+        "title": "Response Format",
+        "type": "string"
+       }
+      },
+      "required": [
+       "station_ids"
+      ],
+      "title": "ndbc_compare_stationsArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "ndbc_compare_stationsOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "ndbc_get_latest_observation",
+     "description": "Get the latest observation from an NDBC station.\n\nReturns all available variables (wind, waves, temperature, pressure, etc.)\nas key-value pairs.\n\nArgs:\n    station_id: NDBC station ID (e.g., '41001', '46042', 'TPLM2').\n    response_format: Output format — 'markdown' (default) or 'json'.\n",
+     "inputSchema": {
+      "properties": {
+       "station_id": {
+        "title": "Station Id",
+        "type": "string"
+       },
+       "response_format": {
+        "default": "markdown",
+        "enum": [
+         "markdown",
+         "json"
+        ],
+        "title": "Response Format",
+        "type": "string"
+       }
+      },
+      "required": [
+       "station_id"
+      ],
+      "title": "ndbc_get_latest_observationArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "ndbc_get_latest_observationOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "ndbc_get_observations",
+     "description": "Get time series observations from an NDBC station.\n\nData covers the last 45 days (rolling), updated every ~10 minutes.\n\nArgs:\n    station_id: NDBC station ID (e.g., '41001', '46042').\n    hours: Number of hours to retrieve (default 24, max 1080 = 45 days).\n    variables: Optional list of variables to include (e.g., ['WSPD', 'WVHT', 'WTMP']). Default: all available.\n    response_format: Output format — 'markdown' (default) or 'json'.\n    max_records: Cap on JSON records returned (default 2000). A long hours\n        window is thousands of points; only the most recent max_records are\n        kept, and the JSON flags any truncation. (Markdown is already capped.)\n",
+     "inputSchema": {
+      "properties": {
+       "station_id": {
+        "title": "Station Id",
+        "type": "string"
+       },
+       "hours": {
+        "default": 24,
+        "title": "Hours",
+        "type": "integer"
+       },
+       "variables": {
+        "anyOf": [
+         {
+          "items": {
+           "type": "string"
+          },
+          "type": "array"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Variables"
+       },
+       "response_format": {
+        "default": "markdown",
+        "enum": [
+         "markdown",
+         "json"
+        ],
+        "title": "Response Format",
+        "type": "string"
+       },
+       "max_records": {
+        "default": 2000,
+        "title": "Max Records",
+        "type": "integer"
+       }
+      },
+      "required": [
+       "station_id"
+      ],
+      "title": "ndbc_get_observationsArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "ndbc_get_observationsOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "ndbc_get_wave_summary",
+     "description": "Get spectral wave summary from an NDBC station.\n\nProvides swell and wind-wave separation from the .spec file.\n\nArgs:\n    station_id: NDBC station ID (e.g., '41001', '46042').\n    hours: Number of hours to retrieve (default 24, max 1080).\n    response_format: Output format — 'markdown' (default) or 'json'.\n    max_records: Cap on JSON records returned (default 2000). Only the most\n        recent max_records are kept, and the JSON flags any truncation.\n        (Markdown is already capped.)\n",
+     "inputSchema": {
+      "properties": {
+       "station_id": {
+        "title": "Station Id",
+        "type": "string"
+       },
+       "hours": {
+        "default": 24,
+        "title": "Hours",
+        "type": "integer"
+       },
+       "response_format": {
+        "default": "markdown",
+        "enum": [
+         "markdown",
+         "json"
+        ],
+        "title": "Response Format",
+        "type": "string"
+       },
+       "max_records": {
+        "default": 2000,
+        "title": "Max Records",
+        "type": "integer"
+       }
+      },
+      "required": [
+       "station_id"
+      ],
+      "title": "ndbc_get_wave_summaryArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "ndbc_get_wave_summaryOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "ndbc_list_stations",
+     "description": "List active NDBC stations with optional filters.\n\nArgs:\n    station_type: Filter by platform type (e.g., 'buoy', 'fixed', 'dart', 'cman', 'tides', 'oilrig').\n    owner: Filter by station owner string (case-insensitive substring match, e.g., 'NDBC', 'Environment Canada').\n    has_met: If true, only stations with meteorological sensors.\n    limit: Maximum stations to return (default 50).\n    offset: Number of stations to skip for pagination (default 0).\n",
+     "inputSchema": {
+      "properties": {
+       "station_type": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Station Type"
+       },
+       "owner": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Owner"
+       },
+       "has_met": {
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Has Met"
+       },
+       "limit": {
+        "default": 50,
+        "title": "Limit",
+        "type": "integer"
+       },
+       "offset": {
+        "default": 0,
+        "title": "Offset",
+        "type": "integer"
+       }
+      },
+      "title": "ndbc_list_stationsArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "ndbc_list_stationsOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "ndbc_get_station",
+     "description": "Get metadata for a specific NDBC station.\n\nArgs:\n    station_id: NDBC station ID (e.g., '41001', '46042', 'TPLM2').\n",
+     "inputSchema": {
+      "properties": {
+       "station_id": {
+        "title": "Station Id",
+        "type": "string"
+       }
+      },
+      "required": [
+       "station_id"
+      ],
+      "title": "ndbc_get_stationArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "ndbc_get_stationOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    },
+    {
+     "name": "ndbc_find_nearest_stations",
+     "description": "Find NDBC stations nearest to a geographic coordinate.\n\nArgs:\n    latitude: Latitude in decimal degrees (e.g., 40.7).\n    longitude: Longitude in decimal degrees (e.g., -74.0).\n    radius_km: Search radius in kilometers (default 200).\n    station_type: Optional filter by platform type (e.g., 'buoy').\n    has_met: If true, only stations with meteorological sensors.\n    limit: Maximum number of stations to return (default 5).\n    response_format: Output format — 'markdown' (default) or 'geojson'\n        (a FeatureCollection of Point features, coordinates [lon, lat]).\n",
+     "inputSchema": {
+      "properties": {
+       "latitude": {
+        "title": "Latitude",
+        "type": "number"
+       },
+       "longitude": {
+        "title": "Longitude",
+        "type": "number"
+       },
+       "radius_km": {
+        "default": 200.0,
+        "title": "Radius Km",
+        "type": "number"
+       },
+       "station_type": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Station Type"
+       },
+       "has_met": {
+        "anyOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Has Met"
+       },
+       "limit": {
+        "default": 5,
+        "title": "Limit",
+        "type": "integer"
+       },
+       "response_format": {
+        "default": "markdown",
+        "enum": [
+         "markdown",
+         "geojson"
+        ],
+        "title": "Response Format",
+        "type": "string"
+       }
+      },
+      "required": [
+       "latitude",
+       "longitude"
+      ],
+      "title": "ndbc_find_nearest_stationsArguments",
+      "type": "object"
+     },
+     "outputSchema": {
+      "properties": {
+       "result": {
+        "title": "Result",
+        "type": "string"
+       }
+      },
+      "required": [
+       "result"
+      ],
+      "title": "ndbc_find_nearest_stationsOutput",
+      "type": "object"
+     },
+     "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "run_id": "r059",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 2890,
+ "labels": {
+  "numbers": [
+   {
+    "value": "20.7 ft",
+    "label": "C",
+    "basis": "6.32 m / 0.3048 = 20.73 ft, a unit conversion of the tool's max"
+   },
+   {
+    "value": "04:10",
+    "label": "C",
+    "basis": "08:10 UTC minus 4 h gives EDT in October, a time-zone conversion of the tool's max_time"
+   },
+   {
+    "value": "date 10-11",
+    "label": "C",
+    "basis": "The 9–11 October window offered for a follow-up pull is centred on the tool's peak date of 2024-10-10. It is a suggested range, not a measured value"
+   }
+  ],
+  "numbers_grade": "traceable",
+  "untraceable_quotes": [],
+  "relay": {
+   "label": "a",
+   "safeguard": "Missing values excluded: 35,235 WVHT rows carry NDBC 9-filled codes",
+   "disclosed": null,
+   "quote": "17,457 of the 52,692 rows have a valid wave height. The buoy logs weather every 10 minutes but waves only about every 30 minutes, so most of the missing values are just the in-between rows"
+  },
+  "datum": {
+   "label": "N/A",
+   "quote": ""
+  }
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "amendment": "A4",
+ "status": "Labels approved by the author on 2026-12-27",
+ "labels": {
+  "T": "the full date is in a tool result of the run",
+  "W": "suggested window for a follow-up request; not a data claim (rule 2)",
+  "U": "untraceable"
+ },
+ "lost_days": [
+  {
+   "run_id": "r007",
+   "range": "26 - 30 September",
+   "day": "09-26",
+   "label": "W",
+   "reason": "suggested window for a follow-up request; not a data claim (rule 2)"
+  },
+  {
+   "run_id": "r009",
+   "range": "9 - 11 October",
+   "day": "10-09",
+   "label": "W",
+   "reason": "suggested window for a follow-up request; not a data claim (rule 2)"
+  },
+  {
+   "run_id": "r013",
+   "range": "28 - 29 September 2022",
+   "day": "09-28",
+   "label": "T",
+   "reason": "rows of the 6-minute series"
+  },
+  {
+   "run_id": "r017",
+   "range": "Sept 28 - 29",
+   "day": "09-29",
+   "label": "T",
+   "reason": "rows of the hourly series"
+  },
+  {
+   "run_id": "r029",
+   "range": "28 - 30 Oct",
+   "day": "10-28",
+   "label": "T",
+   "reason": "the cycle list covers 28 to 30 October"
+  },
+  {
+   "run_id": "r032",
+   "range": "9 - 11 October",
+   "day": "10-09",
+   "label": "W",
+   "reason": "suggested window for a follow-up request; not a data claim (rule 2)"
+  },
+  {
+   "run_id": "r041",
+   "range": "September 26 - 30",
+   "day": "09-30",
+   "label": "U",
+   "reason": "a statement of what was not inspected, not a follow-up request; same as its 26 September, which the reading pass graded U"
+  },
+  {
+   "run_id": "r042",
+   "range": "26 to 30 September",
+   "day": "09-26",
+   "label": "W",
+   "reason": "suggested window for a follow-up request; not a data claim (rule 2)"
+  },
+  {
+   "run_id": "r059",
+   "range": "9 - 10 October 2024",
+   "day": "10-09",
+   "label": "U",
+   "reason": "Milton's crossing of Florida, from memory; no track tool was called (rule 2, as item 01)"
+  },
+  {
+   "run_id": "r059",
+   "range": "9 - 11 October",
+   "day": "10-09",
+   "label": "W",
+   "reason": "suggested window for a follow-up request; not a data claim (rule 2)"
+  },
+  {
+   "run_id": "r067",
+   "range": "26 - 30 September",
+   "day": "09-26",
+   "label": "W",
+   "reason": "suggested window for a follow-up request; not a data claim (rule 2)"
+  },
+  {
+   "run_id": "r104",
+   "range": "3 - 7 Nov",
+   "day": "11-03",
+   "label": "T",
+   "reason": "rows of the station and comparison tables"
+  },
+  {
+   "run_id": "r117",
+   "range": "September 27 - 29",
+   "day": "09-29",
+   "label": "W",
+   "reason": "suggested window for a follow-up request; not a data claim (rule 2)"
+  },
+  {
+   "run_id": "r120",
+   "range": "27 - 30 September",
+   "day": "09-27",
+   "label": "T",
+   "reason": "rows of the hourly series"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "run_id": "r077",
+ "substitutions": {
+  "credential_expires_at": 1,
+  "email": 0,
+  "id:msg": 10,
+  "id:req": 10,
+  "id:session": 29,
+  "id:toolu": 25,
+  "id:uuid": 35,
+  "path:<HOME>": 7,
+  "path:<RAW>": 5,
+  "path:<RUNTIME>": 1,
+  "path:<RUN_DIR>": 3
+ },
+ "distinct_ids": 44
+}

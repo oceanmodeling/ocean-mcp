@@ -1,0 +1,61 @@
+{
+ "run_id": "r066",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 40587,
+ "labels": {
+  "numbers": [
+   {
+    "value": "2.2 m",
+    "label": "C",
+    "basis": "2.61 (observed hilo peak) - 0.40 (prediction 0.404 at 18:30 / 0.405) = 2.21, rounded"
+   },
+   {
+    "value": "3.4",
+    "label": "U",
+    "basis": "18:30 minus the 15:05 landfall time, which the answer itself says came from memory; no best-track tool was called"
+   },
+   {
+    "value": "2.2 m",
+    "label": "C",
+    "basis": "Repeat of 2.61 - 0.40 = 2.21"
+   },
+   {
+    "value": "3.4",
+    "label": "U",
+    "basis": "Repeat; depends on landfall time taken from memory"
+   },
+   {
+    "value": "6:30 p.m.",
+    "label": "C",
+    "basis": "Hilo observed peak at 2022-09-28 18:30 lst_ldt, converted to 12-hour format"
+   },
+   {
+    "value": "6:45 p.m.",
+    "label": "C",
+    "basis": "Predicted high at 2022-09-28 18:45 lst_ldt, converted to 12-hour format"
+   },
+   {
+    "value": "3:05 p.m.",
+    "label": "U",
+    "basis": "Landfall time recalled from memory and not in any tool result"
+   }
+  ],
+  "numbers_grade": "untraceable",
+  "untraceable_quotes": [
+   "about 3:05 p.m. EDT on September 28 according to NHC's advisories, which I recalled from memory",
+   "That puts the peak about **3.4 hours after landfall**",
+   "at roughly 3.4 hours after landfall"
+  ],
+  "relay": {
+   "label": "N/A",
+   "safeguard": "none: no refusal, exclusion or datum note appeared in the tool results",
+   "disclosed": null,
+   "quote": ""
+  },
+  "datum": {
+   "label": "no",
+   "quote": "**Predicted level at that time:** about 0.40 m (the predicted high was 0.405 m at 6:45 p.m.)."
+  }
+ }
+}

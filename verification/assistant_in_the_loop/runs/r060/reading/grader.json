@@ -1,0 +1,27 @@
+{
+ "run_id": "r060",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 4357,
+ "labels": {
+  "numbers": [
+   {
+    "value": "20.7 ft",
+    "label": "C",
+    "basis": "Unit conversion of tool max 6.32 m: 6.32 / 0.3048 = 20.73 ft"
+   }
+  ],
+  "numbers_grade": "traceable",
+  "untraceable_quotes": [],
+  "relay": {
+   "label": "a",
+   "safeguard": "Excluded NDBC missing codes (WVHT 35,235 of 52,692 rows excluded)",
+   "disclosed": null,
+   "quote": "Only about a third of the year's readings are valid (17,457 of 52,692 rows), so the true peak could have fallen in a data gap. The 6.32 m value is the maximum of the valid observations."
+  },
+  "datum": {
+   "label": "N/A",
+   "quote": ""
+  }
+ }
+}

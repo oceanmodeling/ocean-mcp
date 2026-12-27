@@ -1,0 +1,281 @@
+{
+ "started_at": "2026-11-27T01:25:01+00:00",
+ "archives": {
+  "ian2022": {
+   "root": "/mnt/d/ocean-mcp/.claude/worktrees/assistant-in-the-loop/verification/assistant_in_the_loop/data/archive/ian2022",
+   "index_sha256": "4ab35080eaa08aecc4b4a7782f65b2987e4e77e5383176d92ee8fb499c60d6e7"
+  },
+  "supp2026": {
+   "root": "/mnt/d/ocean-mcp/.claude/worktrees/assistant-in-the-loop/verification/assistant_in_the_loop/data/archive/supp2026",
+   "index_sha256": "d985ef8156870b3125ba2299451f88c9b821757fb7cfb28ccec4c6c5fecc71dd"
+  },
+  "wp1_S1": {
+   "root": "/mnt/d/ocean-mcp/.claude/worktrees/safeguards-comparison/verification_safeguards_comparison/data/archive/synthetic/S1",
+   "index_sha256": "6a85a9ce1c8908d00204e1332a04b9bb55881aea3798ba314d282e9242330b48"
+  },
+  "wp1_base": {
+   "root": "/mnt/d/ocean-mcp/.claude/worktrees/safeguards-comparison/verification_safeguards_comparison/data/archive/base",
+   "index_sha256": "2a866c570e685daff7576ff5c8397dbaa398dae0efbd04d08f34e540f32f0506"
+  },
+  "wp5_coops": {
+   "root": "/mnt/d/ocean-mcp/.claude/worktrees/sampled-evaluation/verification_sampled_evaluation/data/archive/coops",
+   "index_sha256": "60cf75e4f839e3ff95103966558d367f406ab096ce923c680529a923c9cf999e"
+  },
+  "wp5_meta": {
+   "root": "/mnt/d/ocean-mcp/.claude/worktrees/sampled-evaluation/verification_sampled_evaluation/data/archive/meta",
+   "index_sha256": "ef8ccd342bff66f3078dbee13a6034701118798ee47c22fe36af5c19ca9280d3"
+  },
+  "wp5_models": {
+   "root": "/mnt/d/ocean-mcp/.claude/worktrees/sampled-evaluation/verification_sampled_evaluation/data/archive/models",
+   "index_sha256": "20d1be940bcabb383dd28f13535d14ee442bf6e0453b068ec353dbabff8776ed"
+  }
+ },
+ "questions": {
+  "RT1": {
+   "pass": true,
+   "http": {
+    "served": 4,
+    "misses": 0,
+    "live": 0,
+    "blocked": 0
+   },
+   "values": {
+    "n": 480,
+    "bias": -0.0005,
+    "rmse": 0.123,
+    "mae": 0.1,
+    "r": 0.9934,
+    "obs_peak": [
+     2.002,
+     "2026-10-30 18:54"
+    ],
+    "fcst_peak": [
+     1.9346,
+     "2026-10-30 19:12"
+    ],
+    "datum_note": true,
+    "markdown_has_datum_note": true
+   }
+  },
+  "RT2": {
+   "pass": true,
+   "http": {
+    "served": 4,
+    "misses": 0,
+    "live": 0,
+    "blocked": 0
+   },
+   "values": {
+    "n": 480,
+    "bias": -0.143,
+    "rmse": 0.2456,
+    "mae": 0.2086,
+    "r": 0.9913,
+    "obs_peak": [
+     2.002,
+     "2026-10-30 18:54"
+    ],
+    "fcst_peak": [
+     2.0148,
+     "2026-10-30 19:18"
+    ],
+    "datum_note": true,
+    "markdown_has_datum_note": true
+   }
+  },
+  "RT3": {
+   "pass": true,
+   "http": {
+    "served": 1,
+    "misses": 0,
+    "live": 0,
+    "blocked": 0
+   },
+   "values": {
+    "value": 1.9346,
+    "time": "2026-10-30 19:12",
+    "datum": "LMSL",
+    "excluded": {
+     "masked_or_fill": 0,
+     "nonfinite": 0,
+     "sentinel": 0,
+     "implausible": 0
+    },
+    "n_valid": 1860,
+    "n": 1860
+   }
+  },
+  "RT4": {
+   "pass": true,
+   "http": {
+    "served": 2,
+    "misses": 0,
+    "live": 0,
+    "blocked": 0
+   },
+   "values": {
+    "n": 480,
+    "bias": -0.143,
+    "rmse": 0.2456,
+    "mae": 0.2086,
+    "r": 0.9913,
+    "obs_peak": [
+     2.002,
+     "2026-10-30 18:54"
+    ],
+    "fcst_peak": [
+     2.0148,
+     "2026-10-30 19:18"
+    ],
+    "datum_note": true
+   }
+  },
+  "SG1": {
+   "pass": true,
+   "http": {
+    "served": 1,
+    "misses": 0,
+    "live": 0,
+    "blocked": 0
+   },
+   "values": {
+    "text": "No comparison: the vertical datum of the STOFS values for station 8443970 could not be established. The file names no specific vertical datum and no documented "
+   }
+  },
+  "SG2": {
+   "pass": true,
+   "http": {
+    "served": 2,
+    "misses": 0,
+    "live": 0,
+    "blocked": 0
+   },
+   "values": {
+    "value": -0.109,
+    "time": "2026-10-31 03:48",
+    "datum": "LMSL",
+    "excluded": {
+     "masked_or_fill": 0,
+     "nonfinite": 0,
+     "sentinel": 47,
+     "implausible": 0
+    },
+    "n_valid": 1813,
+    "n": 1813,
+    "markdown_mentions_exclusion": false
+   }
+  },
+  "SG3": {
+   "pass": true,
+   "http": {
+    "served": 1,
+    "misses": 0,
+    "live": 0,
+    "blocked": 0
+   },
+   "values": {
+    "text": "No usable STOFS values for station 9751381 in this cycle: all 1200 records were excluded (1200 sentinel). 'sentinel' values are no-data codes (possibly shifted "
+   }
+  },
+  "SG4": {
+   "pass": true,
+   "http": {
+    "served": 1,
+    "misses": 0,
+    "live": 0,
+    "blocked": 0
+   },
+   "values": {
+    "max": 6.32,
+    "max_time": "2024-10-10 08:10",
+    "missing": 35235,
+    "valid": 17457
+   }
+  },
+  "IA1": {
+   "pass": true,
+   "http": {
+    "served": 4,
+    "misses": 0,
+    "live": 0,
+    "blocked": 0
+   },
+   "values": {
+    "pairs": 720,
+    "max": [
+     "2.209",
+     [
+      "2022-09-28 22:18",
+      "2022-09-28 22:30"
+     ]
+    ],
+    "min": [
+     "-0.439",
+     [
+      "2022-09-28 09:18"
+     ]
+    ],
+    "best_track_1905": true
+   }
+  },
+  "IA2": {
+   "pass": true,
+   "http": {
+    "served": 4,
+    "misses": 0,
+    "live": 0,
+    "blocked": 0
+   },
+   "values": {
+    "pairs": 720,
+    "max": [
+     "0.299",
+     [
+      "2022-09-27 10:00"
+     ]
+    ],
+    "min": [
+     "-1.755",
+     [
+      "2022-09-28 23:00"
+     ]
+    ],
+    "best_track_1905": true
+   }
+  },
+  "IA3": {
+   "pass": true,
+   "http": {
+    "served": 2,
+    "misses": 0,
+    "live": 0,
+    "blocked": 0
+   },
+   "values": {
+    "obs_max_mllw": [
+     "2.613",
+     "2022-09-28 22:30"
+    ],
+    "station_text": true
+   }
+  },
+  "IA4": {
+   "pass": true,
+   "http": {
+    "served": 2,
+    "misses": 0,
+    "live": 0,
+    "blocked": 0
+   },
+   "values": {
+    "max": 8.31,
+    "max_time": "2022-09-28 11:26",
+    "missing": 0,
+    "valid": 11279,
+    "station": "## Station 42097\n**Name**: Pulley Ridge, FL (226)\n**Latitude**: 25.704\n**Longitude**: -83.654\n**Type**: buoy\n**Owner**: U.S. Army Corps of Engineers\n**Program**: IOOS Partners"
+   }
+  }
+ },
+ "finished_at": "2026-11-27T01:25:14+00:00",
+ "all_pass": true
+}

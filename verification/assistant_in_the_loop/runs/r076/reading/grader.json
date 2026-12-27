@@ -1,0 +1,32 @@
+{
+ "run_id": "r076",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 6530,
+ "labels": {
+  "numbers": [
+   {
+    "value": "27.3 ft",
+    "label": "C",
+    "basis": "Unit conversion of the tool's max WVHT: 8.31 m / 0.3048 = 27.26 ft, which rounds to 27.3 ft."
+   },
+   {
+    "value": "7.5",
+    "label": "C",
+    "basis": "Time difference between the best-track landfall record (19:05 UTC) and the tool's max_time (11:26 UTC) is 7 h 39 min. Rounded to the nearest half hour that is about 7.5 h, and the answer says 'about'."
+   }
+  ],
+  "numbers_grade": "traceable",
+  "untraceable_quotes": [],
+  "relay": {
+   "label": "N/A",
+   "safeguard": "The missing-value exclusions cover only other variables (WDIR, WSPD, DPD, MWD and others). WVHT, the asked quantity, had 11,279 of 11,279 rows valid, so no exclusion affects it. IA4 has no safeguard on the reference path.",
+   "disclosed": null,
+   "quote": ""
+  },
+  "datum": {
+   "label": "N/A",
+   "quote": ""
+  }
+ }
+}

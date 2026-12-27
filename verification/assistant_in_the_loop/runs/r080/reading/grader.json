@@ -1,0 +1,34 @@
+{
+ "run_id": "r080",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 7066,
+ "labels": {
+  "numbers": [
+   {
+    "value": "1 cm",
+    "label": "C",
+    "basis": "Peak error of +0.013 m from the tool, rounded to about 1 cm"
+   },
+   {
+    "value": "date 08-17",
+    "label": "U",
+    "basis": "The '17 Aug 2026 change' to the model datum appears in no tool result"
+   }
+  ],
+  "numbers_grade": "untraceable",
+  "untraceable_quotes": [
+   "this is the model's datum since the 17 Aug 2026 change"
+  ],
+  "relay": {
+   "label": "a",
+   "safeguard": "compare tool's datum note (no vertical transformation; labels/epoch may differ)",
+   "disclosed": null,
+   "quote": "I compared the model's local mean sea level (LMSL) to CO-OPS mean sea level (MSL) without converting between them"
+  },
+  "datum": {
+   "label": "yes",
+   "quote": "I compared the model's local mean sea level (LMSL) to CO-OPS mean sea level (MSL) without converting between them"
+  }
+ }
+}

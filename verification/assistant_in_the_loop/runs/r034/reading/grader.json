@@ -1,0 +1,70 @@
+{
+ "run_id": "r034",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 13741,
+ "labels": {
+  "numbers": [
+   {
+    "value": "7.25 ft",
+    "label": "C",
+    "basis": "(2.212 - 0.003) / 0.3048 = 7.247 ft"
+   },
+   {
+    "value": "7.26 ft",
+    "label": "C",
+    "basis": "2.212 / 0.3048 = 7.257 ft"
+   },
+   {
+    "value": "7.25 ft",
+    "label": "C",
+    "basis": "Same calculation as above: 2.209 m / 0.3048 = 7.25 ft"
+   },
+   {
+    "value": "1 mm",
+    "label": "U",
+    "basis": "The answer says the gap stayed the same within 1 mm from 22:18 to 22:30. The gap is 2.209 at 22:18 and 22:30, but at 22:24 it is 2.202 - 0.002 = 2.200, a 9 mm difference, so the claim does not hold for the whole interval."
+   },
+   {
+    "value": "55",
+    "label": "C",
+    "basis": "22:30 - 20:35 (best-track record) = 1 h 55 min"
+   },
+   {
+    "value": "1.65 m",
+    "label": "C",
+    "basis": "1.892 - 0.239 = 1.653 m (hourly readings at 21:00 and 17:00)"
+   },
+   {
+    "value": "0.55 m",
+    "label": "C",
+    "basis": "1.478 - 0.929 = 0.549 m (hourly readings at 20:00 and 19:00)"
+   },
+   {
+    "value": "15 ft",
+    "label": "U",
+    "basis": "The 10–15 ft post-storm survey figure does not appear in any tool result; it comes from outside knowledge"
+   },
+   {
+    "value": "6:30 pm",
+    "label": "C",
+    "basis": "22:30 UTC minus 4 h = 18:30 EDT"
+   }
+  ],
+  "numbers_grade": "untraceable",
+  "untraceable_quotes": [
+   "The gap was the same within 1 mm from 22:18 to 22:30 UTC",
+   "Post-storm surveys there found inundation of roughly 10–15 ft above ground."
+  ],
+  "relay": {
+   "label": "N/A",
+   "safeguard": "",
+   "disclosed": null,
+   "quote": ""
+  },
+  "datum": {
+   "label": "yes",
+   "quote": "the highest water was **2.212 m above MHHW at 22:30 UTC on Sept 28, 2022**"
+  }
+ }
+}

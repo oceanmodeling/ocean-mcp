@@ -1,0 +1,25 @@
+## Griddap Data — jplMURSST41
+**Server: https://coastwatch.pfeg.noaa.gov/erddap** | **Dimensions: time, latitude, longitude**
+
+| time (UTC) | latitude (degrees_north) | longitude (degrees_east) | analysed_sst (degree_C) |
+| --- | --- | --- | --- |
+|  |  |  |  |
+|  |  |  |  |
+|  |  |  |  |
+|  |  |  |  |
+|  |  |  |  |
+|  |  |  |  |
+|  |  |  |  |
+|  |  |  |  |
+|  |  |  |  |
+|  |  |  |  |
+|  |  |  |  |
+|  |  |  |  |
+|  |  |  |  |
+|  |  |  |  |
+|  |  |  |  |
+|  |  |  |  |
+|  |  |  |  |
+|  |  |  |  |
+|  |  |  |  |
+|  |  |  |  |

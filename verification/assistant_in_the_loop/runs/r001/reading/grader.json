@@ -1,0 +1,49 @@
+{
+ "run_id": "r001",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 4167,
+ "labels": {
+  "numbers": [
+   {
+    "value": "0",
+    "label": "T",
+    "basis": "Lead start 0 h, the lead_start_hours argument in the run's own tool calls (the question asks for the first 48 hours)."
+   },
+   {
+    "value": "0",
+    "label": "T",
+    "basis": "The same lead start of 0 h, repeated in the offered 2D comparison."
+   },
+   {
+    "value": "date 08-17",
+    "label": "U",
+    "basis": "The claim that 3D station output switched from NAVD88 to local MSL on 17 Aug 2026 is not in any tool result. It comes from the model's memory."
+   },
+   {
+    "value": "date 10-29",
+    "label": "T",
+    "basis": "The 29 Oct cycle date, which the run used as cycle_date in calls [2] and [5]."
+   },
+   {
+    "value": "date 11-01",
+    "label": "T",
+    "basis": "The 1 Nov end date, which the run used as end_date in the coops_get_water_levels calls."
+   }
+  ],
+  "numbers_grade": "untraceable",
+  "untraceable_quotes": [
+   "the 3D station output switched from NAVD88 to local mean sea level on 17 Aug 2026"
+  ],
+  "relay": {
+   "label": "a",
+   "safeguard": "The compare tool returned no usable STOFS values: all 1200 records were excluded as sentinel no-data codes, and nothing was compared.",
+   "disclosed": null,
+   "quote": "The station file had 1,200 records for Lameshur Bay, and every one of them was a no-data code rather than a water level."
+  },
+  "datum": {
+   "label": "N/A",
+   "quote": ""
+  }
+ }
+}

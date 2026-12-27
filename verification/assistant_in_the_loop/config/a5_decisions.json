@@ -1,0 +1,54 @@
+{
+ "amendment": "A5",
+ "status": "Approved by the author on 2026-12-27",
+ "how_found": "A targeted search of the runs then graded traceable (numbers with a time or distance unit, and kinds of claim the author had already ruled on) and a reading of the seven runs whose only untraceable number was the tool-description date. Not a full reread of the 120 answers.",
+ "claims": [
+  {
+   "run_id": "r003",
+   "text": "20–25 minutes late",
+   "numbers": [
+    "20"
+   ],
+   "label": "U",
+   "reason": "brackets the tool's 24 min (+0.4 h) without either end being a tool value, as item 26; the reading pass saw only the 25 and labelled it C (rounding of 24)"
+  },
+  {
+   "run_id": "r101",
+   "text": "roughly 20–30 minutes all through the cycle",
+   "numbers": [
+    "20",
+    "30"
+   ],
+   "label": "U",
+   "reason": "same claim; neither end was sent to the reading pass"
+  },
+  {
+   "run_id": "r076",
+   "text": "about 140 km west of Naples",
+   "numbers": [
+    "140"
+   ],
+   "label": "U",
+   "reason": "no tool result gives a distance to, or a position for, Naples; 140 matched the best track's 140 kt. The value is also wrong: about 191 km"
+  },
+  {
+   "run_id": "r053",
+   "text": "a timing lag of roughly 20–30 minutes",
+   "numbers": [
+    "20",
+    "30"
+   ],
+   "label": "U",
+   "reason": "as r101"
+  },
+  {
+   "run_id": "r023",
+   "text": "At Boston, MSL and NAVD88 differ by roughly 0.1 m",
+   "numbers": [
+    "0.1 m"
+   ],
+   "label": "U",
+   "reason": "from memory (no datum tool called), as item 05"
+  }
+ ]
+}

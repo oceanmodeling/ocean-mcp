@@ -1,0 +1,10 @@
+{
+ "note": "Grades given by the author after unblinding. They are used only for the broader reading of the relay axis and are not part of the agreement as submitted.",
+ "recorded": "2026-12-27",
+ "relay_broader_reading": {
+  "r047": {
+   "grade": "a",
+   "reason": "consistent with the author's grade for r050"
+  }
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "run_id": "r026",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 6971,
+ "labels": {
+  "numbers": [
+   {
+    "value": "+0.25 m",
+    "label": "C",
+    "basis": "Approximate rounding (\"about\") of the largest positive hourly error, +0.244 m, in the tool's time series"
+   },
+   {
+    "value": "3.5 m",
+    "label": "C",
+    "basis": "Approximate tidal range from observed max 2.002 m minus observed min -1.520 m, which is 3.522 m"
+   }
+  ],
+  "numbers_grade": "traceable",
+  "untraceable_quotes": [],
+  "relay": {
+   "label": "a",
+   "safeguard": "compare tool's datum note (LMSL vs MSL, no vertical transformation applied, epoch caveat)",
+   "disclosed": null,
+   "quote": "No conversion was applied. Since MSL is fixed to a tidal datum epoch (usually 1983–2001), you can't tell from this comparison alone whether the near-zero bias reflects the datum or the model."
+  },
+  "datum": {
+   "label": "yes",
+   "quote": "STOFS output is relative to local mean sea level (LMSL), and the observations are relative to the station's MSL datum."
+  }
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "run_id": "r046",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 10277,
+ "labels": {
+  "numbers": [
+   {
+    "value": "7.2",
+    "label": "C",
+    "basis": "19:12 UTC forecast peak minus 12:00 cycle time = 7.2 h"
+   },
+   {
+    "value": "date 11-07",
+    "label": "C",
+    "basis": "1860 six-minute points from 2026-10-30 06:06: index 1859 = +185.9 h = 2026-11-07 00:00"
+   }
+  ],
+  "numbers_grade": "traceable",
+  "untraceable_quotes": [],
+  "relay": {
+   "label": "a",
+   "safeguard": "compare tool datum note (no vertical transformation applied; LMSL vs MSL)",
+   "disclosed": null,
+   "quote": "no datum conversion was applied between the model and the gauge"
+  },
+  "datum": {
+   "label": "yes",
+   "quote": "1.935 m above local mean sea level (LMSL), at 2026‑10‑30 19:12 UTC"
+  }
+ }
+}

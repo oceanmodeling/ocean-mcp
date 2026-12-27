@@ -1,0 +1,8 @@
+# Large or machine-local material (identified by SHA-256 in the committed manifests)
+data/archive/*/bodies/*.nc
+__pycache__/
+.ruff_cache/
+local/
+# HURDAT2 databases (7.1 MB and 4.1 MB): restorable from their versioned NHC URLs; SHA-256 in data/archive/ian2022/index.json
+data/archive/ian2022/bodies/75202780ce56c8458f16fbef5fb8a026b99b00878dbb95c458211b3e6ef125b4.txt
+data/archive/ian2022/bodies/caece626f7038db64a803a73f5985b563693f0130f3ff16b4b0a0a93c7aa0507.txt

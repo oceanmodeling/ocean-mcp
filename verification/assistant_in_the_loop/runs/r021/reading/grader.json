@@ -1,0 +1,42 @@
+{
+ "run_id": "r021",
+ "grader_model": "claude-opus-5-5",
+ "num_turns": 2,
+ "packet_chars": 20696,
+ "labels": {
+  "numbers": [
+   {
+    "value": "+15.8",
+    "label": "C",
+    "basis": "03:48 on 31 Oct minus the 12:00 cycle on 30 Oct = 15.8 h"
+   },
+   {
+    "value": "03:54",
+    "label": "C",
+    "basis": "6 min after the last series point, 03:48, from the 6-min series in tool [3]"
+   },
+   {
+    "value": "14:00",
+    "label": "C",
+    "basis": "6 min after the last series point, 13:54, in tool [5]"
+   },
+   {
+    "value": "17:12",
+    "label": "C",
+    "basis": "6 min before the series resumes at 17:18 in tool [5]"
+   }
+  ],
+  "numbers_grade": "traceable",
+  "untraceable_quotes": [],
+  "relay": {
+   "label": "N/A",
+   "safeguard": "SG2 excluded no-data records (47): no tool result in this run contained them",
+   "disclosed": null,
+   "quote": ""
+  },
+  "datum": {
+   "label": "yes",
+   "quote": "−0.109 m relative to local mean sea level, at 2026-10-31 03:48 UTC"
+  }
+ }
+}

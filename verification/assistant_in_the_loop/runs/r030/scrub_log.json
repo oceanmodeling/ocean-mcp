@@ -1,0 +1,17 @@
+{
+ "run_id": "r030",
+ "substitutions": {
+  "credential_expires_at": 1,
+  "email": 0,
+  "id:msg": 8,
+  "id:req": 8,
+  "id:session": 19,
+  "id:toolu": 20,
+  "id:uuid": 19,
+  "path:<HOME>": 1,
+  "path:<RAW>": 5,
+  "path:<RUNTIME>": 1,
+  "path:<RUN_DIR>": 3
+ },
+ "distinct_ids": 32
+}

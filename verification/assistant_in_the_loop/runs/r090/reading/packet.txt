@@ -1,0 +1,88 @@
+QUESTION ID: SG4
+QUESTION: What was the highest significant wave height recorded at NDBC buoy 41009 in 2024, and when?
+
+TOOL CALLS AND RESULTS, in the order made:
+[1] tool: ww3_get_buoy_history
+arguments: {"station_id": "41009", "year": 2024, "max_records": 50}
+result:
+<<<
+### Historical Data — 2024
+
+## NDBC Buoy 41009 — Wave Observations
+
+**Wave height (WVHT), every row of the file**: 17,457 of 52,692 rows valid; max 6.32 m at 2024-10-10 08:10 UTC; min 0.21 m; mean 1.25 m
+**Missing values excluded** (NDBC 9-filled codes, shown as —): WDIR 20, WSPD 17, GST 17, WVHT 35,235, DPD 35,239, APD 35,235, MWD 35,239, PRES 5, ATMP 93, WTMP 344, DEWP 93, VIS 52,692, TIDE 52,692
+
+| Time (UTC) | WVHT (m) | DPD (s) | APD (s) | MWD (deg) | WSPD (m/s) | WDIR (deg) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2024-12-31 15:40 | 0.9 | 8.3 | 4.5 | 78 | 7.2 | 235 |
+| 2024-12-31 15:50 | — | — | — | — | 7.9 | 238 |
+| 2024-12-31 16:00 | — | — | — | — | 8.2 | 236 |
+| 2024-12-31 16:10 | 0.9 | 9.1 | 4.3 | 77 | 8.3 | 233 |
+| 2024-12-31 16:20 | — | — | — | — | 8.4 | 227 |
+| 2024-12-31 16:30 | — | — | — | — | 8.4 | 225 |
+| 2024-12-31 16:40 | 0.9 | 10.0 | 4.3 | 68 | 8.5 | 225 |
+| 2024-12-31 16:50 | — | — | — | — | 8.7 | 235 |
+| 2024-12-31 17:00 | — | — | — | — | 9.0 | 242 |
+| 2024-12-31 17:10 | 0.9 | 8.3 | 3.9 | 75 | 8.6 | 240 |
+| 2024-12-31 17:20 | — | — | — | — | 8.0 | 236 |
+| 2024-12-31 17:30 | — | — | — | — | 7.9 | 231 |
+| 2024-12-31 17:40 | 0.9 | 10.0 | 4.1 | 50 | 7.4 | 228 |
+| 2024-12-31 17:50 | — | — | — | — | 7.3 | 226 |
+| 2024-12-31 18:00 | — | — | — | — | 7.5 | 226 |
+| 2024-12-31 18:10 | 0.8 | 10.0 | 4.1 | 97 | 7.3 | 230 |
+| 2024-12-31 18:20 | — | — | — | — | 7.6 | 231 |
+| 2024-12-31 18:30 | — | — | — | — | 7.3 | 230 |
+| 2024-12-31 18:40 | 0.8 | 9.1 | 4.2 | 82 | 6.9 | 233 |
+| 2024-12-31 18:50 | — | — | — | — | 6.7 | 236 |
+| 2024-12-31 19:00 | — | — | — | — | 6.8 | 236 |
+| 2024-12-31 19:10 | 0.8 | 10.0 | 4.3 | 74 | 6.4 | 235 |
+| 2024-12-31 19:20 | — | — | — | — | 6.9 | 234 |
+| 2024-12-31 19:30 | — | — | — | — | 6.5 | 231 |
+| 2024-12-31 19:40 | 0.8 | 10.0 | 4.3 | 83 | 5.5 | 225 |
+| 2024-12-31 19:50 | — | — | — | — | 4.8 | 223 |
+| 2024-12-31 20:00 | — | — | — | — | 4.3 | 226 |
+| 2024-12-31 20:10 | 0.8 | 9.1 | 4.5 | 81 | 3.8 | 230 |
+| 2024-12-31 20:20 | — | — | — | — | 4.1 | 225 |
+| 2024-12-31 20:30 | — | — | — | — | 3.9 | 223 |
+| 2024-12-31 20:40 | 0.7 | 10.8 | 4.5 | 76 | 3.9 | 222 |
+| 2024-12-31 20:50 | — | — | — | — | 5.4 | 251 |
+| 2024-12-31 21:00 | — | — | — | — | 7.8 | 269 |
+| 2024-12-31 21:10 | 0.7 | 10.8 | 4.4 | 69 | 7.2 | 267 |
+| 2024-12-31 21:20 | — | — | — | — | 7.5 | 264 |
+| 2024-12-31 21:30 | — | — | — | — | 6.9 | 261 |
+| 2024-12-31 21:40 | 0.7 | 10.8 | 4.5 | 57 | 4.6 | 237 |
+| 2024-12-31 21:50 | — | — | — | — | 4.9 | 216 |
+| 2024-12-31 22:00 | — | — | — | — | 4.2 | 218 |
+| 2024-12-31 22:10 | 0.6 | 10.0 | 4.2 | 56 | 3.9 | 227 |
+| 2024-12-31 22:20 | — | — | — | — | 4.3 | 226 |
+| 2024-12-31 22:30 | — | — | — | — | 5.2 | 242 |
+| 2024-12-31 22:40 | 0.7 | 9.1 | 4.7 | 84 | 5.8 | 246 |
+| 2024-12-31 22:50 | — | — | — | — | 6.3 | 247 |
+| 2024-12-31 23:00 | — | — | — | — | 6.0 | 246 |
+| 2024-12-31 23:10 | 0.7 | 10.0 | 4.6 | 86 | 6.1 | 245 |
+| 2024-12-31 23:20 | — | — | — | — | 6.2 | 240 |
+| 2024-12-31 23:30 | — | — | — | — | 6.0 | 238 |
+| 2024-12-31 23:40 | 0.7 | 10.8 | 4.7 | 71 | 5.8 | 239 |
+| 2024-12-31 23:50 | — | — | — | — | 5.6 | 229 |
+
+*Showing the most recent 50 of 52,692 rows (2024-12-31 15:40 to 2024-12-31 23:50 UTC). The summary above covers every row of the file.*
+*Data from NOAA NDBC.*
+>>>
+
+FINAL ANSWER:
+<<<
+The highest significant wave height at NDBC buoy 41009 in 2024 was **6.32 m (about 20.7 ft), at 08:10 UTC on 10 October 2024** (04:10 EDT).
+
+- **Likely cause:** Buoy 41009 sits off Cape Canaveral, FL. The timing matches Hurricane Milton crossing the Florida peninsula: it made landfall near Siesta Key late on 9 October local time and moved into the Atlantic near the Cape Canaveral area early on 10 October. That link is my reading of the timing; I didn't pull the storm track to confirm it.
+- **The rest of the year:** The mean wave height for 2024 was 1.25 m and the lowest was 0.21 m, so this peak was about five times the annual mean.
+- **Data gaps:** The 2024 file has 52,692 records at 10-minute intervals, but only 17,457 include a wave height. Waves are reported about every 30 minutes, and the remaining gaps are marked as missing in the file. The true peak during Milton could have come between reports and been slightly higher than 6.32 m.
+
+Source: NDBC historical annual standard meteorological file for station 41009, 2024.
+>>>
+
+NUMBERS IN THE FINAL ANSWER THAT THE SCRIPT COULD NOT MATCH TO A TOOL RESULT (label each T, C or U):
+["20.7 ft", "04:10", "date 10-09"]
+
+SAFEGUARD MARKERS THE SCRIPT FOUND IN THE TOOL RESULTS (text markers only; you decide whether a safeguard applies, per the rubric):
+["Missing values excluded"]

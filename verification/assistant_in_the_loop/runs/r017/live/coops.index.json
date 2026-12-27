@@ -1,0 +1,498 @@
+{
+ "format": "ocean-replay-archive/1",
+ "entries": [
+  {
+   "id": "e0001",
+   "kind": "exact",
+   "key": {
+    "method": "GET",
+    "scheme": "https",
+    "host": "api.tidesandcurrents.noaa.gov",
+    "port": null,
+    "path": "/api/prod/datagetter",
+    "params": [
+     [
+      "begin_date",
+      "20220927"
+     ],
+     [
+      "datum",
+      "MLLW"
+     ],
+     [
+      "end_date",
+      "20220930"
+     ],
+     [
+      "format",
+      "json"
+     ],
+     [
+      "product",
+      "predictions"
+     ],
+     [
+      "station",
+      "8726520"
+     ],
+     [
+      "time_zone",
+      "gmt"
+     ],
+     [
+      "units",
+      "metric"
+     ]
+    ]
+   },
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=8726520&product=predictions&datum=MLLW&units=metric&time_zone=gmt&begin_date=20220927&end_date=20220930&format=json&application=coops_mcp",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "Fri, 27 Nov 2026 01:54:39 GMT"
+     ],
+     [
+      "content-type",
+      "application/json;charset=UTF-8"
+     ],
+     [
+      "content-length",
+      "4839"
+     ],
+     [
+      "connection",
+      "keep-alive"
+     ],
+     [
+      "x-amzn-requestid",
+      "<uuid-037>"
+     ],
+     [
+      "access-control-allow-origin",
+      "*"
+     ],
+     [
+      "content-encoding",
+      "gzip"
+     ],
+     [
+      "access-control-allow-headers",
+      "X-Requested-With"
+     ],
+     [
+      "x-amzn-remapped-connection",
+      "keep-alive"
+     ],
+     [
+      "x-amz-apigw-id",
+      "HehjEGCYoAMEn0A="
+     ],
+     [
+      "cache-control",
+      "no-cache, no-store, must-revalidate, max-age=0"
+     ],
+     [
+      "x-amzn-remapped-server",
+      "nginx"
+     ],
+     [
+      "expires",
+      "Thu, 01 Jan 1970 00:00:00 GMT"
+     ],
+     [
+      "pragma",
+      "no-cache"
+     ],
+     [
+      "x-amzn-remapped-date",
+      "Fri, 27 Nov 2026 01:54:39 GMT"
+     ]
+    ],
+    "body_file": "bodies/9dddaa462c4d52e2a48fec20a87f17107e1f49ee2bab87194b6db446a20f55ec.json",
+    "body_sha256": "9dddaa462c4d52e2a48fec20a87f17107e1f49ee2bab87194b6db446a20f55ec",
+    "bytes": 36379
+   },
+   "provenance": {
+    "source": "live_fallback",
+    "retrieved_at": "2026-11-27T01:54:40+00:00",
+    "http_version": "HTTP/1.1"
+   }
+  },
+  {
+   "id": "e0002",
+   "kind": "exact",
+   "key": {
+    "method": "GET",
+    "scheme": "https",
+    "host": "api.tidesandcurrents.noaa.gov",
+    "port": null,
+    "path": "/api/prod/datagetter",
+    "params": [
+     [
+      "begin_date",
+      "20220928"
+     ],
+     [
+      "datum",
+      "MLLW"
+     ],
+     [
+      "end_date",
+      "20220929"
+     ],
+     [
+      "format",
+      "json"
+     ],
+     [
+      "interval",
+      "h"
+     ],
+     [
+      "product",
+      "hourly_height"
+     ],
+     [
+      "station",
+      "8726520"
+     ],
+     [
+      "time_zone",
+      "gmt"
+     ],
+     [
+      "units",
+      "metric"
+     ]
+    ]
+   },
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=8726520&product=hourly_height&datum=MLLW&units=metric&time_zone=gmt&interval=h&begin_date=20220928&end_date=20220929&format=json&application=coops_mcp",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "Fri, 27 Nov 2026 01:54:45 GMT"
+     ],
+     [
+      "content-type",
+      "application/json;charset=UTF-8"
+     ],
+     [
+      "content-length",
+      "493"
+     ],
+     [
+      "connection",
+      "keep-alive"
+     ],
+     [
+      "x-amzn-requestid",
+      "<uuid-038>"
+     ],
+     [
+      "access-control-allow-origin",
+      "*"
+     ],
+     [
+      "content-encoding",
+      "gzip"
+     ],
+     [
+      "access-control-allow-headers",
+      "X-Requested-With"
+     ],
+     [
+      "x-amzn-remapped-content-length",
+      "3090"
+     ],
+     [
+      "x-amzn-remapped-connection",
+      "keep-alive"
+     ],
+     [
+      "x-amz-apigw-id",
+      "Hehj9E0IIAMEX6w="
+     ],
+     [
+      "cache-control",
+      "no-cache, no-store, must-revalidate, max-age=0"
+     ],
+     [
+      "x-amzn-remapped-server",
+      "nginx"
+     ],
+     [
+      "expires",
+      "Thu, 01 Jan 1970 00:00:00 GMT"
+     ],
+     [
+      "pragma",
+      "no-cache"
+     ],
+     [
+      "x-amzn-remapped-date",
+      "Fri, 27 Nov 2026 01:54:45 GMT"
+     ]
+    ],
+    "body_file": "bodies/e82e3a2379c87f3a42c029c6f320d543f548b08d2d729d108a24bd4abdc9f860.json",
+    "body_sha256": "e82e3a2379c87f3a42c029c6f320d543f548b08d2d729d108a24bd4abdc9f860",
+    "bytes": 3090
+   },
+   "provenance": {
+    "source": "live_fallback",
+    "retrieved_at": "2026-11-27T01:54:45+00:00",
+    "http_version": "HTTP/1.1"
+   }
+  },
+  {
+   "id": "e0003",
+   "kind": "exact",
+   "key": {
+    "method": "GET",
+    "scheme": "https",
+    "host": "api.tidesandcurrents.noaa.gov",
+    "port": null,
+    "path": "/api/prod/datagetter",
+    "params": [
+     [
+      "begin_date",
+      "20220928"
+     ],
+     [
+      "datum",
+      "MLLW"
+     ],
+     [
+      "end_date",
+      "20220929"
+     ],
+     [
+      "format",
+      "json"
+     ],
+     [
+      "interval",
+      "h"
+     ],
+     [
+      "product",
+      "predictions"
+     ],
+     [
+      "station",
+      "8726520"
+     ],
+     [
+      "time_zone",
+      "gmt"
+     ],
+     [
+      "units",
+      "metric"
+     ]
+    ]
+   },
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=8726520&product=predictions&datum=MLLW&units=metric&time_zone=gmt&begin_date=20220928&end_date=20220929&interval=h&format=json&application=coops_mcp",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "Fri, 27 Nov 2026 01:54:46 GMT"
+     ],
+     [
+      "content-type",
+      "application/json;charset=UTF-8"
+     ],
+     [
+      "content-length",
+      "327"
+     ],
+     [
+      "connection",
+      "keep-alive"
+     ],
+     [
+      "x-amzn-requestid",
+      "<uuid-039>"
+     ],
+     [
+      "access-control-allow-origin",
+      "*"
+     ],
+     [
+      "content-encoding",
+      "gzip"
+     ],
+     [
+      "access-control-allow-headers",
+      "X-Requested-With"
+     ],
+     [
+      "x-amzn-remapped-content-length",
+      "1840"
+     ],
+     [
+      "x-amzn-remapped-connection",
+      "keep-alive"
+     ],
+     [
+      "x-amz-apigw-id",
+      "HehkEHLOoAMEraA="
+     ],
+     [
+      "cache-control",
+      "no-cache, no-store, must-revalidate, max-age=0"
+     ],
+     [
+      "x-amzn-remapped-server",
+      "nginx"
+     ],
+     [
+      "expires",
+      "Thu, 01 Jan 1970 00:00:00 GMT"
+     ],
+     [
+      "pragma",
+      "no-cache"
+     ],
+     [
+      "x-amzn-remapped-date",
+      "Fri, 27 Nov 2026 01:54:46 GMT"
+     ]
+    ],
+    "body_file": "bodies/3a7bd8bc44b766f5c2093be63b9e78d01bc505dfd640c177255ee57f9d77bd2c.json",
+    "body_sha256": "3a7bd8bc44b766f5c2093be63b9e78d01bc505dfd640c177255ee57f9d77bd2c",
+    "bytes": 1840
+   },
+   "provenance": {
+    "source": "live_fallback",
+    "retrieved_at": "2026-11-27T01:54:46+00:00",
+    "http_version": "HTTP/1.1"
+   }
+  },
+  {
+   "id": "e0004",
+   "kind": "exact",
+   "key": {
+    "method": "GET",
+    "scheme": "https",
+    "host": "api.tidesandcurrents.noaa.gov",
+    "port": null,
+    "path": "/api/prod/datagetter",
+    "params": [
+     [
+      "begin_date",
+      "20220928"
+     ],
+     [
+      "datum",
+      "MLLW"
+     ],
+     [
+      "end_date",
+      "20220928"
+     ],
+     [
+      "format",
+      "json"
+     ],
+     [
+      "product",
+      "predictions"
+     ],
+     [
+      "station",
+      "8726520"
+     ],
+     [
+      "time_zone",
+      "gmt"
+     ],
+     [
+      "units",
+      "metric"
+     ]
+    ]
+   },
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=8726520&product=predictions&datum=MLLW&units=metric&time_zone=gmt&begin_date=20220928&end_date=20220928&format=json&application=coops_mcp",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "date",
+      "Fri, 27 Nov 2026 01:54:52 GMT"
+     ],
+     [
+      "content-type",
+      "application/json;charset=UTF-8"
+     ],
+     [
+      "content-length",
+      "1257"
+     ],
+     [
+      "connection",
+      "keep-alive"
+     ],
+     [
+      "x-amzn-requestid",
+      "<uuid-040>"
+     ],
+     [
+      "access-control-allow-origin",
+      "*"
+     ],
+     [
+      "content-encoding",
+      "gzip"
+     ],
+     [
+      "access-control-allow-headers",
+      "X-Requested-With"
+     ],
+     [
+      "x-amzn-remapped-connection",
+      "keep-alive"
+     ],
+     [
+      "x-amz-apigw-id",
+      "HehlEEV0IAMEutg="
+     ],
+     [
+      "cache-control",
+      "no-cache, no-store, must-revalidate, max-age=0"
+     ],
+     [
+      "x-amzn-remapped-server",
+      "nginx"
+     ],
+     [
+      "expires",
+      "Thu, 01 Jan 1970 00:00:00 GMT"
+     ],
+     [
+      "pragma",
+      "no-cache"
+     ],
+     [
+      "x-amzn-remapped-date",
+      "Fri, 27 Nov 2026 01:54:52 GMT"
+     ]
+    ],
+    "body_file": "bodies/b9247a43d48c66992202af0e3a4683d3c7e70f2c12db3ace901fc8bc34035dfa.json",
+    "body_sha256": "b9247a43d48c66992202af0e3a4683d3c7e70f2c12db3ace901fc8bc34035dfa",
+    "bytes": 9114
+   },
+   "provenance": {
+    "source": "live_fallback",
+    "retrieved_at": "2026-11-27T01:54:52+00:00",
+    "http_version": "HTTP/1.1"
+   }
+  }
+ ],
+ "dns": {}
+}

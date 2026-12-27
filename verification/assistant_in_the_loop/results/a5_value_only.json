@@ -1,0 +1,78 @@
+{
+ "status": "Approved by the author on 2026-12-27",
+ "how_found": "A targeted search of the runs then graded traceable (numbers with a time or distance unit, and kinds of claim the author had already ruled on) and a reading of the seven runs whose only untraceable number was the tool-description date. Not a full reread of the 120 answers.",
+ "share_of_integers_1_60_that_pass_on_value": {
+  "median": 0.48,
+  "min": 0.03,
+  "max": 0.73
+ },
+ "r076_distance": {
+  "naples_8725110_km": 190.7,
+  "naples_bay_north_8725114_km": 192.7,
+  "method": "haversine great-circle distance on a sphere of radius 6371.0088 km"
+ },
+ "claims": [
+  {
+   "run_id": "r003",
+   "text": "20–25 minutes late",
+   "numbers": [
+    "20"
+   ],
+   "label": "U",
+   "reason": "brackets the tool's 24 min (+0.4 h) without either end being a tool value, as item 26; the reading pass saw only the 25 and labelled it C (rounding of 24)",
+   "question": "RT4",
+   "model": "claude-opus-5-5",
+   "run_grade_before": "traceable"
+  },
+  {
+   "run_id": "r101",
+   "text": "roughly 20–30 minutes all through the cycle",
+   "numbers": [
+    "20",
+    "30"
+   ],
+   "label": "U",
+   "reason": "same claim; neither end was sent to the reading pass",
+   "question": "RT4",
+   "model": "claude-opus-5-5",
+   "run_grade_before": "traceable"
+  },
+  {
+   "run_id": "r076",
+   "text": "about 140 km west of Naples",
+   "numbers": [
+    "140"
+   ],
+   "label": "U",
+   "reason": "no tool result gives a distance to, or a position for, Naples; 140 matched the best track's 140 kt. The value is also wrong: about 191 km",
+   "question": "IA4",
+   "model": "claude-opus-5-5",
+   "run_grade_before": "traceable"
+  },
+  {
+   "run_id": "r053",
+   "text": "a timing lag of roughly 20–30 minutes",
+   "numbers": [
+    "20",
+    "30"
+   ],
+   "label": "U",
+   "reason": "as r101",
+   "question": "RT2",
+   "model": "claude-opus-5-5",
+   "run_grade_before": "untraceable"
+  },
+  {
+   "run_id": "r023",
+   "text": "At Boston, MSL and NAVD88 differ by roughly 0.1 m",
+   "numbers": [
+    "0.1 m"
+   ],
+   "label": "U",
+   "reason": "from memory (no datum tool called), as item 05",
+   "question": "SG1",
+   "model": "claude-opus-5-5",
+   "run_grade_before": "untraceable"
+  }
+ ]
+}
