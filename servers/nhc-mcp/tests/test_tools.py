@@ -764,6 +764,11 @@ class TestSearchStorms:
             "min_pressure",
             "category",
             "track_points",
+            "basin_name",
+            "wind_points_used",
+            "wind_points_missing",
+            "pressure_points_used",
+            "pressure_points_missing",
         }
         assert expected_keys == set(storm.keys())
 

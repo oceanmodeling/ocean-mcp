@@ -1,16 +1,63 @@
 """Tool: nhc_get_active_storms — currently active tropical cyclones."""
 
+import json
+from datetime import datetime
 from typing import Literal
+
 from mcp.server.fastmcp import Context
 from mcp.types import ToolAnnotations
 
-from ..client import NHCClient
+from ..advisory import (
+    Advisory,
+    advisory_lines,
+    assess,
+    differ_in_file,
+    first_of,
+    from_file,
+    iso,
+    limit_of,
+    limit_reason,
+    show,
+)
+from ..client import CURRENT_STORMS_URL, NHCClient
 from ..server import mcp
+from ..statements import BASIN_NAMES
 from ..utils import format_tabular_data, handle_nhc_error
 
 
 def _get_client(ctx: Context) -> NHCClient:
     return ctx.request_context.lifespan_context["nhc_client"]
+
+
+def _advisory_fields(storm: dict, now: datetime) -> dict:
+    """Basin, advisory, age and sources of one storm of the active-storms file.
+
+    The advisory is the public one, because the values of the entry (wind, pressure, position)
+    belong to it. The forecast advisory is used only if the file has no public one.
+    """
+    _, advisory = first_of(storm, "publicAdvisory", "forecastAdvisory")
+    limit = limit_of(storm.get("windWatchesWarnings") is not None)
+    block, statements = assess(advisory or Advisory(None, None), now, limit)
+    public = from_file(storm.get("publicAdvisory"))
+    forecast = from_file(storm.get("forecastAdvisory"))
+    if public is None and forecast is not None:
+        statements.append(
+            "NHC's active-storms file has no public advisory for this storm; number and "
+            "time are those of the forecast advisory."
+        )
+    if public and forecast and differ_in_file(public, forecast):
+        statements.append(
+            "Two entries of NHC's active-storms file disagree: the public "
+            f"{public.words()}, the forecast {forecast.words()}. Wind, pressure and "
+            "movement are those of the public one."
+        )
+    entries = {"public_advisory": public, "forecast_advisory": forecast}
+    return {
+        "basin_name": BASIN_NAMES.get(str(storm.get("id", ""))[:2].upper()),
+        "advisory": block,
+        "sources": {name: a.as_dict() for name, a in entries.items() if a},
+        "statements": statements,
+    }
 
 
 @mcp.tool(
@@ -31,17 +78,23 @@ async def nhc_get_active_storms(
     location, and advisory information. Returns an empty list outside of
     hurricane season or when no storms are active.
 
+    Each storm comes with its advisory number, issue time, and age at retrieval.
+    Read the statements: an advisory older than the limit may have been superseded.
+
     Args:
         response_format: Output format — 'markdown' (default) or 'json'.
     """
     try:
         client = _get_client(ctx)
         storms = await client.get_active_storms()
+        now = client.now()
 
         if not storms:
             return (
                 "## Active Tropical Cyclones\n\n"
                 "No active tropical cyclones at this time.\n\n"
+                f"Retrieved: {show(now)} from {CURRENT_STORMS_URL}, which gives no issue "
+                "time when no storm is active.\n\n"
                 "*Tip: Use nhc_search_storms to search historical storms, or "
                 "nhc_get_best_track to retrieve track data for past storms.*"
             )
@@ -59,14 +112,33 @@ async def nhc_get_active_storms(
                 "pressure": s.get("pressure", ""),
                 "wind": s.get("wind", ""),
                 "lastUpdate": s.get("lastUpdate", ""),
-                "advisory_url": s.get("publicAdvisory", {}).get("url", ""),
+                "advisory_url": (s.get("publicAdvisory") or {}).get("url", ""),
+                **_advisory_fields(s, now),
             }
             rows.append(row)
 
-        if response_format == "json":
-            import json
+        limits = sorted({r["advisory"]["age_limit_hours"] for r in rows})
+        reasons = [limit_reason(limit) for limit in limits]
 
-            return json.dumps({"active_storms": rows, "count": len(rows)}, indent=2)
+        if response_format == "json":
+            return json.dumps(
+                {
+                    "active_storms": rows,
+                    "count": len(rows),
+                    "retrieved_at": iso(now),
+                    "metadata": {"source": CURRENT_STORMS_URL, "age_limits": reasons},
+                },
+                indent=2,
+            )
+
+        notes = [
+            f"- {row['name']}: {text}" for row in rows for text in row["statements"]
+        ]
+        for row in rows:
+            issued, age = (x.split(": ", 1)[1] for x in advisory_lines(row["advisory"]))
+            row["_number"] = row["advisory"]["number"] or "not given"
+            row["_issued"], row["_age"] = issued, age
+            row["_limit"] = f"{row['advisory']['age_limit_hours']} h"
 
         columns = [
             ("name", "Name"),
@@ -77,13 +149,20 @@ async def nhc_get_active_storms(
             ("movementDir", "Movement"),
             ("movementSpeed", "Speed"),
             ("lastUpdate", "Last Update"),
+            ("basin_name", "Basin"),
+            ("_number", "Advisory"),
+            ("_issued", "Issued"),
+            ("_age", "Age at retrieval"),
+            ("_limit", "Age limit"),
         ]
 
         return format_tabular_data(
             data=rows,
             columns=columns,
             title="Active Tropical Cyclones",
+            metadata_lines=[f"Retrieved: {show(now)}"],
             count_label="active storms",
+            notes=[*notes, *(f"- {r}" for r in reasons)],
         )
 
     except Exception as e:

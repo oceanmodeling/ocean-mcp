@@ -6,6 +6,8 @@ import asyncio
 import random
 import re
 import time
+from collections.abc import Callable
+from datetime import datetime, timezone
 from typing import Any
 
 import httpx
@@ -99,13 +101,38 @@ class NHCAPIError(Exception):
 class NHCClient:
     """Async client for NHC data sources (CurrentStorms, ATCF, HURDAT2, ArcGIS)."""
 
-    def __init__(self, max_retries: int = 2, backoff_factor: float = 0.5) -> None:
+    def __init__(
+        self,
+        max_retries: int = 2,
+        backoff_factor: float = 0.5,
+        clock: Callable[[], datetime] | None = None,
+    ) -> None:
+        """Create the client.
+
+        ``clock`` returns the time as a tz-aware datetime. It decides the time of retrieval and
+        the age of an advisory. The default is the system clock; tests pass their own.
+        """
+        self._clock = clock
         self._client: httpx.AsyncClient | None = None
         self._max_retries = max_retries
         self._backoff_factor = backoff_factor
         self._hurdat2_cache: dict[str, str] = {}
         self._hurdat2_url_cache: dict[str, str] = {}
         self._hurdat2_cache_time: dict[str, float] = {}
+        self._hurdat2_retrieved: dict[str, datetime] = {}
+
+    def now(self) -> datetime:
+        """The time in UTC, from the injected clock or the system clock."""
+        moment = self._clock() if self._clock else datetime.now(timezone.utc)
+        return moment.astimezone(timezone.utc)
+
+    def hurdat2_source(self, basin: str) -> tuple[str, datetime | None]:
+        """URL and time of retrieval of the best-track file last used for a basin."""
+        lookup = "ep" if basin == "cp" else basin
+        return (
+            self._hurdat2_url_cache.get(lookup, HURDAT2_URLS[lookup]),
+            self._hurdat2_retrieved.get(lookup),
+        )
 
     async def _get_client(self) -> httpx.AsyncClient:
         if self._client is None or self._client.is_closed:
@@ -200,12 +227,13 @@ class NHCClient:
         code change.
 
         Args:
-            basin: Basin code ('al' or 'ep'). 'cp' falls back to 'ep'.
+            basin: Basin code. 'ep' and 'cp' give the same file, with the storms of both.
 
         Returns:
             Raw HURDAT2 text content.
         """
-        # Central Pacific storms are in the East Pacific HURDAT2 file
+        # NHC keeps Northeast (EP) and North Central Pacific (CP) storms in one file.
+        # Callers must select by the storm identifier.
         lookup_basin = "ep" if basin == "cp" else basin
 
         cached_at = self._hurdat2_cache_time.get(lookup_basin)
@@ -227,6 +255,7 @@ class NHCClient:
         text = response.text
         self._hurdat2_cache[lookup_basin] = text
         self._hurdat2_cache_time[lookup_basin] = time.time()
+        self._hurdat2_retrieved[lookup_basin] = self.now()
         return text
 
     async def query_arcgis_layer(
