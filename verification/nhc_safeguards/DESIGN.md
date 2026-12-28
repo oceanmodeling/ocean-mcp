@@ -1,7 +1,7 @@
 # Design: five scientific safeguards for nhc-mcp, and the test that was fixed before the code
 
-Status: design, written before any change to `servers/nhc-mcp/`. The rows, the expected values and the
-grader are frozen in one commit; its hash is recorded here by the next commit.
+**Frozen in commit `a55434e179e19c92f8f5c6b6d86917f20b970791`** (2026-12-28), before any change to `servers/nhc-mcp/`: the rows,
+the expected values, the inputs and the grader. Only this header was changed after that commit.
 
 `rows.json`, `references/expected.json` and `grade.py` are authoritative. This text explains them.
 

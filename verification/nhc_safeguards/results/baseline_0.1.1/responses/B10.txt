@@ -1,0 +1,8 @@
+No best track data found for storm CP181992.
+
+Possible reasons:
+- The storm ID may be incorrect (format: AL092005)
+- ATCF B-deck files are only available for recent storms
+- HURDAT2 covers Atlantic (1851–2024) and East Pacific (1949–2024)
+
+Use nhc_search_storms to find valid storm IDs.

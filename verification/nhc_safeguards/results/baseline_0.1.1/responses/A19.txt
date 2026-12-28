@@ -1,0 +1,65 @@
+{
+  "active_storms": [
+    {
+      "name": "Fay",
+      "classification": "TD",
+      "id": "al062026",
+      "binNumber": "AT1",
+      "movementDir": 270,
+      "movementSpeed": 8,
+      "pressure": "1011",
+      "wind": "",
+      "lastUpdate": "2026-09-23T21:00:00.000Z",
+      "advisory_url": "https://www.nhc.noaa.gov/text/MIATCPAT1.shtml"
+    },
+    {
+      "name": "Gonzalo",
+      "classification": "TS",
+      "id": "al072026",
+      "binNumber": "AT2",
+      "movementDir": 330,
+      "movementSpeed": 8,
+      "pressure": "1004",
+      "wind": "",
+      "lastUpdate": "2026-09-25T06:00:00.000Z",
+      "advisory_url": "https://www.nhc.noaa.gov/text/MIATCPAT2.shtml"
+    },
+    {
+      "name": "Odalys",
+      "classification": "HU",
+      "id": "ep162026",
+      "binNumber": "EP1",
+      "movementDir": 60,
+      "movementSpeed": 8,
+      "pressure": "966",
+      "wind": "",
+      "lastUpdate": null,
+      "advisory_url": "https://www.nhc.noaa.gov/text/MIATCPEP1.shtml"
+    },
+    {
+      "name": "Polo",
+      "classification": "HU",
+      "id": "ep172026",
+      "binNumber": "EP2",
+      "movementDir": 280,
+      "movementSpeed": 12,
+      "pressure": "935",
+      "wind": "",
+      "lastUpdate": "2026-09-25T03:00:00.000Z",
+      "advisory_url": "https://www.nhc.noaa.gov/text/MIATCPEP2.shtml"
+    },
+    {
+      "name": "Nolo",
+      "classification": "HU",
+      "id": "ep152026",
+      "binNumber": "CP2",
+      "movementDir": 25,
+      "movementSpeed": 5,
+      "pressure": "984",
+      "wind": "",
+      "lastUpdate": "2026-09-25T06:00:00.000Z",
+      "advisory_url": "https://www.nhc.noaa.gov/text/HFOTCPCP2.shtml"
+    }
+  ],
+  "count": 5
+}

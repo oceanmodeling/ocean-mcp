@@ -1,0 +1,20 @@
+{
+  "storm_id": "EP182026",
+  "bin_number": "EP3",
+  "watches_warnings": [
+    {
+      "stormname": "Rachel",
+      "tcww": "TWA",
+      "basin": "EP",
+      "advdate": "900 AM CST Mon Sep 28 2026",
+      "advisnum": "6"
+    },
+    {
+      "stormname": "Rachel",
+      "tcww": "TWR",
+      "basin": "EP",
+      "advdate": "900 AM CST Mon Sep 28 2026",
+      "advisnum": "6"
+    }
+  ]
+}
