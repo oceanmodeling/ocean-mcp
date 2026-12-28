@@ -11,7 +11,7 @@ from pathlib import Path
 import netCDF4
 
 PKG = Path(__file__).resolve().parent.parent
-WP1 = Path("/mnt/d/ocean-mcp/.claude/worktrees/safeguards-comparison/verification_safeguards_comparison/data/archive/base/bodies")
+WP1 = PKG.parent / "safeguards_comparison/data/archive/base/bodies"
 FILES = {  # archived WP1 bodies (sha256 prefix): product, cycle, version
     "3d_20260218": "d13345a36695ac69ff463f52f6f5dc187639e65a068a33626d9ab2090ca633b5",
     "3d_20260816": "f78e84ef18ae35083c7efe83c26df4c907d7359fb397155e1c2d748001d02462",

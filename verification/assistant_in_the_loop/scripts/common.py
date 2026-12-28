@@ -23,31 +23,15 @@ SERVERS = {
     "ndbc": "ndbc_mcp",
 }
 
-_WT = Path("/mnt/d/ocean-mcp/.claude/worktrees")
-# name -> (default local root holding index.json and bodies/, committed index in this repository)
+_SG = VERIF / "safeguards_comparison/data/archive"
+_SE = VERIF / "sampled_evaluation/data/archive"
+# name -> (default root holding index.json and bodies/, committed index in this repository)
 ARCHIVES = {
-    "wp1_base": (
-        _WT
-        / "safeguards-comparison/verification_safeguards_comparison/data/archive/base",
-        VERIF / "safeguards_comparison/data/archive/base/index.json",
-    ),
-    "wp1_S1": (
-        _WT
-        / "safeguards-comparison/verification_safeguards_comparison/data/archive/synthetic/S1",
-        VERIF / "safeguards_comparison/data/archive/synthetic/S1/index.json",
-    ),
-    "wp5_models": (
-        _WT / "sampled-evaluation/verification_sampled_evaluation/data/archive/models",
-        VERIF / "sampled_evaluation/data/archive/models/index.json",
-    ),
-    "wp5_coops": (
-        _WT / "sampled-evaluation/verification_sampled_evaluation/data/archive/coops",
-        VERIF / "sampled_evaluation/data/archive/coops/index.json",
-    ),
-    "wp5_meta": (
-        _WT / "sampled-evaluation/verification_sampled_evaluation/data/archive/meta",
-        VERIF / "sampled_evaluation/data/archive/meta/index.json",
-    ),
+    "wp1_base": (_SG / "base", _SG / "base/index.json"),
+    "wp1_S1": (_SG / "synthetic/S1", _SG / "synthetic/S1/index.json"),
+    "wp5_models": (_SE / "models", _SE / "models/index.json"),
+    "wp5_coops": (_SE / "coops", _SE / "coops/index.json"),
+    "wp5_meta": (_SE / "meta", _SE / "meta/index.json"),
     "supp2026": (
         PKG / "data/archive/supp2026",
         PKG / "data/archive/supp2026/index.json",

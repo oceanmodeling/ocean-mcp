@@ -183,3 +183,19 @@ dates. The reference reads only `data`, so its records are unaffected.
   from a partial run.
 - **N9. Rule 5 live check.** Rule 5 was used 11 times in the sessions, so its live check was
   made (one request; the total is 4,012 of the 4,298 cap).
+
+## Amendment A7: where Study 3 finds its two input files (2026-12-28)
+
+**When:** after all results. Only paths change.
+
+**Evidence:** `analysis/study3_boston.py` read the Boston files from a folder on the author's
+computer, so `run_all.sh` could not finish anywhere else.
+
+**Change:**
+- The CO-OPS water levels are read from `../stofs_v31_boston/data/coops/`, where they are committed
+  (SHA-256 `c207c801...`, the file named in DESIGN.md section 8).
+- The STOFS-3D-Atlantic station file is read from the archive of `../safeguards_comparison/`, which
+  holds the same file (SHA-256 `46608194...`, checked by the script as before).
+
+**Result:** `results/study3/boston_decomposition.json` is byte-identical before and after, and still
+matches `results/SHA256SUMS`.

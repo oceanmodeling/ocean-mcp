@@ -1,0 +1,4 @@
+# Server wheels put in place by inputs.py (listed in INPUTS.tsv)
+/wheels/
+*.part
+__pycache__/

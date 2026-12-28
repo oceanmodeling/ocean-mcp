@@ -8,48 +8,47 @@
 #   UNTIL=wp1b ./run_all.sh      # stop after WP1b (arm C-post), before grader v2
 #   UNTIL=ab ./run_all.sh        # stop after arms A and B are graded (no MCP arm is run)
 #
-# Inputs come only from data/archive (identified by SHA-256 in data/manifest.json).
+# Inputs come only from data/archive (identified by SHA-256 in data/manifest.json). Those that
+# Git does not hold are listed in ../INPUTS.tsv; step 0 checks them all and copies missing ones
+# from the data deposit if OCEAN_MCP_DEPOSIT names its unpacked folder (../README.md).
 # Python environments are created from environment/*.freeze.txt if missing; that step
 # needs PyPI (or a populated uv cache), never NOAA. All MCP sessions run in replay mode
 # inside `unshare -rn` (no network namespace), and a session with any replay miss or
-# network attempt is invalid and fails the run.
+# network attempt is invalid and fails the run. This needs an ordinary Linux host that lets a
+# user create namespaces; the default Docker settings do not.
 #
-# Variables: REPO (main checkout holding verification_release_readiness/ and the Boston
-# worktree; default: first entry of `git worktree list`), ENVS (default .envs/),
-# PYTHON (interpreter for new environments; default python3.13 from uv).
-# WP1b also needs $REPO/verification_post_wp1/dist (post-fix stofs-mcp and erddap-mcp 0.1.3
-# wheels) and $REPO/verification_ww3_history_fix/dist (ww3-mcp 0.1.3); run_c_post.py checks
-# their SHA-256 against arms/C_post/wheels.json.
+# Variables: OCEAN_MCP_DEPOSIT (see above), ENVS (default .envs/), PYTHON (interpreter for new
+# environments; default Python 3.13.12 from uv, the version recorded in the results).
 set -euo pipefail
 V="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO="${REPO:-$(git -C "$V" worktree list --porcelain | awk '/^worktree /{print $2; exit}')}"
 ENVS="${ENVS:-$V/.envs}"
-PYTHON="${PYTHON:-$(uv python find 3.13)}"
-BOSTON="$REPO/.claude/worktrees/stofs-v31-boston-v2/verification_stofs_v31_boston"
+PYTHON="${PYTHON:-$(uv python find 3.13.12)}"
+BOSTON="$V/../stofs_v31_boston"
 UNTIL="${UNTIL:-all}"
-WHEEL="$REPO/verification_release_readiness/dist/stofs_mcp-0.3.0-py3-none-any.whl"
-WHEEL_SHA=29fcb737d21f2782c3219955f6100e8559f80b22230dead4b056e006dc68afdd
+WHEELS="$V/../wheels"   # one folder per wheel, named by the first 12 digits of its SHA-256
 
 say() { printf '\n== %s\n' "$*"; }
 
-say "0. archive bodies present and unchanged"
-if ! python3 -I "$V/tools/verify_archive.py" "$V"; then
-  echo "Missing NetCDF bodies are restored by: replay/fetch_inputs.py (real files, online) and"
-  echo "synthetic/make_synthetic.py (mutations, offline). Then rerun." >&2
+say "0. inputs outside Git, archive bodies, and network isolation"
+python3 -I "$V/../inputs.py" safeguards_comparison
+python3 -I "$V/tools/verify_archive.py" "$V"
+if ! unshare -rn true; then
+  echo "unshare -rn does not work here: run this on an ordinary Linux host, not in a default container" >&2
   exit 1
 fi
-echo "$WHEEL_SHA  $WHEEL" | sha256sum -c -
 
 say "1. environments ($ENVS)"
 mkenv() {  # name, then extra install arguments
   local name="$1"; shift
-  [ -x "$ENVS/$name/bin/python" ] && return 0
-  uv venv -q -p "$PYTHON" "$ENVS/$name"
+  # .complete is written last, so an interrupted or failed build is not taken for a finished one
+  [ -f "$ENVS/$name/.complete" ] && return 0
+  uv venv -q --clear -p "$PYTHON" "$ENVS/$name"
   VIRTUAL_ENV="$ENVS/$name" uv pip install -q "$@"
+  touch "$ENVS/$name/.complete"
 }
 mkenv armab -r "$V/environment/armab.freeze.txt"
 mkenv harness -r "$V/environment/harness.freeze.txt"
-mkenv stofs030 "$WHEEL" -r <(grep -v '^stofs-mcp' "$V/environment/stofs030.freeze.txt")
+mkenv stofs030 "$WHEELS/29fcb737d21f/stofs_mcp-0.3.0-py3-none-any.whl" -r <(grep -v '^stofs-mcp' "$V/environment/stofs030.freeze.txt")
 mkenv stofs020 -r "$V/environment/stofs020.freeze.txt"
 mkenv coops -r "$V/environment/coops.freeze.txt"
 mkenv erddap -r "$V/environment/erddap.freeze.txt"
@@ -86,7 +85,7 @@ python3 -I "$V/grader/grade_amended.py" "$V" --arms A,B > /dev/null
 [ "$UNTIL" = "ab" ] && { say "stopped after arms A and B (UNTIL=ab)"; exit 0; }
 
 say "5. arms C and D: real MCP stdio sessions, replay, no network"
-# The runner looks for a ww3-mcp 0.1.3 wheel under <repo>/verification_ww3_history_fix/dist.
+# The runner looks for a ww3-mcp 0.1.3 wheel in the folder where it was built at that time.
 # Pass an empty placeholder root so the original run sees the Phase 2 start state (none).
 PHASE2_ROOT="$(mktemp -d)"
 "$ENVS/harness/bin/python" "$V/arms/C_D/run_mcp_arms.py" "$V" "$PHASE2_ROOT" "$ENVS" --arms C,D
@@ -101,9 +100,9 @@ python3 -I "$V/tools/build_report_tables.py" "$V"
 [ "$UNTIL" = "wp1" ] && { say "stopped after the original WP1 run (UNTIL=wp1)"; exit 0; }
 
 say "7. WP1b: arm C-post (0.3.0 post-fix) environment and sessions"
-POST="$REPO/verification_post_wp1/dist"
-mkenv cpost "$POST/stofs_mcp-0.3.0-py3-none-any.whl" "$POST/erddap_mcp-0.1.3-py3-none-any.whl" \
-  "$REPO/verification_ww3_history_fix/dist/ww3_mcp-0.1.3-py3-none-any.whl" "coops-mcp==0.1.1" \
+mkenv cpost "$WHEELS/ba4edc2e05a5/stofs_mcp-0.3.0-py3-none-any.whl" \
+  "$WHEELS/b7c6d76b4e23/erddap_mcp-0.1.3-py3-none-any.whl" \
+  "$WHEELS/7d359c4f7bb8/ww3_mcp-0.1.3-py3-none-any.whl" "coops-mcp==0.1.1" \
   -c "$V/environment/cpost.constraints.txt"
 "$ENVS/harness/bin/python" "$V/arms/C_post/run_c_post.py" "$V" "$ENVS/cpost"
 
@@ -129,4 +128,5 @@ say "10. manuscript Table 4 from the v1 and v2 grades (read-only over results/)"
 python3 -I "$V/tools/make_table4.py" "$V" --json "$V/results/table4.json" > "$V/results/table4.md"
 grep -q 'counts reproduce results/table_counts_v2.csv ([0-9]* cells): yes' "$V/results/table4.md"
 grep -q 'served body is the frozen input = True' "$V/results/table4.md"
-say "done; compare with the committed results: git -C \"$V\" diff --stat -- results/"
+say "11. results against the committed checksums"
+(cd "$V" && sha256sum -c results/SHA256SUMS --quiet) && echo "all results reproduced"

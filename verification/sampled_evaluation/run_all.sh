@@ -6,22 +6,25 @@
 #   JOBS=1 ./run_all.sh           # replay sessions at a time (default 1)
 #
 # Inputs: data/archive/{models,coops,refonly,meta,templates} (bodies identified by SHA-256 in each
-# index.json), data/raw/vdatum_grids (A1), and the WP1 archive for the pre-freeze self-test.
+# index.json), data/raw/vdatum_grids (A1), data/raw/models and the CO-OPS station list in
+# phase0/coops (step 5), and the WP1 archive for the pre-freeze self-test. Those that Git does not
+# hold are listed in ../INPUTS.tsv; step 0 checks them all and copies missing ones from the data
+# deposit if OCEAN_MCP_DEPOSIT names its unpacked folder (../README.md).
 # Python environments are built from environment/*.freeze.txt if missing (needs PyPI or a uv
 # cache, never NOAA). MCP sessions run in replay mode inside `unshare -rn`; any replay miss or
-# network attempt makes a session invalid and fails the run.
+# network attempt makes a session invalid and fails the run. `unshare -rn` needs an ordinary Linux
+# host; with SESSIONS=skip it is not used.
 set -euo pipefail
 V="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO="${REPO:-$(git -C "$V" worktree list --porcelain | awk '/^worktree /{print $2; exit}')}"
-WP1="$REPO/.claude/worktrees/safeguards-comparison/verification_safeguards_comparison/data/archive/base"
+WP1="$V/../safeguards_comparison/data/archive/base"
 ENVS="$V/.envs"
 PY="${PYTHON:-$(uv python find 3.13.12)}"
 JOBS="${JOBS:-1}"   # serial by default: parallel sessions crashed this host twice
-WHEEL="$REPO/verification_post_wp1/dist/stofs_mcp-0.3.0-py3-none-any.whl"
-WHEEL_SHA=ba4edc2e05a527f33785bc9fcabd0d313bc57ccabed8373e50376462d297be9a
+WHEELS="$V/../wheels"   # one folder per wheel, named by the first 12 digits of its SHA-256
 say() { printf '\n== %s\n' "$*"; }
 
-say "0. archive bodies present and unchanged; wheel checksum"
+say "0. inputs outside Git and archive bodies present and unchanged"
+python3 -I "$V/../inputs.py" sampled_evaluation
 python3 -I - "$V" <<'EOF'
 import hashlib, json, sys
 from pathlib import Path
@@ -34,15 +37,27 @@ for a in ("models", "coops", "refonly", "meta", "templates"):
             bad += 1; print("BAD", p)
 print(f"{n} archived bodies checked, {bad} bad"); sys.exit(1 if bad else 0)
 EOF
-echo "$WHEEL_SHA  $WHEEL" | sha256sum -c -
+if [ "${SESSIONS:-run}" != "skip" ] && ! unshare -rn true; then
+  echo "unshare -rn does not work here: use an ordinary Linux host, or SESSIONS=skip" >&2
+  exit 1
+fi
 
 say "1. environments"
-mkenv() { local name="$1"; shift; [ -x "$ENVS/$name/bin/python" ] && return 0
-  uv venv -q -p "$PY" "$ENVS/$name"; VIRTUAL_ENV="$ENVS/$name" uv pip install -q "$@"; }
+mkenv() {  # name, then install arguments
+  local name="$1"; shift
+  # .complete is written last, so an interrupted or failed build is not taken for a finished one
+  [ -f "$ENVS/$name/.complete" ] && return 0
+  uv venv -q --clear -p "$PY" "$ENVS/$name"
+  VIRTUAL_ENV="$ENVS/$name" uv pip install -q "$@"
+  touch "$ENVS/$name/.complete"
+}
 mkenv ref -r "$V/environment/ref.freeze.txt"
 mkenv vdatum -r "$V/environment/vdatum.freeze.txt"
 mkenv harness -r "$V/environment/harness.freeze.txt"
-mkenv stofs030post "$WHEEL" -r <(grep -v '^stofs-mcp' "$V/environment/cpost.freeze.txt")
+mkenv stofs030post "$WHEELS/ba4edc2e05a5/stofs_mcp-0.3.0-py3-none-any.whl" \
+  "$WHEELS/b7c6d76b4e23/erddap_mcp-0.1.3-py3-none-any.whl" \
+  "$WHEELS/7d359c4f7bb8/ww3_mcp-0.1.3-py3-none-any.whl" \
+  -r <(grep -v ' @ file:' "$V/environment/cpost.freeze.txt")
 mkenv stofs020 -r "$V/environment/stofs020.freeze.txt"
 mkenv coops -r "$V/environment/coops.freeze.txt"
 R="$ENVS/ref/bin/python"

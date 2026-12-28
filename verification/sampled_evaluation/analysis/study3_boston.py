@@ -27,8 +27,9 @@ PKG = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PKG / "reference"))
 import rules  # noqa: E402
 
-BOSTON = Path("/mnt/d/ocean-mcp/.claude/worktrees/stofs-v31-boston-v2/verification_stofs_v31_boston")
+BOSTON = PKG.parent / "stofs_v31_boston"
 SHA_3D = "4660819425aa1d2eec0e63a37d3a78e8fef2e00f62a1cb56f088347ef51a450f"
+FILE_3D = PKG.parent / f"safeguards_comparison/data/archive/base/bodies/{SHA_3D}.nc"
 CYCLE = dt.datetime(2026, 10, 30, 12, tzinfo=dt.timezone.utc)
 LAG_RANGE_MIN, LAG_STEP_MIN = 60.0, 0.1
 
@@ -37,10 +38,9 @@ def load():
     import hashlib
     import netCDF4
     import numpy as np
-    p = BOSTON / "data/raw/stofs_3d_atl.20261030.t12z.points.cwl.nc"
-    if hashlib.sha256(p.read_bytes()).hexdigest() != SHA_3D:
+    if hashlib.sha256(FILE_3D.read_bytes()).hexdigest() != SHA_3D:
         raise SystemExit("Boston 3D file checksum differs")
-    nc = netCDF4.Dataset(str(p))
+    nc = netCDF4.Dataset(str(FILE_3D))
     nc.set_auto_mask(False)
     names = [str(s).strip() for s in netCDF4.chartostring(nc.variables["station_name"][:])]
     i = next(k for k, n in enumerate(names) if "8443970" in n.split())

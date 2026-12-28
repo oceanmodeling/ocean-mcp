@@ -23,8 +23,7 @@ PKG = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PKG / "phase0"))
 import noaa_fetch as nf  # noqa: E402
 
-WP1_BODIES = Path("/mnt/d/ocean-mcp/.claude/worktrees/safeguards-comparison/"
-                  "verification_safeguards_comparison/data/archive/base/bodies")
+WP1_BODIES = PKG.parent / "safeguards_comparison/data/archive/base/bodies"
 OUT = {"s3": PKG / "data/raw/models", "coops": PKG / "data/raw/coops"}
 UNSUPPORTED = "The supported Datum values are"
 

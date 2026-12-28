@@ -39,9 +39,10 @@ def main() -> int:
     tasks = json.loads((vdir / "tasks/tasks.json").read_text())["tasks"]
     wheels = json.loads((vdir / "arms/C_post/wheels.json").read_text())
     for w in wheels["wheels"]:
-        got = hashlib.sha256(Path(w["path"]).read_bytes()).hexdigest()
-        if got != w["sha256"]:
-            print(f"wheel checksum mismatch: {w['path']}", file=sys.stderr)
+        # wheels.json records where each wheel was built; inputs.py puts it in verification/wheels/
+        wheel = vdir.parent / "wheels" / w["sha256"][:12] / Path(w["path"]).name
+        if hashlib.sha256(wheel.read_bytes()).hexdigest() != w["sha256"]:
+            print(f"wheel checksum mismatch: {wheel}", file=sys.stderr)
             return 2
     log = {"arm": "C-post (0.3.0 post-fix)", "label": ARM,
            "started_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
