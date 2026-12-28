@@ -1,0 +1,127 @@
+{
+ "format": "ocean-replay-archive/1",
+ "entries": [
+  {
+   "id": "e0001",
+   "kind": "exact",
+   "key": {
+    "method": "GET",
+    "scheme": "https",
+    "host": "www.nhc.noaa.gov",
+    "port": null,
+    "path": "/CurrentStorms.json",
+    "params": []
+   },
+   "url": "https://www.nhc.noaa.gov/CurrentStorms.json",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "content-type",
+      "application/json"
+     ]
+    ],
+    "body_file": "bodies/5b6f3a77f4dc1b6294b53515e335b7420f6400a7e513b9becd205aff5b621a89.json",
+    "body_sha256": "5b6f3a77f4dc1b6294b53515e335b7420f6400a7e513b9becd205aff5b621a89",
+    "bytes": 18494
+   },
+   "provenance": {
+    "source": "constructed",
+    "note": "CurrentStorms of 2026-09-28T16:25:50Z; issue times of Rachel removed"
+   }
+  },
+  {
+   "id": "e0002",
+   "kind": "exact",
+   "key": {
+    "method": "GET",
+    "scheme": "https",
+    "host": "mapservices.weather.noaa.gov",
+    "port": null,
+    "path": "/tropical/rest/services/tropical/NHC_tropical_weather/MapServer/188/query",
+    "params": [
+     [
+      "f",
+      "json"
+     ],
+     [
+      "outFields",
+      "*"
+     ],
+     [
+      "returnGeometry",
+      "true"
+     ],
+     [
+      "where",
+      "1=1"
+     ]
+    ]
+   },
+   "url": "https://mapservices.weather.noaa.gov/tropical/rest/services/tropical/NHC_tropical_weather/MapServer/188/query?where=1=1&outFields=*&f=json&returnGeometry=true",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "content-type",
+      "application/json"
+     ]
+    ],
+    "body_file": "bodies/d15db99827580669aa9f4b1051b1af3e1b671b4837aecafc5b5cf11e1a36a8f6.json",
+    "body_sha256": "d15db99827580669aa9f4b1051b1af3e1b671b4837aecafc5b5cf11e1a36a8f6",
+    "bytes": 8207
+   },
+   "provenance": {
+    "source": "constructed",
+    "note": "values of ep182026_5day_006.zip from NHC's archive, in the layout of the map service; objectid and binnumber filled in, no line geometry; advdate and the labels of the forecast times removed"
+   }
+  },
+  {
+   "id": "e0003",
+   "kind": "exact",
+   "key": {
+    "method": "GET",
+    "scheme": "https",
+    "host": "mapservices.weather.noaa.gov",
+    "port": null,
+    "path": "/tropical/rest/services/tropical/NHC_tropical_weather/MapServer/191/query",
+    "params": [
+     [
+      "f",
+      "json"
+     ],
+     [
+      "outFields",
+      "*"
+     ],
+     [
+      "returnGeometry",
+      "true"
+     ],
+     [
+      "where",
+      "1=1"
+     ]
+    ]
+   },
+   "url": "https://mapservices.weather.noaa.gov/tropical/rest/services/tropical/NHC_tropical_weather/MapServer/191/query?where=1=1&outFields=*&f=json&returnGeometry=true",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "content-type",
+      "application/json"
+     ]
+    ],
+    "body_file": "bodies/2d477d2894585c1700e692dd95a93c1a5c0b3921c43eb6d9b54e8f04c83725bd.json",
+    "body_sha256": "2d477d2894585c1700e692dd95a93c1a5c0b3921c43eb6d9b54e8f04c83725bd",
+    "bytes": 2646
+   },
+   "provenance": {
+    "source": "constructed",
+    "note": "values of ep182026_5day_006.zip from NHC's archive, in the layout of the map service; objectid and binnumber filled in, no line geometry; advdate and the labels of the forecast times removed"
+   }
+  }
+ ],
+ "dns": {}
+}

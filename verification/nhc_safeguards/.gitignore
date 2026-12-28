@@ -1,0 +1,7 @@
+# The two best-track files (11 MB) are listed in ../INPUTS.tsv; ../inputs.py puts them in place.
+/data/archive/best_track/bodies/75202780ce56c8458f16fbef5fb8a026b99b00878dbb95c458211b3e6ef125b4.txt
+/data/archive/best_track/bodies/caece626f7038db64a803a73f5985b563693f0130f3ff16b4b0a0a93c7aa0507.txt
+/.envs/
+/.committed/
+/run_log/repeat/
+__pycache__/

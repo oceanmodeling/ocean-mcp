@@ -1,0 +1,36 @@
+{
+ "format": "ocean-replay-archive/1",
+ "entries": [
+  {
+   "id": "e0001",
+   "kind": "exact",
+   "key": {
+    "method": "GET",
+    "scheme": "https",
+    "host": "www.nhc.noaa.gov",
+    "port": null,
+    "path": "/CurrentStorms.json",
+    "params": []
+   },
+   "url": "https://www.nhc.noaa.gov/CurrentStorms.json",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "content-type",
+      "application/json"
+     ]
+    ],
+    "body_file": "bodies/09d835a75574a454cedce5517a7f88fe04200274a23a0f2d3219ff3e9ea60e20.json",
+    "body_sha256": "09d835a75574a454cedce5517a7f88fe04200274a23a0f2d3219ff3e9ea60e20",
+    "bytes": 9236
+   },
+   "provenance": {
+    "source": "archived",
+    "retrieved_at": "2025-08-05T15:14:09+00:00",
+    "from": "https://web.archive.org/web/20250805151409id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+   }
+  }
+ ],
+ "dns": {}
+}

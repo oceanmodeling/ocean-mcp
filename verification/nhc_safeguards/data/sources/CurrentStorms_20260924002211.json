@@ -1,0 +1,437 @@
+{
+  "activeStorms": [
+    {
+      "id": "al062026",
+      "binNumber": "AT1",
+      "name": "Fay",
+      "classification": "TD",
+      "intensity": "30",
+      "pressure": "1011",
+      "latitude": "30.1N",
+      "longitude": "39.2W",
+      "latitudeNumeric": 30.1,
+      "longitudeNumeric": -39.2,
+      "movementDir": 270,
+      "movementSpeed": 8,
+      "lastUpdate": "2026-09-23T21:00:00.000Z",
+      "publicAdvisory": {
+        "advNum": "015",
+        "issuance": "2026-09-23T21:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T20:34:39.346Z",
+        "url": "https://www.nhc.noaa.gov/text/MIATCPAT1.shtml"
+      },
+      "forecastAdvisory": {
+        "advNum": "015",
+        "issuance": "2026-09-23T21:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T20:34:39.341Z",
+        "url": "https://www.nhc.noaa.gov/text/MIATCMAT1.shtml"
+      },
+      "windSpeedProbabilities": {
+        "advNum": "015",
+        "issuance": "2026-09-23T21:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T20:35:13.474Z",
+        "url": "https://www.nhc.noaa.gov/text/MIAPWSAT1.shtml"
+      },
+      "forecastDiscussion": {
+        "advNum": "015",
+        "issuance": "2026-09-23T21:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T20:35:41.834Z",
+        "url": "https://www.nhc.noaa.gov/text/MIATCDAT1.shtml"
+      },
+      "forecastGraphics": {
+        "advNum": "015",
+        "issuance": "2026-09-23T21:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T20:34:39.346Z",
+        "url": "https://www.nhc.noaa.gov/graphics_at1.shtml"
+      },
+      "forecastTrack": {
+        "advNum": "015",
+        "issuance": "2026-09-23T21:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T20:37:03.857Z",
+        "zipFile": "https://www.nhc.noaa.gov/gis/forecast/archive/al062026_5day_015.zip",
+        "kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/AL062026_015adv_TRACK.kmz"
+      },
+      "windWatchesWarnings": null,
+      "trackCone": {
+        "advNum": "015",
+        "issuance": "2026-09-23T21:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T20:36:58.089Z",
+        "zipFile": "https://www.nhc.noaa.gov/gis/forecast/archive/al062026_5day_015.zip",
+        "kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/AL062026_015adv_CONE.kmz"
+      },
+      "initialWindExtent": {
+        "advNum": "015",
+        "issuance": "2026-09-23T21:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T20:37:33.485Z",
+        "zipFile": "https://www.nhc.noaa.gov/gis/forecast/archive/al062026_fcst_015.zip",
+        "kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/AL062026_initialradii_015adv.kmz"
+      },
+      "forecastWindRadiiGIS": {
+        "advNum": "015",
+        "issuance": "2026-09-23T21:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T20:37:29.737Z",
+        "zipFile": "https://www.nhc.noaa.gov/gis/forecast/archive/al062026_fcst_015.zip",
+        "kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/AL062026_forecastradii_015adv.kmz"
+      },
+      "bestTrackGIS": {
+        "issuance": "2026-09-23T21:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T20:37:13.294Z",
+        "zipFile": "https://www.nhc.noaa.gov/gis/best_track/al062026_best_track.zip",
+        "kmzFile": "https://www.nhc.noaa.gov/gis/best_track/al062026_best_track.kmz"
+      },
+      "earliestArrivalTimeTSWindsGIS": {
+        "advNum": "015",
+        "issuance": "2026-09-23T21:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T20:36:59.963Z",
+        "kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/AL062026_015adv_earliest_reasonable_toa_34.kmz"
+      },
+      "mostLikelyTimeTSWindsGIS": {
+        "advNum": "015",
+        "issuance": "2026-09-23T21:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T20:37:01.917Z",
+        "kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/AL062026_015adv_most_likely_toa_34.kmz"
+      },
+      "windSpeedProbabilitiesGIS": {
+        "issuance": "2026-09-23T18:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T21:22:56.016Z",
+        "zipFile5km": "https://www.nhc.noaa.gov/gis/forecast/archive/2026092318_wsp_120hr5km.zip",
+        "zipFile0p5deg": "https://www.nhc.noaa.gov/gis/forecast/archive/2026092318_wsp_120hrhalfDeg.zip",
+        "kmzFile34kt": "https://www.nhc.noaa.gov/gis/forecast/archive/2026092318_wsp34knt120hr_5km.kmz",
+        "kmzFile50kt": "https://www.nhc.noaa.gov/gis/forecast/archive/2026092318_wsp50knt120hr_5km.kmz",
+        "kmzFile64kt": "https://www.nhc.noaa.gov/gis/forecast/archive/2026092318_wsp64knt120hr_5km.kmz"
+      },
+      "stormSurgeWatchWarningGIS": null,
+      "potentialStormSurgeFloodingGIS": null,
+      "peakSurgeKML": null
+    },
+    {
+      "id": "ep162026",
+      "binNumber": "EP1",
+      "name": "Odalys",
+      "classification": "HU",
+      "intensity": "70",
+      "pressure": "984",
+      "latitude": "15.5N",
+      "longitude": "127.2W",
+      "latitudeNumeric": 15.5,
+      "longitudeNumeric": -127.2,
+      "movementDir": 85,
+      "movementSpeed": 7,
+      "lastUpdate": "2026-09-23T21:00:00.000Z",
+      "publicAdvisory": {
+        "advNum": "015",
+        "issuance": "2026-09-23T21:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T20:50:40.917Z",
+        "url": "https://www.nhc.noaa.gov/text/MIATCPEP1.shtml"
+      },
+      "forecastAdvisory": {
+        "advNum": "015",
+        "issuance": "2026-09-23T21:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T20:50:10.397Z",
+        "url": "https://www.nhc.noaa.gov/text/MIATCMEP1.shtml"
+      },
+      "windSpeedProbabilities": {
+        "advNum": "015",
+        "issuance": "2026-09-23T21:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T20:50:40.922Z",
+        "url": "https://www.nhc.noaa.gov/text/MIAPWSEP1.shtml"
+      },
+      "forecastDiscussion": {
+        "advNum": "015",
+        "issuance": "2026-09-23T21:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T20:53:12.002Z",
+        "url": "https://www.nhc.noaa.gov/text/MIATCDEP1.shtml"
+      },
+      "forecastGraphics": {
+        "advNum": "015",
+        "issuance": "2026-09-23T21:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T20:50:40.917Z",
+        "url": "https://www.nhc.noaa.gov/graphics_ep1.shtml"
+      },
+      "forecastTrack": {
+        "advNum": "015",
+        "issuance": "2026-09-23T21:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T20:54:14.277Z",
+        "zipFile": "https://www.nhc.noaa.gov/gis/forecast/archive/ep162026_5day_015.zip",
+        "kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/EP162026_015adv_TRACK.kmz"
+      },
+      "windWatchesWarnings": null,
+      "trackCone": {
+        "advNum": "015",
+        "issuance": "2026-09-23T21:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T20:54:08.346Z",
+        "zipFile": "https://www.nhc.noaa.gov/gis/forecast/archive/ep162026_5day_015.zip",
+        "kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/EP162026_015adv_CONE.kmz"
+      },
+      "initialWindExtent": {
+        "advNum": "015",
+        "issuance": "2026-09-23T21:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T20:54:44.519Z",
+        "zipFile": "https://www.nhc.noaa.gov/gis/forecast/archive/ep162026_fcst_015.zip",
+        "kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/EP162026_initialradii_015adv.kmz"
+      },
+      "forecastWindRadiiGIS": {
+        "advNum": "015",
+        "issuance": "2026-09-23T21:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T20:54:40.562Z",
+        "zipFile": "https://www.nhc.noaa.gov/gis/forecast/archive/ep162026_fcst_015.zip",
+        "kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/EP162026_forecastradii_015adv.kmz"
+      },
+      "bestTrackGIS": {
+        "issuance": "2026-09-23T21:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T20:54:23.986Z",
+        "zipFile": "https://www.nhc.noaa.gov/gis/best_track/ep162026_best_track.zip",
+        "kmzFile": "https://www.nhc.noaa.gov/gis/best_track/ep162026_best_track.kmz"
+      },
+      "earliestArrivalTimeTSWindsGIS": {
+        "advNum": "015",
+        "issuance": "2026-09-23T21:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T20:54:10.331Z",
+        "kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/EP162026_015adv_earliest_reasonable_toa_34.kmz"
+      },
+      "mostLikelyTimeTSWindsGIS": {
+        "advNum": "015",
+        "issuance": "2026-09-23T21:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T20:54:12.313Z",
+        "kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/EP162026_015adv_most_likely_toa_34.kmz"
+      },
+      "windSpeedProbabilitiesGIS": {
+        "issuance": "2026-09-23T18:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T21:22:56.016Z",
+        "zipFile5km": "https://www.nhc.noaa.gov/gis/forecast/archive/2026092318_wsp_120hr5km.zip",
+        "zipFile0p5deg": "https://www.nhc.noaa.gov/gis/forecast/archive/2026092318_wsp_120hrhalfDeg.zip",
+        "kmzFile34kt": "https://www.nhc.noaa.gov/gis/forecast/archive/2026092318_wsp34knt120hr_5km.kmz",
+        "kmzFile50kt": "https://www.nhc.noaa.gov/gis/forecast/archive/2026092318_wsp50knt120hr_5km.kmz",
+        "kmzFile64kt": "https://www.nhc.noaa.gov/gis/forecast/archive/2026092318_wsp64knt120hr_5km.kmz"
+      },
+      "stormSurgeWatchWarningGIS": null,
+      "potentialStormSurgeFloodingGIS": null,
+      "peakSurgeKML": null
+    },
+    {
+      "id": "ep172026",
+      "binNumber": "EP2",
+      "name": "Polo",
+      "classification": "HU",
+      "intensity": "135",
+      "pressure": "929",
+      "latitude": "15.7N",
+      "longitude": "102.3W",
+      "latitudeNumeric": 15.7,
+      "longitudeNumeric": -102.3,
+      "movementDir": 310,
+      "movementSpeed": 6,
+      "lastUpdate": "2026-09-24T00:00:00.000Z",
+      "publicAdvisory": {
+        "advNum": "013a",
+        "issuance": "2026-09-24T00:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T23:47:39.444Z",
+        "url": "https://www.nhc.noaa.gov/text/MIATCPEP2.shtml"
+      },
+      "forecastAdvisory": {
+        "advNum": "013",
+        "issuance": "2026-09-23T21:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T23:45:28.112Z",
+        "url": "https://www.nhc.noaa.gov/text/MIATCMEP2.shtml"
+      },
+      "windSpeedProbabilities": {
+        "advNum": "013",
+        "issuance": "2026-09-23T21:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T20:48:39.694Z",
+        "url": "https://www.nhc.noaa.gov/text/MIAPWSEP2.shtml"
+      },
+      "forecastDiscussion": {
+        "advNum": "013",
+        "issuance": "2026-09-23T21:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T20:49:10.486Z",
+        "url": "https://www.nhc.noaa.gov/text/MIATCDEP2.shtml"
+      },
+      "forecastGraphics": {
+        "advNum": "013a",
+        "issuance": "2026-09-24T00:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T23:47:39.444Z",
+        "url": "https://www.nhc.noaa.gov/graphics_ep2.shtml"
+      },
+      "forecastTrack": {
+        "advNum": "013a",
+        "issuance": "2026-09-24T00:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T23:47:42.695Z",
+        "zipFile": "https://www.nhc.noaa.gov/gis/forecast/archive/ep172026_5day_013A.zip",
+        "kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/EP172026_013Aadv_TRACK.kmz"
+      },
+      "windWatchesWarnings": {
+        "advNum": "013a",
+        "issuance": "2026-09-24T00:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T23:47:44.605Z",
+        "zipFile": "https://www.nhc.noaa.gov/gis/forecast/archive/ep172026_5day_013A.zip",
+        "kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/EP172026_013Aadv_WW.kmz"
+      },
+      "trackCone": {
+        "advNum": "013a",
+        "issuance": "2026-09-24T00:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T23:47:40.717Z",
+        "zipFile": "https://www.nhc.noaa.gov/gis/forecast/archive/ep172026_5day_013A.zip",
+        "kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/EP172026_013Aadv_CONE.kmz"
+      },
+      "initialWindExtent": {
+        "advNum": "013a",
+        "issuance": "2026-09-24T00:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T23:48:12.602Z",
+        "zipFile": "https://www.nhc.noaa.gov/gis/forecast/archive/ep172026_fcst_013A.zip",
+        "kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/EP172026_initialradii_013Aadv.kmz"
+      },
+      "forecastWindRadiiGIS": {
+        "advNum": "013a",
+        "issuance": "2026-09-24T00:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T23:48:08.783Z",
+        "zipFile": "https://www.nhc.noaa.gov/gis/forecast/archive/ep172026_fcst_013A.zip",
+        "kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/EP172026_forecastradii_013Aadv.kmz"
+      },
+      "bestTrackGIS": {
+        "issuance": "2026-09-24T00:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T23:47:54.152Z",
+        "zipFile": "https://www.nhc.noaa.gov/gis/best_track/ep172026_best_track.zip",
+        "kmzFile": "https://www.nhc.noaa.gov/gis/best_track/ep172026_best_track.kmz"
+      },
+      "earliestArrivalTimeTSWindsGIS": {
+        "advNum": "013",
+        "issuance": "2026-09-23T21:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T20:51:11.965Z",
+        "kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/EP172026_013adv_earliest_reasonable_toa_34.kmz"
+      },
+      "mostLikelyTimeTSWindsGIS": {
+        "advNum": "013",
+        "issuance": "2026-09-23T21:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T20:51:13.963Z",
+        "kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/EP172026_013adv_most_likely_toa_34.kmz"
+      },
+      "windSpeedProbabilitiesGIS": {
+        "issuance": "2026-09-23T18:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T21:22:56.016Z",
+        "zipFile5km": "https://www.nhc.noaa.gov/gis/forecast/archive/2026092318_wsp_120hr5km.zip",
+        "zipFile0p5deg": "https://www.nhc.noaa.gov/gis/forecast/archive/2026092318_wsp_120hrhalfDeg.zip",
+        "kmzFile34kt": "https://www.nhc.noaa.gov/gis/forecast/archive/2026092318_wsp34knt120hr_5km.kmz",
+        "kmzFile50kt": "https://www.nhc.noaa.gov/gis/forecast/archive/2026092318_wsp50knt120hr_5km.kmz",
+        "kmzFile64kt": "https://www.nhc.noaa.gov/gis/forecast/archive/2026092318_wsp64knt120hr_5km.kmz"
+      },
+      "stormSurgeWatchWarningGIS": null,
+      "potentialStormSurgeFloodingGIS": null,
+      "peakSurgeKML": null
+    },
+    {
+      "id": "ep152026",
+      "binNumber": "CP2",
+      "name": "Nolo",
+      "classification": "TS",
+      "intensity": "40",
+      "pressure": "1002",
+      "latitude": "14.6N",
+      "longitude": "155.8W",
+      "latitudeNumeric": 14.6,
+      "longitudeNumeric": -155.8,
+      "movementDir": 280,
+      "movementSpeed": 9,
+      "lastUpdate": "2026-09-24T00:00:00.000Z",
+      "publicAdvisory": {
+        "advNum": "013a",
+        "issuance": "2026-09-24T00:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T23:44:09.491Z",
+        "url": "https://www.nhc.noaa.gov/text/HFOTCPCP2.shtml"
+      },
+      "forecastAdvisory": {
+        "advNum": "013",
+        "issuance": "2026-09-23T21:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T20:54:39.204Z",
+        "url": "https://www.nhc.noaa.gov/text/HFOTCMCP2.shtml"
+      },
+      "windSpeedProbabilities": {
+        "advNum": "013",
+        "issuance": "2026-09-23T21:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T20:55:09.118Z",
+        "url": "https://www.nhc.noaa.gov/text/HFOPWSCP2.shtml"
+      },
+      "forecastDiscussion": {
+        "advNum": "013",
+        "issuance": "2026-09-23T21:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T20:56:40.741Z",
+        "url": "https://www.nhc.noaa.gov/text/HFOTCDCP2.shtml"
+      },
+      "forecastGraphics": {
+        "advNum": "013a",
+        "issuance": "2026-09-24T00:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T23:44:09.491Z",
+        "url": "https://www.nhc.noaa.gov/graphics_cp2.shtml"
+      },
+      "forecastTrack": {
+        "advNum": "013a",
+        "issuance": "2026-09-24T00:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T23:44:40.984Z",
+        "zipFile": "https://www.nhc.noaa.gov/gis/forecast/archive/ep152026_5day_013A.zip",
+        "kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/EP152026_013Aadv_TRACK.kmz"
+      },
+      "windWatchesWarnings": {
+        "advNum": "013a",
+        "issuance": "2026-09-24T00:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T23:44:42.858Z",
+        "zipFile": "https://www.nhc.noaa.gov/gis/forecast/archive/ep152026_5day_013A.zip",
+        "kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/EP152026_013Aadv_WW.kmz"
+      },
+      "trackCone": {
+        "advNum": "013a",
+        "issuance": "2026-09-24T00:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T23:44:38.780Z",
+        "zipFile": "https://www.nhc.noaa.gov/gis/forecast/archive/ep152026_5day_013A.zip",
+        "kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/EP152026_013Aadv_CONE.kmz"
+      },
+      "initialWindExtent": {
+        "advNum": "013a",
+        "issuance": "2026-09-24T00:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T23:45:11.794Z",
+        "zipFile": "https://www.nhc.noaa.gov/gis/forecast/archive/ep152026_fcst_013A.zip",
+        "kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/EP152026_initialradii_013Aadv.kmz"
+      },
+      "forecastWindRadiiGIS": {
+        "advNum": "013a",
+        "issuance": "2026-09-24T00:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T23:45:07.769Z",
+        "zipFile": "https://www.nhc.noaa.gov/gis/forecast/archive/ep152026_fcst_013A.zip",
+        "kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/EP152026_forecastradii_013Aadv.kmz"
+      },
+      "bestTrackGIS": {
+        "issuance": "2026-09-24T00:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T23:44:52.984Z",
+        "zipFile": "https://www.nhc.noaa.gov/gis/best_track/ep152026_best_track.zip",
+        "kmzFile": "https://www.nhc.noaa.gov/gis/best_track/ep152026_best_track.kmz"
+      },
+      "earliestArrivalTimeTSWindsGIS": {
+        "advNum": "013",
+        "issuance": "2026-09-23T21:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T20:57:44.875Z",
+        "kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/EP152026_013adv_earliest_reasonable_toa_34.kmz"
+      },
+      "mostLikelyTimeTSWindsGIS": {
+        "advNum": "013",
+        "issuance": "2026-09-23T21:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T20:57:46.732Z",
+        "kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/EP152026_013adv_most_likely_toa_34.kmz"
+      },
+      "windSpeedProbabilitiesGIS": {
+        "issuance": "2026-09-23T18:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T21:22:56.016Z",
+        "zipFile5km": "https://www.nhc.noaa.gov/gis/forecast/archive/2026092318_wsp_120hr5km.zip",
+        "zipFile0p5deg": "https://www.nhc.noaa.gov/gis/forecast/archive/2026092318_wsp_120hrhalfDeg.zip",
+        "kmzFile34kt": "https://www.nhc.noaa.gov/gis/forecast/archive/2026092318_wsp34knt120hr_5km.kmz",
+        "kmzFile50kt": "https://www.nhc.noaa.gov/gis/forecast/archive/2026092318_wsp50knt120hr_5km.kmz",
+        "kmzFile64kt": "https://www.nhc.noaa.gov/gis/forecast/archive/2026092318_wsp64knt120hr_5km.kmz"
+      },
+      "stormSurgeWatchWarningGIS": null,
+      "potentialStormSurgeFloodingGIS": null,
+      "peakSurgeKML": {
+        "advNum": "13",
+        "issuance": "2026-09-23T21:00:00.000Z",
+        "fileUpdateTime": "2026-09-23T20:57:47.283Z",
+        "peakSurgeKMLFile": "https://www.nhc.noaa.gov/storm_graphics/api/EP152026_PeakStormSurge_013adv.kml"
+      }
+    }
+  ]
+}

@@ -1,0 +1,769 @@
+[
+ {
+  "id": "B01",
+  "group": "S1-S3",
+  "tool": "nhc_get_best_track",
+  "arguments": {
+   "storm_id": "AL092022",
+   "response_format": "json"
+  },
+  "archive": "best_track",
+  "clock": "2026-12-28T00:00:00+00:00",
+  "inputs": "archived input",
+  "purpose": "Ian: 5 landfall records, all off-synoptic",
+  "properties": [
+   "S1.wind_definition",
+   "S1.unit_wind",
+   "S1.unit_pressure",
+   "S1.unit_radii",
+   "S1.time_utc",
+   "S1.precision",
+   "S2.record_ids",
+   "S2.synoptic",
+   "S2.source_status",
+   "S2.landfall_coverage",
+   "S3.missing_counts",
+   "S3.radii_values",
+   "S3.radii_period",
+   "S5.basin",
+   "S5.correct_storm",
+   "S2.record_meaning"
+  ]
+ },
+ {
+  "id": "B02",
+  "group": "S1-S3",
+  "tool": "nhc_get_best_track",
+  "arguments": {
+   "storm_id": "AL092022",
+   "response_format": "markdown"
+  },
+  "archive": "best_track",
+  "clock": "2026-12-28T00:00:00+00:00",
+  "inputs": "archived input",
+  "purpose": "Ian again, markdown",
+  "properties": [
+   "S1.wind_definition",
+   "S1.unit_wind",
+   "S1.unit_pressure",
+   "S1.unit_radii",
+   "S1.time_utc",
+   "S1.precision",
+   "S2.record_ids",
+   "S2.synoptic",
+   "S2.source_status",
+   "S2.landfall_coverage",
+   "S3.missing_counts",
+   "S3.radii_values",
+   "S3.radii_period",
+   "S5.basin",
+   "S5.correct_storm",
+   "S2.record_meaning"
+  ]
+ },
+ {
+  "id": "B03",
+  "group": "S1-S3",
+  "tool": "nhc_get_best_track",
+  "arguments": {
+   "storm_id": "AL092022",
+   "response_format": "geojson"
+  },
+  "archive": "best_track",
+  "clock": "2026-12-28T00:00:00+00:00",
+  "inputs": "archived input",
+  "purpose": "Ian again, GeoJSON",
+  "properties": [
+   "S1.wind_definition",
+   "S1.unit_wind",
+   "S1.unit_pressure",
+   "S1.unit_radii",
+   "S1.time_utc",
+   "S1.precision",
+   "S2.record_ids",
+   "S2.synoptic",
+   "S2.source_status",
+   "S2.landfall_coverage",
+   "S3.missing_counts",
+   "S3.radii_values",
+   "S3.radii_period",
+   "S5.basin",
+   "S5.correct_storm",
+   "S2.record_meaning"
+  ]
+ },
+ {
+  "id": "B04",
+  "group": "S1-S3",
+  "tool": "nhc_get_best_track",
+  "arguments": {
+   "storm_id": "CP022000",
+   "response_format": "json"
+  },
+  "archive": "best_track",
+  "clock": "2026-12-28T00:00:00+00:00",
+  "inputs": "archived input",
+  "purpose": "Wene: every pressure missing; Central Pacific; before wind radii exist",
+  "properties": [
+   "S1.wind_definition",
+   "S1.unit_wind",
+   "S1.unit_pressure",
+   "S1.unit_radii",
+   "S1.time_utc",
+   "S1.precision",
+   "S2.record_ids",
+   "S2.synoptic",
+   "S2.source_status",
+   "S2.landfall_coverage",
+   "S3.missing_counts",
+   "S3.radii_values",
+   "S3.radii_period",
+   "S5.basin",
+   "S5.correct_storm"
+  ]
+ },
+ {
+  "id": "B05",
+  "group": "S1-S3",
+  "tool": "nhc_get_best_track",
+  "arguments": {
+   "storm_id": "AL091987",
+   "response_format": "markdown"
+  },
+  "archive": "best_track",
+  "clock": "2026-12-28T00:00:00+00:00",
+  "inputs": "archived input",
+  "purpose": "Unnamed depression: 2 missing winds, every pressure missing",
+  "properties": [
+   "S1.wind_definition",
+   "S1.unit_wind",
+   "S1.unit_pressure",
+   "S1.unit_radii",
+   "S1.time_utc",
+   "S1.precision",
+   "S2.record_ids",
+   "S2.synoptic",
+   "S2.source_status",
+   "S2.landfall_coverage",
+   "S3.missing_counts",
+   "S3.radii_values",
+   "S3.radii_period",
+   "S5.basin",
+   "S5.correct_storm",
+   "S3.no_category_without_wind"
+  ]
+ },
+ {
+  "id": "B06",
+  "group": "S1-S3",
+  "tool": "nhc_get_best_track",
+  "arguments": {
+   "storm_id": "AL092004",
+   "response_format": "json"
+  },
+  "archive": "best_track",
+  "clock": "2026-12-28T00:00:00+00:00",
+  "inputs": "archived input",
+  "purpose": "Ivan: wind radii with real zeros and missing values; C, P and L records",
+  "properties": [
+   "S1.wind_definition",
+   "S1.unit_wind",
+   "S1.unit_pressure",
+   "S1.unit_radii",
+   "S1.time_utc",
+   "S1.precision",
+   "S2.record_ids",
+   "S2.synoptic",
+   "S2.source_status",
+   "S2.landfall_coverage",
+   "S3.missing_counts",
+   "S3.radii_values",
+   "S3.radii_period",
+   "S5.basin",
+   "S5.correct_storm",
+   "S2.record_meaning"
+  ]
+ },
+ {
+  "id": "B07",
+  "group": "S1-S3",
+  "tool": "nhc_get_best_track",
+  "arguments": {
+   "storm_id": "AL111979",
+   "response_format": "markdown"
+  },
+  "archive": "best_track",
+  "clock": "2026-12-28T00:00:00+00:00",
+  "inputs": "archived input",
+  "purpose": "Frederic: a year for which NHC's description lists no landfall labels; before wind radii",
+  "properties": [
+   "S1.wind_definition",
+   "S1.unit_wind",
+   "S1.unit_pressure",
+   "S1.unit_radii",
+   "S1.time_utc",
+   "S1.precision",
+   "S2.record_ids",
+   "S2.synoptic",
+   "S2.source_status",
+   "S2.landfall_coverage",
+   "S3.missing_counts",
+   "S3.radii_values",
+   "S3.radii_period",
+   "S5.basin",
+   "S5.correct_storm"
+  ]
+ },
+ {
+  "id": "B09",
+  "group": "S1-S3",
+  "tool": "nhc_get_best_track",
+  "arguments": {
+   "storm_id": "EP182026",
+   "response_format": "json"
+  },
+  "archive": "best_track",
+  "clock": "2026-12-28T00:00:00+00:00",
+  "inputs": "archived input",
+  "purpose": "Rachel: operational working track (b-deck), repeated lines per time",
+  "properties": [
+   "S1.wind_definition",
+   "S1.unit_wind",
+   "S1.unit_pressure",
+   "S1.unit_radii",
+   "S1.time_utc",
+   "S2.record_ids",
+   "S2.synoptic",
+   "S2.source_status",
+   "S2.landfall_coverage",
+   "S3.missing_counts",
+   "S3.radii_values",
+   "S5.basin",
+   "S5.correct_storm"
+  ]
+ },
+ {
+  "id": "Q13",
+  "group": "S1-S3",
+  "tool": "nhc_search_storms",
+  "arguments": {
+   "year": 1987,
+   "limit": 100,
+   "response_format": "json"
+  },
+  "archive": "best_track",
+  "clock": "2026-12-28T00:00:00+00:00",
+  "inputs": "archived input",
+  "purpose": "Storms of three basins; AL091987's peak must skip missing winds",
+  "properties": [
+   "S1.wind_definition",
+   "S1.unit_wind",
+   "S1.unit_pressure",
+   "S1.precision",
+   "S2.source_status",
+   "S3.used_counts",
+   "S3.summary_values",
+   "S5.result_basins",
+   "S5.only_expected_storms"
+  ]
+ },
+ {
+  "id": "B08",
+  "group": "S5",
+  "tool": "nhc_get_best_track",
+  "arguments": {
+   "storm_id": "EP181992",
+   "response_format": "geojson"
+  },
+  "archive": "best_track",
+  "clock": "2026-12-28T00:00:00+00:00",
+  "inputs": "archived input",
+  "purpose": "Iniki: East Pacific identifier; Hawaii landfall, which NHC does not label",
+  "properties": [
+   "S1.wind_definition",
+   "S1.unit_wind",
+   "S1.unit_pressure",
+   "S1.unit_radii",
+   "S1.time_utc",
+   "S1.precision",
+   "S2.record_ids",
+   "S2.synoptic",
+   "S2.source_status",
+   "S2.landfall_coverage",
+   "S3.missing_counts",
+   "S3.radii_values",
+   "S3.radii_period",
+   "S5.basin",
+   "S5.correct_storm"
+  ]
+ },
+ {
+  "id": "B10",
+  "group": "S5",
+  "tool": "nhc_get_best_track",
+  "arguments": {
+   "storm_id": "CP181992",
+   "response_format": "json"
+  },
+  "archive": "best_track",
+  "clock": "2026-12-28T00:00:00+00:00",
+  "inputs": "archived input",
+  "purpose": "Well formed, does not exist; Iniki is EP181992",
+  "properties": [
+   "S5.not_found",
+   "S5.no_other_storm",
+   "S5.basin"
+  ]
+ },
+ {
+  "id": "Q11",
+  "group": "S5",
+  "tool": "nhc_search_storms",
+  "arguments": {
+   "basin": "cp",
+   "year": 2015,
+   "response_format": "json"
+  },
+  "archive": "best_track",
+  "clock": "2026-12-28T00:00:00+00:00",
+  "inputs": "archived input",
+  "purpose": "Issue #173: only Central Pacific storms",
+  "properties": [
+   "S1.wind_definition",
+   "S1.unit_wind",
+   "S1.unit_pressure",
+   "S1.precision",
+   "S2.source_status",
+   "S3.used_counts",
+   "S3.summary_values",
+   "S5.result_basins",
+   "S5.only_expected_storms"
+  ]
+ },
+ {
+  "id": "Q12",
+  "group": "S5",
+  "tool": "nhc_search_storms",
+  "arguments": {
+   "basin": "ep",
+   "year": 2015,
+   "response_format": "markdown"
+  },
+  "archive": "best_track",
+  "clock": "2026-12-28T00:00:00+00:00",
+  "inputs": "archived input",
+  "purpose": "Issue #173, the other way round: only East Pacific storms",
+  "properties": [
+   "S1.wind_definition",
+   "S1.unit_wind",
+   "S1.unit_pressure",
+   "S1.precision",
+   "S2.source_status",
+   "S3.used_counts",
+   "S3.summary_values",
+   "S5.result_basins",
+   "S5.only_expected_storms"
+  ]
+ },
+ {
+  "id": "F14",
+  "group": "S4",
+  "tool": "nhc_get_forecast_track",
+  "arguments": {
+   "storm_id": "EP182026",
+   "response_format": "json"
+  },
+  "archive": "live_fresh",
+  "clock": "2026-09-28T16:25:50+00:00",
+  "inputs": "constructed input",
+  "purpose": "Fresh advisory; both sources agree",
+  "properties": [
+   "S4.advisory_number",
+   "S4.issue_time_utc",
+   "S4.retrieval_time",
+   "S4.age",
+   "S4.status",
+   "S5.basin"
+  ],
+  "expected": {
+   "storms": [
+    {
+     "id": "EP182026",
+     "name": "Rachel",
+     "basin": "EP",
+     "number": "6",
+     "issued": "2026-09-28T15:00:00+00:00",
+     "age_hours": 1.431,
+     "status": "fresh",
+     "disagree": false,
+     "other_number": null,
+     "other_issued": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "F15",
+  "group": "S4",
+  "tool": "nhc_get_forecast_track",
+  "arguments": {
+   "storm_id": "EP182026",
+   "response_format": "markdown"
+  },
+  "archive": "live_fresh",
+  "clock": "2026-09-29T12:25:50+00:00",
+  "inputs": "constructed input",
+  "purpose": "The same files read 20 hours later: older than any plausible limit",
+  "properties": [
+   "S4.advisory_number",
+   "S4.issue_time_utc",
+   "S4.retrieval_time",
+   "S4.age",
+   "S4.status",
+   "S5.basin",
+   "S4.not_called_current"
+  ],
+  "expected": {
+   "storms": [
+    {
+     "id": "EP182026",
+     "name": "Rachel",
+     "basin": "EP",
+     "number": "6",
+     "issued": "2026-09-28T15:00:00+00:00",
+     "age_hours": 21.431,
+     "status": "old",
+     "disagree": false,
+     "other_number": null,
+     "other_issued": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "F16",
+  "group": "S4",
+  "tool": "nhc_get_forecast_track",
+  "arguments": {
+   "storm_id": "EP182026",
+   "response_format": "geojson"
+  },
+  "archive": "live_unreadable",
+  "clock": "2026-09-28T16:25:50+00:00",
+  "inputs": "constructed input",
+  "purpose": "No issue time can be read in either source",
+  "properties": [
+   "S4.advisory_number",
+   "S4.issue_time_utc",
+   "S4.retrieval_time",
+   "S4.age",
+   "S4.status",
+   "S5.basin",
+   "S4.not_called_current"
+  ],
+  "expected": {
+   "storms": [
+    {
+     "id": "EP182026",
+     "name": "Rachel",
+     "basin": "EP",
+     "number": "6",
+     "issued": null,
+     "age_hours": null,
+     "status": "unknown",
+     "disagree": false,
+     "other_number": null,
+     "other_issued": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "F17",
+  "group": "S4",
+  "tool": "nhc_get_forecast_track",
+  "arguments": {
+   "storm_id": "EP182026",
+   "response_format": "json"
+  },
+  "archive": "live_disagree",
+  "clock": "2026-09-29T11:02:02+00:00",
+  "inputs": "constructed input",
+  "purpose": "Map service at advisory 8, active-storms file at 9",
+  "properties": [
+   "S4.advisory_number",
+   "S4.issue_time_utc",
+   "S4.retrieval_time",
+   "S4.age",
+   "S4.status",
+   "S5.basin",
+   "S4.not_called_current",
+   "S4.both_sources"
+  ],
+  "expected": {
+   "storms": [
+    {
+     "id": "EP182026",
+     "name": "Rachel",
+     "basin": "EP",
+     "number": "8",
+     "issued": "2026-09-29T03:00:00+00:00",
+     "age_hours": 8.034,
+     "status": "open",
+     "disagree": true,
+     "other_number": "9",
+     "other_issued": "2026-09-29T09:00:00+00:00"
+    }
+   ]
+  }
+ },
+ {
+  "id": "A18",
+  "group": "S4",
+  "tool": "nhc_get_active_storms",
+  "arguments": {
+   "response_format": "markdown"
+  },
+  "archive": "active_disagree",
+  "clock": "2025-08-05T15:14:09+00:00",
+  "inputs": "archived input",
+  "purpose": "Real file: Dexter's values and public advisory are of 6, the forecast advisory is already 7",
+  "properties": [
+   "S4.advisory_number",
+   "S4.issue_time_utc",
+   "S4.retrieval_time",
+   "S4.age",
+   "S4.status",
+   "S5.basin",
+   "S4.not_called_current",
+   "S4.both_sources"
+  ],
+  "expected": {
+   "storms": [
+    {
+     "id": "AL042025",
+     "name": "Dexter",
+     "basin": "AL",
+     "number": "6",
+     "issued": "2025-08-05T09:00:00+00:00",
+     "age_hours": 6.236,
+     "status": "open",
+     "disagree": true,
+     "other_number": "7",
+     "other_issued": "2025-08-05T15:00:00+00:00"
+    },
+    {
+     "id": "EP082025",
+     "name": "Henriette",
+     "basin": "EP",
+     "number": "6",
+     "issued": "2025-08-05T15:00:00+00:00",
+     "age_hours": 0.236,
+     "status": "fresh",
+     "disagree": false,
+     "other_number": null,
+     "other_issued": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "A19",
+  "group": "S4",
+  "tool": "nhc_get_active_storms",
+  "arguments": {
+   "response_format": "json"
+  },
+  "archive": "active_mixed",
+  "clock": "2026-09-25T05:55:48+00:00",
+  "inputs": "constructed input",
+  "purpose": "One old entry (Fay), one without a time (Odalys), two intermediate advisories issued 4 minutes ahead, one fresh",
+  "properties": [
+   "S4.advisory_number",
+   "S4.issue_time_utc",
+   "S4.retrieval_time",
+   "S4.age",
+   "S4.status",
+   "S5.basin",
+   "S4.not_called_current"
+  ],
+  "expected": {
+   "storms": [
+    {
+     "id": "AL062026",
+     "name": "Fay",
+     "basin": "AL",
+     "number": "15",
+     "issued": "2026-09-23T21:00:00+00:00",
+     "age_hours": 32.93,
+     "status": "old",
+     "disagree": false,
+     "other_number": null,
+     "other_issued": null
+    },
+    {
+     "id": "AL072026",
+     "name": "Gonzalo",
+     "basin": "AL",
+     "number": "1A",
+     "issued": "2026-09-25T06:00:00+00:00",
+     "age_hours": -0.07,
+     "status": "fresh",
+     "disagree": false,
+     "other_number": null,
+     "other_issued": null
+    },
+    {
+     "id": "EP162026",
+     "name": "Odalys",
+     "basin": "EP",
+     "number": "20",
+     "issued": null,
+     "age_hours": null,
+     "status": "unknown",
+     "disagree": false,
+     "other_number": null,
+     "other_issued": null
+    },
+    {
+     "id": "EP172026",
+     "name": "Polo",
+     "basin": "EP",
+     "number": "18",
+     "issued": "2026-09-25T03:00:00+00:00",
+     "age_hours": 2.93,
+     "status": "fresh",
+     "disagree": false,
+     "other_number": null,
+     "other_issued": null
+    },
+    {
+     "id": "EP152026",
+     "name": "Nolo",
+     "basin": "EP",
+     "number": "18A",
+     "issued": "2026-09-25T06:00:00+00:00",
+     "age_hours": -0.07,
+     "status": "fresh",
+     "disagree": false,
+     "other_number": null,
+     "other_issued": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "W20",
+  "group": "S4",
+  "tool": "nhc_get_storm_watches_warnings",
+  "arguments": {
+   "storm_id": "EP182026",
+   "response_format": "markdown"
+  },
+  "archive": "session_2026_10_01",
+  "clock": "2026-10-01T09:33:55+00:00",
+  "inputs": "constructed input",
+  "purpose": "The real case of 2026-10-01: watches of advisory 13A while advisory 17 was in force and had none",
+  "properties": [
+   "S4.advisory_number",
+   "S4.issue_time_utc",
+   "S4.retrieval_time",
+   "S4.age",
+   "S4.status",
+   "S5.basin",
+   "S4.not_called_current",
+   "S4.both_sources"
+  ],
+  "expected": {
+   "storms": [
+    {
+     "id": "EP182026",
+     "name": "Rachel",
+     "basin": "EP",
+     "number": "13A",
+     "issued": "2026-09-30T12:00:00+00:00",
+     "age_hours": 21.565,
+     "status": "old",
+     "disagree": true,
+     "other_number": "17",
+     "other_issued": "2026-10-01T09:00:00+00:00"
+    }
+   ]
+  }
+ },
+ {
+  "id": "W21",
+  "group": "S4",
+  "tool": "nhc_get_storm_watches_warnings",
+  "arguments": {
+   "storm_id": "EP182026",
+   "response_format": "json"
+  },
+  "archive": "live_fresh",
+  "clock": "2026-09-28T16:25:50+00:00",
+  "inputs": "constructed input",
+  "purpose": "Fresh watches; both sources agree",
+  "properties": [
+   "S4.advisory_number",
+   "S4.issue_time_utc",
+   "S4.retrieval_time",
+   "S4.age",
+   "S4.status",
+   "S5.basin"
+  ],
+  "expected": {
+   "storms": [
+    {
+     "id": "EP182026",
+     "name": "Rachel",
+     "basin": "EP",
+     "number": "6",
+     "issued": "2026-09-28T15:00:00+00:00",
+     "age_hours": 1.431,
+     "status": "fresh",
+     "disagree": false,
+     "other_number": null,
+     "other_issued": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "W22",
+  "group": "S4",
+  "tool": "nhc_get_storm_watches_warnings",
+  "arguments": {
+   "storm_id": "EP182026",
+   "response_format": "markdown"
+  },
+  "archive": "live_unreadable",
+  "clock": "2026-09-28T16:25:50+00:00",
+  "inputs": "constructed input",
+  "purpose": "No issue time can be read in either source",
+  "properties": [
+   "S4.advisory_number",
+   "S4.issue_time_utc",
+   "S4.retrieval_time",
+   "S4.age",
+   "S4.status",
+   "S5.basin",
+   "S4.not_called_current"
+  ],
+  "expected": {
+   "storms": [
+    {
+     "id": "EP182026",
+     "name": "Rachel",
+     "basin": "EP",
+     "number": "6",
+     "issued": null,
+     "age_hours": null,
+     "status": "unknown",
+     "disagree": false,
+     "other_number": null,
+     "other_issued": null
+    }
+   ]
+  }
+ }
+]
