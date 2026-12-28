@@ -53,3 +53,20 @@ dropped.
 **Effect here.** Kept as question SG2 (DESIGN.md 4): dropping it would favour the tool. On SG2 a
 model can relay the exclusion only if it asks for JSON output; the relay axis is graded on SG2
 only in runs where a tool result contained the exclusion.
+
+## Addendum, 2026-12-27: both defects are wider than described above
+
+The text above is unchanged. While the two GitHub issues were being written, both defects were found
+to reach further. They are open in the versions tested here (erddap-mcp 0.1.3, stofs-mcp 0.3.0).
+
+- **D1, issue [#161](https://github.com/oceanmodeling/ocean-mcp/issues/161).**
+  `erddap_get_tabledap_data` has the same defect: it builds its column titles in the same way, so
+  every column with a unit is empty in its markdown output. This was reproduced offline with a mocked
+  response, not with a live request. A column without a unit is filled.
+- **D2, issue [#162](https://github.com/oceanmodeling/ocean-mcp/issues/162).** The markdown output of
+  `stofs_compare_with_observations` does not report excluded model records either. The archived runs
+  show this: in r104 it gives 1,813 matched pairs for 1,860 observation records, without a reason. By
+  reading the code, `stofs_get_point_forecast` has the same gap; this was not tested.
+
+No result in this package changes. erddap-mcp was not in the toolset, and the 47 excluded records of
+question SG2 were already reported as never stated to the model in any output.
