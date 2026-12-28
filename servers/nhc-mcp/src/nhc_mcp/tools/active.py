@@ -14,10 +14,12 @@ from ..advisory import (
     first_of,
     from_file,
     iso,
+    later_in_file,
     limit_of,
     limit_reason,
     read_iso,
     show,
+    supersede,
 )
 from ..client import CURRENT_STORMS_URL, NHCClient
 from ..server import mcp
@@ -46,11 +48,15 @@ def _advisory_fields(storm: dict, now: datetime) -> dict:
             "time are those of the forecast advisory."
         )
     if public and forecast and differ_in_file(public, forecast):
-        statements.append(
+        text = (
             "Two entries of NHC's active-storms file disagree: the public "
             f"{public.words()}, the forecast {forecast.words()}."
         )
-        if read_iso(storm.get("lastUpdate")) == public.issued:
+        if later_in_file(public, storm):
+            text += " The public one may have been superseded."
+            supersede(block)
+        statements.append(text)
+        if public.issued and read_iso(storm.get("lastUpdate")) == public.issued:
             statements.append(
                 "The time of the values (lastUpdate) is the issue time of the public one."
             )
@@ -137,7 +143,9 @@ async def nhc_get_active_storms(
             f"- {row['name']}: {text}" for row in rows for text in row["statements"]
         ]
         for row in rows:
-            issued, age = (x.split(": ", 1)[1] for x in advisory_lines(row["advisory"]))
+            issued, age = (
+                x.split(": ", 1)[1] for x in advisory_lines(row["advisory"], now)
+            )
             row["_number"] = row["advisory"]["number"] or "not given"
             row["_issued"], row["_age"] = issued, age
             row["_limit"] = f"{row['advisory']['age_limit_hours']} h"

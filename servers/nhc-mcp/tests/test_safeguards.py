@@ -4,6 +4,7 @@ The storms in best_track_*.txt and working_track.dat are cut from NHC's files. T
 active-storms file and the map-service layers are built here, in the form of the real ones.
 """
 
+import asyncio
 import json
 import re
 from datetime import datetime, timedelta, timezone
@@ -30,7 +31,13 @@ from nhc_mcp.client import (
     NHCClient,
 )
 from nhc_mcp.models import Basin
-from nhc_mcp.statements import NO_LABEL, landfall_labels, wind_precision
+from nhc_mcp.statements import (
+    NO_LABEL,
+    identifier_meaning,
+    landfall_labels,
+    wind_precision,
+    working_track_statements,
+)
 from nhc_mcp.tools.active import nhc_get_active_storms
 from nhc_mcp.tools.forecast import (
     nhc_get_forecast_track,
@@ -83,7 +90,12 @@ def rachel(**changes) -> dict:
     }
 
 
-def layer(number="6", advdate="900 AM CST Mon Sep 28 2026", pressures=(999.0, 9999.0)):
+def layer(
+    number="6",
+    advdate="900 AM CST Mon Sep 28 2026",
+    pressures=(999.0, 9999.0),
+    stormnum=18.0,
+):
     """A map-service layer; usable for forecast points and for watches."""
     return {
         "features": [
@@ -91,6 +103,7 @@ def layer(number="6", advdate="900 AM CST Mon Sep 28 2026", pressures=(999.0, 99
                 "attributes": {
                     "stormname": "Rachel",
                     "basin": "EP",
+                    "stormnum": stormnum,
                     "tau": 12.0 * n,
                     "mslp": pressure,
                     "maxwind": 45.0,
@@ -501,8 +514,12 @@ class TestS4AgeOfAnAdvisory:
         """A public advisory that is ahead does not matter while the track files are not."""
         ahead = entry("007", "2026-09-28T21:00:00.000Z")
         mock_live(rachel(publicAdvisory=ahead), layer())
-        text = await ask(nhc_get_forecast_track, after(1), "json")
-        assert advisory_of(text)["sources_disagree"] is False
+        part = advisory_of(await ask(nhc_get_forecast_track, after(1), "json"))
+        assert part["sources_disagree"] is False
+        assert part["sources"]["active_storms_file"]["entry"] == "forecastTrack"
+        # but a later advisory exists, and the response says so
+        assert part["advisory"]["status"] == "may_be_superseded"
+        assert "already lists advisory 7" in " ".join(part["statements"])
 
     @respx.mock
     async def test_missing_public_advisory(self):
@@ -551,7 +568,8 @@ class TestS4AgeOfAnAdvisory:
         mock_live(rachel(windWatchesWarnings=entry()))
         text = await ask(nhc_get_storm_watches_warnings, after(1), "markdown")
         assert "disagree on watches and warnings" in text
-        assert "currently" not in text
+        assert "names some, from advisory 6 (issued 2026-09-28 15:00 UTC)" in text
+        assert "currently" not in text and "too weak" not in text
 
     @respx.mock
     async def test_empty_forecast_layer(self):
@@ -560,6 +578,90 @@ class TestS4AgeOfAnAdvisory:
         text = await ask(nhc_get_forecast_track, after(1), "json")
         assert "No forecast data available" in text
         assert "Age at retrieval: 1.0 h" in text
+
+    @every_tool_and_format
+    @respx.mock
+    async def test_later_forecast_advisory_in_the_file(self, tool, fmt):
+        """Pena, 2026-11-11: only the forecast advisory was renewed; every tool says so."""
+        ahead = entry("007", "2026-09-28T21:00:00.000Z")
+        storm = rachel(forecastAdvisory=ahead, windWatchesWarnings=entry())
+        mock_live(storm, layer())
+        text = await ask(tool, after(1), fmt)
+        assert "may have been superseded" in text and "advisory 7 (issued" in text
+        if fmt != "markdown":
+            assert advisory_of(text)["advisory"]["status"] == "may_be_superseded"
+
+    @pytest.mark.parametrize("order", [1, -1])
+    @pytest.mark.parametrize(
+        "tool", [nhc_get_forecast_track, nhc_get_storm_watches_warnings]
+    )
+    @respx.mock
+    async def test_layer_that_mixes_advisories(self, tool, order):
+        """The oldest advisory of a layer is described, whatever the order of its rows."""
+        rows = (
+            layer("5", "300 AM CST Mon Sep 28 2026")["features"] + layer()["features"]
+        )
+        mock_live(rachel(), {"features": rows[::order]})
+        part = advisory_of(await ask(tool, after(1), "json"))
+        assert part["advisory"]["number"] == "5" and part["sources_disagree"] is True
+        assert "mixes advisories in this layer" in " ".join(part["statements"])
+
+    @pytest.mark.parametrize("fmt", FORMATS)
+    @respx.mock
+    async def test_slot_that_still_holds_another_storm(self, fmt):
+        """S5: the values of another storm in the same slot are never returned."""
+        mock_live(rachel(), layer(stormnum=17.0))
+        text = await ask(nhc_get_forecast_track, after(1), fmt)
+        assert "another storm in this slot: EP17 (Rachel)" in text
+        assert "forecast_points" not in text and "FeatureCollection" not in text
+        if fmt != "geojson":
+            text = await ask(nhc_get_storm_watches_warnings, after(1), fmt)
+            assert (
+                "another storm" in text and "does not mean that there are none" in text
+            )
+
+    @respx.mock
+    async def test_storm_without_a_slot(self):
+        """Without a binNumber the storm is active all the same."""
+        mock_live(rachel(binNumber=None))
+        for tool in (nhc_get_forecast_track, nhc_get_storm_watches_warnings):
+            text = await ask(tool, after(1), "json")
+            assert "no slot" in text and "Advisory: 6" in text
+            assert "not found" not in text
+
+    @respx.mock
+    async def test_no_advisory_at_all(self):
+        """Without any entry nothing is claimed about times that are not there."""
+        mock_live(rachel(publicAdvisory=None, forecastAdvisory=None, lastUpdate=None))
+        text = await ask(nhc_get_active_storms, after(1), "markdown")
+        assert "name no advisory for this storm, so the age" in text
+        both = entry("006", None), entry("007", None)
+        mock_live(
+            rachel(publicAdvisory=both[0], forecastAdvisory=both[1], lastUpdate=None)
+        )
+        text = await ask(nhc_get_active_storms, after(1), "markdown")
+        assert "disagree" in text and "(lastUpdate)" not in text
+
+    @respx.mock
+    async def test_incomplete_entries_do_not_hide_the_others(self):
+        """A null entry is skipped; a file without a list is an error, not 'no storms'."""
+        body = {"activeStorms": [None, rachel()]}
+        respx.get(CURRENT_STORMS_URL).mock(return_value=httpx.Response(200, json=body))
+        text = await ask(nhc_get_active_storms, after(1), "json")
+        assert json.loads(text)["count"] == 1
+        body = {"activeStorms": None}
+        respx.get(CURRENT_STORMS_URL).mock(return_value=httpx.Response(200, json=body))
+        text = await ask(nhc_get_active_storms, after(1), "json")
+        assert "Error" in text and "No active" not in text
+
+    @respx.mock
+    async def test_age_is_not_rounded_twice(self):
+        """5.053 h is 5.1 h, and just over the limit the statement gives the minutes."""
+        mock_live(rachel())
+        text = await ask(nhc_get_active_storms, after(5.053), "markdown")
+        assert "| 5.1 h | 6 h |" in text
+        text = await ask(nhc_get_active_storms, after(6 + 1 / 60), "markdown")
+        assert "it is 6 h 1 min old, more than the limit of 6 h" in text
 
     @respx.mock
     async def test_no_active_storm(self):
@@ -592,6 +694,7 @@ class TestS4AgeOfAnAdvisory:
             ("1200 AM EST Fri Jan 01 2027", "2027-01-01T05:00:00+00:00"),
             ("1200 PM CST Mon Sep 28 2026", "2026-09-28T18:00:00+00:00"),
             ("1500 UTC WED OCT 09 2024", "2024-10-09T15:00:00+00:00"),
+            ("300 PM GMT Mon Sep 28 2026", "2026-09-28T15:00:00+00:00"),
             ("200 AM XYZ Thu Oct 01 2026", None),
             ("1300 AM MST Thu Oct 01 2026", None),
             ("200 MST Thu Oct 01 2026", None),
@@ -623,6 +726,94 @@ class TestS4AgeOfAnAdvisory:
         assert not differ_in_file(Advisory("6A", after(3)), six)
         assert differ_in_file(Advisory("7A", after(9)), six)
         assert read_iso("2026-09-28T15:00:00") is None  # no time zone
+
+
+class TestSourcesOfTheBestTrack:
+    """Which file was read, when, and what the search counts."""
+
+    async def test_parallel_calls_name_the_file_that_was_read(self):
+        """A second call that is still resolving the URL must not change the first answer."""
+        text = load_fixture("best_track_atlantic.txt")
+        name = "hurdat2-1851-2025-092326.txt"
+        started = asyncio.Event()
+
+        async def answer(request: httpx.Request) -> httpx.Response:
+            if str(request.url).endswith("/data/"):
+                if started.is_set():  # the second call waits here
+                    await asyncio.sleep(0.05)
+                return httpx.Response(200, text=f'<a href="/data/hurdat/{name}">')
+            started.set()
+            await asyncio.sleep(0.02)
+            return httpx.Response(200, text=text)
+
+        client = client_at(ISSUED)
+        client._client = httpx.AsyncClient(transport=httpx.MockTransport(answer))
+        ctx = make_ctx(client)
+
+        async def late():
+            await started.wait()
+            return await nhc_get_best_track(ctx, "AL091987", response_format="json")
+
+        first = nhc_get_best_track(ctx, "AL092022", response_format="json")
+        for response in await asyncio.gather(first, late()):
+            assert json.loads(response)["metadata"]["source_file"] == name
+
+    async def test_cached_file_keeps_its_time_of_retrieval(self, best_track_files):
+        """A later answer from the cache gives the time of the download."""
+        times = iter([after(h) for h in range(20)])
+        ctx = make_ctx(NHCClient(max_retries=0, clock=lambda: next(times)))
+        found = [
+            json.loads(await nhc_search_storms(ctx, year=1987, response_format="json"))
+            for _ in range(2)
+        ]
+        assert found[0]["retrieved_at"] == found[1]["retrieved_at"]
+
+    @pytest.mark.parametrize("body", ["", "<html>maintenance</html>"])
+    @respx.mock
+    async def test_unusable_working_track(self, body):
+        """An empty or broken file is not the same as a storm that does not exist."""
+        respx.get(HURDAT2_INDEX_URL).mock(return_value=httpx.Response(503))
+        respx.get(url__startswith="https://ftp.nhc.noaa.gov/").mock(
+            return_value=httpx.Response(200, text=body)
+        )
+        respx.get(HURDAT2_URLS["ep"]).mock(
+            return_value=httpx.Response(200, text="EP011949, UNNAMED, 0,\n")
+        )
+        text = await track("EP182026")
+        assert "no usable line" in text and "bep182026.dat (working track)" in text
+
+    async def test_search_names_every_file_that_it_counts(self, best_track_files):
+        """With a small limit the total still covers both files, so both are named."""
+        ctx = make_ctx(client_at(ISSUED))
+        text = await nhc_search_storms(ctx, name="UNNAMED", limit=1)
+        assert "hurdat2-1851" in text and "hurdat2-nepac" in text
+        assert "Retrieved: 2026-09-28 15:00 UTC" in text
+        assert "Central Pacific Hurricane Center" in text
+
+    async def test_search_help_names_all_basins(self):
+        """'cp' is a basin of its own since the filter works."""
+        text = await nhc_search_storms(make_ctx(client_at(ISSUED)))
+        assert "'cp' (North Central Pacific)" in text
+
+    async def test_identifier_is_normalised(self, best_track_files):
+        """Spaces and small letters of the request do not come back in the response."""
+        assert json.loads(await track(" al092022 "))["storm_id"] == "AL092022"
+
+    async def test_order_of_the_quadrants_is_stated(self, best_track_files):
+        """JSON gives lists of four numbers, so it must say which is which."""
+        for storm_id in ("AL092022", "EP182026"):
+            meta = json.loads(await track(storm_id))["metadata"]
+            assert meta["wind_radii_order"].startswith("NE, SE, SW, NW")
+
+    def test_working_track_without_repeated_times(self):
+        """The statement on repeated times is true also when there are none."""
+        assert "No time is repeated" in working_track_statements(8, 8)["repeated_times"]
+
+    def test_identifier_words_of_each_file(self):
+        """The two descriptions word identifier I differently."""
+        assert identifier_meaning("AL", "I").endswith("pressure and wind")
+        assert identifier_meaning("CP", "I").endswith("pressure and maximum wind")
+        assert "not defined" in identifier_meaning("EP", "G")
 
 
 class TestS5Basin:
@@ -681,7 +872,11 @@ class TestS5Basin:
 
 def test_short_lists_stay_on_one_line():
     """Lists of numbers are not spread over lines; the document is the same."""
-    doc = {"a": [1, None, -2.5, 0], "b": [[1.0, 2.0], [3.0, 4.0]], "c": ["x", "[ 1, 2 ]"]}
+    doc = {
+        "a": [1, None, -2.5, 0],
+        "b": [[1.0, 2.0], [3.0, 4.0]],
+        "c": ["x", "[ 1, 2 ]"],
+    }
     text = dump_json(doc)
     assert json.loads(text) == doc and '"a": [1, null, -2.5, 0]' in text
 
@@ -706,6 +901,13 @@ class TestOtherFixes:
         text = await ask(nhc_get_forecast_track, after(1), "json")
         assert len(json.loads(text)["forecast_points"]) == 2
         assert "/292/query" in str(route.calls[0].request.url)
+
+    @respx.mock
+    async def test_pressure_that_is_null_is_counted_too(self):
+        """A null pressure is missing as well, and 9999 is not blamed for it."""
+        mock_live(rachel(), layer(pressures=(999.0, None, 9999.0)))
+        text = await ask(nhc_get_forecast_track, after(1), "markdown")
+        assert "missing at 2 of 3 forecast points" in text and "or no value" in text
 
     @pytest.mark.parametrize("fmt", FORMATS)
     @respx.mock

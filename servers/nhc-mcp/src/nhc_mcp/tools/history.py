@@ -14,8 +14,10 @@ from ..client import ATCF_BDECK_URL, NHCClient
 from ..models import Basin, classify_wind_speed
 from ..server import mcp
 from ..statements import (
+    ATCF_NOTICE,
     ATCF_README,
     BASIN_NAMES,
+    DATA_PAGE,
     DECK_FORMAT,
     FORMAT_DESCRIPTION,
     GLOSSARY,
@@ -23,6 +25,7 @@ from ..statements import (
     UNITS,
     WIND_DEFINITION,
     archive_statements,
+    archive_status,
     identifier_meaning,
     wind_precision_of_files,
     working_track_statements,
@@ -109,6 +112,7 @@ async def nhc_get_best_track(
     try:
         client = _get_client(ctx)
         basin, number, year = parse_storm_id(storm_id)
+        storm_id = storm_id.strip().upper()
 
         current_year = client.now().year
         track_points: list[dict] = []
@@ -122,6 +126,8 @@ async def nhc_get_best_track(
             try:
                 text = await client.get_best_track_atcf(basin, number, year)
                 track_points = parse_atcf_bdeck(text)
+                if not track_points:
+                    unread = "the file has no usable line"
                 source = "ATCF B-deck"
                 source_url = ATCF_BDECK_URL.format(
                     basin=basin, number=number, year=year
@@ -139,9 +145,8 @@ async def nhc_get_best_track(
             try:
                 text = await client.get_hurdat2(basin)
                 all_storms = parse_hurdat2(text)
-                storm_id_upper = storm_id.strip().upper()
                 for storm in all_storms:
-                    if storm["id"] == storm_id_upper:
+                    if storm["id"] == storm_id:
                         # Convert HURDAT2 track points to common format
                         for pt in storm["track"]:
                             track_points.append(
@@ -169,6 +174,8 @@ async def nhc_get_best_track(
 
         if not track_points:
             searched = client.hurdat2_source(basin)[0].rsplit("/", 1)[1]
+            if year >= current_year - 1:
+                searched = f"b{storm_id.lower()}.dat (working track), {searched}"
             doubt = (
                 f"The working track of this storm could not be read ({unread}), so it may "
                 "exist all the same. Please try again.\n\n"
@@ -199,13 +206,17 @@ async def nhc_get_best_track(
         if source == "HURDAT2":
             missing = missing_values(track_points)
             statements = archive_statements(code, year, missing)
-            documents = {"format_description": FORMAT_DESCRIPTION[code]}
+            documents = {
+                "format_description": FORMAT_DESCRIPTION[code],
+                "data_page": DATA_PAGE,
+            }
         else:
             distinct = one_per_time(track_points)
             missing = missing_values(distinct)
             statements = working_track_statements(len(track_points), len(distinct))
             documents = {
                 "readme": ATCF_README,
+                "notice": ATCF_NOTICE,
                 "glossary": GLOSSARY,
                 "format_text": DECK_FORMAT,
             }
@@ -217,6 +228,7 @@ async def nhc_get_best_track(
             "source_url": source_url,
             "retrieved_at": iso(retrieved),
             "units": UNITS,
+            "wind_radii_order": "NE, SE, SW, NW; also in missing_values",
             **statements,
             "record_identifiers": {i: identifier_meaning(code, i) for i in used},
             "missing_values": missing,
@@ -226,7 +238,7 @@ async def nhc_get_best_track(
         if response_format == "json":
             return dump_json(
                 {
-                    "storm_id": storm_id.upper(),
+                    "storm_id": storm_id,
                     "source": source,
                     "track_points": track_points,
                     "count": len(track_points),
@@ -239,7 +251,7 @@ async def nhc_get_best_track(
             collection = build_track_geojson(
                 track_points,
                 line_properties={
-                    "storm_id": storm_id.upper(),
+                    "storm_id": storm_id,
                     "source": source,
                     "track_type": "best_track",
                 },
@@ -277,7 +289,7 @@ async def nhc_get_best_track(
         return format_tabular_data(
             data=rows,
             columns=columns,
-            title=f"Best Track — {storm_id.upper()}",
+            title=f"Best Track — {storm_id}",
             metadata_lines=[
                 f"Source: {source}",
                 f"Points: {len(track_points)}",
@@ -342,7 +354,8 @@ async def nhc_search_storms(
                 "Please provide at least one search filter:\n"
                 "- `name`: Storm name (e.g., 'katrina')\n"
                 "- `year`: Season year (e.g., 2005)\n"
-                "- `basin`: 'al' (Atlantic) or 'ep' (East Pacific)\n"
+                "- `basin`: 'al' (Atlantic), 'ep' (Northeast Pacific) or "
+                "'cp' (North Central Pacific)\n"
                 "- `min_wind`: Minimum peak wind in knots (64 = hurricane)\n\n"
                 "Example: nhc_search_storms(name='katrina', basin='al')"
             )
@@ -442,13 +455,13 @@ async def nhc_search_storms(
                 "- Northeast and North Central Pacific: from 1949"
             )
 
-        found = {r["basin"] for r in results}
+        found = {r["basin"] for r in all_results}  # also those beyond the limit
         files = {client.hurdat2_source(b.lower()) for b in found}
+        retrieved = min(moment for _, moment in files)
         meta = {
             "source_files": sorted(url.rsplit("/", 1)[1] for url, _ in files),
-            "source_status": "NHC's post-storm analysis (best-track files). NHC updates "
-            "past seasons when it revises them.",
-            "retrieved_at": iso(min(moment for _, moment in files)),
+            "source_status": archive_status(found),
+            "retrieved_at": iso(retrieved),
             "units": {k: UNITS[k] for k in ("max_wind", "min_pressure")},
             "max_wind_definition": WIND_DEFINITION.format(
                 source="NHC's format descriptions"
@@ -512,6 +525,7 @@ async def nhc_search_storms(
             count_label="storms",
             notes=[
                 f"- Source: {', '.join(meta['source_files'])}. {meta['source_status']}",
+                f"- Retrieved: {show(retrieved)}",
                 f"- {meta['max_wind_definition']}",
                 *(f"- {text}" for text in meta["wind_precision"]),
                 f"- {meta['missing_values']}",

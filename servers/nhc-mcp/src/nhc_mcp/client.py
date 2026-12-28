@@ -119,7 +119,7 @@ class NHCClient:
         self._hurdat2_cache: dict[str, str] = {}
         self._hurdat2_url_cache: dict[str, str] = {}
         self._hurdat2_cache_time: dict[str, float] = {}
-        self._hurdat2_retrieved: dict[str, datetime] = {}
+        self._hurdat2_source: dict[str, tuple[str, datetime]] = {}
 
     def now(self) -> datetime:
         """The time in UTC, from the injected clock or the system clock."""
@@ -129,10 +129,7 @@ class NHCClient:
     def hurdat2_source(self, basin: str) -> tuple[str, datetime | None]:
         """URL and time of retrieval of the best-track file last used for a basin."""
         lookup = "ep" if basin == "cp" else basin
-        return (
-            self._hurdat2_url_cache.get(lookup, HURDAT2_URLS[lookup]),
-            self._hurdat2_retrieved.get(lookup),
-        )
+        return self._hurdat2_source.get(lookup, (HURDAT2_URLS[lookup], None))
 
     async def _get_client(self) -> httpx.AsyncClient:
         if self._client is None or self._client.is_closed:
@@ -155,8 +152,10 @@ class NHCClient:
         client = await self._get_client()
         response = await client.get(CURRENT_STORMS_URL)
         response.raise_for_status()
-        data = response.json()
-        return data.get("activeStorms", [])
+        storms = response.json().get("activeStorms", [])
+        if not isinstance(storms, list):
+            raise NHCAPIError("CurrentStorms.json has no list of active storms")
+        return [s for s in storms if isinstance(s, dict)]
 
     async def get_best_track_atcf(self, basin: str, number: int, year: int) -> str:
         """Fetch ATCF B-deck best track data for a specific storm.
@@ -255,7 +254,8 @@ class NHCClient:
         text = response.text
         self._hurdat2_cache[lookup_basin] = text
         self._hurdat2_cache_time[lookup_basin] = time.time()
-        self._hurdat2_retrieved[lookup_basin] = self.now()
+        # Kept together with the text: another call may be resolving the URL again.
+        self._hurdat2_source[lookup_basin] = (url, self.now())
         return text
 
     async def query_arcgis_layer(

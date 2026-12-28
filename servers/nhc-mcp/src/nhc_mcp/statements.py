@@ -40,8 +40,10 @@ WIND_DEFINITION = (
 )
 NO_LABEL = "The absence of a landfall label does not mean that there was no landfall."
 
+DATA_PAGE = "https://www.nhc.noaa.gov/data/"
+ATCF_NOTICE = "https://ftp.nhc.noaa.gov/atcf/NOTICE"
+
 _IDENTIFIERS_BOTH = {
-    "I": "An intensity peak in terms of both pressure and wind",
     "L": "Landfall (center of system crossing a coastline)",
     "P": "Minimum in central pressure",
     "S": "Change of status of the system",
@@ -50,15 +52,30 @@ _IDENTIFIERS_BOTH = {
 RECORD_IDENTIFIERS = {
     "AL": {
         **_IDENTIFIERS_BOTH,
+        "I": "An intensity peak in terms of both pressure and wind",
         "C": "Closest approach to a coast, not followed by a landfall",
         "G": "Genesis",
         "R": "Provides additional detail on the intensity of the cyclone when rapid "
         "changes are underway",
         "W": "Maximum sustained wind speed",
     },
-    "EP": _IDENTIFIERS_BOTH,
-    "CP": _IDENTIFIERS_BOTH,
+    "EP": {
+        **_IDENTIFIERS_BOTH,
+        "I": "An intensity peak in terms of both pressure and maximum wind",
+    },
 }
+RECORD_IDENTIFIERS["CP"] = RECORD_IDENTIFIERS["EP"]
+
+
+def archive_status(basins: set[str]) -> str:
+    """The status of the best-track files of the given basins."""
+    who = "NHC's"
+    if basins & {"EP", "CP"}:
+        who = "NHC's and the Central Pacific Hurricane Center's"
+    return (
+        f"{who} post-storm analysis (best-track file). NHC's data page lists revisions of "
+        "past seasons."
+    )
 
 
 def identifier_meaning(basin: str, identifier: str) -> str:
@@ -127,14 +144,8 @@ def landfall_labels(basin: str, year: int) -> str:
 
 def archive_statements(basin: str, year: int, missing: dict) -> dict[str, str]:
     """Statements for a storm of a best-track (HURDAT2) file."""
-    who = (
-        "NHC's" if basin == "AL" else "NHC's and the Central Pacific Hurricane Center's"
-    )
     out = {
-        "source_status": (
-            f"{who} post-storm analysis (best-track file). NHC updates past seasons "
-            "when it revises them."
-        ),
+        "source_status": archive_status({basin}),
         "max_wind_definition": WIND_DEFINITION.format(
             source="NHC's format description"
         ),
@@ -146,8 +157,8 @@ def archive_statements(basin: str, year: int, missing: dict) -> dict[str, str]:
         ),
         "missing_codes": (
             "NHC's format description: a missing pressure, wind radius or radius of "
-            "maximum wind is marked -999. This response shows them as missing, never as "
-            "0. A wind radius of 0 is a value of the file."
+            "maximum wind is marked -999. This response shows them as missing, None or "
+            "null, never as 0. A wind radius of 0 is a value of the file."
         ),
     }
     if basin == "AL" and missing["max_wind"]:
@@ -172,13 +183,18 @@ def working_track_statements(entries: int, times: int) -> dict[str, str]:
             "be expected."
         ),
         "max_wind_definition": WIND_DEFINITION.format(source="NHC's glossary"),
-        "units_source": f"{navy} gives the units. NHC gives none for them.",
+        "units_source": (
+            f"{navy} gives the units of wind, pressure and radii; NHC gives none. Times "
+            "are in UTC, as in NHC's notices about these files."
+        ),
         "landfall_labels": (
             f"This working track has no record identifiers. {NO_LABEL}"
         ),
         "repeated_times": (
             f"The file repeats a time once per wind-radii line: {entries} entries for "
             f"{times} distinct times. Missing values are counted per time."
+            if entries != times
+            else f"No time is repeated: {entries} entries for {times} distinct times."
         ),
         "wind_radii_zeros": (
             "34, 50 and 64 kt wind radii: zeros are shown as they are in the file. "

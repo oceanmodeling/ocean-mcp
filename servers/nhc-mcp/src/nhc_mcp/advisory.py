@@ -51,7 +51,9 @@ class Advisory:
         return {"number": self.number, "issued_at": iso(self.issued)}
 
     def words(self) -> str:
-        when = f"issued {show(self.issued)}" if self.issued else "issue time not given"
+        when = (
+            f"issued {show(self.issued)}" if self.issued else "issue time not readable"
+        )
         return f"advisory {self.number or '(no number)'} ({when})"
 
 
@@ -90,7 +92,7 @@ def read_local(value: object) -> datetime | None:
     if not match:
         return None
     hour, minute, half, zone, month, day, year = match.groups()
-    if zone not in ZONES or (half is None) != (zone in ("UTC", "GMT")):
+    if zone not in ZONES or (half is None and zone not in ("UTC", "GMT")):
         return None
     hours = int(hour)
     if half:
@@ -133,10 +135,31 @@ def differ_in_file(public: Advisory, forecast: Advisory) -> bool:
     An intermediate public advisory (18A) beside the forecast advisory 18 is normal, because
     intermediate advisories do not renew the forecast advisory.
     """
-    base = [(x.number or "").rstrip("ABCDEFGH") for x in (public, forecast)]
-    if public.number != forecast.number and base[0] == base[1]:
+    if public.number != forecast.number and (
+        base_number(public) == base_number(forecast) is not None
+    ):
         return False
     return differ(public, forecast)
+
+
+def base_number(advisory: Advisory) -> int | None:
+    """The number without the letter of an intermediate advisory: 13 for '13A'."""
+    digits = (advisory.number or "").rstrip("ABCDEFGH")
+    return int(digits) if digits.isdigit() else None
+
+
+def later_in_file(shown: Advisory, storm: dict) -> Advisory | None:
+    """A later advisory that the active-storms file already lists for this storm, if any.
+
+    NHC does not renew all products in the same minute. The number decides; an intermediate
+    advisory is not later than the regular one of the same number.
+    """
+    entries = (from_file(storm.get(n)) for n in ("publicAdvisory", "forecastAdvisory"))
+    mine = base_number(shown)
+    later = [
+        a for a in entries if a and mine is not None and (base_number(a) or 0) > mine
+    ]
+    return max(later, key=lambda a: base_number(a) or 0, default=None)
 
 
 def limit_of(watches_in_effect: bool) -> int:
@@ -162,9 +185,13 @@ def assess(advisory: Advisory, now: datetime, limit: int) -> tuple[dict, list[st
     out = {**advisory.as_dict(), "age_hours": None, "age_limit_hours": limit}
     if advisory.issued is None:
         out["status"] = "age_unknown"
+        what = (
+            "The issue time could not be read"
+            if advisory.number
+            else "NHC's files name no advisory for this storm"
+        )
         return out, [
-            "The issue time could not be read, so the age of this advisory is unknown. "
-            "It may have been replaced."
+            f"{what}, so the age of this advisory is unknown. It may have been replaced."
         ]
     age = now - advisory.issued
     if age < -MAX_AHEAD:
@@ -176,18 +203,29 @@ def assess(advisory: Advisory, now: datetime, limit: int) -> tuple[dict, list[st
     out["age_hours"] = round(age.total_seconds() / 3600, 2)
     if age > timedelta(hours=limit):
         out["status"] = "may_be_superseded"
+        hours, seconds = divmod(int(age.total_seconds()), 3600)
         return out, [
-            f"This advisory may have been superseded: it is older than {limit} h."
+            f"This advisory may have been superseded: it is {hours} h {seconds // 60} min "
+            f"old, more than the limit of {limit} h."
         ]
     out["status"] = "within_limit"
     return out, []
 
 
-def advisory_lines(block: dict) -> list[str]:
+def supersede(block: dict) -> None:
+    """Mark an advisory as possibly superseded, unless its age is unknown."""
+    if block["status"] == "within_limit":
+        block["status"] = "may_be_superseded"
+
+
+def advisory_lines(block: dict, now: datetime) -> list[str]:
     """Issue time and age of an advisory for markdown."""
     issued = read_iso(block["issued_at"]) if block["issued_at"] else None
-    age = block["age_hours"]
+    age = "unknown"
+    if issued and block["age_hours"] is not None:
+        # From the times, not from the rounded value. Adding 0 turns -0.0 into 0.0.
+        age = f"{round((now - issued).total_seconds() / 3600, 1) + 0:.1f} h"
     return [
         f"Issued: {show(issued) if issued else 'not readable'}",
-        f"Age at retrieval: {'unknown' if age is None else f'{age:.1f} h'}",
+        f"Age at retrieval: {age}",
     ]
