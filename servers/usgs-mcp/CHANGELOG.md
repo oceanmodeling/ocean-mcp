@@ -1,6 +1,6 @@
 # Changelog: usgs-mcp
 
-## 0.1.2 (unreleased)
+## 0.1.2 (2026-11-16)
 
 Changes since 0.1.1 (`usgs-mcp-v0.1.1`, commit `5e45c62`). Two tools change: `usgs_get_hydrograph` and `usgs_get_flood_status`. Their JSON responses keep every 0.1.1 key, and some values that were wrong numbers are now `null`; see "Output schema" below.
 

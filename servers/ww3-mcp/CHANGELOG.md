@@ -1,6 +1,6 @@
 # Changelog: ww3-mcp
 
-## 0.1.3 (unreleased)
+## 0.1.3 (2026-11-16)
 
 Changes since 0.1.2 (`ww3-mcp-v0.1.2`, commit `5e45c62`). Three tools change: `ww3_get_buoy_history`, `ww3_get_buoy_observations` and `ww3_compare_forecast_with_buoy`. Their JSON responses gain keys and keep the 0.1.2 keys. The history tool now caps and selects rows differently; see "Output schema" below.
 

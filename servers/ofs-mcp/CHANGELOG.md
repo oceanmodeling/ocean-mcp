@@ -1,6 +1,6 @@
 # Changelog: ofs-mcp
 
-## 0.1.3 (unreleased)
+## 0.1.3 (2026-11-16)
 
 Changes since 0.1.2 (`ofs-mcp-v0.1.2`, commit `167c474`). One function changes: `utils.align_timeseries`, used by `ofs_compare_with_coops`. Tool signatures and response schemas are unchanged.
 

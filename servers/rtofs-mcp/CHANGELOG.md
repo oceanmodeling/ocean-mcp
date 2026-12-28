@@ -1,6 +1,6 @@
 # Changelog: rtofs-mcp
 
-## 0.1.4 (unreleased)
+## 0.1.4 (2026-11-16)
 
 Changes since 0.1.3 (`rtofs-mcp-v0.1.3`, commit `0fccf15`). One tool is renamed, `rtofs_get_latest_time` now reports the dataset's real time range, and three docstrings now describe the default time correctly.
 
