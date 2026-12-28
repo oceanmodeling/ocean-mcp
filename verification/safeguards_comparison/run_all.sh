@@ -24,15 +24,13 @@
 # run, so that a session that fails cannot be graded on an old transcript.
 set -euo pipefail
 V="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ENVS="${ENVS:-$V/.envs}"
+ENVS="$(realpath -m "${ENVS:-$V/.envs}")"
 PYTHON="${PYTHON:-3.13.12}"   # uv downloads this version if the computer does not have it
 BOSTON="$V/../stofs_v31_boston"
 UNTIL="${UNTIL:-all}"
 WHEELS="$V/../wheels"   # one folder per wheel, named by the first 12 digits of its SHA-256
 
 say() { printf '\n== %s\n' "$*"; }
-
-cd "$V"   # uv splits the value of -c at spaces, so the constraints file has a relative path
 
 say "0. inputs outside Git, archive bodies, committed results, and network isolation"
 python3 -I "$V/../inputs.py" safeguards_comparison
@@ -48,7 +46,7 @@ mkenv() {  # name, then extra install arguments
   local name="$1" key f; shift
   # The key covers the interpreter, the arguments and the content of every listed file. An
   # environment is reused only if it was finished with the same key.
-  key=$({ printf '%s\n' "$PYTHON" "$@"; for f in "$@"; do if [ -f "$f" ]; then cat "$f"; fi; done; } | sha256sum)
+  key=$(cd "$V"; { printf '%s\n' "$PYTHON" "$@"; for f in "$@"; do if [ -f "$f" ]; then cat "$f"; fi; done; } | sha256sum)
   if [ -f "$ENVS/$name/.complete" ] && [ "$(cat "$ENVS/$name/.complete")" = "$key" ]; then return 0; fi
   if [ -e "$ENVS/$name" ] && [ ! -f "$ENVS/$name/.complete" ] && [ ! -f "$ENVS/.$name.building" ]; then
     echo "$ENVS/$name exists and was not made by this script. Delete it, or set ENVS to another folder." >&2
@@ -56,7 +54,8 @@ mkenv() {  # name, then extra install arguments
   fi
   mkdir -p "$ENVS"; touch "$ENVS/.$name.building"
   uv venv -q --clear -p "$PYTHON" "$ENVS/$name"
-  VIRTUAL_ENV="$ENVS/$name" uv pip install -q "$@"
+  # Run in $V, because uv splits the value of -c at spaces and so needs a relative path there.
+  (cd "$V" && VIRTUAL_ENV="$ENVS/$name" uv pip install -q "$@")
   echo "$key" > "$ENVS/$name/.complete"; rm "$ENVS/.$name.building"
 }
 mkenv armab -r "$V/environment/armab.freeze.txt"

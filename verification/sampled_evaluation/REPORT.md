@@ -511,7 +511,8 @@ See `MANUSCRIPT_TEXT.md`.
 
 ## 10. Repeat everything offline
 
-`./run_all.sh` (sessions take about 2.2 h, run serially); `SESSIONS=skip ./run_all.sh` reuses
+`./run_all.sh` (run serially, the sessions took 2.2 h in the original run and 1.3 h on
+2026-12-28); `SESSIONS=skip ./run_all.sh` reuses
 the archived transcripts and redoes all analysis. The inputs that Git does not hold are listed in
 `../INPUTS.tsv`; `../README.md` says how to supply them.
 

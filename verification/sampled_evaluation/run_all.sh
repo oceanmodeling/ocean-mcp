@@ -102,7 +102,7 @@ A=(--models "$V/data/archive/models" --coops "$V/data/archive/coops" --meta "$V/
 "$R" -I "$V/reference/classify.py" "${A[@]}" --out "$V/reference/results/w48" --lead-end 48
 "$R" -I "$V/reference/classify.py" "${A[@]}" --out "$V/reference/results/noanomaly_w49_7" --only-variant cwl.noanomaly
 # The uncompressed cases.jsonl are not committed; their gzip copies are. GNU gzip -n (no name,
-# no time) -6 reproduces the committed copies byte for byte; results/SHA256SUMS checks them.
+# no time) -6 reproduces the committed copies byte for byte here; step 9 compares their content.
 for d in w49_7 w24_8 w48 noanomaly_w49_7; do
   gzip -n -6 -c "$V/reference/results/$d/cases.jsonl" > "$V/reference/results/$d/cases.jsonl.gz"
 done
@@ -140,7 +140,9 @@ say "8. Study 2, Study 3, human check"
 
 say "9. regenerated results against the committed ones"
 if [ "${SESSIONS:-run}" = "skip" ]; then
-  echo "The results come from the archived transcripts; no MCP session was run."
+  echo "No MCP session was run. The results come from the archived transcripts, which step 0 checked."
+  echo "Not rewritten by this run, and not a result of it: run_log/sessions/ (121 transcripts), run_log/specs/,"
+  echo "run_log/sessions_run.jsonl, run_log/sessions_done.json and run_log/runtime_projection.json."
 else
   echo "All 121 MCP sessions were replayed in this run."
 fi

@@ -61,14 +61,28 @@ What a pass means:
 - "Equals" means identical, or identical except for the last digits of decimal numbers. These can
   depend on the processor, because the numerical library uses different code on different ones.
   `compare_results.py` lets a number differ by less than 1e-12 of its value, or by less than 1e-12.
-  All other text, whole numbers and the structure of a file must match exactly. The last lines of the output say whether a run was identical or passed only within the
-  tolerance, and name the files. A larger difference fails and both values are shown.
-- Figures are compared byte for byte, in every package.
+  All other text, whole numbers and the structure of a file must match exactly. The last lines of the
+  output say whether a run was identical or passed only within the tolerance, and name the files. A
+  larger difference fails and both values are shown.
+- Every compared file must have been written by the run itself. With `SESSIONS=skip` that holds for all
+  102 compared files of `sampled_evaluation/`; the session files under `run_log/` are not rewritten, and
+  the output says so.
+- A known limit of the tolerance: a value smaller than about 1e-9 can change by more than 0.1 percent
+  and still pass. One result value is that small: `stat_diffs.rmse` of case `2d_20260813_8775296` in
+  `sampled_evaluation/results/study1/outcomes.jsonl.gz` (-7.9e-10, the difference between two root mean
+  square errors in metres). Two residuals of internal checks in
+  `safeguards_comparison/references/computed_values.json` (below 1e-16) are smaller still.
+- A `.gz` file is compared by its content.
+- Figures are compared byte for byte in `sampled_evaluation/`, `ian_multi_server/` and
+  `breadth_examples/`. The figures of `stofs_v31_boston/`, which has no `run_all.sh`, are not compared.
 - `ian_multi_server/`, `breadth_examples/` and `assistant_in_the_loop/` require identical files. They
   gave identical files also when the code for older processors was forced.
 
-All of this was tested on x86-64 Linux only (WSL 2, Ubuntu 24.04, one computer; other x86-64
-processors only by forcing the libraries to use their code). ARM and macOS were not tested.
+All of this was tested on x86-64 Linux only (WSL 2, Ubuntu 24.04, one computer). Older x86-64 processors
+were imitated by forcing the libraries to use their code: one without AVX-512, and one also without
+AVX2. `sampled_evaluation/` was tested in this way only with `SESSIONS=skip` and only without AVX-512.
+ARM and macOS were not tested. The tests of the scripts in this folder (`test_inputs.py`,
+`test_compare_results.py`) are run by hand; CI does not run them.
 
 What the scripts need besides these files:
 
