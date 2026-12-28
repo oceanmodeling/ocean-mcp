@@ -108,8 +108,10 @@ class TestInputs(unittest.TestCase):
         self.assertEqual([f.name for f in (self.root / "p").glob("one*")], [])
 
     def test_package_without_inputs(self):
-        """A package with no listed file passes."""
+        """A package with no listed file passes; a misspelled name does not."""
+        (self.root / "other").mkdir()
         self.assertEqual(self.run_inputs("other")[0], 0)
+        self.assertEqual(self.run_inputs("othre")[0], 1)
 
 
 class TestList(unittest.TestCase):

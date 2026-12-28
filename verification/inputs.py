@@ -91,6 +91,9 @@ def main(argv: list[str] | None = None, root: Path = HERE) -> int:
     ap.add_argument("package")
     ap.add_argument("--all", action="store_true", dest="everything")
     args = ap.parse_args(argv)
+    if not (root / args.package).is_dir():
+        print(f"no such package: {args.package}", file=sys.stderr)
+        return 1
     items = read_items(root, args.package, args.everything)
     if not items:
         print(f"{args.package}: no input outside Git")
