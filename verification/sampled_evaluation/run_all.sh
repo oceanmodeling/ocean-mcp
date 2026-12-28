@@ -100,6 +100,10 @@ if [ "${SESSIONS:-run}" != "skip" ]; then
   "$R" -I "$V/phase2/build_sessions.py" "$V/reference/results/w49_7/cases.jsonl"
   nice -n 19 python3 -I "$V/phase2/run_sessions.py" --jobs "${JOBS}"
   rm "$V/run_log/.replay_unfinished"
+elif [ -f "$V/run_log/.replay_unfinished" ]; then
+  echo "A full run was interrupted, so the archived transcripts are partly replaced. Finish it without" >&2
+  echo "SESSIONS=skip, or restore run_log/ from Git and delete run_log/.replay_unfinished." >&2
+  exit 1
 fi
 
 say "7. Study 1 grading and tables"
