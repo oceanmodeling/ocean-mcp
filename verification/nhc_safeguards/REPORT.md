@@ -101,5 +101,6 @@ Left as they are: `wind` is always empty in the active storms, a working track r
 
 - The rows, the reference reader, the grader and the code have the same author. The rows are not independent: nine of the 22 concern one storm.
 - Eight of the nine S4 rows (F14 to F17, A19, W20 to W22) use constructed inputs. Only A18 uses a file exactly as NHC served it.
-- Not tested: any live service, a storm that was active during the test, any language model, and `recon-mcp`.
+- Not tested: a storm that was active during the test, any language model, and `recon-mcp`. The live services were only called in a short check on 2026-12-28,
+  when no storm was active: the 6 live tests of the package passed, and four calls of the best-track and search tools gave the expected answers.
 - The age limit follows a schedule. A special advisory can supersede an advisory that is within the limit.
