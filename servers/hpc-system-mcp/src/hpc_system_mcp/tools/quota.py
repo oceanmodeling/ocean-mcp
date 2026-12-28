@@ -141,7 +141,7 @@ async def hpc_storage_usage(
     first), plus the directory's overall total.
 
     Args:
-        directory: Path to check (e.g. '/scratch5/purged/Mansur.Jisan').
+        directory: Path to check (e.g. '/scratch5/purged/First.Last').
         max_depth: How many directory levels deep to report (default 1).
     """
     import os
