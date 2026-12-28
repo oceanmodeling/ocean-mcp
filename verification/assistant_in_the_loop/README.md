@@ -33,6 +33,6 @@ works offline from `runs/`: it recomputes the axes graded by script, collects th
 the reading pass (a model; not rerun),
 rebuilds the tables and checks them against `results/SHA256SUMS`. It needs only Python 3 and
 committed files. The model runs are not repeatable; to run them again you would need the
-environment (`scripts/make_env.py`), the archives (the WP1 and WP5 archive bodies, restorable
-with those packages' own scripts, and `data/archive/`) and a Claude subscription login; the
-answers would differ.
+environment (`scripts/make_env.py`), the archives and a Claude subscription login; the answers would
+differ. `python3 ../inputs.py PACKAGE` places the archive bodies that Git does not hold, for
+`safeguards_comparison`, `sampled_evaluation` and, with `--all`, `assistant_in_the_loop`.

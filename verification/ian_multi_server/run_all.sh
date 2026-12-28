@@ -14,6 +14,13 @@ cd "$PKG"
 PY="${PYTHON:-python3}"
 FIGPY=(uv run --offline --no-project --isolated --managed-python --python 3.13.12
        --with-requirements scripts/requirements-figures.txt python -I)
+if ! "${FIGPY[@]}" -c 'import matplotlib' 2> /dev/null; then
+  echo "The figures need Python 3.13.12 and the pinned plotting packages in the uv cache." >&2
+  echo "Run this once, online, in $PKG, then start again:" >&2
+  echo "  uv run --no-project --isolated --managed-python --python 3.13.12 \\" >&2
+  echo "    --with-requirements scripts/requirements-figures.txt python -c 'import matplotlib'" >&2
+  exit 1
+fi
 
 echo "[1/8] archive checksums (archive/MANIFEST.sha256)"
 sha256sum --quiet --strict -c archive/MANIFEST.sha256

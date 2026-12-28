@@ -1,0 +1,6 @@
+# Server wheels put in place by inputs.py (listed in INPUTS.tsv)
+/wheels/
+*.part
+__pycache__/
+# Committed results kept by compare_results.py while a run overwrites them
+.committed/

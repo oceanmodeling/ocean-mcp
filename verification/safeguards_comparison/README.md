@@ -51,10 +51,19 @@ stdio sessions in replay mode.
 UNTIL=ab ./run_all.sh   # stop after arms A and B
 ```
 
-- `REPO` defaults to the main checkout. It must hold `verification_release_readiness/` (the WP0
-  wheel) and the Boston worktree.
+- It needs an ordinary Linux host that lets a user create network namespaces (`unshare -rn`). Docker
+  with its default settings does not; the script then stops at step 0.
+- The inputs that Git does not hold (9 NetCDF files and 4 server wheels) are listed in
+  `../INPUTS.tsv`. Step 0 checks them and copies missing ones from the data deposit named by
+  `OCEAN_MCP_DEPOSIT` (`../README.md`, "Inputs outside Git").
 - `ENVS` defaults to `.envs/`. Missing environments are built from `environment/*.freeze.txt`. This
   needs PyPI, never NOAA.
-- No data request leaves the machine. Sessions run in replay mode inside `unshare -rn`.
-- The NetCDF bodies must be present. If they are missing, `replay/fetch_inputs.py` restores the real
-  files (online, checksum-verified) and `synthetic/make_synthetic.py` rebuilds the mutations (offline).
+- No data request leaves the machine. Sessions run in replay mode inside `unshare -rn`, except one
+  Phase 0 session that tests the launcher's own guard. That one opens a connection to two public name
+  servers, to record that the network is reachable, and sends no data.
+- Without the deposit, the five files of `data/archive/base/bodies/` can be downloaded from the URLs in
+  `../INPUTS.tsv` to the listed paths. `synthetic/make_synthetic.py`, in an environment built from
+  `environment/armab.freeze.txt`, then makes the four synthetic files. Step 0 checks them all. The
+  wheels have no other source, except erddap-mcp 0.1.3, which is the file on PyPI.
+- The last step compares every result, including Table 4 (`results/table4.{md,json}`), with the
+  committed files listed in `results/SHA256SUMS` (`../README.md`, "What a pass means").

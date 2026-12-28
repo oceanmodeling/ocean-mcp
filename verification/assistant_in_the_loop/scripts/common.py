@@ -23,31 +23,17 @@ SERVERS = {
     "ndbc": "ndbc_mcp",
 }
 
-_WT = Path("/mnt/d/ocean-mcp/.claude/worktrees")
-# name -> (default local root holding index.json and bodies/, committed index in this repository)
+_SG = VERIF / "safeguards_comparison/data/archive"
+_SE = VERIF / "sampled_evaluation/data/archive"
+# name -> (default root holding index.json and bodies/, committed index in this repository). By
+# default both are the same file in this repository; AITL_ARCHIVE_<NAME> can name another root, and
+# check_archives() then compares its index with the committed one.
 ARCHIVES = {
-    "wp1_base": (
-        _WT
-        / "safeguards-comparison/verification_safeguards_comparison/data/archive/base",
-        VERIF / "safeguards_comparison/data/archive/base/index.json",
-    ),
-    "wp1_S1": (
-        _WT
-        / "safeguards-comparison/verification_safeguards_comparison/data/archive/synthetic/S1",
-        VERIF / "safeguards_comparison/data/archive/synthetic/S1/index.json",
-    ),
-    "wp5_models": (
-        _WT / "sampled-evaluation/verification_sampled_evaluation/data/archive/models",
-        VERIF / "sampled_evaluation/data/archive/models/index.json",
-    ),
-    "wp5_coops": (
-        _WT / "sampled-evaluation/verification_sampled_evaluation/data/archive/coops",
-        VERIF / "sampled_evaluation/data/archive/coops/index.json",
-    ),
-    "wp5_meta": (
-        _WT / "sampled-evaluation/verification_sampled_evaluation/data/archive/meta",
-        VERIF / "sampled_evaluation/data/archive/meta/index.json",
-    ),
+    "wp1_base": (_SG / "base", _SG / "base/index.json"),
+    "wp1_S1": (_SG / "synthetic/S1", _SG / "synthetic/S1/index.json"),
+    "wp5_models": (_SE / "models", _SE / "models/index.json"),
+    "wp5_coops": (_SE / "coops", _SE / "coops/index.json"),
+    "wp5_meta": (_SE / "meta", _SE / "meta/index.json"),
     "supp2026": (
         PKG / "data/archive/supp2026",
         PKG / "data/archive/supp2026/index.json",
@@ -73,7 +59,7 @@ def archive_root(name: str) -> Path:
 
 
 def check_archives(names) -> dict:
-    """Each local index must be byte-identical to the committed index (DESIGN.md 5.1)."""
+    """Each index must equal the committed one (DESIGN.md 5.1), and every body must be there."""
     out = {}
     for n in names:
         root, committed = archive_root(n), ARCHIVES[n][1]
@@ -85,6 +71,11 @@ def check_archives(names) -> dict:
             raise SystemExit(
                 f"archive {n}: local index {local_sha} != committed {committed_sha}"
             )
+        entries = json.loads((root / "index.json").read_text())["entries"]
+        bodies = {root / e["response"]["body_file"] for e in entries}
+        missing = sum(not b.exists() for b in bodies)
+        if missing:
+            raise SystemExit(f"archive {n}: {missing} bodies missing (../inputs.py)")
         out[n] = {"root": str(root), "index_sha256": local_sha}
     return out
 
