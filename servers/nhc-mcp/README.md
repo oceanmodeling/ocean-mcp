@@ -20,9 +20,55 @@ MCP server providing AI assistants with access to National Hurricane Center (NHC
 ## Data Sources
 
 - **CurrentStorms.json** — Real-time active storm information from NHC
-- **ATCF B-deck** — Current-season best track data (Automated Tropical Cyclone Forecasting)
-- **HURDAT2** — Atlantic (1851–2024) and East Pacific (1949–2024) hurricane database
+- **ATCF B-deck** — Working tracks of the current season (Automated Tropical Cyclone Forecasting); preliminary
+- **HURDAT2** — Best-track files: Atlantic from 1851, Northeast and North Central Pacific from 1949
 - **NHC ArcGIS MapServer** — Forecast tracks, cones, and watch/warning polygons
+
+## What the responses tell you about the data
+
+Since 0.2.0 every response carries the information that is needed to read its values correctly. It is in `metadata`
+(JSON and GeoJSON) and above the table (markdown).
+
+1. **Wind and units.** Winds are maximum sustained surface winds: 1-minute averages at 10 m, in knots. Pressures are in
+   millibars, wind radii in nautical miles, times in UTC. The response also gives the precision that NHC documents for that basin and year.
+2. **Labels and source.** Each track point has NHC's record identifier (`L` = landfall) and says whether it is at 00, 06, 12
+   or 18 UTC. The response names its file and says whether it is NHC's post-storm analysis or a preliminary working track. NHC
+   does not label landfalls for all years and places. Where it does not, the response says that a missing label does not mean "no landfall".
+3. **Missing values.** The response counts them for each field. They are null, and a wind radius of 0 is a real value of the
+   best-track files. Peak winds and minimum pressures say how many points they used and left out.
+4. **Age of an advisory.** The live tools give the advisory number, issue time and age. An advisory older than the limit "may
+   have been superseded". The limit is 3 hours while the storm has coastal watches or warnings and 6 hours otherwise, because
+   NHC issues intermediate advisories every 3 hours and regular ones every 6
+   ([user's guide](https://www.nhc.noaa.gov/pdf/NHC_Product_Description.pdf)). If the issue time cannot be read, the age
+   is "unknown". If NHC's active-storms file and its map service give different advisories, the response shows both.
+5. **Basin.** The basin is that of the storm identifier: where the storm formed, not where it went. Hurricane Iniki, which struck
+   Hawaii, is an East Pacific storm (EP181992).
+
+### Limits
+
+- The age limit follows NHC's schedule. A special advisory can come at any time, so an advisory within the limit can be
+  superseded too. For decisions about safety use <https://www.nhc.noaa.gov>.
+- In working tracks, NHC's files do not tell a wind radius of 0 from a missing one; the response says so. A radius of maximum
+  wind of 0 is counted as missing, because it cannot be zero.
+- Working tracks have no landfall labels, repeat a time once per wind-radii line, and are given here without minutes.
+- The `wind` field of `nhc_get_active_storms` is always empty. Use `nhc_get_forecast_track`.
+
+### Where NHC's description and files differ
+
+The statements about precision, landfall labels and periods quote NHC's format descriptions of April 2022
+([Atlantic](https://www.nhc.noaa.gov/data/hurdat/hurdat2-format-atl-1851-2021.pdf),
+[Pacific](https://www.nhc.noaa.gov/data/hurdat/hurdat2-format-nencpac-1949-2021.pdf)). The files of September 2026 differ from them:
+
+| Subject | Description | Files |
+|---|---|---|
+| Landfall labels, Atlantic | marked for 1851-1970 and from 1991 | also 38 labels in 1971-1975 (seasons that NHC revised in 2026) and 42 in 1983-1990; none in 1976-1982 |
+| Landfall labels, Atlantic before 1951 | only the continental United States | at least 23 labels elsewhere in 1946-1950 |
+| Landfall labels, Pacific | from 1989, not in Hawaii | 2 labels before 1989 (EP121959, EP151971) and 2 in Hawaii (Iselle 2014, Walaka 2018); none for Iniki |
+| Missing winds, Atlantic | depressions of 1967 | none in 1967; 32 points in 31 storms of 1976-1987 |
+| Missing pressures | none from 1979 (Atlantic), 1988 (EP), 2001 (CP) | 1,077 points in 76 storms, 691 in 49, 5 in 1 |
+| Radius of maximum wind | only from 2021 | 266 earlier values in the Atlantic file |
+| Wind radii since 2004 | missing only between synoptic times | also missing at 5 synoptic times (CP012009, CP012015) |
+| Wind precision | 5 kt (Atlantic before 1886: 10 kt) | 6 Pacific winds and 3 Atlantic winds before 1886 do not fit |
 
 ## Quick Start
 
