@@ -1,4 +1,4 @@
-Using CPython 3.11.14 interpreter at: /home/mjisan/.local/share/uv/python/cpython-3.11-linux-x86_64-gnu/bin/python3.11
+Using CPython 3.11.14 interpreter at: <HOME>/.local/share/uv/python/cpython-3.11-linux-x86_64-gnu/bin/python3.11
 Creating virtual environment at: /mnt/d/ocean-mcp-wp7-scratch/taskC/env-py3.11
 Resolved 53 packages in 4ms
   × Failed to download `pydantic-core==2.50.4`

@@ -1,4 +1,4 @@
-Using CPython 3.13.12 interpreter at: /home/mjisan/.local/share/uv/python/cpython-3.13-linux-x86_64-gnu/bin/python3.13
+Using CPython 3.13.12 interpreter at: <HOME>/.local/share/uv/python/cpython-3.13-linux-x86_64-gnu/bin/python3.13
 Creating virtual environment at: /mnt/d/ocean-mcp-wp7-scratch/taskC/env-py3.13
 Resolved 53 packages in 10ms
 warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.

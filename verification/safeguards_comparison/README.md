@@ -15,6 +15,8 @@
 
 Before publication, the names of two referenced source documents were changed in these commits (to `MANUSCRIPT_SECOND_REVIEW.md` and `manuscript-final-runs-2026-07-27.md`), and the recorded SHA-256 of `references/references.json` was updated to match; no task statement, input, reference value, tolerance, grader or result changed. The hashes above are the original ones; `REWRITTEN_COMMITS.tsv` gives the published hash of each.
 
+**Edited on 2026-12-28.** In `environment/system.txt` the name of the author's computer was replaced by `<HOST>`. No version, setting or result changed.
+
 Arms A and B and the gradings run with no Ocean-MCP package importable. Arms C and D are real MCP
 stdio sessions in replay mode.
 

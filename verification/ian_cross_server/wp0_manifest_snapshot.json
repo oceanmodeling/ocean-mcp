@@ -557,7 +557,7 @@
   "python": {
     "3.11": {
       "version": "3.11.14",
-      "executable": "/home/mjisan/.local/share/uv/python/cpython-3.11-linux-x86_64-gnu/bin/python3.11"
+      "executable": "<HOME>/.local/share/uv/python/cpython-3.11-linux-x86_64-gnu/bin/python3.11"
     },
     "3.12": {
       "version": "3.12.3",
@@ -565,7 +565,7 @@
     },
     "3.13": {
       "version": "3.13.12",
-      "executable": "/home/mjisan/.local/share/uv/python/cpython-3.13-linux-x86_64-gnu/bin/python3.13"
+      "executable": "<HOME>/.local/share/uv/python/cpython-3.13-linux-x86_64-gnu/bin/python3.13"
     }
   },
   "toolchain": {

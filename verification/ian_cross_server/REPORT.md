@@ -48,7 +48,7 @@ This is a **scripted two-server MCP workflow**. The tool sequence and every argu
 **WP0 manifest.**
 - `verification_release_readiness/manifest.json` sits in the main checkout and is untracked. SHA-256: `09e1f8e9…6479e`. Generated 2026-11-06T05:22:38Z.
 - It is archived here as `wp0_manifest_snapshot.json`.
-- The archived snapshot differs from the original by one renamed label, which is why its checksum differs from the one above; no value or count changed.
+- The archived snapshot differs from the original by one renamed label and by `<HOME>` in two interpreter paths (section 13), which is why its checksum differs from the one above; no value or count changed.
 - For both packages it records the same versions, wheel SHA-256 values and tool names as this run (checked in `manifest.json` → `wp0_manifest.agreement_with_wp2_environment`).
 
 **WP1 record/replay launcher.** None was found in the repository, so none was used.
@@ -236,6 +236,8 @@ python3 -I replay_offline.py                          # offline; exit 1 on any d
 To check the archive, run only the last command. A live rerun produces a new session record with new timestamps and `retrieved_at` values, so its `results.json` differs from the archived one in those fields.
 
 **Package location.** The package was first committed as `verification_ian_cross_server/` at the repository root and later moved to `verification/ian_cross_server/`. `analyze.py`, `make_env.py` and `build_manifest.py` now take the repository root two folders up instead of one; nothing else in them changed. `manifest.json` records their new SHA-256 values and is otherwise unchanged. The manifest before the move had SHA-256 `9541aea606758f39d01e7878cf409a28b9cb9d50a5bf01e55f33ecba58f0a92f`.
+
+**Edited on 2026-12-28.** In `wp0_manifest_snapshot.json`, the home folder in two interpreter paths was replaced by `<HOME>`, to remove a local path. Its SHA-256 in `manifest.json` was updated in both places. No version, checksum of a package, tool name or result changed.
 
 ## 14. Files
 

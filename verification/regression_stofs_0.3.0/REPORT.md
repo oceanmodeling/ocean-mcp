@@ -163,3 +163,6 @@ phase. The rerun used `/mnt/d` and hard links to avoid that I/O burst.
   `eval/safeguards-comparison` is still `1b284cf`. The only new branch is `fix/stofs-post-wp5`.
 - **Remote and network.** Nothing was pushed, pulled, fetched, merged, rebased, tagged,
   published or uploaded. No network request was made.
+- **Edited on 2026-12-28.** In `logs/py3.11.sync.log`, `logs/py3.13.sync.log` and
+  `results/task_b/run_all.log`, the home folder in interpreter paths was replaced by `<HOME>`, to
+  remove a local path. No result changed.
