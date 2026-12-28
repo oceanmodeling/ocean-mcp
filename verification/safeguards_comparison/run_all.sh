@@ -13,16 +13,19 @@
 # from the data deposit if OCEAN_MCP_DEPOSIT names its unpacked folder (../README.md).
 # Python environments are created from environment/*.freeze.txt if missing; that step
 # needs PyPI (or a populated uv cache), never NOAA. All MCP sessions run in replay mode
-# inside `unshare -rn` (no network namespace), and a session with any replay miss or
+# inside `unshare -rn` (no network namespace), except one Phase 0 session that tests the
+# launcher's own guard against network access (step 2), and a session with any replay miss or
 # network attempt is invalid and fails the run. This needs an ordinary Linux host that lets a
 # user create namespaces; the default Docker settings do not.
 #
 # Variables: OCEAN_MCP_DEPOSIT (see above), ENVS (default .envs/), PYTHON (interpreter for new
-# environments; default Python 3.13.12 from uv, the version recorded in the results).
+# environments; default 3.13.12, the version recorded in the results).
+# Transcripts and answers of MCP sessions are committed. They are deleted before the sessions
+# run, so that a session that fails cannot be graded on an old transcript.
 set -euo pipefail
 V="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ENVS="${ENVS:-$V/.envs}"
-PYTHON="${PYTHON:-$(uv python find 3.13.12)}"
+PYTHON="${PYTHON:-3.13.12}"   # uv downloads this version if the computer does not have it
 BOSTON="$V/../stofs_v31_boston"
 UNTIL="${UNTIL:-all}"
 WHEELS="$V/../wheels"   # one folder per wheel, named by the first 12 digits of its SHA-256
@@ -42,7 +45,9 @@ mkenv() {  # name, then extra install arguments
   local name="$1"; shift
   # .complete is written last, so an interrupted or failed build is not taken for a finished one
   [ -f "$ENVS/$name/.complete" ] && return 0
-  uv venv -q --clear -p "$PYTHON" "$ENVS/$name"
+  local clear=()   # replace only what is an environment
+  [ -f "$ENVS/$name/pyvenv.cfg" ] && clear=(--clear)
+  uv venv -q "${clear[@]}" -p "$PYTHON" "$ENVS/$name"
   VIRTUAL_ENV="$ENVS/$name" uv pip install -q "$@"
   touch "$ENVS/$name/.complete"
 }
@@ -58,6 +63,7 @@ mkenv ww3_012 -r "$V/environment/ww3_012.freeze.txt"
 # arm C-post (steps 7-8), in its own environment.
 
 say "2. Phase 0: Boston replay through MCP, fail-loud checks"
+rm -rf "$V/run_log/repeat/phase0/sessions"
 python3 -I "$V/tools/make_phase0_specs.py" "$V" "$ENVS" "$V/run_log/repeat/phase0"
 for pair in boston_stofs030:boston_stofs030_replay stofs020_smoke:stofs020_smoke \
             stofs030_failloud:stofs030_failloud ww3_012_failloud:ww3_012_failloud; do
@@ -65,6 +71,9 @@ for pair in boston_stofs030:boston_stofs030_replay stofs020_smoke:stofs020_smoke
   unshare -rn "$ENVS/harness/bin/python" "$V/replay/run_session.py" \
     "$V/run_log/repeat/phase0/spec_$s.json" "$V/run_log/repeat/phase0/sessions/$d" || true
 done
+# This one runs outside the network namespace on purpose: only the guard inside the launcher can
+# block it. To record that the network is reachable, run_session.py opens a connection to two public
+# name servers and sends no data.
 "$ENVS/harness/bin/python" "$V/replay/run_session.py" \
   "$V/run_log/repeat/phase0/spec_erddap_dnsguard.json" "$V/run_log/repeat/phase0/sessions/erddap_dnsguard" || true
 python3 -I "$V/phase0/verify_phase0.py" "$V/run_log/repeat" "$BOSTON" > "$V/run_log/repeat/phase0_check.json"
@@ -88,6 +97,7 @@ say "5. arms C and D: real MCP stdio sessions, replay, no network"
 # The runner looks for a ww3-mcp 0.1.3 wheel in the folder where it was built at that time.
 # Pass an empty placeholder root so the original run sees the Phase 2 start state (none).
 PHASE2_ROOT="$(mktemp -d)"
+rm -rf "$V"/run_log/sessions/{C,D} "$V"/results/answers/{C,D}
 "$ENVS/harness/bin/python" "$V/arms/C_D/run_mcp_arms.py" "$V" "$PHASE2_ROOT" "$ENVS" --arms C,D
 rmdir "$PHASE2_ROOT"
 
@@ -104,6 +114,7 @@ mkenv cpost "$WHEELS/ba4edc2e05a5/stofs_mcp-0.3.0-py3-none-any.whl" \
   "$WHEELS/b7c6d76b4e23/erddap_mcp-0.1.3-py3-none-any.whl" \
   "$WHEELS/7d359c4f7bb8/ww3_mcp-0.1.3-py3-none-any.whl" "coops-mcp==0.1.1" \
   -c "$V/environment/cpost.constraints.txt"
+rm -rf "$V/run_log/sessions/Cpost" "$V/results/answers/Cpost"
 "$ENVS/harness/bin/python" "$V/arms/C_post/run_c_post.py" "$V" "$ENVS/cpost"
 
 say "8. WP1b grading: frozen grader with C-post, A1, A2 (kept separate), A3, tables"

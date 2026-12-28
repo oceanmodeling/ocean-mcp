@@ -9,6 +9,8 @@ import hashlib
 import io
 import json
 import os
+import re
+import shutil
 import sys
 import tempfile
 import unittest
@@ -48,7 +50,11 @@ class TestInputs(unittest.TestCase):
             ["p", "run_all", "p/arc/bodies/", "", "p/arc/index.json", "", ""],
             ["p", "run_all", "p/raw/", "p/arc/bodies/", "p/arc/index.json", "", ""],
             ["p", "record", "p/log.txt", "", "", 3, sha["p/log.txt"]],
+            ["q", "run_all", "q/x.bin", "p/one.bin", "", 3, sha["p/one.bin"]],
+            ["r", "record", "r/log.txt", "p/log.txt", "", 3, sha["p/log.txt"]],
         ]
+        for package in "qr":
+            (self.root / package).mkdir()
         with open(self.root / "INPUTS.tsv", "w", newline="") as fh:
             csv.writer(fh, delimiter="\t").writerows([COLUMNS, *rows])
 
@@ -85,6 +91,54 @@ class TestInputs(unittest.TestCase):
         self.run_inputs("p", deposit=self.deposit)
         (self.root / "p/one.bin").write_bytes(b"new")
         self.assertEqual((self.deposit / "p/one.bin").read_bytes(), b"one")
+
+    def test_deposit_path_may_differ(self):
+        """A row can name a file that the deposit holds under another package."""
+        self.assertEqual(self.run_inputs("q", deposit=self.deposit)[0], 0)
+        self.assertEqual((self.root / "q/x.bin").read_bytes(), b"one")
+
+    def test_interrupted_copy_leaves_nothing(self):
+        """A copy that stops half way leaves no file under the final name."""
+
+        def broken(source, dest):
+            Path(dest).write_bytes(b"o")
+            raise OSError("disk full")
+
+        with mock.patch.object(inputs.shutil, "copyfile", broken):
+            with self.assertRaises(OSError):
+                self.run_inputs("p", deposit=self.deposit)
+        self.assertEqual([f.name for f in (self.root / "p").glob("one*")], [])
+
+    def test_file_system_without_hard_links(self):
+        """The second name of a file is copied and checked if it cannot be linked."""
+        real = shutil.copyfile
+        with mock.patch.object(inputs.os, "link", side_effect=OSError):
+            self.assertEqual(self.run_inputs("p", deposit=self.deposit)[0], 0)
+            (self.root / "p/raw/a.nc").unlink()
+
+            def broken(source, dest):
+                real(source, dest)
+                raise OSError("disk full")
+
+            with mock.patch.object(inputs.shutil, "copyfile", broken):
+                with self.assertRaises(OSError):
+                    self.run_inputs("p")
+        self.assertEqual(list((self.root / "p/raw").iterdir()), [])
+
+    def test_variable_that_names_no_folder(self):
+        """A wrong variable is named if a file is missing, and ignored if none is."""
+        gone = self.deposit / "gone"
+        code, out = self.run_inputs("p", deposit=gone)
+        self.assertEqual(code, 1)
+        self.assertIn(f"{inputs.VARIABLE} is not a folder", out)
+        self.run_inputs("p", deposit=self.deposit)
+        self.assertEqual(self.run_inputs("p", deposit=gone)[0], 0)
+
+    def test_package_with_records_only(self):
+        """Files that run_all.sh does not read are mentioned, not hidden."""
+        code, out = self.run_inputs("r")
+        self.assertEqual(code, 0)
+        self.assertIn("--all covers 1 files", out)
 
     def test_all_adds_the_records(self):
         """--all also places the files that run_all.sh does not read."""
@@ -124,11 +178,24 @@ class TestList(unittest.TestCase):
                 with self.subTest(path=row["path"]):
                     self.assertTrue((inputs.HERE / row["package"]).is_dir())
                     self.assertTrue(row["source"] and row["licence"])
+                    self.assertIn(row["needed"], {"run_all", "other", "record"})
                     if row["path"].endswith("/"):
                         self.assertTrue((inputs.HERE / row["index"]).is_file())
                     else:
                         self.assertRegex(row["sha256"], "^[0-9a-f]{64}$")
                         self.assertGreater(int(row["bytes"]), 0)
+
+    def test_wheels_agree_with_the_scripts(self):
+        """Each run_all.sh installs exactly the wheels listed for its package."""
+        for package in ("safeguards_comparison", "sampled_evaluation"):
+            script = (inputs.HERE / package / "run_all.sh").read_text()
+            used = set(re.findall(r"\$WHEELS/(\S+?\.whl)", script))
+            paths = {i.path for i in inputs.read_items(inputs.HERE, package, False)}
+            listed = {
+                p.removeprefix("wheels/") for p in paths if p.startswith("wheels/")
+            }
+            with self.subTest(package=package):
+                self.assertEqual(used, listed)
 
 
 if __name__ == "__main__":

@@ -25,7 +25,9 @@ SERVERS = {
 
 _SG = VERIF / "safeguards_comparison/data/archive"
 _SE = VERIF / "sampled_evaluation/data/archive"
-# name -> (default root holding index.json and bodies/, committed index in this repository)
+# name -> (default root holding index.json and bodies/, committed index in this repository). By
+# default both are the same file in this repository; AITL_ARCHIVE_<NAME> can name another root, and
+# check_archives() then compares its index with the committed one.
 ARCHIVES = {
     "wp1_base": (_SG / "base", _SG / "base/index.json"),
     "wp1_S1": (_SG / "synthetic/S1", _SG / "synthetic/S1/index.json"),

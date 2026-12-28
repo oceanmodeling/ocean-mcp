@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
 # Repeat WP5 offline from the archives: no request reaches NOAA or any data host.
 #
-#   ./run_all.sh                  # everything (sessions take hours)
+#   ./run_all.sh                  # everything (about 4 h, of which the sessions take 2.2 h)
 #   SESSIONS=skip ./run_all.sh    # reuse the archived session transcripts; redo all analysis
 #   JOBS=1 ./run_all.sh           # replay sessions at a time (default 1)
 #
 # Inputs: data/archive/{models,coops,refonly,meta,templates} (bodies identified by SHA-256 in each
-# index.json), data/raw/vdatum_grids (A1), data/raw/models and the CO-OPS station list in
-# phase0/coops (step 5), and the WP1 archive for the pre-freeze self-test. Those that Git does not
-# hold are listed in ../INPUTS.tsv; step 0 checks them all and copies missing ones from the data
-# deposit if OCEAN_MCP_DEPOSIT names its unpacked folder (../README.md).
+# index.json), phase0/coops (CO-OPS station lists), data/raw/vdatum_grids (step 4), data/raw/models
+# (step 5), the WP1 archive ../safeguards_comparison/data/archive/base (steps 2 and 8) and
+# ../stofs_v31_boston/data/coops (step 8). Those that Git does not hold are listed in ../INPUTS.tsv;
+# step 0 checks them all and copies missing ones from the data deposit if OCEAN_MCP_DEPOSIT names
+# its unpacked folder (../README.md).
 # Python environments are built from environment/*.freeze.txt if missing (needs PyPI or a uv
 # cache, never NOAA). MCP sessions run in replay mode inside `unshare -rn`; any replay miss or
 # network attempt makes a session invalid and fails the run. `unshare -rn` needs an ordinary Linux
@@ -18,7 +19,7 @@ set -euo pipefail
 V="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WP1="$V/../safeguards_comparison/data/archive/base"
 ENVS="$V/.envs"
-PY="${PYTHON:-$(uv python find 3.13.12)}"
+PY="${PYTHON:-3.13.12}"   # uv downloads this version if the computer does not have it
 JOBS="${JOBS:-1}"   # serial by default: parallel sessions crashed this host twice
 WHEELS="$V/../wheels"   # one folder per wheel, named by the first 12 digits of its SHA-256
 say() { printf '\n== %s\n' "$*"; }
@@ -47,7 +48,9 @@ mkenv() {  # name, then install arguments
   local name="$1"; shift
   # .complete is written last, so an interrupted or failed build is not taken for a finished one
   [ -f "$ENVS/$name/.complete" ] && return 0
-  uv venv -q --clear -p "$PY" "$ENVS/$name"
+  local clear=()   # replace only what is an environment
+  [ -f "$ENVS/$name/pyvenv.cfg" ] && clear=(--clear)
+  uv venv -q "${clear[@]}" -p "$PY" "$ENVS/$name"
   VIRTUAL_ENV="$ENVS/$name" uv pip install -q "$@"
   touch "$ENVS/$name/.complete"
 }
@@ -87,8 +90,16 @@ python3 -I "$V/phase2/check_blocks.py"
 
 if [ "${SESSIONS:-run}" != "skip" ]; then
   say "6. MCP sessions in replay mode (unshare -rn), $JOBS at a time"
+  # run_sessions.py skips sessions that its log lists as finished, and the log of the archived runs
+  # is committed. Start from nothing, unless an earlier full run of this script was interrupted.
+  if [ ! -f "$V/run_log/.replay_unfinished" ]; then
+    rm -rf "$V"/run_log/sessions/{stofs030,stofs020,coops011} \
+      "$V"/run_log/{sessions_run.jsonl,sessions_done.json,runtime_projection.json}
+    touch "$V/run_log/.replay_unfinished"
+  fi
   "$R" -I "$V/phase2/build_sessions.py" "$V/reference/results/w49_7/cases.jsonl"
   nice -n 19 python3 -I "$V/phase2/run_sessions.py" --jobs "${JOBS}"
+  rm "$V/run_log/.replay_unfinished"
 fi
 
 say "7. Study 1 grading and tables"

@@ -56,7 +56,9 @@ UNTIL=ab ./run_all.sh   # stop after arms A and B
   `OCEAN_MCP_DEPOSIT` (`../README.md`, "Inputs outside Git").
 - `ENVS` defaults to `.envs/`. Missing environments are built from `environment/*.freeze.txt`. This
   needs PyPI, never NOAA.
-- No data request leaves the machine. Sessions run in replay mode inside `unshare -rn`.
+- No data request leaves the machine. Sessions run in replay mode inside `unshare -rn`, except one
+  Phase 0 session that tests the launcher's own guard. That one opens a connection to two public name
+  servers, to record that the network is reachable, and sends no data.
 - Without the deposit, `replay/fetch_inputs.py` restores the real NetCDF files (online,
   checksum-verified) and `synthetic/make_synthetic.py` rebuilds the mutations (offline). The wheels
   have no other source, except erddap-mcp 0.1.3, which is the file on PyPI.
