@@ -3,3 +3,4 @@
 # replay/fetch_inputs.py (real files) and synthetic/make_synthetic.py (mutations) recreate them.
 data/archive/**/bodies/*.nc
 __pycache__/
+.envs/
