@@ -17,7 +17,7 @@ A monorepo of independently installable MCP servers for ocean and coastal data w
 | [recon-mcp](servers/recon-mcp/) | [![PyPI](https://img.shields.io/pypi/v/recon-mcp)](https://pypi.org/project/recon-mcp/) | Hurricane reconnaissance data (HDOB, Vortex Data Messages, ATCF fixes) |
 | [stofs-mcp](servers/stofs-mcp/) | [![PyPI](https://img.shields.io/pypi/v/stofs-mcp)](https://pypi.org/project/stofs-mcp/) | NOAA STOFS storm surge forecasts and observation validation |
 | [ofs-mcp](servers/ofs-mcp/) | [![PyPI](https://img.shields.io/pypi/v/ofs-mcp)](https://pypi.org/project/ofs-mcp/) | NOAA OFS regional ocean model forecasts (water level, temperature, salinity) |
-| [rtofs-mcp](servers/rtofs-mcp/) | [![PyPI](https://img.shields.io/pypi/v/rtofs-mcp)](https://pypi.org/project/rtofs-mcp/) | NOAA RTOFS global ocean forecasts (SST, salinity, currents, SSH) via HYCOM THREDDS |
+| [rtofs-mcp](servers/rtofs-mcp/) | [![PyPI](https://img.shields.io/pypi/v/rtofs-mcp)](https://pypi.org/project/rtofs-mcp/) | US Navy ESPC-D-V02 global ocean forecast (SST, salinity, currents, SSH) from HYCOM.org; not NOAA's RTOFS, see [#170](https://github.com/oceanmodeling/ocean-mcp/issues/170) |
 | [ww3-mcp](servers/ww3-mcp/) | [![PyPI](https://img.shields.io/pypi/v/ww3-mcp)](https://pypi.org/project/ww3-mcp/) | GFS-Wave (WAVEWATCH III) forecasts and NDBC buoy wave observations |
 | [ndbc-mcp](servers/ndbc-mcp/) | [![PyPI](https://img.shields.io/pypi/v/ndbc-mcp)](https://pypi.org/project/ndbc-mcp/) | NOAA NDBC buoy observations — waves, SST, wind, pressure (1,300+ stations) |
 | [winds-mcp](servers/winds-mcp/) | [![PyPI](https://img.shields.io/pypi/v/winds-mcp)](https://pypi.org/project/winds-mcp/) | NWS surface wind observations from ASOS / AWOS stations |
@@ -187,10 +187,10 @@ With servers configured, you can ask your AI assistant naturally:
 - "Compare CBOFS water level with CO-OPS observations at station 8571892"
 - "List available NGOFS2 forecast cycles for today"
 
-**RTOFS queries:**
-- "Get the RTOFS sea surface temperature forecast at 40°N, 74°W"
+**rtofs-mcp queries:**
+- "Get the ESPC-D-V02 sea surface temperature forecast at 40°N, 74°W"
 - "Show me a temperature depth profile in the Gulf Stream"
-- "What RTOFS datasets are currently available on HYCOM THREDDS?"
+- "What ESPC-D-V02 datasets are currently available on HYCOM THREDDS?"
 - "Get a vertical transect of salinity from Miami to Bermuda"
 - "Show the SST area forecast for the Gulf of Mexico"
 

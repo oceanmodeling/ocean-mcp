@@ -144,6 +144,8 @@ The table is `results/b3_table.md` and `.json`; there is no figure.
 
 ## 6. B4: RTOFS temperature section off Cape Hatteras
 
+**Note added on 2026-12-28.** The temperatures in this section are not from NOAA's RTOFS. rtofs-mcp serves the US Navy's ESPC-D-V02 forecast (Fleet Numerical Meteorology and Oceanography Center) from HYCOM.org. This also holds for the B4 row in section 1 and for the draft caption below. No value and no figure changes. See issue [#170](https://github.com/oceanmodeling/ocean-mcp/issues/170).
+
 **Calls** (`DESIGN.md` §6):
 
 | Key | Tool | Returned |
