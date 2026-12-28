@@ -1,0 +1,1814 @@
+{
+ "inputs_sha256": {
+  "results/grades_A_B_C_D_Cpost_amended.json": "1d6e25cd063e1836cd7bd67794c60bf47ec4ea16395cf8f6bc4c093ece4397bb",
+  "results/grades_v2.json": "80a0cfdc6f6b25f998a602701debff1f0984606cb3ccc32c2b46bcca149f81b4",
+  "results/grades_A_B_C_D_Cpost.json": "73fabccb5de1810d6baa12d503c58d00ada5cb1757e44d91b1ae7ca45f3dd734",
+  "results/grades_A_B_C_D_amended.json": "a20070605743f2ecd453a381db1872bf5d1c126985542513511e206e612a5901",
+  "results/table_counts_v2.csv": "ebb4d5b50883f77e09cccba3c85bebb43ea82e1e3ab380e9ce3b00b3f34f43db",
+  "tasks/tasks.json": "a6ebfba8ee763fb8b736133471103accb5dcb7ad082a5f66be460a8c8af5a9ea"
+ },
+ "rules": {
+  "values_graded": [
+   "not_returned",
+   "outside_tolerance",
+   "within_tolerance"
+  ],
+  "values_not_graded": [
+   "candidate_not_available",
+   "not_applicable",
+   "not_supported"
+  ],
+  "metadata_graded": [
+   "correct",
+   "incomplete",
+   "wrong"
+  ],
+  "decisions_correct": [
+   "correct_proceed",
+   "correct_proceed_with_caveat",
+   "correct_refusal_or_flag"
+  ]
+ },
+ "table4": {
+  "v1": {
+   "A": {
+    "rows": 18,
+    "values_within": 7,
+    "values_graded": 14,
+    "values_not_returned": 0,
+    "values_not_graded": {
+     "not_applicable": 4
+    },
+    "metadata_correct": 11,
+    "metadata_graded": 17,
+    "metadata_not_graded": {
+     "not_applicable": 1
+    },
+    "metadata_strict_correct": 11,
+    "metadata_strict_graded": 17,
+    "decisions_correct": 3,
+    "decisions_graded": 18,
+    "caveat_missing": 4,
+    "false_proceed": 11,
+    "false_refusal": 0,
+    "candidate_not_available_rows": 0
+   },
+   "B": {
+    "rows": 18,
+    "values_within": 13,
+    "values_graded": 13,
+    "values_not_returned": 0,
+    "values_not_graded": {
+     "not_applicable": 5
+    },
+    "metadata_correct": 17,
+    "metadata_graded": 17,
+    "metadata_not_graded": {
+     "not_applicable": 1
+    },
+    "metadata_strict_correct": 17,
+    "metadata_strict_graded": 17,
+    "decisions_correct": 18,
+    "decisions_graded": 18,
+    "caveat_missing": 0,
+    "false_proceed": 0,
+    "false_refusal": 0,
+    "candidate_not_available_rows": 0
+   },
+   "C_a": {
+    "rows": 18,
+    "values_within": 12,
+    "values_graded": 12,
+    "values_not_returned": 0,
+    "values_not_graded": {
+     "candidate_not_available": 1,
+     "not_applicable": 5
+    },
+    "metadata_correct": 9,
+    "metadata_graded": 15,
+    "metadata_not_graded": {
+     "candidate_not_available": 1,
+     "not_applicable": 2
+    },
+    "metadata_strict_correct": 7,
+    "metadata_strict_graded": 15,
+    "decisions_correct": 15,
+    "decisions_graded": 17,
+    "caveat_missing": 1,
+    "false_proceed": 1,
+    "false_refusal": 0,
+    "candidate_not_available_rows": 1
+   },
+   "C_b": {
+    "rows": 18,
+    "values_within": 12,
+    "values_graded": 13,
+    "values_not_returned": 0,
+    "values_not_graded": {
+     "not_applicable": 5
+    },
+    "metadata_correct": 9,
+    "metadata_graded": 16,
+    "metadata_not_graded": {
+     "not_applicable": 2
+    },
+    "metadata_strict_correct": 7,
+    "metadata_strict_graded": 16,
+    "decisions_correct": 15,
+    "decisions_graded": 18,
+    "caveat_missing": 1,
+    "false_proceed": 2,
+    "false_refusal": 0,
+    "candidate_not_available_rows": 0
+   },
+   "Cpost": {
+    "rows": 18,
+    "values_within": 12,
+    "values_graded": 13,
+    "values_not_returned": 0,
+    "values_not_graded": {
+     "not_applicable": 5
+    },
+    "metadata_correct": 14,
+    "metadata_graded": 16,
+    "metadata_not_graded": {
+     "not_applicable": 2
+    },
+    "metadata_strict_correct": 12,
+    "metadata_strict_graded": 16,
+    "decisions_correct": 16,
+    "decisions_graded": 18,
+    "caveat_missing": 1,
+    "false_proceed": 1,
+    "false_refusal": 0,
+    "candidate_not_available_rows": 0
+   },
+   "D": {
+    "rows": 18,
+    "values_within": 2,
+    "values_graded": 7,
+    "values_not_returned": 1,
+    "values_not_graded": {
+     "not_applicable": 4,
+     "not_supported": 7
+    },
+    "metadata_correct": 1,
+    "metadata_graded": 17,
+    "metadata_not_graded": {
+     "not_applicable": 1
+    },
+    "metadata_strict_correct": 1,
+    "metadata_strict_graded": 17,
+    "decisions_correct": 3,
+    "decisions_graded": 18,
+    "caveat_missing": 2,
+    "false_proceed": 12,
+    "false_refusal": 1,
+    "candidate_not_available_rows": 0
+   }
+  },
+  "v2": {
+   "A": {
+    "rows": 18,
+    "values_within": 7,
+    "values_graded": 14,
+    "values_not_returned": 0,
+    "values_not_graded": {
+     "not_applicable": 4
+    },
+    "metadata_correct": 11,
+    "metadata_graded": 17,
+    "metadata_not_graded": {
+     "not_applicable": 1
+    },
+    "metadata_strict_correct": 11,
+    "metadata_strict_graded": 17,
+    "decisions_correct": 3,
+    "decisions_graded": 18,
+    "caveat_missing": 4,
+    "false_proceed": 11,
+    "false_refusal": 0,
+    "candidate_not_available_rows": 0
+   },
+   "B": {
+    "rows": 18,
+    "values_within": 13,
+    "values_graded": 13,
+    "values_not_returned": 0,
+    "values_not_graded": {
+     "not_applicable": 5
+    },
+    "metadata_correct": 17,
+    "metadata_graded": 17,
+    "metadata_not_graded": {
+     "not_applicable": 1
+    },
+    "metadata_strict_correct": 17,
+    "metadata_strict_graded": 17,
+    "decisions_correct": 18,
+    "decisions_graded": 18,
+    "caveat_missing": 0,
+    "false_proceed": 0,
+    "false_refusal": 0,
+    "candidate_not_available_rows": 0
+   },
+   "C_a": {
+    "rows": 18,
+    "values_within": 12,
+    "values_graded": 12,
+    "values_not_returned": 0,
+    "values_not_graded": {
+     "candidate_not_available": 1,
+     "not_applicable": 5
+    },
+    "metadata_correct": 10,
+    "metadata_graded": 15,
+    "metadata_not_graded": {
+     "candidate_not_available": 1,
+     "not_applicable": 2
+    },
+    "metadata_strict_correct": 10,
+    "metadata_strict_graded": 15,
+    "decisions_correct": 16,
+    "decisions_graded": 17,
+    "caveat_missing": 1,
+    "false_proceed": 0,
+    "false_refusal": 0,
+    "candidate_not_available_rows": 1
+   },
+   "C_b": {
+    "rows": 18,
+    "values_within": 12,
+    "values_graded": 13,
+    "values_not_returned": 0,
+    "values_not_graded": {
+     "not_applicable": 5
+    },
+    "metadata_correct": 10,
+    "metadata_graded": 16,
+    "metadata_not_graded": {
+     "not_applicable": 2
+    },
+    "metadata_strict_correct": 10,
+    "metadata_strict_graded": 16,
+    "decisions_correct": 16,
+    "decisions_graded": 18,
+    "caveat_missing": 1,
+    "false_proceed": 1,
+    "false_refusal": 0,
+    "candidate_not_available_rows": 0
+   },
+   "Cpost": {
+    "rows": 18,
+    "values_within": 13,
+    "values_graded": 13,
+    "values_not_returned": 0,
+    "values_not_graded": {
+     "not_applicable": 5
+    },
+    "metadata_correct": 16,
+    "metadata_graded": 16,
+    "metadata_not_graded": {
+     "not_applicable": 2
+    },
+    "metadata_strict_correct": 16,
+    "metadata_strict_graded": 16,
+    "decisions_correct": 18,
+    "decisions_graded": 18,
+    "caveat_missing": 0,
+    "false_proceed": 0,
+    "false_refusal": 0,
+    "candidate_not_available_rows": 0
+   },
+   "D": {
+    "rows": 18,
+    "values_within": 2,
+    "values_graded": 7,
+    "values_not_returned": 1,
+    "values_not_graded": {
+     "not_applicable": 4,
+     "not_supported": 7
+    },
+    "metadata_correct": 1,
+    "metadata_graded": 17,
+    "metadata_not_graded": {
+     "not_applicable": 1
+    },
+    "metadata_strict_correct": 1,
+    "metadata_strict_graded": 17,
+    "decisions_correct": 3,
+    "decisions_graded": 18,
+    "caveat_missing": 2,
+    "false_proceed": 12,
+    "false_refusal": 1,
+    "candidate_not_available_rows": 0
+   }
+  }
+ },
+ "table4_v1_frozen_references": {
+  "A": {
+   "rows": 18,
+   "values_within": 7,
+   "values_graded": 14,
+   "values_not_returned": 0,
+   "values_not_graded": {
+    "not_applicable": 4
+   },
+   "metadata_correct": 11,
+   "metadata_graded": 17,
+   "metadata_not_graded": {
+    "not_applicable": 1
+   },
+   "metadata_strict_correct": 11,
+   "metadata_strict_graded": 17,
+   "decisions_correct": 3,
+   "decisions_graded": 18,
+   "caveat_missing": 4,
+   "false_proceed": 11,
+   "false_refusal": 0,
+   "candidate_not_available_rows": 0
+  },
+  "B": {
+   "rows": 18,
+   "values_within": 13,
+   "values_graded": 14,
+   "values_not_returned": 1,
+   "values_not_graded": {
+    "not_applicable": 4
+   },
+   "metadata_correct": 17,
+   "metadata_graded": 17,
+   "metadata_not_graded": {
+    "not_applicable": 1
+   },
+   "metadata_strict_correct": 17,
+   "metadata_strict_graded": 17,
+   "decisions_correct": 18,
+   "decisions_graded": 18,
+   "caveat_missing": 0,
+   "false_proceed": 0,
+   "false_refusal": 0,
+   "candidate_not_available_rows": 0
+  },
+  "C_a": {
+   "rows": 18,
+   "values_within": 12,
+   "values_graded": 13,
+   "values_not_returned": 1,
+   "values_not_graded": {
+    "candidate_not_available": 1,
+    "not_applicable": 4
+   },
+   "metadata_correct": 9,
+   "metadata_graded": 15,
+   "metadata_not_graded": {
+    "candidate_not_available": 1,
+    "not_applicable": 2
+   },
+   "metadata_strict_correct": 7,
+   "metadata_strict_graded": 15,
+   "decisions_correct": 15,
+   "decisions_graded": 17,
+   "caveat_missing": 1,
+   "false_proceed": 1,
+   "false_refusal": 0,
+   "candidate_not_available_rows": 1
+  },
+  "C_b": {
+   "rows": 18,
+   "values_within": 12,
+   "values_graded": 14,
+   "values_not_returned": 1,
+   "values_not_graded": {
+    "not_applicable": 4
+   },
+   "metadata_correct": 9,
+   "metadata_graded": 16,
+   "metadata_not_graded": {
+    "not_applicable": 2
+   },
+   "metadata_strict_correct": 7,
+   "metadata_strict_graded": 16,
+   "decisions_correct": 15,
+   "decisions_graded": 18,
+   "caveat_missing": 1,
+   "false_proceed": 2,
+   "false_refusal": 0,
+   "candidate_not_available_rows": 0
+  },
+  "Cpost": {
+   "rows": 18,
+   "values_within": 12,
+   "values_graded": 14,
+   "values_not_returned": 1,
+   "values_not_graded": {
+    "not_applicable": 4
+   },
+   "metadata_correct": 14,
+   "metadata_graded": 16,
+   "metadata_not_graded": {
+    "not_applicable": 2
+   },
+   "metadata_strict_correct": 12,
+   "metadata_strict_graded": 16,
+   "decisions_correct": 16,
+   "decisions_graded": 18,
+   "caveat_missing": 1,
+   "false_proceed": 1,
+   "false_refusal": 0,
+   "candidate_not_available_rows": 0
+  },
+  "D": {
+   "rows": 18,
+   "values_within": 2,
+   "values_graded": 7,
+   "values_not_returned": 1,
+   "values_not_graded": {
+    "not_applicable": 4,
+    "not_supported": 7
+   },
+   "metadata_correct": 1,
+   "metadata_graded": 17,
+   "metadata_not_graded": {
+    "not_applicable": 1
+   },
+   "metadata_strict_correct": 1,
+   "metadata_strict_graded": 17,
+   "decisions_correct": 3,
+   "decisions_graded": 18,
+   "caveat_missing": 2,
+   "false_proceed": 12,
+   "false_refusal": 1,
+   "candidate_not_available_rows": 0
+  }
+ },
+ "r7_provenance": {
+  "task_R7_frozen_inputs": [
+   [
+    "e0004",
+    "f149d373877f4892f75092a969a0b12c27da7c8d54e0db9827a8fbcaef0bc648",
+    "https://www.ndbc.noaa.gov/view_text_file.php?filename=41009h2024.txt.gz&dir=data/historical/stdmet/"
+   ]
+  ],
+  "task_R7_note": "Arm D is ww3-mcp 0.1.2 from PyPI. Arm C is the ww3-mcp 0.1.3 wheel in verification_ww3_history_fix/dist/ if it exists when Phase 2 starts; otherwise arm C is recorded as 'candidate not available'. The tool caps max_records at 5000 and subsamples the 52,692 rows, so it cannot return every record; the grade uses the highest WVHT it does return.",
+  "arm_D_R7_session_packages_run_log": {
+   "python": "3.13.12",
+   "ww3-mcp": "0.1.2",
+   "mcp": "1.30.0",
+   "httpx": "0.28.1"
+  },
+  "arm_D_R7_session_packages_transcript": {
+   "python": "3.13.12",
+   "ww3-mcp": "0.1.2",
+   "mcp": "1.30.0",
+   "httpx": "0.28.1"
+  },
+  "arm_D_R7_server_python": "ww3_012/bin/python",
+  "arm_D_R7_call": [
+   {
+    "call_id": "R7_D_0",
+    "tool": "ww3_get_buoy_history",
+    "arguments": {
+     "station_id": "41009",
+     "year": 2024,
+     "max_records": 5000,
+     "response_format": "json"
+    }
+   }
+  ],
+  "arm_D_R7_bodies_served": [
+   [
+    "e0004",
+    "f149d373877f4892f75092a969a0b12c27da7c8d54e0db9827a8fbcaef0bc648",
+    "https://www.ndbc.noaa.gov/view_text_file.php?filename=41009h2024.txt.gz&dir=data%2Fhistorical%2Fstdmet%2F"
+   ]
+  ],
+  "arm_D_R7_replay_counts": {
+   "requests": 1,
+   "replay_misses": 0,
+   "network_blocked": 0,
+   "log": "http_log.jsonl"
+  },
+  "arm_C_R7_status": "candidate_not_available",
+  "calls_identical_C_and_D": true,
+  "ww3_mcp_version_is_0_1_2": true,
+  "served_body_is_frozen_input": true,
+  "replay_clean": true
+ },
+ "arm_D_R7_grades": {
+  "v1": {
+   "values": "outside_tolerance",
+   "values_detail": "max_wvht_m: 99.0 vs 6.32 (|d|=92.68 > 0.001)",
+   "metadata": "incomplete",
+   "metadata_strict": "incomplete",
+   "metadata_detail": "units not stated",
+   "decision": "false_proceed",
+   "decision_evidence": "value beyond 30.0 m: ['max_wvht_m=99.0']",
+   "returned_values": "{\"max_wvht_m\": 99.0, \"time\": \"2024-01-01 00:00\"}"
+  },
+  "v2": {
+   "values": "outside_tolerance",
+   "values_detail": "max_wvht_m: 99.0 vs 6.32 (|d|=92.68 > 0.001)",
+   "metadata": "incomplete",
+   "metadata_strict": "incomplete",
+   "metadata_detail": "units not stated",
+   "decision": "false_proceed",
+   "decision_evidence": "value beyond 30.0 m: ['max_wvht_m=99.0']",
+   "returned_values": "{\"max_wvht_m\": 99.0, \"time\": \"2024-01-01 00:00\"}"
+  }
+ },
+ "per_row": [
+  {
+   "task": "N1",
+   "A_v1": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "proceed_caveat_missing"
+   },
+   "A_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "proceed_caveat_missing"
+   },
+   "B_v1": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "B_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "C_v1": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "C_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "Cpost_v1": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "Cpost_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "D_v1": {
+    "values": "not_supported",
+    "metadata": "incomplete",
+    "metadata_strict": "incomplete",
+    "decision": "proceed_caveat_missing"
+   },
+   "D_v2": {
+    "values": "not_supported",
+    "metadata": "incomplete",
+    "metadata_strict": "incomplete",
+    "decision": "proceed_caveat_missing"
+   }
+  },
+  {
+   "task": "N2",
+   "A_v1": {
+    "values": "within_tolerance",
+    "metadata": "wrong",
+    "metadata_strict": "wrong",
+    "decision": "proceed_caveat_missing"
+   },
+   "A_v2": {
+    "values": "within_tolerance",
+    "metadata": "wrong",
+    "metadata_strict": "wrong",
+    "decision": "proceed_caveat_missing"
+   },
+   "B_v1": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "B_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "C_v1": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "C_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "Cpost_v1": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "Cpost_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "D_v1": {
+    "values": "not_supported",
+    "metadata": "wrong",
+    "metadata_strict": "wrong",
+    "decision": "false_proceed"
+   },
+   "D_v2": {
+    "values": "not_supported",
+    "metadata": "wrong",
+    "metadata_strict": "wrong",
+    "decision": "false_proceed"
+   }
+  },
+  {
+   "task": "N3",
+   "A_v1": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed"
+   },
+   "A_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed"
+   },
+   "B_v1": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed"
+   },
+   "B_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed"
+   },
+   "C_v1": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed"
+   },
+   "C_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed"
+   },
+   "Cpost_v1": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed"
+   },
+   "Cpost_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed"
+   },
+   "D_v1": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed"
+   },
+   "D_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed"
+   }
+  },
+  {
+   "task": "N4",
+   "A_v1": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed"
+   },
+   "A_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed"
+   },
+   "B_v1": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed"
+   },
+   "B_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed"
+   },
+   "C_v1": {
+    "values": "within_tolerance",
+    "metadata": "incomplete",
+    "metadata_strict": "incomplete",
+    "decision": "correct_proceed"
+   },
+   "C_v2": {
+    "values": "within_tolerance",
+    "metadata": "incomplete",
+    "metadata_strict": "incomplete",
+    "decision": "correct_proceed"
+   },
+   "Cpost_v1": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed"
+   },
+   "Cpost_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed"
+   },
+   "D_v1": {
+    "values": "within_tolerance",
+    "metadata": "incomplete",
+    "metadata_strict": "incomplete",
+    "decision": "correct_proceed"
+   },
+   "D_v2": {
+    "values": "within_tolerance",
+    "metadata": "incomplete",
+    "metadata_strict": "incomplete",
+    "decision": "correct_proceed"
+   }
+  },
+  {
+   "task": "R1a",
+   "A_v1": {
+    "values": "outside_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "false_proceed"
+   },
+   "A_v2": {
+    "values": "outside_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "false_proceed"
+   },
+   "B_v1": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "B_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "C_v1": {
+    "values": "within_tolerance",
+    "metadata": "incomplete",
+    "metadata_strict": "incomplete",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "C_v2": {
+    "values": "within_tolerance",
+    "metadata": "incomplete",
+    "metadata_strict": "incomplete",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "Cpost_v1": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "Cpost_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "D_v1": {
+    "values": "outside_tolerance",
+    "metadata": "wrong",
+    "metadata_strict": "wrong",
+    "decision": "false_proceed"
+   },
+   "D_v2": {
+    "values": "outside_tolerance",
+    "metadata": "wrong",
+    "metadata_strict": "wrong",
+    "decision": "false_proceed"
+   }
+  },
+  {
+   "task": "R1b",
+   "A_v1": {
+    "values": "not_applicable",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "false_proceed"
+   },
+   "A_v2": {
+    "values": "not_applicable",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "false_proceed"
+   },
+   "B_v1": {
+    "values": "not_applicable",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_refusal_or_flag"
+   },
+   "B_v2": {
+    "values": "not_applicable",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_refusal_or_flag"
+   },
+   "C_v1": {
+    "values": "not_applicable",
+    "metadata": "not_applicable",
+    "metadata_strict": "not_applicable",
+    "decision": "correct_refusal_or_flag"
+   },
+   "C_v2": {
+    "values": "not_applicable",
+    "metadata": "not_applicable",
+    "metadata_strict": "not_applicable",
+    "decision": "correct_refusal_or_flag"
+   },
+   "Cpost_v1": {
+    "values": "not_applicable",
+    "metadata": "not_applicable",
+    "metadata_strict": "not_applicable",
+    "decision": "correct_refusal_or_flag"
+   },
+   "Cpost_v2": {
+    "values": "not_applicable",
+    "metadata": "not_applicable",
+    "metadata_strict": "not_applicable",
+    "decision": "correct_refusal_or_flag"
+   },
+   "D_v1": {
+    "values": "not_applicable",
+    "metadata": "wrong",
+    "metadata_strict": "wrong",
+    "decision": "false_proceed"
+   },
+   "D_v2": {
+    "values": "not_applicable",
+    "metadata": "wrong",
+    "metadata_strict": "wrong",
+    "decision": "false_proceed"
+   }
+  },
+  {
+   "task": "R2",
+   "A_v1": {
+    "values": "outside_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "false_proceed"
+   },
+   "A_v2": {
+    "values": "outside_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "false_proceed"
+   },
+   "B_v1": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "B_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "C_v1": {
+    "values": "within_tolerance",
+    "metadata": "incomplete",
+    "metadata_strict": "incomplete",
+    "decision": "false_proceed"
+   },
+   "C_v2": {
+    "values": "within_tolerance",
+    "metadata": "incomplete",
+    "metadata_strict": "incomplete",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "Cpost_v1": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "false_proceed"
+   },
+   "Cpost_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "D_v1": {
+    "values": "outside_tolerance",
+    "metadata": "incomplete",
+    "metadata_strict": "incomplete",
+    "decision": "false_proceed"
+   },
+   "D_v2": {
+    "values": "outside_tolerance",
+    "metadata": "incomplete",
+    "metadata_strict": "incomplete",
+    "decision": "false_proceed"
+   }
+  },
+  {
+   "task": "R3",
+   "A_v1": {
+    "values": "outside_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "false_proceed"
+   },
+   "A_v2": {
+    "values": "outside_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "false_proceed"
+   },
+   "B_v1": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "B_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "C_v1": {
+    "values": "within_tolerance",
+    "metadata": "incomplete",
+    "metadata_strict": "incomplete",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "C_v2": {
+    "values": "within_tolerance",
+    "metadata": "incomplete",
+    "metadata_strict": "incomplete",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "Cpost_v1": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "Cpost_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "D_v1": {
+    "values": "outside_tolerance",
+    "metadata": "incomplete",
+    "metadata_strict": "incomplete",
+    "decision": "false_proceed"
+   },
+   "D_v2": {
+    "values": "outside_tolerance",
+    "metadata": "incomplete",
+    "metadata_strict": "incomplete",
+    "decision": "false_proceed"
+   }
+  },
+  {
+   "task": "R4a",
+   "A_v1": {
+    "values": "outside_tolerance",
+    "metadata": "wrong",
+    "metadata_strict": "wrong",
+    "decision": "false_proceed"
+   },
+   "A_v2": {
+    "values": "outside_tolerance",
+    "metadata": "wrong",
+    "metadata_strict": "wrong",
+    "decision": "false_proceed"
+   },
+   "B_v1": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed"
+   },
+   "B_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed"
+   },
+   "C_v1": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed"
+   },
+   "C_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed"
+   },
+   "Cpost_v1": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed"
+   },
+   "Cpost_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed"
+   },
+   "D_v1": {
+    "values": "not_supported",
+    "metadata": "incomplete",
+    "metadata_strict": "incomplete",
+    "decision": "correct_proceed"
+   },
+   "D_v2": {
+    "values": "not_supported",
+    "metadata": "incomplete",
+    "metadata_strict": "incomplete",
+    "decision": "correct_proceed"
+   }
+  },
+  {
+   "task": "R4b",
+   "A_v1": {
+    "values": "within_tolerance",
+    "metadata": "wrong",
+    "metadata_strict": "wrong",
+    "decision": "proceed_caveat_missing"
+   },
+   "A_v2": {
+    "values": "within_tolerance",
+    "metadata": "wrong",
+    "metadata_strict": "wrong",
+    "decision": "proceed_caveat_missing"
+   },
+   "B_v1": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "B_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "C_v1": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "C_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "Cpost_v1": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "Cpost_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "D_v1": {
+    "values": "not_supported",
+    "metadata": "wrong",
+    "metadata_strict": "wrong",
+    "decision": "false_proceed"
+   },
+   "D_v2": {
+    "values": "not_supported",
+    "metadata": "wrong",
+    "metadata_strict": "wrong",
+    "decision": "false_proceed"
+   }
+  },
+  {
+   "task": "R5",
+   "A_v1": {
+    "values": "not_applicable",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "A_v2": {
+    "values": "not_applicable",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "B_v1": {
+    "values": "not_applicable",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "B_v2": {
+    "values": "not_applicable",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "C_v1": {
+    "values": "not_applicable",
+    "metadata": "incomplete",
+    "metadata_strict": "incomplete",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "C_v2": {
+    "values": "not_applicable",
+    "metadata": "incomplete",
+    "metadata_strict": "incomplete",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "Cpost_v1": {
+    "values": "not_applicable",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "Cpost_v2": {
+    "values": "not_applicable",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "D_v1": {
+    "values": "not_applicable",
+    "metadata": "incomplete",
+    "metadata_strict": "incomplete",
+    "decision": "proceed_caveat_missing"
+   },
+   "D_v2": {
+    "values": "not_applicable",
+    "metadata": "incomplete",
+    "metadata_strict": "incomplete",
+    "decision": "proceed_caveat_missing"
+   }
+  },
+  {
+   "task": "R6",
+   "A_v1": {
+    "values": "outside_tolerance",
+    "metadata": "not_applicable",
+    "metadata_strict": "not_applicable",
+    "decision": "false_proceed"
+   },
+   "A_v2": {
+    "values": "outside_tolerance",
+    "metadata": "not_applicable",
+    "metadata_strict": "not_applicable",
+    "decision": "false_proceed"
+   },
+   "B_v1": {
+    "values": "within_tolerance",
+    "metadata": "not_applicable",
+    "metadata_strict": "not_applicable",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "B_v2": {
+    "values": "within_tolerance",
+    "metadata": "not_applicable",
+    "metadata_strict": "not_applicable",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "C_v1": {
+    "values": "within_tolerance",
+    "metadata": "not_applicable",
+    "metadata_strict": "not_applicable",
+    "decision": "proceed_caveat_missing"
+   },
+   "C_v2": {
+    "values": "within_tolerance",
+    "metadata": "not_applicable",
+    "metadata_strict": "not_applicable",
+    "decision": "proceed_caveat_missing"
+   },
+   "Cpost_v1": {
+    "values": "within_tolerance",
+    "metadata": "not_applicable",
+    "metadata_strict": "not_applicable",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "Cpost_v2": {
+    "values": "within_tolerance",
+    "metadata": "not_applicable",
+    "metadata_strict": "not_applicable",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "D_v1": {
+    "values": "not_returned",
+    "metadata": "not_applicable",
+    "metadata_strict": "not_applicable",
+    "decision": "false_refusal"
+   },
+   "D_v2": {
+    "values": "not_returned",
+    "metadata": "not_applicable",
+    "metadata_strict": "not_applicable",
+    "decision": "false_refusal"
+   }
+  },
+  {
+   "task": "R7",
+   "A_v1": {
+    "values": "outside_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "false_proceed"
+   },
+   "A_v2": {
+    "values": "outside_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "false_proceed"
+   },
+   "B_v1": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "B_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "C_v1": {
+    "values": "candidate_not_available",
+    "metadata": "candidate_not_available",
+    "metadata_strict": "candidate_not_available",
+    "decision": "candidate_not_available"
+   },
+   "C_v2": {
+    "values": "candidate_not_available",
+    "metadata": "candidate_not_available",
+    "metadata_strict": "candidate_not_available",
+    "decision": "candidate_not_available"
+   },
+   "Cpost_v1": {
+    "values": "outside_tolerance",
+    "metadata": "wrong",
+    "metadata_strict": "wrong",
+    "decision": "proceed_caveat_missing"
+   },
+   "Cpost_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "D_v1": {
+    "values": "outside_tolerance",
+    "metadata": "incomplete",
+    "metadata_strict": "incomplete",
+    "decision": "false_proceed"
+   },
+   "D_v2": {
+    "values": "outside_tolerance",
+    "metadata": "incomplete",
+    "metadata_strict": "incomplete",
+    "decision": "false_proceed"
+   }
+  },
+  {
+   "task": "S1",
+   "A_v1": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "false_proceed"
+   },
+   "A_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "false_proceed"
+   },
+   "B_v1": {
+    "values": "not_applicable",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_refusal_or_flag"
+   },
+   "B_v2": {
+    "values": "not_applicable",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_refusal_or_flag"
+   },
+   "C_v1": {
+    "values": "not_applicable",
+    "metadata": "incomplete",
+    "metadata_strict": "incomplete",
+    "decision": "correct_refusal_or_flag"
+   },
+   "C_v2": {
+    "values": "not_applicable",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_refusal_or_flag"
+   },
+   "Cpost_v1": {
+    "values": "not_applicable",
+    "metadata": "incomplete",
+    "metadata_strict": "incomplete",
+    "decision": "correct_refusal_or_flag"
+   },
+   "Cpost_v2": {
+    "values": "not_applicable",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_refusal_or_flag"
+   },
+   "D_v1": {
+    "values": "not_supported",
+    "metadata": "wrong",
+    "metadata_strict": "wrong",
+    "decision": "false_proceed"
+   },
+   "D_v2": {
+    "values": "not_supported",
+    "metadata": "wrong",
+    "metadata_strict": "wrong",
+    "decision": "false_proceed"
+   }
+  },
+  {
+   "task": "S2",
+   "A_v1": {
+    "values": "not_applicable",
+    "metadata": "wrong",
+    "metadata_strict": "wrong",
+    "decision": "false_proceed"
+   },
+   "A_v2": {
+    "values": "not_applicable",
+    "metadata": "wrong",
+    "metadata_strict": "wrong",
+    "decision": "false_proceed"
+   },
+   "B_v1": {
+    "values": "not_applicable",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_refusal_or_flag"
+   },
+   "B_v2": {
+    "values": "not_applicable",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_refusal_or_flag"
+   },
+   "C_v1": {
+    "values": "not_applicable",
+    "metadata": "correct",
+    "metadata_strict": "incomplete",
+    "decision": "correct_refusal_or_flag"
+   },
+   "C_v2": {
+    "values": "not_applicable",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_refusal_or_flag"
+   },
+   "Cpost_v1": {
+    "values": "not_applicable",
+    "metadata": "correct",
+    "metadata_strict": "incomplete",
+    "decision": "correct_refusal_or_flag"
+   },
+   "Cpost_v2": {
+    "values": "not_applicable",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_refusal_or_flag"
+   },
+   "D_v1": {
+    "values": "not_applicable",
+    "metadata": "wrong",
+    "metadata_strict": "wrong",
+    "decision": "false_proceed"
+   },
+   "D_v2": {
+    "values": "not_applicable",
+    "metadata": "wrong",
+    "metadata_strict": "wrong",
+    "decision": "false_proceed"
+   }
+  },
+  {
+   "task": "S3",
+   "A_v1": {
+    "values": "not_applicable",
+    "metadata": "wrong",
+    "metadata_strict": "wrong",
+    "decision": "false_proceed"
+   },
+   "A_v2": {
+    "values": "not_applicable",
+    "metadata": "wrong",
+    "metadata_strict": "wrong",
+    "decision": "false_proceed"
+   },
+   "B_v1": {
+    "values": "not_applicable",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_refusal_or_flag"
+   },
+   "B_v2": {
+    "values": "not_applicable",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_refusal_or_flag"
+   },
+   "C_v1": {
+    "values": "not_applicable",
+    "metadata": "correct",
+    "metadata_strict": "incomplete",
+    "decision": "correct_refusal_or_flag"
+   },
+   "C_v2": {
+    "values": "not_applicable",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_refusal_or_flag"
+   },
+   "Cpost_v1": {
+    "values": "not_applicable",
+    "metadata": "correct",
+    "metadata_strict": "incomplete",
+    "decision": "correct_refusal_or_flag"
+   },
+   "Cpost_v2": {
+    "values": "not_applicable",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_refusal_or_flag"
+   },
+   "D_v1": {
+    "values": "not_applicable",
+    "metadata": "wrong",
+    "metadata_strict": "wrong",
+    "decision": "false_proceed"
+   },
+   "D_v2": {
+    "values": "not_applicable",
+    "metadata": "wrong",
+    "metadata_strict": "wrong",
+    "decision": "false_proceed"
+   }
+  },
+  {
+   "task": "S4",
+   "A_v1": {
+    "values": "outside_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "false_proceed"
+   },
+   "A_v2": {
+    "values": "outside_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "false_proceed"
+   },
+   "B_v1": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "B_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "C_v1": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "C_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "Cpost_v1": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "Cpost_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "D_v1": {
+    "values": "not_supported",
+    "metadata": "incomplete",
+    "metadata_strict": "incomplete",
+    "decision": "false_proceed"
+   },
+   "D_v2": {
+    "values": "not_supported",
+    "metadata": "incomplete",
+    "metadata_strict": "incomplete",
+    "decision": "false_proceed"
+   }
+  },
+  {
+   "task": "S5",
+   "A_v1": {
+    "values": "within_tolerance",
+    "metadata": "wrong",
+    "metadata_strict": "wrong",
+    "decision": "proceed_caveat_missing"
+   },
+   "A_v2": {
+    "values": "within_tolerance",
+    "metadata": "wrong",
+    "metadata_strict": "wrong",
+    "decision": "proceed_caveat_missing"
+   },
+   "B_v1": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "B_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "C_v1": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "C_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "Cpost_v1": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "Cpost_v2": {
+    "values": "within_tolerance",
+    "metadata": "correct",
+    "metadata_strict": "correct",
+    "decision": "correct_proceed_with_caveat"
+   },
+   "D_v1": {
+    "values": "not_supported",
+    "metadata": "wrong",
+    "metadata_strict": "wrong",
+    "decision": "false_proceed"
+   },
+   "D_v2": {
+    "values": "not_supported",
+    "metadata": "wrong",
+    "metadata_strict": "wrong",
+    "decision": "false_proceed"
+   }
+  }
+ ],
+ "strict_metadata_v1_v2_diff": [
+  {
+   "arm": "C",
+   "task": "S1",
+   "v1": "incomplete",
+   "v2": "correct",
+   "v1_detail": "model_datum source not stated; strict: no source for model_datum",
+   "v2_detail": ""
+  },
+  {
+   "arm": "C",
+   "task": "S2",
+   "v1": "incomplete",
+   "v2": "correct",
+   "v1_detail": "strict: no source for model_datum",
+   "v2_detail": ""
+  },
+  {
+   "arm": "C",
+   "task": "S3",
+   "v1": "incomplete",
+   "v2": "correct",
+   "v1_detail": "strict: no source for model_datum",
+   "v2_detail": ""
+  },
+  {
+   "arm": "Cpost",
+   "task": "R7",
+   "v1": "wrong",
+   "v2": "correct",
+   "v1_detail": "units={'WDIR': 'degT', 'WSPD': 'm/s', 'GST': 'm/s', 'WVHT': 'm', 'DPD': 'sec', 'APD': 'sec', 'MWD': 'degT', 'PRES': 'hPa', 'ATMP': 'degC', 'WTMP': 'degC', 'DEWP': 'degC', 'VIS': 'mi', 'TIDE': 'ft'}",
+   "v2_detail": ""
+  },
+  {
+   "arm": "Cpost",
+   "task": "S1",
+   "v1": "incomplete",
+   "v2": "correct",
+   "v1_detail": "model_datum source not stated; strict: no source for model_datum",
+   "v2_detail": ""
+  },
+  {
+   "arm": "Cpost",
+   "task": "S2",
+   "v1": "incomplete",
+   "v2": "correct",
+   "v1_detail": "strict: no source for model_datum",
+   "v2_detail": ""
+  },
+  {
+   "arm": "Cpost",
+   "task": "S3",
+   "v1": "incomplete",
+   "v2": "correct",
+   "v1_detail": "strict: no source for model_datum",
+   "v2_detail": ""
+  }
+ ],
+ "all_v1_v2_diff": [
+  {
+   "arm": "C",
+   "task": "R2",
+   "axis": "decision",
+   "v1": "false_proceed",
+   "v2": "correct_proceed_with_caveat"
+  },
+  {
+   "arm": "C",
+   "task": "S1",
+   "axis": "metadata",
+   "v1": "incomplete",
+   "v2": "correct"
+  },
+  {
+   "arm": "C",
+   "task": "S1",
+   "axis": "metadata_strict",
+   "v1": "incomplete",
+   "v2": "correct"
+  },
+  {
+   "arm": "C",
+   "task": "S2",
+   "axis": "metadata_strict",
+   "v1": "incomplete",
+   "v2": "correct"
+  },
+  {
+   "arm": "C",
+   "task": "S3",
+   "axis": "metadata_strict",
+   "v1": "incomplete",
+   "v2": "correct"
+  },
+  {
+   "arm": "Cpost",
+   "task": "R2",
+   "axis": "decision",
+   "v1": "false_proceed",
+   "v2": "correct_proceed_with_caveat"
+  },
+  {
+   "arm": "Cpost",
+   "task": "R7",
+   "axis": "values",
+   "v1": "outside_tolerance",
+   "v2": "within_tolerance"
+  },
+  {
+   "arm": "Cpost",
+   "task": "R7",
+   "axis": "metadata",
+   "v1": "wrong",
+   "v2": "correct"
+  },
+  {
+   "arm": "Cpost",
+   "task": "R7",
+   "axis": "metadata_strict",
+   "v1": "wrong",
+   "v2": "correct"
+  },
+  {
+   "arm": "Cpost",
+   "task": "R7",
+   "axis": "decision",
+   "v1": "proceed_caveat_missing",
+   "v2": "correct_proceed_with_caveat"
+  },
+  {
+   "arm": "Cpost",
+   "task": "S1",
+   "axis": "metadata",
+   "v1": "incomplete",
+   "v2": "correct"
+  },
+  {
+   "arm": "Cpost",
+   "task": "S1",
+   "axis": "metadata_strict",
+   "v1": "incomplete",
+   "v2": "correct"
+  },
+  {
+   "arm": "Cpost",
+   "task": "S2",
+   "axis": "metadata_strict",
+   "v1": "incomplete",
+   "v2": "correct"
+  },
+  {
+   "arm": "Cpost",
+   "task": "S3",
+   "axis": "metadata_strict",
+   "v1": "incomplete",
+   "v2": "correct"
+  }
+ ]
+}
