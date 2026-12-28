@@ -13,18 +13,17 @@ were fixed before the package was changed. `DESIGN.md` has the safeguards, the r
 | `run_rows.py`, `replay/clock_launcher.py` | one MCP session per row, without a network and with a fixed clock |
 | `documents/nhc_documents.json` | every NHC document used: URL, access time, SHA-256, quotes |
 | `issue_173/` | the test that reproduces issue #173 on 0.1.1, and its result |
-| `results/` | the result of each run |
+| `check_every_storm.py` | the best-track tool against the reference reader, for all 3,250 storms |
+| `compare_versions.py` | is every old field of 0.1.1 still there with an identical value? |
+| `results/` | `baseline_0.1.1`, `first_run_0.2.0` (before any fix; not repeated by `run_all.sh`), `final_0.2.0`, `every_storm`, `old_fields.json` |
+| `REPORT.md` | the results |
 
-## Repeat the baseline
+## Repeat everything
 
 ```bash
-export OCEAN_MCP_DEPOSIT=/path/to/unpacked/deposit   # for the two best-track files; see ../README.md
-python3 -I ../inputs.py nhc_safeguards
-uv venv -p 3.13.12 .envs/nhc011
-VIRTUAL_ENV=.envs/nhc011 uv pip install -r environment/nhc011.freeze.txt
-python3 -I reference_reader.py && python3 -I test_grade.py
-unshare -rn .envs/nhc011/bin/python run_rows.py run_log/repeat/baseline
-python3 -I grade.py run_log/repeat/baseline
+export OCEAN_MCP_DEPOSIT=/path/to/unpacked/deposit   # two best-track files and one wheel; see ../README.md
+./run_all.sh
 ```
 
-It takes less than a minute. No request leaves the computer.
+It takes about one minute. The first run needs PyPI for the two environments, never NOAA. It needs an ordinary Linux host, because
+the sessions run in a network namespace of their own (`unshare -rn`).

@@ -1,0 +1,10 @@
+No best track data found for storm CP181992.
+
+Basin of the identifier: CP (North Central Pacific). Searched: hurdat2-nepac-1949-2025-092926.txt.
+
+Possible reasons:
+- The storm ID may be incorrect (format: AL092005)
+- ATCF B-deck files are only available for recent storms
+- HURDAT2 covers the Atlantic from 1851 and the Northeast and North Central Pacific from 1949
+
+Use nhc_search_storms to find valid storm IDs.

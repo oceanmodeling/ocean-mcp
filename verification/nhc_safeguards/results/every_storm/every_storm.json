@@ -1,0 +1,60 @@
+{
+ "nhc_mcp": "0.2.0",
+ "requests_not_archived": 0,
+ "disagreements": {},
+ "counts": {
+  "AL": {
+   "storms": 1988,
+   "track_points": 55524,
+   "landfall_records": 1213,
+   "other_records": 83,
+   "off_synoptic_points": 1097,
+   "missing_max_wind": 32,
+   "missing_min_pressure": 30331,
+   "missing_radius_max_wind": 52554,
+   "missing_radii_34kt": 174876,
+   "missing_radii_50kt": 174876,
+   "missing_radii_64kt": 174876
+  },
+  "CP": {
+   "storms": 82,
+   "track_points": 2423,
+   "landfall_records": 1,
+   "other_records": 0,
+   "off_synoptic_points": 1,
+   "missing_max_wind": 0,
+   "missing_min_pressure": 1188,
+   "missing_radius_max_wind": 2342,
+   "missing_radii_34kt": 5312,
+   "missing_radii_50kt": 5312,
+   "missing_radii_64kt": 5312
+  },
+  "EP": {
+   "storms": 1180,
+   "track_points": 29637,
+   "landfall_records": 139,
+   "other_records": 16,
+   "off_synoptic_points": 120,
+   "missing_max_wind": 0,
+   "missing_min_pressure": 11626,
+   "missing_radius_max_wind": 27218,
+   "missing_radii_34kt": 73800,
+   "missing_radii_50kt": 73800,
+   "missing_radii_64kt": 73800
+  },
+  "all": {
+   "storms": 3250,
+   "track_points": 87584,
+   "landfall_records": 1353,
+   "other_records": 99,
+   "off_synoptic_points": 1218,
+   "missing_max_wind": 32,
+   "missing_min_pressure": 43145,
+   "missing_radius_max_wind": 82114,
+   "missing_radii_34kt": 253988,
+   "missing_radii_50kt": 253988,
+   "missing_radii_64kt": 253988
+  }
+ },
+ "note": "missing_radii_* counts single quadrants, four for each track point"
+}

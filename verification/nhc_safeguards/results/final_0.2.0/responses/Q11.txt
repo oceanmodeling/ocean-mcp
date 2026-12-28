@@ -1,0 +1,158 @@
+{
+  "storms": [
+    {
+      "id": "CP032015",
+      "name": "KILO",
+      "year": 2015,
+      "basin": "CP",
+      "peak_wind": 120,
+      "min_pressure": 940,
+      "category": "Category 4",
+      "track_points": 91,
+      "basin_name": "North Central Pacific",
+      "wind_points_used": 91,
+      "wind_points_missing": 0,
+      "pressure_points_used": 91,
+      "pressure_points_missing": 0
+    },
+    {
+      "id": "CP072015",
+      "name": "OHO",
+      "year": 2015,
+      "basin": "CP",
+      "peak_wind": 95,
+      "min_pressure": 957,
+      "category": "Category 2",
+      "track_points": 38,
+      "basin_name": "North Central Pacific",
+      "wind_points_used": 38,
+      "wind_points_missing": 0,
+      "pressure_points_used": 38,
+      "pressure_points_missing": 0
+    },
+    {
+      "id": "CP012015",
+      "name": "HALOLA",
+      "year": 2015,
+      "basin": "CP",
+      "peak_wind": 85,
+      "min_pressure": 959,
+      "category": "Category 2",
+      "track_points": 80,
+      "basin_name": "North Central Pacific",
+      "wind_points_used": 80,
+      "wind_points_missing": 0,
+      "pressure_points_used": 80,
+      "pressure_points_missing": 0
+    },
+    {
+      "id": "CP042015",
+      "name": "LOKE",
+      "year": 2015,
+      "basin": "CP",
+      "peak_wind": 65,
+      "min_pressure": 985,
+      "category": "Category 1",
+      "track_points": 32,
+      "basin_name": "North Central Pacific",
+      "wind_points_used": 32,
+      "wind_points_missing": 0,
+      "pressure_points_used": 32,
+      "pressure_points_missing": 0
+    },
+    {
+      "id": "CP062015",
+      "name": "NIALA",
+      "year": 2015,
+      "basin": "CP",
+      "peak_wind": 55,
+      "min_pressure": 992,
+      "category": "Tropical Storm",
+      "track_points": 31,
+      "basin_name": "North Central Pacific",
+      "wind_points_used": 31,
+      "wind_points_missing": 0,
+      "pressure_points_used": 31,
+      "pressure_points_missing": 0
+    },
+    {
+      "id": "CP052015",
+      "name": "MALIA",
+      "year": 2015,
+      "basin": "CP",
+      "peak_wind": 45,
+      "min_pressure": 992,
+      "category": "Tropical Storm",
+      "track_points": 24,
+      "basin_name": "North Central Pacific",
+      "wind_points_used": 24,
+      "wind_points_missing": 0,
+      "pressure_points_used": 24,
+      "pressure_points_missing": 0
+    },
+    {
+      "id": "CP022015",
+      "name": "IUNE",
+      "year": 2015,
+      "basin": "CP",
+      "peak_wind": 35,
+      "min_pressure": 1004,
+      "category": "Tropical Storm",
+      "track_points": 35,
+      "basin_name": "North Central Pacific",
+      "wind_points_used": 35,
+      "wind_points_missing": 0,
+      "pressure_points_used": 35,
+      "pressure_points_missing": 0
+    },
+    {
+      "id": "CP082015",
+      "name": "EIGHT",
+      "year": 2015,
+      "basin": "CP",
+      "peak_wind": 30,
+      "min_pressure": 1001,
+      "category": "Tropical Depression",
+      "track_points": 19,
+      "basin_name": "North Central Pacific",
+      "wind_points_used": 19,
+      "wind_points_missing": 0,
+      "pressure_points_used": 19,
+      "pressure_points_missing": 0
+    },
+    {
+      "id": "CP092015",
+      "name": "NINE",
+      "year": 2015,
+      "basin": "CP",
+      "peak_wind": 30,
+      "min_pressure": 1001,
+      "category": "Tropical Depression",
+      "track_points": 20,
+      "basin_name": "North Central Pacific",
+      "wind_points_used": 20,
+      "wind_points_missing": 0,
+      "pressure_points_used": 20,
+      "pressure_points_missing": 0
+    }
+  ],
+  "total_matches": 9,
+  "showing": 9,
+  "retrieved_at": "2026-12-28T00:00:00+00:00",
+  "metadata": {
+    "source_files": [
+      "hurdat2-nepac-1949-2025-092926.txt"
+    ],
+    "source_status": "NHC's and the Central Pacific Hurricane Center's post-storm analysis (best-track file). NHC's data page lists revisions of past seasons.",
+    "retrieved_at": "2026-12-28T00:00:00+00:00",
+    "units": {
+      "max_wind": "kt",
+      "min_pressure": "mb"
+    },
+    "max_wind_definition": "Wind is the maximum sustained surface wind: the maximum 1-min average wind at 10 m with an unobstructed exposure (NHC's format descriptions).",
+    "wind_precision": [
+      "NHC's format description, Pacific: winds are given to the nearest 5 kt; from 1949 through 1969 they are only crudely estimated."
+    ],
+    "missing_values": "Peak wind and minimum pressure use only track points that have a value. Used and missing points are counted for each storm."
+  }
+}

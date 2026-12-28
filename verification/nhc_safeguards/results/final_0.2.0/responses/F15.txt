@@ -1,0 +1,20 @@
+## Forecast Track — Tropical Storm Rachel
+**Storm: EP182026** | **Advisory: 6** | **Date: 900 AM CST Mon Sep 28 2026** | **Issued: 2026-09-28 15:00 UTC** | **Age at retrieval: 21.4 h** | **Retrieved: 2026-09-29 12:25 UTC** | **Basin: EP (Northeast Pacific)**
+
+- This advisory may have been superseded: it is 21 h 25 min old, more than the limit of 3 h.
+- Pressure (mslp) is missing at 8 of 9 forecast points: the map service has 9999, which cannot be a pressure in mb, or no value there.
+- Age limit applied: 3 h. While coastal watches or warnings are in effect, NHC issues intermediate advisories every 3 hours and updates the track graphic with them (NHC's user's guide).
+
+| Tau (hr) | Valid Time | Lat | Lon | Max Wind (kt) | Gust (kt) | Type | SS Cat |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.0 | 9:00 AM Mon | 13.8 | -101.2 | 45.0 | 55.0 | Tropical Storm | 0.0 |
+| 12.0 | 6:00 PM Mon | 14.5 | -102.6 | 50.0 | 60.0 | Tropical Storm | 0.0 |
+| 24.0 | 6:00 AM Tue | 15.5 | -104.4 | 55.0 | 65.0 | Tropical Storm | 0.0 |
+| 36.0 | 6:00 PM Tue | 16.7 | -106.1 | 60.0 | 75.0 | Tropical Storm | 0.0 |
+| 48.0 | 6:00 AM Wed | 17.8 | -107.2 | 70.0 | 85.0 | Hurricane | 1.0 |
+| 60.0 | 6:00 PM Wed | 18.7 | -108.2 | 80.0 | 100.0 | Hurricane | 1.0 |
+| 72.0 | 6:00 AM Thu | 19.3 | -108.8 | 85.0 | 105.0 | Hurricane | 2.0 |
+| 96.0 | 6:00 AM Fri | 19.8 | -109.4 | 85.0 | 105.0 | Hurricane | 2.0 |
+| 120.0 | 6:00 AM Sat | 20.5 | -110.3 | 85.0 | 105.0 | Hurricane | 2.0 |
+
+*9 forecast points returned. Data from NOAA NHC.*

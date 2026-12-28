@@ -267,3 +267,25 @@ archive. Any other request makes the session invalid, and the row fails.
   the grader were corrected. The recorded baseline is a new run after the freeze.
 - Nothing is tested against a live service, with a storm that is active during the test, or with a language model.
 - `recon-mcp`, which has the other half of issue #173, is not part of this work.
+
+## 9. Notes made after the freeze
+
+Nothing above this line was changed after the freeze, except the header. The rows, the expected values and the grader are unchanged.
+
+1. **Radius of maximum wind of 0 in a working track (row B09): clarification.** Section 7, item 6, calls the rule my reading of the format text.
+   The reason is another one, set by the owner of the repository: a radius of maximum wind cannot be zero. It is the rule
+   that the package already applies to wind and pressure. The format text defines no missing-value code for this field and says only that
+   missing data are expected to be blank. The expected value of the row stays as it was.
+2. **34, 50 and 64 kt radii in a working track.** The text contradicts itself, and no reading is chosen. Zeros are shown as they are, with the statement
+   that this source does not distinguish zero from missing.
+3. **Age limit.** 3 hours while the storm has coastal watches or warnings, otherwise 6 hours, for all three live tools. Intermediate advisories
+   renew the forecast track: NHC's user's guide says so of the track graphic, and three pairs of track files show it
+   (`documents/intermediate_track_files.json`). Only the starting position and wind change.
+4. **Later forecast advisory.** Section 4 compares the forecast track with `forecastTrack` and the watches with `publicAdvisory`. The code does this, and
+   also says when another entry of the file already lists a later advisory. A code review found real files in which only `forecastAdvisory`
+   was renewed (Pena, 2026-11-11; Dexter, 2025-08-05).
+5. **Correction to section 7, item 10.** The 75 storm entries come from 35 files, not 34.
+6. **Why some seasons have labels that the description does not list.** NHC's data page says that the Atlantic file was updated on 23 September 2026 with
+   revisions of the seasons 1971 to 1975, and the Pacific file on 29 September with revisions of Olivia (1971). That explains the 38 labels of 1971-1975 and EP151971.
+   For the 42 labels of 1983-1990 no such statement was found.
+7. **Fixes that no row covers.** Map-service slots CP2 to CP5, a missing public advisory, and the forecast pressure 9999 are tested by unit tests only.

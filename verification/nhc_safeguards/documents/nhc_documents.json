@@ -102,7 +102,9 @@
    "url": "https://www.nhc.noaa.gov/pdf/NHC_Product_Description.pdf",
    "sha256": "7b803ed20ce865229e385994d55e11f24cb72b2b8ccfb2369151565e4e5ac888",
    "quotes": {
-    "intermediate": "Intermediate Public Advisories are issued at 3-hour intervals between regular advisory"
+    "intermediate": "Intermediate Public Advisories are issued at 3-hour intervals between regular advisory",
+    "track_graphic": "When tropical wind watches or warnings are in effect, the graphic will be updated at three-hour intervals concurrent with the issuance of Intermediate Public Advisories.",
+    "track_graphic_is": "This graphic depicts the most recent NHC track forecast of the center of a tropical cyclone"
    },
    "accessed_utc": "2026-12-28T22:37:09+00:00"
   },
@@ -141,6 +143,54 @@
     "in_effect": "There are no coastal watches of warnings in effect."
    },
    "accessed_utc": "2026-12-28T22:42:11+00:00"
+  },
+  "DATA-PAGE": {
+   "title": "NHC Data Archive",
+   "publisher": "NHC",
+   "url": "https://www.nhc.noaa.gov/data/",
+   "sha256": "cb3e5b183561c2e641803dc9da9982d2a780164c301ae464be7afa17bbd0a557",
+   "accessed_utc": "2026-12-28T22:36:39+00:00",
+   "quotes": {
+    "atlantic": "This dataset was updated on September 23rd, 2026 to include the revisions of the 1971 through 1975 hurricane seasons.",
+    "pacific": "This dataset was updated on September 29th, 2026 to include revisions of Hurricane Olivia in 1971."
+   }
+  },
+  "ATCF-NOTICE": {
+   "title": "Notice to Users of this Data (ATCF folders)",
+   "publisher": "NHC",
+   "url": "https://ftp.nhc.noaa.gov/atcf/NOTICE",
+   "sha256": "820f26f18329e432fc8d11b4b76e258b993c0502c371d12ce5cec75b16d1791e",
+   "accessed_utc": "2026-12-28T22:37:46+00:00",
+   "quotes": {
+    "utc": "Updated b-deck for al142021 to include missing 64-kt wind radii at 0000 UTC 14 September."
+   }
+  },
+  "MAP-LAYERS": {
+   "title": "Layer list of the map service NHC_tropical_weather",
+   "publisher": "NOAA",
+   "url": "https://mapservices.weather.noaa.gov/tropical/rest/services/tropical/NHC_tropical_weather/MapServer?f=json",
+   "sha256": "43ee2427cad86661be3fcca3dad9796fef675e1bfb2573d1689dbbdb74fe227c",
+   "accessed_utc": "2026-12-28T22:37:09+00:00",
+   "quotes": {},
+   "layers": {
+    "CP2": [
+     292,
+     295
+    ],
+    "CP3": [
+     318,
+     321
+    ],
+    "CP4": [
+     344,
+     347
+    ],
+    "CP5": [
+     370,
+     373
+    ]
+   },
+   "note": "Numbers of 'Forecast Points' and 'Watch-Warning' in each slot. All 75 numbers checked (15 slots, 5 layers) follow the rule in the server."
   }
  }
 }

@@ -1,0 +1,318 @@
+{
+ "what": "Unit and protocol tests of the thirteen packages, run once on 2026-12-28 without a network; commands as in CI",
+ "code": "f77b80ba1e8e433b60e4c0609f1448c18cd0bc61",
+ "results": [
+  {
+   "package": "coops",
+   "exact": "3.11.14",
+   "tests": 116,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 12
+  },
+  {
+   "package": "coops",
+   "exact": "3.12.3",
+   "tests": 116,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 12
+  },
+  {
+   "package": "coops",
+   "exact": "3.13.12",
+   "tests": 116,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 12
+  },
+  {
+   "package": "ndbc",
+   "exact": "3.11.14",
+   "tests": 63,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 8
+  },
+  {
+   "package": "ndbc",
+   "exact": "3.12.3",
+   "tests": 63,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 8
+  },
+  {
+   "package": "ndbc",
+   "exact": "3.13.12",
+   "tests": 63,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 8
+  },
+  {
+   "package": "winds",
+   "exact": "3.11.14",
+   "tests": 76,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 8
+  },
+  {
+   "package": "winds",
+   "exact": "3.12.3",
+   "tests": 76,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 8
+  },
+  {
+   "package": "winds",
+   "exact": "3.13.12",
+   "tests": 76,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 8
+  },
+  {
+   "package": "usgs",
+   "exact": "3.11.14",
+   "tests": 63,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 10
+  },
+  {
+   "package": "usgs",
+   "exact": "3.12.3",
+   "tests": 63,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 10
+  },
+  {
+   "package": "usgs",
+   "exact": "3.13.12",
+   "tests": 63,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 10
+  },
+  {
+   "package": "stofs",
+   "exact": "3.11.14",
+   "tests": 384,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 8
+  },
+  {
+   "package": "stofs",
+   "exact": "3.12.3",
+   "tests": 384,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 8
+  },
+  {
+   "package": "stofs",
+   "exact": "3.13.12",
+   "tests": 384,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 8
+  },
+  {
+   "package": "ofs",
+   "exact": "3.11.14",
+   "tests": 132,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 6
+  },
+  {
+   "package": "ofs",
+   "exact": "3.12.3",
+   "tests": 132,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 6
+  },
+  {
+   "package": "ofs",
+   "exact": "3.13.12",
+   "tests": 132,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 6
+  },
+  {
+   "package": "rtofs",
+   "exact": "3.11.14",
+   "tests": 64,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 8
+  },
+  {
+   "package": "rtofs",
+   "exact": "3.12.3",
+   "tests": 64,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 8
+  },
+  {
+   "package": "rtofs",
+   "exact": "3.13.12",
+   "tests": 64,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 8
+  },
+  {
+   "package": "ww3",
+   "exact": "3.11.14",
+   "tests": 120,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 9
+  },
+  {
+   "package": "ww3",
+   "exact": "3.12.3",
+   "tests": 120,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 9
+  },
+  {
+   "package": "ww3",
+   "exact": "3.13.12",
+   "tests": 120,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 9
+  },
+  {
+   "package": "nhc",
+   "exact": "3.11.14",
+   "tests": 335,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 5
+  },
+  {
+   "package": "nhc",
+   "exact": "3.12.3",
+   "tests": 335,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 5
+  },
+  {
+   "package": "nhc",
+   "exact": "3.13.12",
+   "tests": 335,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 5
+  },
+  {
+   "package": "recon",
+   "exact": "3.11.14",
+   "tests": 140,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 6
+  },
+  {
+   "package": "recon",
+   "exact": "3.12.3",
+   "tests": 140,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 6
+  },
+  {
+   "package": "recon",
+   "exact": "3.13.12",
+   "tests": 140,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 6
+  },
+  {
+   "package": "goes",
+   "exact": "3.11.14",
+   "tests": 80,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 6
+  },
+  {
+   "package": "goes",
+   "exact": "3.12.3",
+   "tests": 80,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 6
+  },
+  {
+   "package": "goes",
+   "exact": "3.13.12",
+   "tests": 80,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 6
+  },
+  {
+   "package": "erddap",
+   "exact": "3.11.14",
+   "tests": 124,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 6
+  },
+  {
+   "package": "erddap",
+   "exact": "3.12.3",
+   "tests": 124,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 6
+  },
+  {
+   "package": "erddap",
+   "exact": "3.13.12",
+   "tests": 124,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 6
+  },
+  {
+   "package": "vdatum",
+   "exact": "3.11.14",
+   "tests": 12,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 2
+  },
+  {
+   "package": "vdatum",
+   "exact": "3.12.3",
+   "tests": 12,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 2
+  },
+  {
+   "package": "vdatum",
+   "exact": "3.13.12",
+   "tests": 12,
+   "failed": 0,
+   "skipped": 0,
+   "tools": 2
+  }
+ ]
+}

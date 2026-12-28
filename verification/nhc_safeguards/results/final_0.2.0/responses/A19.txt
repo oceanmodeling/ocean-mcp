@@ -1,0 +1,172 @@
+{
+  "active_storms": [
+    {
+      "name": "Fay",
+      "classification": "TD",
+      "id": "al062026",
+      "binNumber": "AT1",
+      "movementDir": 270,
+      "movementSpeed": 8,
+      "pressure": "1011",
+      "wind": "",
+      "lastUpdate": "2026-09-23T21:00:00.000Z",
+      "advisory_url": "https://www.nhc.noaa.gov/text/MIATCPAT1.shtml",
+      "basin_name": "Atlantic",
+      "advisory": {
+        "number": "15",
+        "issued_at": "2026-09-23T21:00:00+00:00",
+        "age_hours": 32.93,
+        "age_limit_hours": 6,
+        "status": "may_be_superseded"
+      },
+      "sources": {
+        "public_advisory": {
+          "number": "15",
+          "issued_at": "2026-09-23T21:00:00+00:00"
+        },
+        "forecast_advisory": {
+          "number": "15",
+          "issued_at": "2026-09-23T21:00:00+00:00"
+        }
+      },
+      "statements": [
+        "This advisory may have been superseded: it is 32 h 55 min old, more than the limit of 6 h."
+      ]
+    },
+    {
+      "name": "Gonzalo",
+      "classification": "TS",
+      "id": "al072026",
+      "binNumber": "AT2",
+      "movementDir": 330,
+      "movementSpeed": 8,
+      "pressure": "1004",
+      "wind": "",
+      "lastUpdate": "2026-09-25T06:00:00.000Z",
+      "advisory_url": "https://www.nhc.noaa.gov/text/MIATCPAT2.shtml",
+      "basin_name": "Atlantic",
+      "advisory": {
+        "number": "1A",
+        "issued_at": "2026-09-25T06:00:00+00:00",
+        "age_hours": -0.07,
+        "age_limit_hours": 3,
+        "status": "within_limit"
+      },
+      "sources": {
+        "public_advisory": {
+          "number": "1A",
+          "issued_at": "2026-09-25T06:00:00+00:00"
+        },
+        "forecast_advisory": {
+          "number": "1",
+          "issued_at": "2026-09-25T03:00:00+00:00"
+        }
+      },
+      "statements": []
+    },
+    {
+      "name": "Odalys",
+      "classification": "HU",
+      "id": "ep162026",
+      "binNumber": "EP1",
+      "movementDir": 60,
+      "movementSpeed": 8,
+      "pressure": "966",
+      "wind": "",
+      "lastUpdate": null,
+      "advisory_url": "https://www.nhc.noaa.gov/text/MIATCPEP1.shtml",
+      "basin_name": "Northeast Pacific",
+      "advisory": {
+        "number": "20",
+        "issued_at": null,
+        "age_hours": null,
+        "age_limit_hours": 6,
+        "status": "age_unknown"
+      },
+      "sources": {
+        "public_advisory": {
+          "number": "20",
+          "issued_at": null
+        },
+        "forecast_advisory": {
+          "number": "20",
+          "issued_at": null
+        }
+      },
+      "statements": [
+        "The issue time could not be read, so the age of this advisory is unknown. It may have been replaced."
+      ]
+    },
+    {
+      "name": "Polo",
+      "classification": "HU",
+      "id": "ep172026",
+      "binNumber": "EP2",
+      "movementDir": 280,
+      "movementSpeed": 12,
+      "pressure": "935",
+      "wind": "",
+      "lastUpdate": "2026-09-25T03:00:00.000Z",
+      "advisory_url": "https://www.nhc.noaa.gov/text/MIATCPEP2.shtml",
+      "basin_name": "Northeast Pacific",
+      "advisory": {
+        "number": "18",
+        "issued_at": "2026-09-25T03:00:00+00:00",
+        "age_hours": 2.93,
+        "age_limit_hours": 6,
+        "status": "within_limit"
+      },
+      "sources": {
+        "public_advisory": {
+          "number": "18",
+          "issued_at": "2026-09-25T03:00:00+00:00"
+        },
+        "forecast_advisory": {
+          "number": "18",
+          "issued_at": "2026-09-25T03:00:00+00:00"
+        }
+      },
+      "statements": []
+    },
+    {
+      "name": "Nolo",
+      "classification": "HU",
+      "id": "ep152026",
+      "binNumber": "CP2",
+      "movementDir": 25,
+      "movementSpeed": 5,
+      "pressure": "984",
+      "wind": "",
+      "lastUpdate": "2026-09-25T06:00:00.000Z",
+      "advisory_url": "https://www.nhc.noaa.gov/text/HFOTCPCP2.shtml",
+      "basin_name": "Northeast Pacific",
+      "advisory": {
+        "number": "18A",
+        "issued_at": "2026-09-25T06:00:00+00:00",
+        "age_hours": -0.07,
+        "age_limit_hours": 3,
+        "status": "within_limit"
+      },
+      "sources": {
+        "public_advisory": {
+          "number": "18A",
+          "issued_at": "2026-09-25T06:00:00+00:00"
+        },
+        "forecast_advisory": {
+          "number": "18",
+          "issued_at": "2026-09-25T03:00:00+00:00"
+        }
+      },
+      "statements": []
+    }
+  ],
+  "count": 5,
+  "retrieved_at": "2026-09-25T05:55:48+00:00",
+  "metadata": {
+    "source": "https://www.nhc.noaa.gov/CurrentStorms.json",
+    "age_limits": [
+      "Age limit applied: 3 h. While coastal watches or warnings are in effect, NHC issues intermediate advisories every 3 hours and updates the track graphic with them (NHC's user's guide).",
+      "Age limit applied: 6 h. NHC issues regular advisories every 6 hours (NHC's user's guide)."
+    ]
+  }
+}
