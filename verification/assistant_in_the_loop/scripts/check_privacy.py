@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Fail if personal data or session identifiers survive anywhere in the package (DESIGN.md 8).
+"""Fail if personal data or session identifiers survive in the package (DESIGN.md 8, amended by A6).
 
 Checked in every file: the e-mail addresses of the person running it (read at run time, never
 stored), the home path, the runtime directory, the temporary-directory prefix and the raw-output
 directory. Checked in every file except verbatim archived public responses
-(data/archive/*/bodies/): the login, account and Git names, and any e-mail address, UUID, and
-msg_/toolu_/req_ identifier.
+(data/archive/*/bodies/): the login, account and Git names, the part of each address before the @
+and the names in it, and any e-mail address, UUID, and msg_/toolu_/req_ identifier.
 
-A name of six or more characters is found anywhere, a shorter one only as a whole word, because
-four or five letters also occur inside other words. Not searched for: names made of COMMON_WORDS,
-names under four characters (scrub.py) and a home such as "/" or "/tmp". The last line of the
-output says how many names were searched for. A login that is another word of the package gives a
-false alarm.
+Names are found in upper and lower case. A name of five or more characters is found anywhere, one
+of four only as a whole word, because four letters also occur inside other words. Not searched
+for: names made of COMMON_WORDS, names under four characters and a home such as "/" or "/tmp". The
+last line of the output says how many names were searched for. Compressed files are not opened. A
+login that is another word of the package gives a false alarm.
 
 Usage: python3 check_privacy.py [RAW_DIR]      (tests: python3 scripts/test_check_privacy.py)
 """
@@ -27,14 +27,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from scrub import EMAIL_RE, PREFIXED_RE, UUID_RE, personal_strings  # noqa: E402
 
 PKG = Path(__file__).resolve().parent.parent
-# Account and organization names, and (last line) names of people, that are also words in the
-# package. As words they identify nobody. An entry turns the search for that name off, so keep the
-# list to words that do occur. "nobody" is the login set below for an account without one.
+# Account and organization names, and (last two lines) names of people, that also occur in the words
+# of the package ("peter" in Petersburg). They identify nobody there. An entry turns the search for
+# that name off, so keep the list to what does occur. "nobody" is the login set below for an account
+# without one.
 COMMON_WORDS = frozenset(
     """
     root user nobody owner default local home data work test build runner sandbox agent node
-    python noaa ocean anthropic claude code
-    king mark rich river rose will
+    python noaa ocean anthropic claude code coastal hydro storm surge tide waves
+    allen green john june king mark
+    peter rich river rose will
     """.split()
 )
 NAME = "login or name"
@@ -49,15 +51,18 @@ def own_patterns(
 ) -> list[tuple[re.Pattern[str], str]]:
     """The strings of the person running the check, each with the label used in a failure."""
     alnum = r"[^\W_]"
+    emails = [e for e in emails if "@" in e]
+    local = [e.split("@")[0] for e in emails]
+    parts = [p for s in local for p in re.findall(r"[^\W\d_]+", s)]
     out = []
-    for n in names:
-        if set(n.lower().split()) <= COMMON_WORDS:
+    for n in sorted({n.lower() for n in [*names, *local, *parts] if len(n) >= 4}):
+        if set(n.split()) <= COMMON_WORDS:
             continue
         word = re.escape(n)
-        if len(n) < 6:
+        if len(n) < 5:
             word = rf"(?<!{alnum}){word}(?!{alnum})"
-        out.append((re.compile(word), NAME))
-    literal = [(e, "own e-mail address") for e in emails if "@" in e]
+        out.append((re.compile(word, re.IGNORECASE), NAME))
+    literal = [(e, "own e-mail address") for e in emails]
     # A home of one component, as containers set it, names nobody and may match every path.
     if len(home.parts) > 2 or home.name == "root":
         literal.append((str(home), "home path"))

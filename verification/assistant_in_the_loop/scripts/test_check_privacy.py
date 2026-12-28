@@ -23,7 +23,8 @@ import check_privacy  # noqa: E402
 LOGIN = "qzlogin"
 SHORT = "qzlo"
 FULL_NAME = "Qz Fullname"
-ADDRESS = "@".join((LOGIN, "example.org"))
+SURNAME = "Qzsur"
+ADDRESS = "@".join((f"{SURNAME.lower()}.qzfirst7", "example.org"))
 HOME = Path("/home") / LOGIN
 UID = 4242
 BODIES = "data/archive/x/bodies"
@@ -49,11 +50,20 @@ class TestLeaksAreFound(unittest.TestCase):
                     found = labels(text.replace("{}", login), [login])
                     self.assertIn("login or name", found)
 
-    def test_long_login_inside_a_token(self):
-        """A login of six or more characters is also found inside a host name or a number."""
-        for text in (f"{LOGIN}2", f"{LOGIN}PC", f"x{LOGIN}"):
-            with self.subTest(text=text):
-                self.assertIn("login or name", labels(text))
+    def test_name_inside_a_longer_string(self):
+        """The login, the names of the address and the part before the @ are found in any case."""
+        for name in (LOGIN, SURNAME, "qzfirst", f"{SURNAME}.qzfirst7"):
+            for case in (str, str.lower, str.upper):
+                for text in ("/x/{}/y", "{}2", "x{}PC", "{}-ORG", "{}@host", "a/{}b/c"):
+                    with self.subTest(name=case(name), text=text):
+                        found = labels(text.replace("{}", case(name)), [LOGIN])
+                        self.assertIn("login or name", found)
+
+    def test_address_without_a_name(self):
+        """The part before the @ is found also when it holds no word of four letters."""
+        address = "@".join(("q1z2x3", "example.org"))
+        own = check_privacy.own_patterns([], [address], Path("/"), UID)
+        self.assertEqual(check_privacy.leaks(own, "/x/q1z2x3/y"), ["login or name"])
 
     def test_full_name(self):
         """A name of two words is found."""
