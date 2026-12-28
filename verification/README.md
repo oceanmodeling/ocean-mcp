@@ -39,7 +39,7 @@ With the deposit unpacked in a folder:
 ```
 export OCEAN_MCP_DEPOSIT=/path/to/unpacked/deposit
 cd verification/safeguards_comparison && ./run_all.sh
-cd ../sampled_evaluation && SESSIONS=skip ./run_all.sh     # about 100 minutes; about 4 h without skip
+cd ../sampled_evaluation && SESSIONS=skip ./run_all.sh     # about 1 hour; about 2.5 hours without skip
 ```
 
 - Step 0 of each script runs `inputs.py`. It checks every listed file by size and SHA-256, copies a

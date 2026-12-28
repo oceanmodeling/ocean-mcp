@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Repeat WP5 offline from the archives: no request reaches NOAA or any data host.
 #
-#   ./run_all.sh                  # everything (about 4 h, of which the sessions take 2.2 h)
+#   ./run_all.sh                  # everything (about 2.5 h, of which the sessions take 1.3 h)
 #   SESSIONS=skip ./run_all.sh    # check the archived session transcripts by SHA-256 and redo all
 #                                 # analysis from them; no MCP session runs, so this says nothing
 #                                 # about the servers
