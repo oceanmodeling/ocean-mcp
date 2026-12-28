@@ -7,9 +7,11 @@ directory. Checked in every file except verbatim archived public responses
 (data/archive/*/bodies/): the login, account and Git names, and any e-mail address, UUID, and
 msg_/toolu_/req_ identifier.
 
-A name counts only as a whole word, so a short login does not match inside a longer word. Not
-searched for: names in COMMON_WORDS, names shorter than four characters (scrub.py) and a home
-path of one component. A login that is another word of the package gives a false alarm.
+A name of six or more characters is found anywhere, a shorter one only as a whole word, because
+four or five letters also occur inside other words. Not searched for: names made of COMMON_WORDS,
+names under four characters (scrub.py) and a home such as "/" or "/tmp". The last line of the
+output says how many names were searched for. A login that is another word of the package gives a
+false alarm.
 
 Usage: python3 check_privacy.py [RAW_DIR]      (tests: python3 scripts/test_check_privacy.py)
 """
@@ -31,11 +33,15 @@ PKG = Path(__file__).resolve().parent.parent
 COMMON_WORDS = frozenset(
     """
     root user nobody owner default local home data work test build runner sandbox agent node
-    python noaa ocean anthropic claude
+    python noaa ocean anthropic claude code
     king mark rich river rose will
     """.split()
 )
 NAME = "login or name"
+# Escapes of JSON, URLs and terminal colours. In "\nlogin" the n would hide a short login.
+ESCAPE = re.compile(
+    r"(?:\\u001b|\x1b)\[[0-9;]*m|\\u[0-9a-fA-F]{4}|\\[abfnrtv]|%[0-9a-fA-F]{2}"
+)
 
 
 def own_patterns(
@@ -43,20 +49,31 @@ def own_patterns(
 ) -> list[tuple[re.Pattern[str], str]]:
     """The strings of the person running the check, each with the label used in a failure."""
     alnum = r"[^\W_]"
-    out = [
-        (re.compile(rf"(?<!{alnum}){re.escape(n)}(?!{alnum})"), NAME)
-        for n in names
-        if n.lower() not in COMMON_WORDS
-    ]
-    literal = [(e, "own e-mail address") for e in emails]
-    # A home of one component ("/", "/tmp", "/root") names nobody.
-    if len(home.parts) > 2:
+    out = []
+    for n in names:
+        if set(n.lower().split()) <= COMMON_WORDS:
+            continue
+        word = re.escape(n)
+        if len(n) < 6:
+            word = rf"(?<!{alnum}){word}(?!{alnum})"
+        out.append((re.compile(word), NAME))
+    literal = [(e, "own e-mail address") for e in emails if "@" in e]
+    # A home of one component, as containers set it, names nobody and may match every path.
+    if len(home.parts) > 2 or home.name == "root":
         literal.append((str(home), "home path"))
     literal.append((f"/run/user/{uid}", "runtime directory"))
     literal.append((f"/tmp/claude-{uid}", "temporary directory"))
     if raw is not None:
         literal.append((str(raw), "raw-output directory"))
     return out + [(re.compile(re.escape(s)), what) for s, what in literal]
+
+
+def leaks(
+    own: list[tuple[re.Pattern[str], str]], text: str, public: bool = False
+) -> list[str]:
+    """Labels of the patterns found in text; names are not searched for in a public response."""
+    both = text + "\n" + ESCAPE.sub(" ", text)
+    return [w for rx, w in own if not (public and w == NAME) and rx.search(both)]
 
 
 def patterns_here(raw: Path | None = None) -> list[tuple[re.Pattern[str], str]]:
@@ -85,12 +102,9 @@ def main() -> int:
             text = data.decode("utf-8")
         except UnicodeDecodeError:
             text = data.decode("latin-1")
-        public = "bodies" in f.parts
-        bad.extend(
-            (f, what)
-            for rx, what in own
-            if not (public and what == NAME) and rx.search(text)
-        )
+        rel = f.relative_to(PKG).parts
+        public = rel[:2] == ("data", "archive") and "bodies" in rel
+        bad.extend((f, what) for what in leaks(own, text, public))
         if public or (
             f.parent.name in ("supp2026", "ian2022") and f.name == "index.json"
         ):
@@ -105,7 +119,10 @@ def main() -> int:
                 bad.append((f, what))
     for f, what in bad:
         print(f"PRIVACY FAIL: {f.relative_to(PKG)}: {what}")
-    print(f"checked {len(files)} files: {'FAIL' if bad else 'clean'}")
+    n = sum(what == NAME for _, what in own)
+    print(
+        f"checked {len(files)} files (names searched for: {n}): {'FAIL' if bad else 'clean'}"
+    )
     return 1 if bad else 0
 
 

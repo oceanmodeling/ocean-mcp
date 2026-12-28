@@ -21,26 +21,39 @@ import check_privacy  # noqa: E402
 
 # Invented. The address and the paths are assembled so that this file passes the check itself.
 LOGIN = "qzlogin"
+SHORT = "qzlo"
 FULL_NAME = "Qz Fullname"
 ADDRESS = "@".join((LOGIN, "example.org"))
 HOME = Path("/home") / LOGIN
 UID = 4242
+BODIES = "data/archive/x/bodies"
 
 
 def labels(text: str, names=(LOGIN, FULL_NAME), home: Path = HOME) -> set[str]:
     """Labels of the patterns that match text for the invented account."""
     own = check_privacy.own_patterns(list(names), [ADDRESS], home, UID)
-    return {what for rx, what in own if rx.search(text)}
+    return set(check_privacy.leaks(own, text))
 
 
 class TestLeaksAreFound(unittest.TestCase):
     """The strings of the person running the check are found wherever they stand."""
 
     def test_login(self):
-        """The login is found alone, in paths, and next to punctuation."""
-        for text in ("by {} on", "/x/{}/y", "-home-{}-src", "_{}_", '"{}"'):
+        """A login is found alone, in paths, next to punctuation and after an escape."""
+        for text in (
+            *("by {} on", "/x/{}/y", "-home-{}-src", "_{}_", '"{}"'),
+            *(r"\n{} 4096", r"\t{}", r"\u001b[32m{}", r"\u2014{}", "%2Fx%2F{}%2F"),
+        ):
+            for login in (LOGIN, SHORT):
+                with self.subTest(text=text, login=login):
+                    found = labels(text.replace("{}", login), [login])
+                    self.assertIn("login or name", found)
+
+    def test_long_login_inside_a_token(self):
+        """A login of six or more characters is also found inside a host name or a number."""
+        for text in (f"{LOGIN}2", f"{LOGIN}PC", f"x{LOGIN}"):
             with self.subTest(text=text):
-                self.assertIn("login or name", labels(text.format(LOGIN)))
+                self.assertIn("login or name", labels(text))
 
     def test_full_name(self):
         """A name of two words is found."""
@@ -62,10 +75,17 @@ class TestLeaksAreFound(unittest.TestCase):
         home = Path("/home") / "runner"
         self.assertEqual(labels("the runner", ["runner"], home), set())
         self.assertEqual(labels(f"{home}/x", ["runner"], home), {"home path"})
+        home = Path("/") / "root"
+        self.assertEqual(labels(f"{home}/x", ["root"], home), {"home path"})
 
 
 class TestNoFalseAlarm(unittest.TestCase):
     """Strings that identify nobody do not fail the package."""
+
+    def test_git_identity_that_names_nobody(self):
+        """A Git name made of common words and an address without @ are not searched for."""
+        own = check_privacy.own_patterns(["Claude Code"], ["none"], Path("/"), UID)
+        self.assertEqual(check_privacy.leaks(own, "Claude Code, none"), [])
 
     def test_login_inside_a_longer_word(self):
         """A short login inside a longer word or an encoded string is not a match."""
@@ -89,20 +109,22 @@ class TestScript(unittest.TestCase):
     """The script as run_all.sh starts it."""
 
     def run_script(self, script: Path, *args: str, **env: str):
-        """Run a copy of the script as the invented account, with a container-style home."""
+        """Run the script as the invented account, away from this machine's Git settings."""
+        git = {"GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_SYSTEM": os.devnull}
         return subprocess.run(
             [sys.executable, str(script), *args],
-            env={**os.environ, "LOGNAME": LOGIN, "HOME": "/", **env},
+            cwd="/",
+            env={**os.environ, **git, "LOGNAME": LOGIN, "HOME": "/", **env},
             capture_output=True,
             text=True,
         )
 
     def small_package(self) -> Path:
-        """A temporary package that holds only the two scripts and an empty bodies/."""
+        """A temporary package that holds only the two scripts and two empty folders."""
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         pkg = Path(tmp.name).resolve() / "pkg"
-        for folder in ("scripts", "bodies"):
+        for folder in ("scripts", BODIES, "runs/bodies"):
             (pkg / folder).mkdir(parents=True)
         for name in ("check_privacy.py", "scrub.py"):
             shutil.copy(SCRIPTS / name, pkg / "scripts")
@@ -120,18 +142,20 @@ class TestScript(unittest.TestCase):
         pkg = self.small_package()
         script = pkg / "scripts/check_privacy.py"
         self.assertEqual(self.run_script(script).returncode, 0)
-        for name in ("note.md", "bodies/page.html"):
+        for name in ("note.md", "runs/bodies/log.txt", f"{BODIES}/page.html"):
             (pkg / name).write_text(f"by {LOGIN}\n")
         r = self.run_script(script)
         self.assertEqual(r.returncode, 1)
         self.assertIn("note.md: login or name", r.stdout)
+        self.assertIn("log.txt: login or name", r.stdout)
         self.assertNotIn("page.html", r.stdout)
+        self.assertIn("names searched for: 1", r.stdout)
 
     def test_other_strings_fail_in_a_public_response(self):
         """The address and the four paths are reported wherever they stand."""
         pkg = self.small_package()
         raw, uid = pkg.parent / "raw", os.getuid()
-        (pkg / "bodies/page.html").write_text(
+        (pkg / BODIES / "page.html").write_text(
             f"{ADDRESS} {HOME}/x /run/user/{uid} /tmp/claude-{uid} {raw}/r001"
         )
         git = {"KEY_0": "user.email", "VALUE_0": ADDRESS, "COUNT": "1"}
