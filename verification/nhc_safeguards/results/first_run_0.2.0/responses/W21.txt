@@ -1,0 +1,47 @@
+{
+  "storm_id": "EP182026",
+  "bin_number": "EP3",
+  "watches_warnings": [
+    {
+      "stormname": "Rachel",
+      "tcww": "TWA",
+      "basin": "EP",
+      "advdate": "900 AM CST Mon Sep 28 2026",
+      "advisnum": "6"
+    },
+    {
+      "stormname": "Rachel",
+      "tcww": "TWR",
+      "basin": "EP",
+      "advdate": "900 AM CST Mon Sep 28 2026",
+      "advisnum": "6"
+    }
+  ],
+  "retrieved_at": "2026-09-28T16:25:50+00:00",
+  "metadata": {
+    "basin": "EP",
+    "basin_name": "Northeast Pacific",
+    "retrieved_at": "2026-09-28T16:25:50+00:00",
+    "advisory": {
+      "number": "6",
+      "issued_at": "2026-09-28T15:00:00+00:00",
+      "age_hours": 1.43,
+      "age_limit_hours": 3,
+      "status": "within_limit"
+    },
+    "sources": {
+      "map_service": {
+        "number": "6",
+        "issued_at": "2026-09-28T15:00:00+00:00"
+      },
+      "active_storms_file": {
+        "number": "6",
+        "issued_at": "2026-09-28T15:00:00+00:00",
+        "entry": "publicAdvisory"
+      }
+    },
+    "sources_disagree": false,
+    "statements": [],
+    "age_limit": "Age limit applied: 3 h. While coastal watches or warnings are in effect, NHC issues intermediate advisories every 3 hours and updates the track graphic with them (NHC's user's guide)."
+  }
+}

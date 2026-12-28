@@ -1,0 +1,4699 @@
+{
+  "storm_id": "EP182026",
+  "source": "ATCF B-deck",
+  "track_points": [
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-09-25 00:00 UTC",
+      "lat": 9.2,
+      "lon": -92.6,
+      "max_wind": 20,
+      "min_pressure": 1010,
+      "status": "DB",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 50,
+      "radii_34kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Depression"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-09-25 06:00 UTC",
+      "lat": 10.2,
+      "lon": -93.6,
+      "max_wind": 20,
+      "min_pressure": 1010,
+      "status": "DB",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 50,
+      "radii_34kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Depression"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-09-25 12:00 UTC",
+      "lat": 11.2,
+      "lon": -94.6,
+      "max_wind": 20,
+      "min_pressure": 1010,
+      "status": "DB",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 50,
+      "radii_34kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Depression"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-09-25 18:00 UTC",
+      "lat": 11.2,
+      "lon": -95.6,
+      "max_wind": 20,
+      "min_pressure": 1009,
+      "status": "DB",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": null,
+      "radii_34kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Depression"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-09-26 00:00 UTC",
+      "lat": 11.3,
+      "lon": -96.1,
+      "max_wind": 25,
+      "min_pressure": 1008,
+      "status": "DB",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 60,
+      "radii_34kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Depression"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-09-26 06:00 UTC",
+      "lat": 11.4,
+      "lon": -96.7,
+      "max_wind": 25,
+      "min_pressure": 1008,
+      "status": "DB",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 60,
+      "radii_34kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Depression"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-09-26 12:00 UTC",
+      "lat": 11.7,
+      "lon": -97.3,
+      "max_wind": 25,
+      "min_pressure": 1008,
+      "status": "DB",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 60,
+      "radii_34kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Depression"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-09-26 18:00 UTC",
+      "lat": 11.9,
+      "lon": -97.6,
+      "max_wind": 25,
+      "min_pressure": 1008,
+      "status": "DB",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 60,
+      "radii_34kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Depression"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-09-27 00:00 UTC",
+      "lat": 12.2,
+      "lon": -97.9,
+      "max_wind": 25,
+      "min_pressure": 1008,
+      "status": "DB",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 60,
+      "radii_34kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Depression"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-09-27 06:00 UTC",
+      "lat": 12.4,
+      "lon": -98.1,
+      "max_wind": 30,
+      "min_pressure": 1008,
+      "status": "TD",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 70,
+      "radii_34kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Depression"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-09-27 12:00 UTC",
+      "lat": 12.6,
+      "lon": -98.4,
+      "max_wind": 30,
+      "min_pressure": 1006,
+      "status": "TD",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 70,
+      "radii_34kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Depression"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-09-27 18:00 UTC",
+      "lat": 12.7,
+      "lon": -98.9,
+      "max_wind": 35,
+      "min_pressure": 1005,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 50,
+      "radii_34kt": [
+        60,
+        60,
+        60,
+        0
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-09-28 00:00 UTC",
+      "lat": 12.8,
+      "lon": -99.5,
+      "max_wind": 35,
+      "min_pressure": 1003,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 50,
+      "radii_34kt": [
+        120,
+        80,
+        80,
+        120
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-09-28 06:00 UTC",
+      "lat": 13.1,
+      "lon": -100.2,
+      "max_wind": 40,
+      "min_pressure": 1001,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 50,
+      "radii_34kt": [
+        80,
+        140,
+        140,
+        40
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-09-28 12:00 UTC",
+      "lat": 13.6,
+      "lon": -100.8,
+      "max_wind": 45,
+      "min_pressure": 999,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 50,
+      "radii_34kt": [
+        80,
+        140,
+        140,
+        40
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-09-28 18:00 UTC",
+      "lat": 13.9,
+      "lon": -101.6,
+      "max_wind": 45,
+      "min_pressure": 999,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 50,
+      "radii_34kt": [
+        80,
+        140,
+        140,
+        40
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-09-29 00:00 UTC",
+      "lat": 14.2,
+      "lon": -102.7,
+      "max_wind": 50,
+      "min_pressure": 997,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        90,
+        140,
+        140,
+        60
+      ],
+      "radii_50kt": [
+        40,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-09-29 00:00 UTC",
+      "lat": 14.2,
+      "lon": -102.7,
+      "max_wind": 50,
+      "min_pressure": 997,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        90,
+        140,
+        140,
+        60
+      ],
+      "radii_50kt": [
+        40,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-09-29 06:00 UTC",
+      "lat": 14.5,
+      "lon": -103.8,
+      "max_wind": 50,
+      "min_pressure": 992,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        120,
+        140,
+        140,
+        60
+      ],
+      "radii_50kt": [
+        40,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-09-29 06:00 UTC",
+      "lat": 14.5,
+      "lon": -103.8,
+      "max_wind": 50,
+      "min_pressure": 992,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        120,
+        140,
+        140,
+        60
+      ],
+      "radii_50kt": [
+        40,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-09-29 12:00 UTC",
+      "lat": 15.1,
+      "lon": -104.4,
+      "max_wind": 55,
+      "min_pressure": 993,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        120,
+        140,
+        140,
+        110
+      ],
+      "radii_50kt": [
+        50,
+        60,
+        60,
+        50
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-09-29 12:00 UTC",
+      "lat": 15.1,
+      "lon": -104.4,
+      "max_wind": 55,
+      "min_pressure": 993,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        120,
+        140,
+        140,
+        110
+      ],
+      "radii_50kt": [
+        50,
+        60,
+        60,
+        50
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-09-29 18:00 UTC",
+      "lat": 15.8,
+      "lon": -105.4,
+      "max_wind": 60,
+      "min_pressure": 989,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        160,
+        140,
+        120,
+        150
+      ],
+      "radii_50kt": [
+        60,
+        65,
+        60,
+        40
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-09-29 18:00 UTC",
+      "lat": 15.8,
+      "lon": -105.4,
+      "max_wind": 60,
+      "min_pressure": 989,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        160,
+        140,
+        120,
+        150
+      ],
+      "radii_50kt": [
+        60,
+        65,
+        60,
+        40
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-09-30 00:00 UTC",
+      "lat": 16.6,
+      "lon": -106.3,
+      "max_wind": 60,
+      "min_pressure": 989,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        170,
+        140,
+        100,
+        160
+      ],
+      "radii_50kt": [
+        60,
+        60,
+        40,
+        40
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-09-30 00:00 UTC",
+      "lat": 16.6,
+      "lon": -106.3,
+      "max_wind": 60,
+      "min_pressure": 989,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        170,
+        140,
+        100,
+        160
+      ],
+      "radii_50kt": [
+        60,
+        60,
+        40,
+        40
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-09-30 06:00 UTC",
+      "lat": 17.3,
+      "lon": -106.9,
+      "max_wind": 70,
+      "min_pressure": 979,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 20,
+      "radii_34kt": [
+        120,
+        140,
+        100,
+        140
+      ],
+      "radii_50kt": [
+        60,
+        60,
+        40,
+        40
+      ],
+      "radii_64kt": [
+        20,
+        20,
+        0,
+        0
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-09-30 06:00 UTC",
+      "lat": 17.3,
+      "lon": -106.9,
+      "max_wind": 70,
+      "min_pressure": 979,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 20,
+      "radii_34kt": [
+        120,
+        140,
+        100,
+        140
+      ],
+      "radii_50kt": [
+        60,
+        60,
+        40,
+        40
+      ],
+      "radii_64kt": [
+        20,
+        20,
+        0,
+        0
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-09-30 06:00 UTC",
+      "lat": 17.3,
+      "lon": -106.9,
+      "max_wind": 70,
+      "min_pressure": 979,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 20,
+      "radii_34kt": [
+        120,
+        140,
+        100,
+        140
+      ],
+      "radii_50kt": [
+        60,
+        60,
+        40,
+        40
+      ],
+      "radii_64kt": [
+        20,
+        20,
+        0,
+        0
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-09-30 12:00 UTC",
+      "lat": 17.8,
+      "lon": -107.5,
+      "max_wind": 75,
+      "min_pressure": 979,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 20,
+      "radii_34kt": [
+        120,
+        140,
+        100,
+        140
+      ],
+      "radii_50kt": [
+        60,
+        60,
+        40,
+        40
+      ],
+      "radii_64kt": [
+        20,
+        20,
+        0,
+        0
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-09-30 12:00 UTC",
+      "lat": 17.8,
+      "lon": -107.5,
+      "max_wind": 75,
+      "min_pressure": 979,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 20,
+      "radii_34kt": [
+        120,
+        140,
+        100,
+        140
+      ],
+      "radii_50kt": [
+        60,
+        60,
+        40,
+        40
+      ],
+      "radii_64kt": [
+        20,
+        20,
+        0,
+        0
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-09-30 12:00 UTC",
+      "lat": 17.8,
+      "lon": -107.5,
+      "max_wind": 75,
+      "min_pressure": 979,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 20,
+      "radii_34kt": [
+        120,
+        140,
+        100,
+        140
+      ],
+      "radii_50kt": [
+        60,
+        60,
+        40,
+        40
+      ],
+      "radii_64kt": [
+        20,
+        20,
+        0,
+        0
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-09-30 18:00 UTC",
+      "lat": 18.4,
+      "lon": -107.8,
+      "max_wind": 75,
+      "min_pressure": 978,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 20,
+      "radii_34kt": [
+        120,
+        130,
+        110,
+        130
+      ],
+      "radii_50kt": [
+        60,
+        60,
+        40,
+        40
+      ],
+      "radii_64kt": [
+        30,
+        30,
+        0,
+        0
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-09-30 18:00 UTC",
+      "lat": 18.4,
+      "lon": -107.8,
+      "max_wind": 75,
+      "min_pressure": 978,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 20,
+      "radii_34kt": [
+        120,
+        130,
+        110,
+        130
+      ],
+      "radii_50kt": [
+        60,
+        60,
+        40,
+        40
+      ],
+      "radii_64kt": [
+        30,
+        30,
+        0,
+        0
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-09-30 18:00 UTC",
+      "lat": 18.4,
+      "lon": -107.8,
+      "max_wind": 75,
+      "min_pressure": 978,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 20,
+      "radii_34kt": [
+        120,
+        130,
+        110,
+        130
+      ],
+      "radii_50kt": [
+        60,
+        60,
+        40,
+        40
+      ],
+      "radii_64kt": [
+        30,
+        30,
+        0,
+        0
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-01 00:00 UTC",
+      "lat": 19.0,
+      "lon": -108.3,
+      "max_wind": 75,
+      "min_pressure": 978,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 20,
+      "radii_34kt": [
+        120,
+        130,
+        110,
+        130
+      ],
+      "radii_50kt": [
+        60,
+        60,
+        40,
+        40
+      ],
+      "radii_64kt": [
+        30,
+        30,
+        0,
+        0
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-01 00:00 UTC",
+      "lat": 19.0,
+      "lon": -108.3,
+      "max_wind": 75,
+      "min_pressure": 978,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 20,
+      "radii_34kt": [
+        120,
+        130,
+        110,
+        130
+      ],
+      "radii_50kt": [
+        60,
+        60,
+        40,
+        40
+      ],
+      "radii_64kt": [
+        30,
+        30,
+        0,
+        0
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-01 00:00 UTC",
+      "lat": 19.0,
+      "lon": -108.3,
+      "max_wind": 75,
+      "min_pressure": 978,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 20,
+      "radii_34kt": [
+        120,
+        130,
+        110,
+        130
+      ],
+      "radii_50kt": [
+        60,
+        60,
+        40,
+        40
+      ],
+      "radii_64kt": [
+        30,
+        30,
+        0,
+        0
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-01 06:00 UTC",
+      "lat": 19.2,
+      "lon": -108.8,
+      "max_wind": 80,
+      "min_pressure": 975,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 20,
+      "radii_34kt": [
+        120,
+        130,
+        110,
+        130
+      ],
+      "radii_50kt": [
+        60,
+        60,
+        40,
+        40
+      ],
+      "radii_64kt": [
+        30,
+        30,
+        0,
+        0
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-01 06:00 UTC",
+      "lat": 19.2,
+      "lon": -108.8,
+      "max_wind": 80,
+      "min_pressure": 975,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 20,
+      "radii_34kt": [
+        120,
+        130,
+        110,
+        130
+      ],
+      "radii_50kt": [
+        60,
+        60,
+        40,
+        40
+      ],
+      "radii_64kt": [
+        30,
+        30,
+        0,
+        0
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-01 06:00 UTC",
+      "lat": 19.2,
+      "lon": -108.8,
+      "max_wind": 80,
+      "min_pressure": 975,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 20,
+      "radii_34kt": [
+        120,
+        130,
+        110,
+        130
+      ],
+      "radii_50kt": [
+        60,
+        60,
+        40,
+        40
+      ],
+      "radii_64kt": [
+        30,
+        30,
+        0,
+        0
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-01 12:00 UTC",
+      "lat": 19.4,
+      "lon": -109.2,
+      "max_wind": 90,
+      "min_pressure": 964,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 20,
+      "radii_34kt": [
+        120,
+        130,
+        110,
+        130
+      ],
+      "radii_50kt": [
+        60,
+        60,
+        40,
+        40
+      ],
+      "radii_64kt": [
+        30,
+        30,
+        10,
+        10
+      ],
+      "category": "Category 2"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-01 12:00 UTC",
+      "lat": 19.4,
+      "lon": -109.2,
+      "max_wind": 90,
+      "min_pressure": 964,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 20,
+      "radii_34kt": [
+        120,
+        130,
+        110,
+        130
+      ],
+      "radii_50kt": [
+        60,
+        60,
+        40,
+        40
+      ],
+      "radii_64kt": [
+        30,
+        30,
+        10,
+        10
+      ],
+      "category": "Category 2"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-01 12:00 UTC",
+      "lat": 19.4,
+      "lon": -109.2,
+      "max_wind": 90,
+      "min_pressure": 964,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 20,
+      "radii_34kt": [
+        120,
+        130,
+        110,
+        130
+      ],
+      "radii_50kt": [
+        60,
+        60,
+        40,
+        40
+      ],
+      "radii_64kt": [
+        30,
+        30,
+        10,
+        10
+      ],
+      "category": "Category 2"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-01 18:00 UTC",
+      "lat": 19.4,
+      "lon": -109.4,
+      "max_wind": 100,
+      "min_pressure": 955,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 15,
+      "radii_34kt": [
+        130,
+        130,
+        120,
+        130
+      ],
+      "radii_50kt": [
+        60,
+        60,
+        50,
+        60
+      ],
+      "radii_64kt": [
+        35,
+        30,
+        20,
+        20
+      ],
+      "category": "Category 3"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-01 18:00 UTC",
+      "lat": 19.4,
+      "lon": -109.4,
+      "max_wind": 100,
+      "min_pressure": 955,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 15,
+      "radii_34kt": [
+        130,
+        130,
+        120,
+        130
+      ],
+      "radii_50kt": [
+        60,
+        60,
+        50,
+        60
+      ],
+      "radii_64kt": [
+        35,
+        30,
+        20,
+        20
+      ],
+      "category": "Category 3"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-01 18:00 UTC",
+      "lat": 19.4,
+      "lon": -109.4,
+      "max_wind": 100,
+      "min_pressure": 955,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 15,
+      "radii_34kt": [
+        130,
+        130,
+        120,
+        130
+      ],
+      "radii_50kt": [
+        60,
+        60,
+        50,
+        60
+      ],
+      "radii_64kt": [
+        35,
+        30,
+        20,
+        20
+      ],
+      "category": "Category 3"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-02 00:00 UTC",
+      "lat": 19.4,
+      "lon": -109.6,
+      "max_wind": 105,
+      "min_pressure": 950,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 15,
+      "radii_34kt": [
+        130,
+        130,
+        120,
+        130
+      ],
+      "radii_50kt": [
+        70,
+        60,
+        50,
+        70
+      ],
+      "radii_64kt": [
+        40,
+        30,
+        25,
+        35
+      ],
+      "category": "Category 3"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-02 00:00 UTC",
+      "lat": 19.4,
+      "lon": -109.6,
+      "max_wind": 105,
+      "min_pressure": 950,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 15,
+      "radii_34kt": [
+        130,
+        130,
+        120,
+        130
+      ],
+      "radii_50kt": [
+        70,
+        60,
+        50,
+        70
+      ],
+      "radii_64kt": [
+        40,
+        30,
+        25,
+        35
+      ],
+      "category": "Category 3"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-02 00:00 UTC",
+      "lat": 19.4,
+      "lon": -109.6,
+      "max_wind": 105,
+      "min_pressure": 950,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 15,
+      "radii_34kt": [
+        130,
+        130,
+        120,
+        130
+      ],
+      "radii_50kt": [
+        70,
+        60,
+        50,
+        70
+      ],
+      "radii_64kt": [
+        40,
+        30,
+        25,
+        35
+      ],
+      "category": "Category 3"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-02 06:00 UTC",
+      "lat": 19.4,
+      "lon": -110.1,
+      "max_wind": 105,
+      "min_pressure": 950,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 15,
+      "radii_34kt": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "radii_50kt": [
+        70,
+        60,
+        50,
+        70
+      ],
+      "radii_64kt": [
+        40,
+        30,
+        25,
+        35
+      ],
+      "category": "Category 3"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-02 06:00 UTC",
+      "lat": 19.4,
+      "lon": -110.1,
+      "max_wind": 105,
+      "min_pressure": 950,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 15,
+      "radii_34kt": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "radii_50kt": [
+        70,
+        60,
+        50,
+        70
+      ],
+      "radii_64kt": [
+        40,
+        30,
+        25,
+        35
+      ],
+      "category": "Category 3"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-02 06:00 UTC",
+      "lat": 19.4,
+      "lon": -110.1,
+      "max_wind": 105,
+      "min_pressure": 950,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 15,
+      "radii_34kt": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "radii_50kt": [
+        70,
+        60,
+        50,
+        70
+      ],
+      "radii_64kt": [
+        40,
+        30,
+        25,
+        35
+      ],
+      "category": "Category 3"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-02 12:00 UTC",
+      "lat": 19.3,
+      "lon": -110.6,
+      "max_wind": 95,
+      "min_pressure": 959,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 15,
+      "radii_34kt": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "radii_50kt": [
+        70,
+        60,
+        50,
+        70
+      ],
+      "radii_64kt": [
+        40,
+        30,
+        25,
+        35
+      ],
+      "category": "Category 2"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-02 12:00 UTC",
+      "lat": 19.3,
+      "lon": -110.6,
+      "max_wind": 95,
+      "min_pressure": 959,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 15,
+      "radii_34kt": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "radii_50kt": [
+        70,
+        60,
+        50,
+        70
+      ],
+      "radii_64kt": [
+        40,
+        30,
+        25,
+        35
+      ],
+      "category": "Category 2"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-02 12:00 UTC",
+      "lat": 19.3,
+      "lon": -110.6,
+      "max_wind": 95,
+      "min_pressure": 959,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 15,
+      "radii_34kt": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "radii_50kt": [
+        70,
+        60,
+        50,
+        70
+      ],
+      "radii_64kt": [
+        40,
+        30,
+        25,
+        35
+      ],
+      "category": "Category 2"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-02 18:00 UTC",
+      "lat": 19.3,
+      "lon": -110.9,
+      "max_wind": 90,
+      "min_pressure": 963,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 20,
+      "radii_34kt": [
+        130,
+        120,
+        120,
+        130
+      ],
+      "radii_50kt": [
+        80,
+        60,
+        50,
+        70
+      ],
+      "radii_64kt": [
+        40,
+        35,
+        25,
+        40
+      ],
+      "category": "Category 2"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-02 18:00 UTC",
+      "lat": 19.3,
+      "lon": -110.9,
+      "max_wind": 90,
+      "min_pressure": 963,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 20,
+      "radii_34kt": [
+        130,
+        120,
+        120,
+        130
+      ],
+      "radii_50kt": [
+        80,
+        60,
+        50,
+        70
+      ],
+      "radii_64kt": [
+        40,
+        35,
+        25,
+        40
+      ],
+      "category": "Category 2"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-02 18:00 UTC",
+      "lat": 19.3,
+      "lon": -110.9,
+      "max_wind": 90,
+      "min_pressure": 963,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 20,
+      "radii_34kt": [
+        130,
+        120,
+        120,
+        130
+      ],
+      "radii_50kt": [
+        80,
+        60,
+        50,
+        70
+      ],
+      "radii_64kt": [
+        40,
+        35,
+        25,
+        40
+      ],
+      "category": "Category 2"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-03 00:00 UTC",
+      "lat": 19.3,
+      "lon": -111.3,
+      "max_wind": 90,
+      "min_pressure": 963,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 25,
+      "radii_34kt": [
+        130,
+        120,
+        110,
+        130
+      ],
+      "radii_50kt": [
+        80,
+        60,
+        50,
+        70
+      ],
+      "radii_64kt": [
+        40,
+        35,
+        25,
+        40
+      ],
+      "category": "Category 2"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-03 00:00 UTC",
+      "lat": 19.3,
+      "lon": -111.3,
+      "max_wind": 90,
+      "min_pressure": 963,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 25,
+      "radii_34kt": [
+        130,
+        120,
+        110,
+        130
+      ],
+      "radii_50kt": [
+        80,
+        60,
+        50,
+        70
+      ],
+      "radii_64kt": [
+        40,
+        35,
+        25,
+        40
+      ],
+      "category": "Category 2"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-03 00:00 UTC",
+      "lat": 19.3,
+      "lon": -111.3,
+      "max_wind": 90,
+      "min_pressure": 963,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 25,
+      "radii_34kt": [
+        130,
+        120,
+        110,
+        130
+      ],
+      "radii_50kt": [
+        80,
+        60,
+        50,
+        70
+      ],
+      "radii_64kt": [
+        40,
+        35,
+        25,
+        40
+      ],
+      "category": "Category 2"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-03 06:00 UTC",
+      "lat": 19.3,
+      "lon": -111.6,
+      "max_wind": 85,
+      "min_pressure": 968,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        130,
+        120,
+        100,
+        130
+      ],
+      "radii_50kt": [
+        80,
+        60,
+        50,
+        70
+      ],
+      "radii_64kt": [
+        40,
+        35,
+        25,
+        40
+      ],
+      "category": "Category 2"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-03 06:00 UTC",
+      "lat": 19.3,
+      "lon": -111.6,
+      "max_wind": 85,
+      "min_pressure": 968,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        130,
+        120,
+        100,
+        130
+      ],
+      "radii_50kt": [
+        80,
+        60,
+        50,
+        70
+      ],
+      "radii_64kt": [
+        40,
+        35,
+        25,
+        40
+      ],
+      "category": "Category 2"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-03 06:00 UTC",
+      "lat": 19.3,
+      "lon": -111.6,
+      "max_wind": 85,
+      "min_pressure": 968,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        130,
+        120,
+        100,
+        130
+      ],
+      "radii_50kt": [
+        80,
+        60,
+        50,
+        70
+      ],
+      "radii_64kt": [
+        40,
+        35,
+        25,
+        40
+      ],
+      "category": "Category 2"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-03 12:00 UTC",
+      "lat": 19.5,
+      "lon": -111.9,
+      "max_wind": 75,
+      "min_pressure": 973,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        130,
+        120,
+        100,
+        120
+      ],
+      "radii_50kt": [
+        80,
+        60,
+        50,
+        70
+      ],
+      "radii_64kt": [
+        40,
+        35,
+        25,
+        35
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-03 12:00 UTC",
+      "lat": 19.5,
+      "lon": -111.9,
+      "max_wind": 75,
+      "min_pressure": 973,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        130,
+        120,
+        100,
+        120
+      ],
+      "radii_50kt": [
+        80,
+        60,
+        50,
+        70
+      ],
+      "radii_64kt": [
+        40,
+        35,
+        25,
+        35
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-03 12:00 UTC",
+      "lat": 19.5,
+      "lon": -111.9,
+      "max_wind": 75,
+      "min_pressure": 973,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        130,
+        120,
+        100,
+        120
+      ],
+      "radii_50kt": [
+        80,
+        60,
+        50,
+        70
+      ],
+      "radii_64kt": [
+        40,
+        35,
+        25,
+        35
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-03 18:00 UTC",
+      "lat": 19.7,
+      "lon": -112.3,
+      "max_wind": 70,
+      "min_pressure": 977,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        130,
+        120,
+        100,
+        100
+      ],
+      "radii_50kt": [
+        80,
+        60,
+        50,
+        70
+      ],
+      "radii_64kt": [
+        40,
+        35,
+        25,
+        35
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-03 18:00 UTC",
+      "lat": 19.7,
+      "lon": -112.3,
+      "max_wind": 70,
+      "min_pressure": 977,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        130,
+        120,
+        100,
+        100
+      ],
+      "radii_50kt": [
+        80,
+        60,
+        50,
+        70
+      ],
+      "radii_64kt": [
+        40,
+        35,
+        25,
+        35
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-03 18:00 UTC",
+      "lat": 19.7,
+      "lon": -112.3,
+      "max_wind": 70,
+      "min_pressure": 977,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        130,
+        120,
+        100,
+        100
+      ],
+      "radii_50kt": [
+        80,
+        60,
+        50,
+        70
+      ],
+      "radii_64kt": [
+        40,
+        35,
+        25,
+        35
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-04 00:00 UTC",
+      "lat": 19.9,
+      "lon": -112.6,
+      "max_wind": 75,
+      "min_pressure": 973,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        130,
+        120,
+        100,
+        100
+      ],
+      "radii_50kt": [
+        80,
+        60,
+        50,
+        70
+      ],
+      "radii_64kt": [
+        40,
+        35,
+        25,
+        35
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-04 00:00 UTC",
+      "lat": 19.9,
+      "lon": -112.6,
+      "max_wind": 75,
+      "min_pressure": 973,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        130,
+        120,
+        100,
+        100
+      ],
+      "radii_50kt": [
+        80,
+        60,
+        50,
+        70
+      ],
+      "radii_64kt": [
+        40,
+        35,
+        25,
+        35
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-04 00:00 UTC",
+      "lat": 19.9,
+      "lon": -112.6,
+      "max_wind": 75,
+      "min_pressure": 973,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        130,
+        120,
+        100,
+        100
+      ],
+      "radii_50kt": [
+        80,
+        60,
+        50,
+        70
+      ],
+      "radii_64kt": [
+        40,
+        35,
+        25,
+        35
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-04 06:00 UTC",
+      "lat": 20.1,
+      "lon": -113.0,
+      "max_wind": 80,
+      "min_pressure": 970,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 20,
+      "radii_34kt": [
+        120,
+        110,
+        90,
+        90
+      ],
+      "radii_50kt": [
+        70,
+        60,
+        50,
+        60
+      ],
+      "radii_64kt": [
+        40,
+        35,
+        25,
+        35
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-04 06:00 UTC",
+      "lat": 20.1,
+      "lon": -113.0,
+      "max_wind": 80,
+      "min_pressure": 970,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 20,
+      "radii_34kt": [
+        120,
+        110,
+        90,
+        90
+      ],
+      "radii_50kt": [
+        70,
+        60,
+        50,
+        60
+      ],
+      "radii_64kt": [
+        40,
+        35,
+        25,
+        35
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-04 06:00 UTC",
+      "lat": 20.1,
+      "lon": -113.0,
+      "max_wind": 80,
+      "min_pressure": 970,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 20,
+      "radii_34kt": [
+        120,
+        110,
+        90,
+        90
+      ],
+      "radii_50kt": [
+        70,
+        60,
+        50,
+        60
+      ],
+      "radii_64kt": [
+        40,
+        35,
+        25,
+        35
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-04 12:00 UTC",
+      "lat": 20.2,
+      "lon": -113.5,
+      "max_wind": 90,
+      "min_pressure": 965,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 20,
+      "radii_34kt": [
+        110,
+        100,
+        100,
+        100
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        50,
+        60
+      ],
+      "radii_64kt": [
+        35,
+        30,
+        25,
+        35
+      ],
+      "category": "Category 2"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-04 12:00 UTC",
+      "lat": 20.2,
+      "lon": -113.5,
+      "max_wind": 90,
+      "min_pressure": 965,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 20,
+      "radii_34kt": [
+        110,
+        100,
+        100,
+        100
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        50,
+        60
+      ],
+      "radii_64kt": [
+        35,
+        30,
+        25,
+        35
+      ],
+      "category": "Category 2"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-04 12:00 UTC",
+      "lat": 20.2,
+      "lon": -113.5,
+      "max_wind": 90,
+      "min_pressure": 965,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 20,
+      "radii_34kt": [
+        110,
+        100,
+        100,
+        100
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        50,
+        60
+      ],
+      "radii_64kt": [
+        35,
+        30,
+        25,
+        35
+      ],
+      "category": "Category 2"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-04 18:00 UTC",
+      "lat": 20.1,
+      "lon": -114.0,
+      "max_wind": 90,
+      "min_pressure": 965,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 20,
+      "radii_34kt": [
+        120,
+        100,
+        100,
+        100
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        40,
+        60
+      ],
+      "radii_64kt": [
+        35,
+        30,
+        25,
+        35
+      ],
+      "category": "Category 2"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-04 18:00 UTC",
+      "lat": 20.1,
+      "lon": -114.0,
+      "max_wind": 90,
+      "min_pressure": 965,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 20,
+      "radii_34kt": [
+        120,
+        100,
+        100,
+        100
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        40,
+        60
+      ],
+      "radii_64kt": [
+        35,
+        30,
+        25,
+        35
+      ],
+      "category": "Category 2"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-04 18:00 UTC",
+      "lat": 20.1,
+      "lon": -114.0,
+      "max_wind": 90,
+      "min_pressure": 965,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 20,
+      "radii_34kt": [
+        120,
+        100,
+        100,
+        100
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        40,
+        60
+      ],
+      "radii_64kt": [
+        35,
+        30,
+        25,
+        35
+      ],
+      "category": "Category 2"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-05 00:00 UTC",
+      "lat": 20.2,
+      "lon": -114.5,
+      "max_wind": 85,
+      "min_pressure": 967,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 20,
+      "radii_34kt": [
+        120,
+        100,
+        100,
+        100
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        40,
+        60
+      ],
+      "radii_64kt": [
+        35,
+        30,
+        25,
+        35
+      ],
+      "category": "Category 2"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-05 00:00 UTC",
+      "lat": 20.2,
+      "lon": -114.5,
+      "max_wind": 85,
+      "min_pressure": 967,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 20,
+      "radii_34kt": [
+        120,
+        100,
+        100,
+        100
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        40,
+        60
+      ],
+      "radii_64kt": [
+        35,
+        30,
+        25,
+        35
+      ],
+      "category": "Category 2"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-05 00:00 UTC",
+      "lat": 20.2,
+      "lon": -114.5,
+      "max_wind": 85,
+      "min_pressure": 967,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 20,
+      "radii_34kt": [
+        120,
+        100,
+        100,
+        100
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        40,
+        60
+      ],
+      "radii_64kt": [
+        35,
+        30,
+        25,
+        35
+      ],
+      "category": "Category 2"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-05 06:00 UTC",
+      "lat": 20.4,
+      "lon": -115.2,
+      "max_wind": 80,
+      "min_pressure": 970,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 25,
+      "radii_34kt": [
+        130,
+        110,
+        110,
+        110
+      ],
+      "radii_50kt": [
+        65,
+        50,
+        40,
+        60
+      ],
+      "radii_64kt": [
+        40,
+        35,
+        25,
+        35
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-05 06:00 UTC",
+      "lat": 20.4,
+      "lon": -115.2,
+      "max_wind": 80,
+      "min_pressure": 970,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 25,
+      "radii_34kt": [
+        130,
+        110,
+        110,
+        110
+      ],
+      "radii_50kt": [
+        65,
+        50,
+        40,
+        60
+      ],
+      "radii_64kt": [
+        40,
+        35,
+        25,
+        35
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-05 06:00 UTC",
+      "lat": 20.4,
+      "lon": -115.2,
+      "max_wind": 80,
+      "min_pressure": 970,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 25,
+      "radii_34kt": [
+        130,
+        110,
+        110,
+        110
+      ],
+      "radii_50kt": [
+        65,
+        50,
+        40,
+        60
+      ],
+      "radii_64kt": [
+        40,
+        35,
+        25,
+        35
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-05 12:00 UTC",
+      "lat": 20.4,
+      "lon": -115.8,
+      "max_wind": 75,
+      "min_pressure": 976,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 25,
+      "radii_34kt": [
+        120,
+        100,
+        100,
+        110
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        40,
+        60
+      ],
+      "radii_64kt": [
+        35,
+        30,
+        20,
+        30
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-05 12:00 UTC",
+      "lat": 20.4,
+      "lon": -115.8,
+      "max_wind": 75,
+      "min_pressure": 976,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 25,
+      "radii_34kt": [
+        120,
+        100,
+        100,
+        110
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        40,
+        60
+      ],
+      "radii_64kt": [
+        35,
+        30,
+        20,
+        30
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-05 12:00 UTC",
+      "lat": 20.4,
+      "lon": -115.8,
+      "max_wind": 75,
+      "min_pressure": 976,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 25,
+      "radii_34kt": [
+        120,
+        100,
+        100,
+        110
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        40,
+        60
+      ],
+      "radii_64kt": [
+        35,
+        30,
+        20,
+        30
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-05 18:00 UTC",
+      "lat": 20.3,
+      "lon": -116.7,
+      "max_wind": 80,
+      "min_pressure": 973,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 25,
+      "radii_34kt": [
+        120,
+        100,
+        100,
+        110
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        40,
+        60
+      ],
+      "radii_64kt": [
+        35,
+        30,
+        20,
+        30
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-05 18:00 UTC",
+      "lat": 20.3,
+      "lon": -116.7,
+      "max_wind": 80,
+      "min_pressure": 973,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 25,
+      "radii_34kt": [
+        120,
+        100,
+        100,
+        110
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        40,
+        60
+      ],
+      "radii_64kt": [
+        35,
+        30,
+        20,
+        30
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-05 18:00 UTC",
+      "lat": 20.3,
+      "lon": -116.7,
+      "max_wind": 80,
+      "min_pressure": 973,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 25,
+      "radii_34kt": [
+        120,
+        100,
+        100,
+        110
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        40,
+        60
+      ],
+      "radii_64kt": [
+        35,
+        30,
+        20,
+        30
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-06 00:00 UTC",
+      "lat": 20.4,
+      "lon": -117.5,
+      "max_wind": 80,
+      "min_pressure": 973,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 25,
+      "radii_34kt": [
+        120,
+        100,
+        100,
+        110
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        40,
+        60
+      ],
+      "radii_64kt": [
+        35,
+        30,
+        20,
+        30
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-06 00:00 UTC",
+      "lat": 20.4,
+      "lon": -117.5,
+      "max_wind": 80,
+      "min_pressure": 973,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 25,
+      "radii_34kt": [
+        120,
+        100,
+        100,
+        110
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        40,
+        60
+      ],
+      "radii_64kt": [
+        35,
+        30,
+        20,
+        30
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-06 00:00 UTC",
+      "lat": 20.4,
+      "lon": -117.5,
+      "max_wind": 80,
+      "min_pressure": 973,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 25,
+      "radii_34kt": [
+        120,
+        100,
+        100,
+        110
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        40,
+        60
+      ],
+      "radii_64kt": [
+        35,
+        30,
+        20,
+        30
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-06 06:00 UTC",
+      "lat": 20.3,
+      "lon": -118.2,
+      "max_wind": 80,
+      "min_pressure": 973,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 25,
+      "radii_34kt": [
+        130,
+        110,
+        100,
+        110
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        40,
+        60
+      ],
+      "radii_64kt": [
+        35,
+        30,
+        20,
+        30
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-06 06:00 UTC",
+      "lat": 20.3,
+      "lon": -118.2,
+      "max_wind": 80,
+      "min_pressure": 973,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 25,
+      "radii_34kt": [
+        130,
+        110,
+        100,
+        110
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        40,
+        60
+      ],
+      "radii_64kt": [
+        35,
+        30,
+        20,
+        30
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-06 06:00 UTC",
+      "lat": 20.3,
+      "lon": -118.2,
+      "max_wind": 80,
+      "min_pressure": 973,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 25,
+      "radii_34kt": [
+        130,
+        110,
+        100,
+        110
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        40,
+        60
+      ],
+      "radii_64kt": [
+        35,
+        30,
+        20,
+        30
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-06 12:00 UTC",
+      "lat": 20.4,
+      "lon": -119.1,
+      "max_wind": 75,
+      "min_pressure": 977,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 25,
+      "radii_34kt": [
+        120,
+        110,
+        100,
+        110
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        50,
+        60
+      ],
+      "radii_64kt": [
+        30,
+        25,
+        20,
+        25
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-06 12:00 UTC",
+      "lat": 20.4,
+      "lon": -119.1,
+      "max_wind": 75,
+      "min_pressure": 977,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 25,
+      "radii_34kt": [
+        120,
+        110,
+        100,
+        110
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        50,
+        60
+      ],
+      "radii_64kt": [
+        30,
+        25,
+        20,
+        25
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-06 12:00 UTC",
+      "lat": 20.4,
+      "lon": -119.1,
+      "max_wind": 75,
+      "min_pressure": 977,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 25,
+      "radii_34kt": [
+        120,
+        110,
+        100,
+        110
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        50,
+        60
+      ],
+      "radii_64kt": [
+        30,
+        25,
+        20,
+        25
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-06 18:00 UTC",
+      "lat": 20.4,
+      "lon": -119.7,
+      "max_wind": 70,
+      "min_pressure": 979,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 25,
+      "radii_34kt": [
+        120,
+        110,
+        100,
+        110
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        50,
+        60
+      ],
+      "radii_64kt": [
+        30,
+        25,
+        20,
+        25
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-06 18:00 UTC",
+      "lat": 20.4,
+      "lon": -119.7,
+      "max_wind": 70,
+      "min_pressure": 979,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 25,
+      "radii_34kt": [
+        120,
+        110,
+        100,
+        110
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        50,
+        60
+      ],
+      "radii_64kt": [
+        30,
+        25,
+        20,
+        25
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-06 18:00 UTC",
+      "lat": 20.4,
+      "lon": -119.7,
+      "max_wind": 70,
+      "min_pressure": 979,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 25,
+      "radii_34kt": [
+        120,
+        110,
+        100,
+        110
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        50,
+        60
+      ],
+      "radii_64kt": [
+        30,
+        25,
+        20,
+        25
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-07 00:00 UTC",
+      "lat": 20.4,
+      "lon": -120.3,
+      "max_wind": 70,
+      "min_pressure": 979,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 25,
+      "radii_34kt": [
+        120,
+        110,
+        100,
+        110
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        50,
+        60
+      ],
+      "radii_64kt": [
+        30,
+        25,
+        20,
+        25
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-07 00:00 UTC",
+      "lat": 20.4,
+      "lon": -120.3,
+      "max_wind": 70,
+      "min_pressure": 979,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 25,
+      "radii_34kt": [
+        120,
+        110,
+        100,
+        110
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        50,
+        60
+      ],
+      "radii_64kt": [
+        30,
+        25,
+        20,
+        25
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-07 00:00 UTC",
+      "lat": 20.4,
+      "lon": -120.3,
+      "max_wind": 70,
+      "min_pressure": 979,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 25,
+      "radii_34kt": [
+        120,
+        110,
+        100,
+        110
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        50,
+        60
+      ],
+      "radii_64kt": [
+        30,
+        25,
+        20,
+        25
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-07 06:00 UTC",
+      "lat": 20.5,
+      "lon": -120.9,
+      "max_wind": 70,
+      "min_pressure": 979,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        120,
+        110,
+        100,
+        110
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        50,
+        60
+      ],
+      "radii_64kt": [
+        30,
+        25,
+        20,
+        25
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-07 06:00 UTC",
+      "lat": 20.5,
+      "lon": -120.9,
+      "max_wind": 70,
+      "min_pressure": 979,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        120,
+        110,
+        100,
+        110
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        50,
+        60
+      ],
+      "radii_64kt": [
+        30,
+        25,
+        20,
+        25
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-07 06:00 UTC",
+      "lat": 20.5,
+      "lon": -120.9,
+      "max_wind": 70,
+      "min_pressure": 979,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        120,
+        110,
+        100,
+        110
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        50,
+        60
+      ],
+      "radii_64kt": [
+        30,
+        25,
+        20,
+        25
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-07 12:00 UTC",
+      "lat": 20.7,
+      "lon": -121.5,
+      "max_wind": 70,
+      "min_pressure": 979,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        120,
+        110,
+        100,
+        110
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        50,
+        60
+      ],
+      "radii_64kt": [
+        30,
+        25,
+        20,
+        25
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-07 12:00 UTC",
+      "lat": 20.7,
+      "lon": -121.5,
+      "max_wind": 70,
+      "min_pressure": 979,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        120,
+        110,
+        100,
+        110
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        50,
+        60
+      ],
+      "radii_64kt": [
+        30,
+        25,
+        20,
+        25
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-07 12:00 UTC",
+      "lat": 20.7,
+      "lon": -121.5,
+      "max_wind": 70,
+      "min_pressure": 979,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        120,
+        110,
+        100,
+        110
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        50,
+        60
+      ],
+      "radii_64kt": [
+        30,
+        25,
+        20,
+        25
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-07 18:00 UTC",
+      "lat": 21.0,
+      "lon": -122.0,
+      "max_wind": 70,
+      "min_pressure": 979,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        110,
+        100,
+        90,
+        100
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        40,
+        50
+      ],
+      "radii_64kt": [
+        35,
+        0,
+        0,
+        30
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-07 18:00 UTC",
+      "lat": 21.0,
+      "lon": -122.0,
+      "max_wind": 70,
+      "min_pressure": 979,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        110,
+        100,
+        90,
+        100
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        40,
+        50
+      ],
+      "radii_64kt": [
+        35,
+        0,
+        0,
+        30
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-07 18:00 UTC",
+      "lat": 21.0,
+      "lon": -122.0,
+      "max_wind": 70,
+      "min_pressure": 979,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        110,
+        100,
+        90,
+        100
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        40,
+        50
+      ],
+      "radii_64kt": [
+        35,
+        0,
+        0,
+        30
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-08 00:00 UTC",
+      "lat": 21.3,
+      "lon": -122.6,
+      "max_wind": 65,
+      "min_pressure": 982,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        110,
+        100,
+        100,
+        100
+      ],
+      "radii_50kt": [
+        50,
+        50,
+        50,
+        60
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        30
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-08 00:00 UTC",
+      "lat": 21.3,
+      "lon": -122.6,
+      "max_wind": 65,
+      "min_pressure": 982,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        110,
+        100,
+        100,
+        100
+      ],
+      "radii_50kt": [
+        50,
+        50,
+        50,
+        60
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        30
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-08 00:00 UTC",
+      "lat": 21.3,
+      "lon": -122.6,
+      "max_wind": 65,
+      "min_pressure": 982,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        110,
+        100,
+        100,
+        100
+      ],
+      "radii_50kt": [
+        50,
+        50,
+        50,
+        60
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        30
+      ],
+      "category": "Category 1"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-08 06:00 UTC",
+      "lat": 21.6,
+      "lon": -123.3,
+      "max_wind": 60,
+      "min_pressure": 985,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        100,
+        90,
+        90,
+        90
+      ],
+      "radii_50kt": [
+        50,
+        50,
+        50,
+        50
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-08 06:00 UTC",
+      "lat": 21.6,
+      "lon": -123.3,
+      "max_wind": 60,
+      "min_pressure": 985,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        100,
+        90,
+        90,
+        90
+      ],
+      "radii_50kt": [
+        50,
+        50,
+        50,
+        50
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-08 12:00 UTC",
+      "lat": 22.0,
+      "lon": -124.0,
+      "max_wind": 60,
+      "min_pressure": 985,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        100,
+        90,
+        90,
+        90
+      ],
+      "radii_50kt": [
+        50,
+        50,
+        50,
+        50
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-08 12:00 UTC",
+      "lat": 22.0,
+      "lon": -124.0,
+      "max_wind": 60,
+      "min_pressure": 985,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        100,
+        90,
+        90,
+        90
+      ],
+      "radii_50kt": [
+        50,
+        50,
+        50,
+        50
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-08 18:00 UTC",
+      "lat": 22.3,
+      "lon": -124.5,
+      "max_wind": 55,
+      "min_pressure": 987,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        100,
+        90,
+        90,
+        90
+      ],
+      "radii_50kt": [
+        50,
+        50,
+        50,
+        50
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-08 18:00 UTC",
+      "lat": 22.3,
+      "lon": -124.5,
+      "max_wind": 55,
+      "min_pressure": 987,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        100,
+        90,
+        90,
+        90
+      ],
+      "radii_50kt": [
+        50,
+        50,
+        50,
+        50
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-09 00:00 UTC",
+      "lat": 22.5,
+      "lon": -125.2,
+      "max_wind": 50,
+      "min_pressure": 990,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        70,
+        70,
+        80,
+        80
+      ],
+      "radii_50kt": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-09 00:00 UTC",
+      "lat": 22.5,
+      "lon": -125.2,
+      "max_wind": 50,
+      "min_pressure": 990,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        70,
+        70,
+        80,
+        80
+      ],
+      "radii_50kt": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-09 06:00 UTC",
+      "lat": 22.5,
+      "lon": -125.1,
+      "max_wind": 45,
+      "min_pressure": 994,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        70,
+        60,
+        60,
+        70
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-09 12:00 UTC",
+      "lat": 22.6,
+      "lon": -124.9,
+      "max_wind": 45,
+      "min_pressure": 994,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        70,
+        60,
+        60,
+        70
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-09 18:00 UTC",
+      "lat": 23.0,
+      "lon": -124.5,
+      "max_wind": 40,
+      "min_pressure": 995,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        70,
+        60,
+        60,
+        70
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-10 00:00 UTC",
+      "lat": 23.3,
+      "lon": -123.6,
+      "max_wind": 40,
+      "min_pressure": 995,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        60,
+        70,
+        70,
+        70
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-10 06:00 UTC",
+      "lat": 23.8,
+      "lon": -122.2,
+      "max_wind": 50,
+      "min_pressure": 992,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        70,
+        120,
+        100,
+        70
+      ],
+      "radii_50kt": [
+        30,
+        0,
+        0,
+        40
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-10 06:00 UTC",
+      "lat": 23.8,
+      "lon": -122.2,
+      "max_wind": 50,
+      "min_pressure": 992,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 30,
+      "radii_34kt": [
+        70,
+        120,
+        100,
+        70
+      ],
+      "radii_50kt": [
+        30,
+        0,
+        0,
+        40
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-10 12:00 UTC",
+      "lat": 24.7,
+      "lon": -120.5,
+      "max_wind": 50,
+      "min_pressure": 992,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 50,
+      "radii_34kt": [
+        70,
+        130,
+        100,
+        70
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        50,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-10 12:00 UTC",
+      "lat": 24.7,
+      "lon": -120.5,
+      "max_wind": 50,
+      "min_pressure": 992,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 50,
+      "radii_34kt": [
+        70,
+        130,
+        100,
+        70
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        50,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-10 18:00 UTC",
+      "lat": 25.8,
+      "lon": -118.9,
+      "max_wind": 55,
+      "min_pressure": 989,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 40,
+      "radii_34kt": [
+        90,
+        120,
+        80,
+        90
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        40,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-10 18:00 UTC",
+      "lat": 25.8,
+      "lon": -118.9,
+      "max_wind": 55,
+      "min_pressure": 989,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 40,
+      "radii_34kt": [
+        90,
+        120,
+        80,
+        90
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        40,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-11 00:00 UTC",
+      "lat": 28.5,
+      "lon": -117.0,
+      "max_wind": 55,
+      "min_pressure": 987,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 40,
+      "radii_34kt": [
+        90,
+        120,
+        80,
+        90
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        40,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-11 00:00 UTC",
+      "lat": 28.5,
+      "lon": -117.0,
+      "max_wind": 55,
+      "min_pressure": 987,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 40,
+      "radii_34kt": [
+        90,
+        120,
+        80,
+        90
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        40,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-11 06:00 UTC",
+      "lat": 31.8,
+      "lon": -116.3,
+      "max_wind": 50,
+      "min_pressure": 990,
+      "status": "LO",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 40,
+      "radii_34kt": [
+        90,
+        140,
+        50,
+        60
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        40,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-11 06:00 UTC",
+      "lat": 31.8,
+      "lon": -116.3,
+      "max_wind": 50,
+      "min_pressure": 990,
+      "status": "LO",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 40,
+      "radii_34kt": [
+        90,
+        140,
+        50,
+        60
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        40,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Storm"
+    },
+    {
+      "basin": "EP",
+      "cyclone_num": 18,
+      "datetime": "2026-10-11 12:00 UTC",
+      "lat": 33.9,
+      "lon": -115.4,
+      "max_wind": 30,
+      "min_pressure": 994,
+      "status": "DB",
+      "record_id": null,
+      "synoptic_time": true,
+      "radius_max_wind": 60,
+      "radii_34kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "category": "Tropical Depression"
+    }
+  ],
+  "count": 145,
+  "retrieved_at": "2026-12-28T00:00:00+00:00",
+  "metadata": {
+    "basin": "EP",
+    "basin_name": "Northeast Pacific",
+    "source_file": "bep182026.dat",
+    "source_url": "https://ftp.nhc.noaa.gov/atcf/btk/bep182026.dat",
+    "retrieved_at": "2026-12-28T00:00:00+00:00",
+    "units": {
+      "max_wind": "kt",
+      "min_pressure": "mb",
+      "wind_radii": "n mi",
+      "radius_max_wind": "n mi",
+      "time": "UTC"
+    },
+    "source_status": "Operational working track: preliminary. NHC's README of these files says that best tracks are verified after the season and that revisions are to be expected.",
+    "max_wind_definition": "Wind is the maximum sustained surface wind: the maximum 1-min average wind at 10 m with an unobstructed exposure (NHC's glossary).",
+    "units_source": "The format text of these files (US Naval Research Laboratory, named in NHC's README) gives the units. NHC gives none for them.",
+    "landfall_labels": "This working track has no record identifiers. The absence of a landfall label does not mean that there was no landfall.",
+    "repeated_times": "The file repeats a time once per wind-radii line: 145 entries for 67 distinct times. Missing values are counted per time.",
+    "wind_radii_zeros": "34, 50 and 64 kt wind radii: zeros are shown as they are in the file. This source does not distinguish zero from missing for these fields. A threshold without a line is shown as 0 if the wind of that time is below it, and as missing otherwise.",
+    "radius_max_wind_zeros": "Radius of maximum wind: 0 is counted as missing, because a radius of maximum wind cannot be zero. The format text defines no missing-value code for this field and says only that missing data are expected to be blank.",
+    "record_identifiers": {},
+    "missing_values": {
+      "points": 67,
+      "max_wind": 0,
+      "min_pressure": 0,
+      "radius_max_wind": 1,
+      "radii_34kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "documents": {
+      "readme": "https://ftp.nhc.noaa.gov/atcf/README",
+      "glossary": "https://www.nhc.noaa.gov/aboutgloss.shtml",
+      "format_text": "https://science.nrlmry.navy.mil/atcf/docs/database/new/abdeck.txt"
+    }
+  }
+}

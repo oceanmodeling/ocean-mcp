@@ -1,0 +1,34 @@
+## Storm Search Results
+**Year: 2015** | **Basin: EP** | **Showing 22 of 22 matches**
+
+- Source: hurdat2-nepac-1949-2025-092926.txt. NHC's post-storm analysis (best-track files). NHC updates past seasons when it revises them.
+- Wind is the maximum sustained surface wind: the maximum 1-min average wind at 10 m with an unobstructed exposure (NHC's format descriptions).
+- NHC's format description, Pacific: winds are given to the nearest 5 kt; from 1949 through 1969 they are only crudely estimated.
+- Peak wind and minimum pressure use only track points that have a value. Used and missing points are counted for each storm.
+
+| Storm ID | Name | Year | Basin | Peak Wind (kt) | Min Pressure (mb) | Category | Track Pts | Basin name | Wind pts used/missing | Pressure pts used/missing |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| EP202015 | PATRICIA | 2015 | EP | 185 | 872 | Category 5 | 19 | Northeast Pacific | 19/0 | 19/0 |
+| EP132015 | JIMENA | 2015 | EP | 135 | 932 | Category 4 | 63 | Northeast Pacific | 63/0 | 63/0 |
+| EP192015 | OLAF | 2015 | EP | 130 | 938 | Category 4 | 55 | Northeast Pacific | 55/0 | 55/0 |
+| EP222015 | SANDRA | 2015 | EP | 130 | 934 | Category 4 | 25 | Northeast Pacific | 25/0 | 25/0 |
+| EP012015 | ANDRES | 2015 | EP | 125 | 937 | Category 4 | 40 | Northeast Pacific | 40/0 | 40/0 |
+| EP022015 | BLANCA | 2015 | EP | 125 | 936 | Category 4 | 39 | Northeast Pacific | 39/0 | 39/0 |
+| EP102015 | HILDA | 2015 | EP | 125 | 937 | Category 4 | 36 | Northeast Pacific | 36/0 | 36/0 |
+| EP122015 | IGNACIO | 2015 | EP | 125 | 942 | Category 4 | 64 | Northeast Pacific | 64/0 | 64/0 |
+| EP052015 | DOLORES | 2015 | EP | 115 | 946 | Category 4 | 45 | Northeast Pacific | 45/0 | 45/0 |
+| EP152015 | LINDA | 2015 | EP | 110 | 950 | Category 3 | 41 | Northeast Pacific | 41/0 | 41/0 |
+| EP092015 | GUILLERMO | 2015 | EP | 95 | 967 | Category 2 | 50 | Northeast Pacific | 50/0 | 50/0 |
+| EP032015 | CARLOS | 2015 | EP | 80 | 978 | Category 1 | 32 | Northeast Pacific | 32/0 | 32/0 |
+| EP172015 | MARTY | 2015 | EP | 70 | 987 | Category 1 | 18 | Northeast Pacific | 18/0 | 18/0 |
+| EP182015 | NORA | 2015 | EP | 60 | 993 | Tropical Storm | 27 | Northeast Pacific | 27/0 | 27/0 |
+| EP142015 | KEVIN | 2015 | EP | 50 | 998 | Tropical Storm | 23 | Northeast Pacific | 23/0 | 23/0 |
+| EP062015 | ENRIQUE | 2015 | EP | 45 | 1000 | Tropical Storm | 38 | Northeast Pacific | 38/0 | 38/0 |
+| EP042015 | ELA | 2015 | EP | 40 | 1002 | Tropical Storm | 21 | Northeast Pacific | 21/0 | 21/0 |
+| EP072015 | FELICIA | 2015 | EP | 35 | 1004 | Tropical Storm | 22 | Northeast Pacific | 22/0 | 22/0 |
+| EP212015 | RICK | 2015 | EP | 35 | 1002 | Tropical Storm | 33 | Northeast Pacific | 33/0 | 33/0 |
+| EP082015 | EIGHT | 2015 | EP | 30 | 1006 | Tropical Depression | 16 | Northeast Pacific | 16/0 | 16/0 |
+| EP112015 | ELEVEN | 2015 | EP | 30 | 1003 | Tropical Depression | 17 | Northeast Pacific | 17/0 | 17/0 |
+| EP162015 | SIXTEEN | 2015 | EP | 30 | 1001 | Tropical Depression | 7 | Northeast Pacific | 7/0 | 7/0 |
+
+*22 storms returned. Data from NOAA NHC.*

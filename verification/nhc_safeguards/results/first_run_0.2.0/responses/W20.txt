@@ -1,0 +1,15 @@
+## Watches & Warnings — Rachel
+**Storm: EP182026** | **Advisory: 13A** | **Issued: 2026-09-30 12:00 UTC** | **Age at retrieval: 21.6 h** | **Retrieved: 2026-10-01 09:33 UTC** | **Basin: EP (Northeast Pacific)**
+
+- This advisory may have been superseded: it is older than 3 h.
+- Watches and warnings may have changed or ended since then.
+- The two sources disagree: the map service has advisory 13A (issued 2026-09-30 12:00 UTC), NHC's active-storms file has advisory 17 (issued 2026-10-01 09:00 UTC).
+- The two sources disagree on watches and warnings: the map service gives 2, NHC's active-storms file names none for this storm.
+- Age limit applied: 3 h. While coastal watches or warnings are in effect, NHC issues intermediate advisories every 3 hours and updates the track graphic with them (NHC's user's guide).
+
+| Watch/Warning Type | Storm | Basin | Advisory Date | Advisory # |
+| --- | --- | --- | --- | --- |
+| TWA | Rachel | EP | 500 AM MST Wed Sep 30 2026 | 13A |
+| TWR | Rachel | EP | 500 AM MST Wed Sep 30 2026 | 13A |
+
+*2 watch/warning segments returned. Data from NOAA NHC.*

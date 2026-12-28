@@ -1,0 +1,1258 @@
+{
+  "storm_id": "AL092022",
+  "source": "HURDAT2",
+  "track_points": [
+    {
+      "datetime": "20220922 1800 UTC",
+      "lat": 12.3,
+      "lon": -66.3,
+      "max_wind": 30,
+      "min_pressure": 1006,
+      "status": "LO",
+      "record_id": null,
+      "synoptic_time": true,
+      "radii_34kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radius_max_wind": 70,
+      "category": "Tropical Depression"
+    },
+    {
+      "datetime": "20220923 0000 UTC",
+      "lat": 12.9,
+      "lon": -67.2,
+      "max_wind": 30,
+      "min_pressure": 1006,
+      "status": "LO",
+      "record_id": null,
+      "synoptic_time": true,
+      "radii_34kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radius_max_wind": 70,
+      "category": "Tropical Depression"
+    },
+    {
+      "datetime": "20220923 0600 UTC",
+      "lat": 13.7,
+      "lon": -68.1,
+      "max_wind": 30,
+      "min_pressure": 1006,
+      "status": "TD",
+      "record_id": null,
+      "synoptic_time": true,
+      "radii_34kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radius_max_wind": 60,
+      "category": "Tropical Depression"
+    },
+    {
+      "datetime": "20220923 1200 UTC",
+      "lat": 14.2,
+      "lon": -69.3,
+      "max_wind": 30,
+      "min_pressure": 1006,
+      "status": "TD",
+      "record_id": null,
+      "synoptic_time": true,
+      "radii_34kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radius_max_wind": 60,
+      "category": "Tropical Depression"
+    },
+    {
+      "datetime": "20220923 1800 UTC",
+      "lat": 14.6,
+      "lon": -70.6,
+      "max_wind": 30,
+      "min_pressure": 1006,
+      "status": "TD",
+      "record_id": null,
+      "synoptic_time": true,
+      "radii_34kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radius_max_wind": 60,
+      "category": "Tropical Depression"
+    },
+    {
+      "datetime": "20220924 0000 UTC",
+      "lat": 14.7,
+      "lon": -71.7,
+      "max_wind": 35,
+      "min_pressure": 1005,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radii_34kt": [
+        0,
+        0,
+        0,
+        30
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radius_max_wind": 30,
+      "category": "Tropical Storm"
+    },
+    {
+      "datetime": "20220924 0600 UTC",
+      "lat": 14.7,
+      "lon": -72.9,
+      "max_wind": 35,
+      "min_pressure": 1005,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radii_34kt": [
+        0,
+        0,
+        0,
+        30
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radius_max_wind": 30,
+      "category": "Tropical Storm"
+    },
+    {
+      "datetime": "20220924 1200 UTC",
+      "lat": 14.5,
+      "lon": -74.4,
+      "max_wind": 40,
+      "min_pressure": 1003,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radii_34kt": [
+        0,
+        0,
+        0,
+        50
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radius_max_wind": 30,
+      "category": "Tropical Storm"
+    },
+    {
+      "datetime": "20220924 1800 UTC",
+      "lat": 14.4,
+      "lon": -75.8,
+      "max_wind": 40,
+      "min_pressure": 1003,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radii_34kt": [
+        0,
+        0,
+        0,
+        50
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radius_max_wind": 30,
+      "category": "Tropical Storm"
+    },
+    {
+      "datetime": "20220925 0000 UTC",
+      "lat": 14.6,
+      "lon": -77.2,
+      "max_wind": 40,
+      "min_pressure": 1003,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radii_34kt": [
+        40,
+        0,
+        0,
+        50
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radius_max_wind": 30,
+      "category": "Tropical Storm"
+    },
+    {
+      "datetime": "20220925 0600 UTC",
+      "lat": 14.6,
+      "lon": -78.3,
+      "max_wind": 40,
+      "min_pressure": 1003,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radii_34kt": [
+        40,
+        0,
+        0,
+        50
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radius_max_wind": 30,
+      "category": "Tropical Storm"
+    },
+    {
+      "datetime": "20220925 1200 UTC",
+      "lat": 15.0,
+      "lon": -79.4,
+      "max_wind": 40,
+      "min_pressure": 1003,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radii_34kt": [
+        40,
+        0,
+        0,
+        50
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radius_max_wind": 30,
+      "category": "Tropical Storm"
+    },
+    {
+      "datetime": "20220925 1800 UTC",
+      "lat": 15.8,
+      "lon": -80.1,
+      "max_wind": 40,
+      "min_pressure": 1003,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radii_34kt": [
+        40,
+        0,
+        0,
+        50
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radius_max_wind": 30,
+      "category": "Tropical Storm"
+    },
+    {
+      "datetime": "20220926 0000 UTC",
+      "lat": 16.8,
+      "lon": -80.9,
+      "max_wind": 50,
+      "min_pressure": 991,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radii_34kt": [
+        60,
+        60,
+        0,
+        30
+      ],
+      "radii_50kt": [
+        30,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radius_max_wind": 30,
+      "category": "Tropical Storm"
+    },
+    {
+      "datetime": "20220926 0600 UTC",
+      "lat": 17.7,
+      "lon": -81.7,
+      "max_wind": 65,
+      "min_pressure": 985,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radii_34kt": [
+        70,
+        70,
+        30,
+        70
+      ],
+      "radii_50kt": [
+        30,
+        30,
+        0,
+        20
+      ],
+      "radii_64kt": [
+        15,
+        0,
+        0,
+        0
+      ],
+      "radius_max_wind": 15,
+      "category": "Category 1"
+    },
+    {
+      "datetime": "20220926 1200 UTC",
+      "lat": 18.7,
+      "lon": -82.4,
+      "max_wind": 70,
+      "min_pressure": 981,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radii_34kt": [
+        90,
+        80,
+        40,
+        90
+      ],
+      "radii_50kt": [
+        40,
+        40,
+        0,
+        30
+      ],
+      "radii_64kt": [
+        20,
+        0,
+        0,
+        0
+      ],
+      "radius_max_wind": 15,
+      "category": "Category 1"
+    },
+    {
+      "datetime": "20220926 1800 UTC",
+      "lat": 19.7,
+      "lon": -83.0,
+      "max_wind": 80,
+      "min_pressure": 976,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radii_34kt": [
+        100,
+        90,
+        60,
+        90
+      ],
+      "radii_50kt": [
+        50,
+        50,
+        20,
+        30
+      ],
+      "radii_64kt": [
+        30,
+        25,
+        0,
+        20
+      ],
+      "radius_max_wind": 20,
+      "category": "Category 1"
+    },
+    {
+      "datetime": "20220927 0000 UTC",
+      "lat": 20.8,
+      "lon": -83.3,
+      "max_wind": 85,
+      "min_pressure": 965,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radii_34kt": [
+        100,
+        90,
+        60,
+        90
+      ],
+      "radii_50kt": [
+        50,
+        50,
+        20,
+        30
+      ],
+      "radii_64kt": [
+        30,
+        25,
+        0,
+        20
+      ],
+      "radius_max_wind": 20,
+      "category": "Category 2"
+    },
+    {
+      "datetime": "20220927 0600 UTC",
+      "lat": 21.8,
+      "lon": -83.6,
+      "max_wind": 100,
+      "min_pressure": 956,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radii_34kt": [
+        100,
+        100,
+        70,
+        90
+      ],
+      "radii_50kt": [
+        50,
+        50,
+        30,
+        40
+      ],
+      "radii_64kt": [
+        30,
+        25,
+        20,
+        20
+      ],
+      "radius_max_wind": 15,
+      "category": "Category 3"
+    },
+    {
+      "datetime": "20220927 0830 UTC",
+      "lat": 22.2,
+      "lon": -83.7,
+      "max_wind": 110,
+      "min_pressure": 947,
+      "status": "HU",
+      "record_id": "L",
+      "synoptic_time": false,
+      "radii_34kt": [
+        100,
+        100,
+        70,
+        90
+      ],
+      "radii_50kt": [
+        50,
+        50,
+        30,
+        40
+      ],
+      "radii_64kt": [
+        30,
+        25,
+        20,
+        20
+      ],
+      "radius_max_wind": 15,
+      "category": "Category 3"
+    },
+    {
+      "datetime": "20220927 1200 UTC",
+      "lat": 22.6,
+      "lon": -83.6,
+      "max_wind": 100,
+      "min_pressure": 963,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radii_34kt": [
+        120,
+        120,
+        100,
+        120
+      ],
+      "radii_50kt": [
+        60,
+        60,
+        50,
+        60
+      ],
+      "radii_64kt": [
+        30,
+        25,
+        20,
+        20
+      ],
+      "radius_max_wind": 15,
+      "category": "Category 3"
+    },
+    {
+      "datetime": "20220927 1800 UTC",
+      "lat": 23.5,
+      "lon": -83.3,
+      "max_wind": 105,
+      "min_pressure": 951,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radii_34kt": [
+        120,
+        120,
+        100,
+        120
+      ],
+      "radii_50kt": [
+        60,
+        60,
+        50,
+        60
+      ],
+      "radii_64kt": [
+        35,
+        35,
+        20,
+        20
+      ],
+      "radius_max_wind": 15,
+      "category": "Category 3"
+    },
+    {
+      "datetime": "20220928 0000 UTC",
+      "lat": 24.4,
+      "lon": -83.0,
+      "max_wind": 105,
+      "min_pressure": 947,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radii_34kt": [
+        120,
+        120,
+        100,
+        120
+      ],
+      "radii_50kt": [
+        60,
+        60,
+        50,
+        60
+      ],
+      "radii_64kt": [
+        35,
+        35,
+        20,
+        20
+      ],
+      "radius_max_wind": 20,
+      "category": "Category 3"
+    },
+    {
+      "datetime": "20220928 0200 UTC",
+      "lat": 24.6,
+      "lon": -82.9,
+      "max_wind": 110,
+      "min_pressure": 952,
+      "status": "HU",
+      "record_id": "L",
+      "synoptic_time": false,
+      "radii_34kt": [
+        120,
+        120,
+        100,
+        120
+      ],
+      "radii_50kt": [
+        60,
+        60,
+        50,
+        60
+      ],
+      "radii_64kt": [
+        35,
+        35,
+        20,
+        20
+      ],
+      "radius_max_wind": 20,
+      "category": "Category 3"
+    },
+    {
+      "datetime": "20220928 0600 UTC",
+      "lat": 25.2,
+      "lon": -82.9,
+      "max_wind": 120,
+      "min_pressure": 945,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radii_34kt": [
+        120,
+        130,
+        100,
+        150
+      ],
+      "radii_50kt": [
+        70,
+        60,
+        60,
+        70
+      ],
+      "radii_64kt": [
+        35,
+        35,
+        30,
+        35
+      ],
+      "radius_max_wind": 20,
+      "category": "Category 4"
+    },
+    {
+      "datetime": "20220928 1200 UTC",
+      "lat": 26.0,
+      "lon": -82.7,
+      "max_wind": 140,
+      "min_pressure": 937,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radii_34kt": [
+        120,
+        140,
+        100,
+        150
+      ],
+      "radii_50kt": [
+        70,
+        60,
+        70,
+        80
+      ],
+      "radii_64kt": [
+        40,
+        40,
+        30,
+        40
+      ],
+      "radius_max_wind": 20,
+      "category": "Category 5"
+    },
+    {
+      "datetime": "20220928 1800 UTC",
+      "lat": 26.6,
+      "lon": -82.4,
+      "max_wind": 135,
+      "min_pressure": 938,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radii_34kt": [
+        130,
+        150,
+        100,
+        150
+      ],
+      "radii_50kt": [
+        50,
+        60,
+        70,
+        80
+      ],
+      "radii_64kt": [
+        30,
+        40,
+        30,
+        45
+      ],
+      "radius_max_wind": 20,
+      "category": "Category 4"
+    },
+    {
+      "datetime": "20220928 1905 UTC",
+      "lat": 26.7,
+      "lon": -82.2,
+      "max_wind": 130,
+      "min_pressure": 941,
+      "status": "HU",
+      "record_id": "L",
+      "synoptic_time": false,
+      "radii_34kt": [
+        130,
+        150,
+        100,
+        150
+      ],
+      "radii_50kt": [
+        50,
+        60,
+        70,
+        80
+      ],
+      "radii_64kt": [
+        30,
+        40,
+        30,
+        45
+      ],
+      "radius_max_wind": 20,
+      "category": "Category 4"
+    },
+    {
+      "datetime": "20220928 2035 UTC",
+      "lat": 26.8,
+      "lon": -82.0,
+      "max_wind": 125,
+      "min_pressure": 945,
+      "status": "HU",
+      "record_id": "L",
+      "synoptic_time": false,
+      "radii_34kt": [
+        130,
+        150,
+        100,
+        150
+      ],
+      "radii_50kt": [
+        50,
+        60,
+        70,
+        80
+      ],
+      "radii_64kt": [
+        30,
+        40,
+        30,
+        45
+      ],
+      "radius_max_wind": 20,
+      "category": "Category 4"
+    },
+    {
+      "datetime": "20220929 0000 UTC",
+      "lat": 27.2,
+      "lon": -81.7,
+      "max_wind": 100,
+      "min_pressure": 960,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radii_34kt": [
+        180,
+        120,
+        120,
+        220
+      ],
+      "radii_50kt": [
+        50,
+        60,
+        50,
+        70
+      ],
+      "radii_64kt": [
+        30,
+        40,
+        30,
+        45
+      ],
+      "radius_max_wind": 20,
+      "category": "Category 3"
+    },
+    {
+      "datetime": "20220929 0600 UTC",
+      "lat": 27.7,
+      "lon": -81.1,
+      "max_wind": 65,
+      "min_pressure": 985,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radii_34kt": [
+        360,
+        120,
+        150,
+        200
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        40,
+        70
+      ],
+      "radii_64kt": [
+        30,
+        0,
+        0,
+        30
+      ],
+      "radius_max_wind": 20,
+      "category": "Category 1"
+    },
+    {
+      "datetime": "20220929 1200 UTC",
+      "lat": 28.4,
+      "lon": -80.6,
+      "max_wind": 60,
+      "min_pressure": 987,
+      "status": "TS",
+      "record_id": null,
+      "synoptic_time": true,
+      "radii_34kt": [
+        360,
+        120,
+        150,
+        200
+      ],
+      "radii_50kt": [
+        60,
+        50,
+        40,
+        70
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radius_max_wind": 40,
+      "category": "Tropical Storm"
+    },
+    {
+      "datetime": "20220929 1800 UTC",
+      "lat": 28.9,
+      "lon": -80.1,
+      "max_wind": 65,
+      "min_pressure": 986,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radii_34kt": [
+        360,
+        140,
+        150,
+        200
+      ],
+      "radii_50kt": [
+        60,
+        0,
+        50,
+        100
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        40
+      ],
+      "radius_max_wind": 40,
+      "category": "Category 1"
+    },
+    {
+      "datetime": "20220930 0000 UTC",
+      "lat": 29.6,
+      "lon": -79.4,
+      "max_wind": 70,
+      "min_pressure": 986,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radii_34kt": [
+        420,
+        150,
+        120,
+        220
+      ],
+      "radii_50kt": [
+        60,
+        80,
+        80,
+        120
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        40,
+        60
+      ],
+      "radius_max_wind": 40,
+      "category": "Category 1"
+    },
+    {
+      "datetime": "20220930 0600 UTC",
+      "lat": 30.3,
+      "lon": -79.1,
+      "max_wind": 75,
+      "min_pressure": 984,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radii_34kt": [
+        420,
+        130,
+        100,
+        160
+      ],
+      "radii_50kt": [
+        80,
+        60,
+        80,
+        120
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        40,
+        60
+      ],
+      "radius_max_wind": 40,
+      "category": "Category 1"
+    },
+    {
+      "datetime": "20220930 1200 UTC",
+      "lat": 31.5,
+      "lon": -79.0,
+      "max_wind": 75,
+      "min_pressure": 980,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radii_34kt": [
+        240,
+        130,
+        120,
+        140
+      ],
+      "radii_50kt": [
+        80,
+        60,
+        80,
+        80
+      ],
+      "radii_64kt": [
+        40,
+        0,
+        40,
+        60
+      ],
+      "radius_max_wind": 40,
+      "category": "Category 1"
+    },
+    {
+      "datetime": "20220930 1800 UTC",
+      "lat": 33.3,
+      "lon": -79.2,
+      "max_wind": 70,
+      "min_pressure": 978,
+      "status": "HU",
+      "record_id": null,
+      "synoptic_time": true,
+      "radii_34kt": [
+        190,
+        130,
+        100,
+        60
+      ],
+      "radii_50kt": [
+        80,
+        60,
+        80,
+        40
+      ],
+      "radii_64kt": [
+        0,
+        30,
+        40,
+        0
+      ],
+      "radius_max_wind": 40,
+      "category": "Category 1"
+    },
+    {
+      "datetime": "20220930 1805 UTC",
+      "lat": 33.3,
+      "lon": -79.2,
+      "max_wind": 70,
+      "min_pressure": 978,
+      "status": "HU",
+      "record_id": "L",
+      "synoptic_time": false,
+      "radii_34kt": [
+        190,
+        130,
+        100,
+        60
+      ],
+      "radii_50kt": [
+        80,
+        60,
+        80,
+        40
+      ],
+      "radii_64kt": [
+        0,
+        30,
+        40,
+        0
+      ],
+      "radius_max_wind": 40,
+      "category": "Category 1"
+    },
+    {
+      "datetime": "20221001 0000 UTC",
+      "lat": 34.4,
+      "lon": -79.3,
+      "max_wind": 50,
+      "min_pressure": 990,
+      "status": "EX",
+      "record_id": null,
+      "synoptic_time": true,
+      "radii_34kt": [
+        160,
+        170,
+        0,
+        0
+      ],
+      "radii_50kt": [
+        0,
+        90,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radius_max_wind": 80,
+      "category": "Tropical Storm"
+    },
+    {
+      "datetime": "20221001 0600 UTC",
+      "lat": 35.3,
+      "lon": -79.7,
+      "max_wind": 30,
+      "min_pressure": 999,
+      "status": "EX",
+      "record_id": null,
+      "synoptic_time": true,
+      "radii_34kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radius_max_wind": 180,
+      "category": "Tropical Depression"
+    }
+  ],
+  "count": 40,
+  "retrieved_at": "2026-12-28T00:00:00+00:00",
+  "metadata": {
+    "basin": "AL",
+    "basin_name": "Atlantic",
+    "source_file": "hurdat2-1851-2025-092326.txt",
+    "source_url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-1851-2025-092326.txt",
+    "retrieved_at": "2026-12-28T00:00:00+00:00",
+    "units": {
+      "max_wind": "kt",
+      "min_pressure": "mb",
+      "wind_radii": "n mi",
+      "radius_max_wind": "n mi",
+      "time": "UTC"
+    },
+    "source_status": "NHC's post-storm analysis (best-track file). NHC updates past seasons when it revises them.",
+    "max_wind_definition": "Wind is the maximum sustained surface wind: the maximum 1-min average wind at 10 m with an unobstructed exposure (NHC's format description).",
+    "wind_precision": "NHC's format description: winds are given to the nearest 5 kt from 1886 onward.",
+    "landfall_labels": "NHC's format description: landfalls are marked for 1951-1970 and from 1991 onward, in the continental United States and elsewhere.",
+    "radii_period": "NHC's format description: wind radii have been best tracked since 2004. The radius of maximum wind has been best tracked since 2021. Before, missing data are marked -999.",
+    "missing_codes": "NHC's format description: a missing pressure, wind radius or radius of maximum wind is marked -999. Missing values are null here and are not counted as 0. A wind radius of 0 is a value of the file.",
+    "record_identifiers": {
+      "L": "Landfall (center of system crossing a coastline)"
+    },
+    "missing_values": {
+      "points": 40,
+      "max_wind": 0,
+      "min_pressure": 0,
+      "radius_max_wind": 0,
+      "radii_34kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_50kt": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radii_64kt": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "documents": {
+      "format_description": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-format-atl-1851-2021.pdf"
+    }
+  }
+}
