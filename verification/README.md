@@ -16,8 +16,8 @@ part of a server package, and CI does not run them.
 
 - Large data bodies (STOFS NetCDF station files, archived CO-OPS responses) are not committed. Each
   is identified by URL and SHA-256 in its package's `manifest.json` or `index.json`.
-  `stofs_v31_boston/scripts/00_fetch_inputs.py` and `safeguards_comparison/replay/fetch_inputs.py`
-  restore them and check each SHA-256.
+  `stofs_v31_boston/scripts/00_fetch_inputs.py` restores the files of that package and checks each
+  SHA-256.
 - The two evaluation packages install the server wheels they tested, from `wheels/`, which
   `inputs.py` fills (next section).
 
@@ -31,7 +31,7 @@ retrieval time and licence. Four packages have such files:
 | `safeguards_comparison/` | 9 NetCDF files (103 MB), 4 server wheels | |
 | `sampled_evaluation/` | 90 NetCDF files (1.7 GB), 2,555 CO-OPS responses (1.1 GB), 1 CO-OPS station list, 2 VDatum grids (72 MB), 5 NetCDF files and 3 wheels shared with the package above | HTTP logs of the 121 archived sessions (39 MB) |
 | `stofs_v31_boston/` | (no `run_all.sh`) | 2 NetCDF files shared with the packages above, 49 GRIB files (56 MB) |
-| `assistant_in_the_loop/` | none | 2 HURDAT2 files (11 MB) of the archive `ian2022`, needed only to repeat model runs |
+| `assistant_in_the_loop/` | none | 2 HURDAT2 files (11 MB) of the archive `ian2022`. Only new model runs need them, together with the inputs of the two evaluation packages |
 
 They are meant for a separate data deposit, which is not published yet. Its folders mirror this one.
 With the deposit unpacked in a folder:
@@ -46,7 +46,16 @@ cd ../sampled_evaluation && SESSIONS=skip ./run_all.sh     # about 100 minutes; 
   missing one from the deposit to the place where the scripts read it, and stops with the full list
   if anything is missing or different. The copies take about 3 GB. Git ignores them.
 - `OCEAN_MCP_DEPOSIT` is the only variable to set, and it is not needed once the files are in place.
-- `python3 inputs.py PACKAGE --all` also places the files in the last column.
+- `python3 inputs.py PACKAGE --all` also places the files in the last column. A full run of
+  `sampled_evaluation/` replaces its HTTP logs; delete the new ones to place the archived ones again.
+
+What a pass means:
+
+- `safeguards_comparison/`: every MCP session ran in this run, and every result, reference and
+  synthetic input equals the committed one.
+- `sampled_evaluation/` with `SESSIONS=skip`: the archived transcripts are the committed ones, and all
+  analysis from them gives the committed results. No MCP session runs. Without `SESSIONS=skip`, all 121
+  sessions are replayed as well.
 
 What the scripts need besides these files:
 

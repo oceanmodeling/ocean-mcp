@@ -2,7 +2,9 @@
 # Repeat WP5 offline from the archives: no request reaches NOAA or any data host.
 #
 #   ./run_all.sh                  # everything (about 4 h, of which the sessions take 2.2 h)
-#   SESSIONS=skip ./run_all.sh    # reuse the archived session transcripts; redo all analysis
+#   SESSIONS=skip ./run_all.sh    # check the archived session transcripts by SHA-256 and redo all
+#                                 # analysis from them; no MCP session runs, so this says nothing
+#                                 # about the servers
 #   JOBS=1 ./run_all.sh           # replay sessions at a time (default 1)
 #
 # Inputs: data/archive/{models,coops,refonly,meta,templates} (bodies identified by SHA-256 in each
@@ -38,29 +40,50 @@ for a in ("models", "coops", "refonly", "meta", "templates"):
             bad += 1; print("BAD", p)
 print(f"{n} archived bodies checked, {bad} bad"); sys.exit(1 if bad else 0)
 EOF
-if [ "${SESSIONS:-run}" != "skip" ] && ! unshare -rn true; then
+if [ "${SESSIONS:-run}" = "skip" ]; then
+  python3 -I - "$V/run_log" <<'EOF'
+import hashlib, json, sys
+from pathlib import Path
+L = Path(sys.argv[1]); bad = []
+doc = json.loads((L / "sessions_manifest.json").read_text())
+for e in doc:
+    p = L / "sessions" / e["session"] / "transcript.json.gz"
+    if not p.exists() or hashlib.sha256(p.read_bytes()).hexdigest() != e["transcript_sha256"]:
+        bad.append(e["session"])
+print(f"{len(doc)} archived transcripts checked, {len(bad)} bad")
+if bad:
+    print("Not the archived transcripts:", ", ".join(bad[:5]), "... A full run replaces them.",
+          "Restore run_log/ from Git to use SESSIONS=skip.")
+sys.exit(1 if bad else 0)
+EOF
+elif ! unshare -rn true; then
   echo "unshare -rn does not work here: use an ordinary Linux host, or SESSIONS=skip" >&2
   exit 1
 fi
 
 say "1. environments"
 mkenv() {  # name, then install arguments
-  local name="$1"; shift
-  # .complete is written last, so an interrupted or failed build is not taken for a finished one
-  [ -f "$ENVS/$name/.complete" ] && return 0
-  local clear=()   # replace only what is an environment
-  [ -f "$ENVS/$name/pyvenv.cfg" ] && clear=(--clear)
-  uv venv -q "${clear[@]}" -p "$PY" "$ENVS/$name"
+  local name="$1" key f; shift
+  # The key covers the interpreter, the arguments and the content of every listed file. An
+  # environment is reused only if it was finished with the same key.
+  key=$({ printf '%s\n' "$PY" "$@"; for f in "$@"; do if [ -f "$f" ]; then cat "$f"; fi; done; } | sha256sum)
+  if [ -f "$ENVS/$name/.complete" ] && [ "$(cat "$ENVS/$name/.complete")" = "$key" ]; then return 0; fi
+  if [ -e "$ENVS/$name" ] && [ ! -f "$ENVS/$name/.complete" ] && [ ! -f "$ENVS/.$name.building" ]; then
+    echo "$ENVS/$name exists and was not made by this script. Delete it, or set ENVS to another folder." >&2
+    return 1
+  fi
+  mkdir -p "$ENVS"; touch "$ENVS/.$name.building"
+  uv venv -q --clear -p "$PY" "$ENVS/$name"
   VIRTUAL_ENV="$ENVS/$name" uv pip install -q "$@"
-  touch "$ENVS/$name/.complete"
+  echo "$key" > "$ENVS/$name/.complete"; rm "$ENVS/.$name.building"
 }
 mkenv ref -r "$V/environment/ref.freeze.txt"
 mkenv vdatum -r "$V/environment/vdatum.freeze.txt"
 mkenv harness -r "$V/environment/harness.freeze.txt"
+mkdir -p "$ENVS"; grep -v ' @ file:' "$V/environment/cpost.freeze.txt" > "$ENVS/stofs030post.txt"
 mkenv stofs030post "$WHEELS/ba4edc2e05a5/stofs_mcp-0.3.0-py3-none-any.whl" \
   "$WHEELS/b7c6d76b4e23/erddap_mcp-0.1.3-py3-none-any.whl" \
-  "$WHEELS/7d359c4f7bb8/ww3_mcp-0.1.3-py3-none-any.whl" \
-  -r <(grep -v ' @ file:' "$V/environment/cpost.freeze.txt")
+  "$WHEELS/7d359c4f7bb8/ww3_mcp-0.1.3-py3-none-any.whl" -r "$ENVS/stofs030post.txt"
 mkenv stofs020 -r "$V/environment/stofs020.freeze.txt"
 mkenv coops -r "$V/environment/coops.freeze.txt"
 R="$ENVS/ref/bin/python"
@@ -90,20 +113,13 @@ python3 -I "$V/phase2/check_blocks.py"
 
 if [ "${SESSIONS:-run}" != "skip" ]; then
   say "6. MCP sessions in replay mode (unshare -rn), $JOBS at a time"
-  # run_sessions.py skips sessions that its log lists as finished, and the log of the archived runs
-  # is committed. Start from nothing, unless an earlier full run of this script was interrupted.
-  if [ ! -f "$V/run_log/.replay_unfinished" ]; then
-    rm -rf "$V"/run_log/sessions/{stofs030,stofs020,coops011} \
-      "$V"/run_log/{sessions_run.jsonl,sessions_done.json,runtime_projection.json}
-    touch "$V/run_log/.replay_unfinished"
-  fi
+  # A full run always replays every session. run_sessions.py skips sessions that its log lists as
+  # finished, and the log and transcripts of the archived runs are committed, so remove them first.
+  # HTTP logs placed by `inputs.py --all` go too; delete the new ones to place the archived ones again.
+  rm -rf "$V"/run_log/sessions/{stofs030,stofs020,coops011} \
+    "$V"/run_log/{sessions_run.jsonl,sessions_done.json,runtime_projection.json}
   "$R" -I "$V/phase2/build_sessions.py" "$V/reference/results/w49_7/cases.jsonl"
   nice -n 19 python3 -I "$V/phase2/run_sessions.py" --jobs "${JOBS}"
-  rm "$V/run_log/.replay_unfinished"
-elif [ -f "$V/run_log/.replay_unfinished" ]; then
-  echo "A full run was interrupted, so the archived transcripts are partly replaced. Finish it without" >&2
-  echo "SESSIONS=skip, or restore run_log/ from Git and delete run_log/.replay_unfinished." >&2
-  exit 1
 fi
 
 say "7. Study 1 grading and tables"
@@ -119,4 +135,9 @@ say "8. Study 2, Study 3, human check"
 "$R" -I "$V/human_check/draw.py" > /dev/null
 
 say "9. regenerated results against the committed checksums"
-(cd "$V" && sha256sum -c results/SHA256SUMS --quiet) && echo "all results reproduced"
+(cd "$V" && sha256sum -c results/SHA256SUMS --quiet)
+if [ "${SESSIONS:-run}" = "skip" ]; then
+  echo "all results reproduced from the archived transcripts; no MCP session was run"
+else
+  echo "all results reproduced; all MCP sessions were replayed in this run"
+fi

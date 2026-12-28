@@ -39,3 +39,4 @@ ok &= all(x <= 29 for v in lens.values() for x in v)
 out = {"all_inside_one_block": ok, "block_lengths_days": lens, "n_checked": len(res), "failures": [r for r in res if not r["ok"]]}
 (Path(__file__).resolve().parent / "check_blocks.json").write_text(json.dumps(out, indent=1) + "\n")
 print(json.dumps({k: out[k] for k in ("all_inside_one_block", "block_lengths_days", "n_checked")}), len(out["failures"]))
+raise SystemExit(0 if ok else 1)

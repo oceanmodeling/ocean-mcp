@@ -59,8 +59,9 @@ UNTIL=ab ./run_all.sh   # stop after arms A and B
 - No data request leaves the machine. Sessions run in replay mode inside `unshare -rn`, except one
   Phase 0 session that tests the launcher's own guard. That one opens a connection to two public name
   servers, to record that the network is reachable, and sends no data.
-- Without the deposit, `replay/fetch_inputs.py` restores the real NetCDF files (online,
-  checksum-verified) and `synthetic/make_synthetic.py` rebuilds the mutations (offline). The wheels
-  have no other source, except erddap-mcp 0.1.3, which is the file on PyPI.
+- Without the deposit, the five files of `data/archive/base/bodies/` can be downloaded from the URLs in
+  `../INPUTS.tsv` to the listed paths. `synthetic/make_synthetic.py`, in an environment built from
+  `environment/armab.freeze.txt`, then makes the four synthetic files. Step 0 checks them all. The
+  wheels have no other source, except erddap-mcp 0.1.3, which is the file on PyPI.
 - The last step checks every result, including Table 4 (`results/table4.{md,json}`), against
   `results/SHA256SUMS`.

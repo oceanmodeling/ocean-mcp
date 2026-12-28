@@ -92,7 +92,7 @@ def main() -> int:
             print(t["id"], arm, "exit", res.returncode, "valid", tr.get("valid"), tr.get("http"), ans["status"])
     log["finished_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     (vdir / f"run_log/mcp_arms_{'_'.join(arms)}.json").write_text(json.dumps(log, indent=1) + "\n")
-    bad = [s for s in log["sessions"] if s.get("valid") is False]
+    bad = [s for s in log["sessions"] if s.get("valid") is False or s.get("exit")]
     return 3 if bad else 0
 
 

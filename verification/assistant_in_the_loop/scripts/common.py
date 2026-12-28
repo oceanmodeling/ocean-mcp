@@ -59,7 +59,7 @@ def archive_root(name: str) -> Path:
 
 
 def check_archives(names) -> dict:
-    """Each local index must be byte-identical to the committed index (DESIGN.md 5.1)."""
+    """Each index must equal the committed one (DESIGN.md 5.1), and every body must be there."""
     out = {}
     for n in names:
         root, committed = archive_root(n), ARCHIVES[n][1]
@@ -71,6 +71,11 @@ def check_archives(names) -> dict:
             raise SystemExit(
                 f"archive {n}: local index {local_sha} != committed {committed_sha}"
             )
+        entries = json.loads((root / "index.json").read_text())["entries"]
+        bodies = {root / e["response"]["body_file"] for e in entries}
+        missing = sum(not b.exists() for b in bodies)
+        if missing:
+            raise SystemExit(f"archive {n}: {missing} bodies missing (../inputs.py)")
         out[n] = {"root": str(root), "index_sha256": local_sha}
     return out
 

@@ -78,7 +78,7 @@ def main() -> int:
         print(t["id"], ARM, "exit", res.returncode, "valid", tr.get("valid"), tr.get("http"), ans["status"])
     log["finished_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     (vdir / "run_log/mcp_arm_Cpost.json").write_text(json.dumps(log, indent=1) + "\n")
-    return 3 if any(s["valid"] is False for s in log["sessions"]) else 0
+    return 3 if any(s["valid"] is False or s["exit"] for s in log["sessions"]) else 0
 
 
 if __name__ == "__main__":

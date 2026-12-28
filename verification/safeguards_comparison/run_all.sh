@@ -42,18 +42,24 @@ fi
 
 say "1. environments ($ENVS)"
 mkenv() {  # name, then extra install arguments
-  local name="$1"; shift
-  # .complete is written last, so an interrupted or failed build is not taken for a finished one
-  [ -f "$ENVS/$name/.complete" ] && return 0
-  local clear=()   # replace only what is an environment
-  [ -f "$ENVS/$name/pyvenv.cfg" ] && clear=(--clear)
-  uv venv -q "${clear[@]}" -p "$PYTHON" "$ENVS/$name"
+  local name="$1" key f; shift
+  # The key covers the interpreter, the arguments and the content of every listed file. An
+  # environment is reused only if it was finished with the same key.
+  key=$({ printf '%s\n' "$PYTHON" "$@"; for f in "$@"; do if [ -f "$f" ]; then cat "$f"; fi; done; } | sha256sum)
+  if [ -f "$ENVS/$name/.complete" ] && [ "$(cat "$ENVS/$name/.complete")" = "$key" ]; then return 0; fi
+  if [ -e "$ENVS/$name" ] && [ ! -f "$ENVS/$name/.complete" ] && [ ! -f "$ENVS/.$name.building" ]; then
+    echo "$ENVS/$name exists and was not made by this script. Delete it, or set ENVS to another folder." >&2
+    return 1
+  fi
+  mkdir -p "$ENVS"; touch "$ENVS/.$name.building"
+  uv venv -q --clear -p "$PYTHON" "$ENVS/$name"
   VIRTUAL_ENV="$ENVS/$name" uv pip install -q "$@"
-  touch "$ENVS/$name/.complete"
+  echo "$key" > "$ENVS/$name/.complete"; rm "$ENVS/.$name.building"
 }
 mkenv armab -r "$V/environment/armab.freeze.txt"
 mkenv harness -r "$V/environment/harness.freeze.txt"
-mkenv stofs030 "$WHEELS/29fcb737d21f/stofs_mcp-0.3.0-py3-none-any.whl" -r <(grep -v '^stofs-mcp' "$V/environment/stofs030.freeze.txt")
+mkdir -p "$ENVS"; grep -v '^stofs-mcp' "$V/environment/stofs030.freeze.txt" > "$ENVS/stofs030.txt"
+mkenv stofs030 "$WHEELS/29fcb737d21f/stofs_mcp-0.3.0-py3-none-any.whl" -r "$ENVS/stofs030.txt"
 mkenv stofs020 -r "$V/environment/stofs020.freeze.txt"
 mkenv coops -r "$V/environment/coops.freeze.txt"
 mkenv erddap -r "$V/environment/erddap.freeze.txt"
@@ -91,7 +97,7 @@ say "4. arms A and B (no Ocean-MCP package importable)"
 "$ENVS/armab/bin/python" -I "$V/arms/B/arm_b.py" "$V" > /dev/null
 python3 -I "$V/grader/grade.py" "$V" --arms A,B > /dev/null
 python3 -I "$V/grader/grade_amended.py" "$V" --arms A,B > /dev/null
-[ "$UNTIL" = "ab" ] && { say "stopped after arms A and B (UNTIL=ab)"; exit 0; }
+[ "$UNTIL" = "ab" ] && { say "stopped after arms A and B (UNTIL=ab); the results were not checked against results/SHA256SUMS"; exit 0; }
 
 say "5. arms C and D: real MCP stdio sessions, replay, no network"
 # The runner looks for a ww3-mcp 0.1.3 wheel in the folder where it was built at that time.
@@ -107,7 +113,7 @@ python3 -I "$V/grader/grade_amended.py" "$V" --arms A,B,C,D
 python3 -I "$V/grader/grade_sensitivity.py" --selftest | tail -1
 python3 -I "$V/grader/grade_sensitivity.py" "$V" --arms A,B,C,D
 python3 -I "$V/tools/build_report_tables.py" "$V"
-[ "$UNTIL" = "wp1" ] && { say "stopped after the original WP1 run (UNTIL=wp1)"; exit 0; }
+[ "$UNTIL" = "wp1" ] && { say "stopped after the original WP1 run (UNTIL=wp1); the results were not checked against results/SHA256SUMS"; exit 0; }
 
 say "7. WP1b: arm C-post (0.3.0 post-fix) environment and sessions"
 mkenv cpost "$WHEELS/ba4edc2e05a5/stofs_mcp-0.3.0-py3-none-any.whl" \
@@ -126,7 +132,7 @@ python3 -I "$V/grader/grade_sensitivity.py" "$V" --arms A,B,C,D > /dev/null   # 
 python3 -I "$V/grader/grade_r7_a3.py" --selftest | tail -1
 python3 -I "$V/grader/grade_r7_a3.py" "$V" --arms A,B,C,D,Cpost > /dev/null
 python3 -I "$V/tools/build_wp1b_tables.py" "$V" > /dev/null
-[ "$UNTIL" = "wp1b" ] && { say "stopped after WP1b (UNTIL=wp1b)"; exit 0; }
+[ "$UNTIL" = "wp1b" ] && { say "stopped after WP1b (UNTIL=wp1b); the results were not checked against results/SHA256SUMS"; exit 0; }
 
 say "9. WP1c: grader v2 (self-tests, fairness check, then grading of all five result sets)"
 python3 -I "$V/grader/v2/test_grade_v2.py" "$V" | tail -1
@@ -139,5 +145,5 @@ say "10. manuscript Table 4 from the v1 and v2 grades (read-only over results/)"
 python3 -I "$V/tools/make_table4.py" "$V" --json "$V/results/table4.json" > "$V/results/table4.md"
 grep -q 'counts reproduce results/table_counts_v2.csv ([0-9]* cells): yes' "$V/results/table4.md"
 grep -q 'served body is the frozen input = True' "$V/results/table4.md"
-say "11. results against the committed checksums"
+say "11. results, references and synthetic inputs against the committed checksums"
 (cd "$V" && sha256sum -c results/SHA256SUMS --quiet) && echo "all results reproduced"
