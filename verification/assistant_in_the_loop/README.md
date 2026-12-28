@@ -13,7 +13,7 @@ five runs each, graded on five axes (`DESIGN.md`). Results and limitations: `REP
 | `scripts/record_archives.py`, `data/archive/` | the two supplementary archives and the script that recorded them |
 | `scripts/gate_reference.py`, `results/gate_reference.json` | the reference-path gate passed before the first run |
 | `scripts/run_models.py` | the runner (raw output is written outside the repository) |
-| `scripts/scrub.py`, `scripts/check_privacy.py` | the scrubbing rule and its check |
+| `scripts/scrub.py`, `scripts/check_privacy.py`, `scripts/test_check_privacy.py` | the scrubbing rule, its check and the tests of the check |
 | `runs/<run_id>/` | one scrubbed run: transcript, launcher HTTP logs, live-fetch indexes, metadata, reading-pass packet and output |
 | `scripts/grade_script.py`, `scripts/reading_pass.py`, `scripts/build_tables.py` | grading and tables |
 | `results/` | grades, counts, tables, in `blind/` the 40 answers given to the author with model names hidden, the author's grades, the key (sealed before the grades came back, committed after) and the agreement, the tool definitions the runs received and the A3 tables |
