@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Fail if personal data or session identifiers survive anywhere in the package (DESIGN.md 8).
 
-Checked in every file: the login, account and Git names and e-mail addresses (read at run time,
-never stored), the home path, the runtime directory, the temporary-directory prefix and the
-raw-output directory. Checked in every file except verbatim archived public responses
-(data/archive/*/bodies/): any e-mail address, UUID, and msg_/toolu_/req_ identifier.
+Checked in every file: the e-mail addresses of the person running it (read at run time, never
+stored), the home path, the runtime directory, the temporary-directory prefix and the raw-output
+directory. Checked in every file except verbatim archived public responses
+(data/archive/*/bodies/): the login, account and Git names, and any e-mail address, UUID, and
+msg_/toolu_/req_ identifier.
 
-Names count only as whole words, so a short login does not match inside a longer word, and not in
-the archived public responses, which come from the data hosts. Names in COMMON_WORDS are not
-searched for, because they are ordinary words here; the home path of such an account still is. A
-login that is another ordinary word of the package gives a false alarm.
+A name counts only as a whole word, so a short login does not match inside a longer word. Not
+searched for: names in COMMON_WORDS, names shorter than four characters (scrub.py) and a home
+path of one component. A login that is another word of the package gives a false alarm.
 
 Usage: python3 check_privacy.py [RAW_DIR]      (tests: python3 scripts/test_check_privacy.py)
 """
@@ -25,14 +25,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from scrub import EMAIL_RE, PREFIXED_RE, UUID_RE, personal_strings  # noqa: E402
 
 PKG = Path(__file__).resolve().parent.parent
-# Account names that many machines share, organization names used throughout the package, and
-# (last line) names of people that are also words in its text. Alone they identify nobody.
+# Account and organization names, and (last line) names of people, that are also words in the
+# package. As words they identify nobody. An entry turns the search for that name off, so keep the
+# list to words that do occur. "nobody" is the login set below for an account without one.
 COMMON_WORDS = frozenset(
     """
-    root admin user guest nobody owner default local home data work test demo build builder
-    runner jenkins travis circleci github gitpod codespace vscode sandbox agent worker node
-    docker vagrant ubuntu debian fedora centos python conda jovyan rstudio developer student
-    noaa ocean anthropic claude
+    root user nobody owner default local home data work test build runner sandbox agent node
+    python noaa ocean anthropic claude
     king mark rich river rose will
     """.split()
 )
@@ -50,7 +49,7 @@ def own_patterns(
         if n.lower() not in COMMON_WORDS
     ]
     literal = [(e, "own e-mail address") for e in emails]
-    # A container may set the home to "/" or "/tmp"; such a path names nobody.
+    # A home of one component ("/", "/tmp", "/root") names nobody.
     if len(home.parts) > 2:
         literal.append((str(home), "home path"))
     literal.append((f"/run/user/{uid}", "runtime directory"))
