@@ -141,14 +141,13 @@ def archive_statements(basin: str, year: int, missing: dict) -> dict[str, str]:
         "wind_precision": wind_precision(basin, year),
         "landfall_labels": landfall_labels(basin, year),
         "radii_period": (
-            "NHC's format description: wind radii have been best tracked since 2004. "
-            "The radius of maximum wind has been best tracked since 2021. Before, "
-            "missing data are marked -999."
+            "NHC's format description: wind radii have been best tracked since 2004, the "
+            "radius of maximum wind since 2021; before, missing data are marked -999."
         ),
         "missing_codes": (
             "NHC's format description: a missing pressure, wind radius or radius of "
-            "maximum wind is marked -999. Missing values are null here and are not "
-            "counted as 0. A wind radius of 0 is a value of the file."
+            "maximum wind is marked -999. This response shows them as missing, never as "
+            "0. A wind radius of 0 is a value of the file."
         ),
     }
     if basin == "AL" and missing["max_wind"]:

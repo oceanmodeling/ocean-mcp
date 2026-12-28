@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 from typing import Literal
 
 import httpx
@@ -32,6 +31,7 @@ from ..utils import (
     SYNOPTIC_TIMES,
     basin_words,
     build_track_geojson,
+    dump_json,
     format_tabular_data,
     handle_nhc_error,
     missing_values,
@@ -52,13 +52,18 @@ def _markdown_cells(point: dict, basin: str) -> dict:
     def shown(value: int | None) -> str:
         return "missing" if value is None else str(value)
 
+    def quadrants(values: list[int | None]) -> str:
+        if all(v is None for v in values):
+            return "missing"
+        return "/".join(shown(v) for v in values)
+
     identifier = point["record_id"]
     return {
         "_record": f"{identifier} ({identifier_meaning(basin, identifier)})"
         if identifier
         else "",
         "_synoptic": "yes" if point["synoptic_time"] else "no",
-        **{f"_{f[6:8]}": "/".join(shown(v) for v in point[f]) for f in RADII_FIELDS},
+        **{f"_{f[6:8]}": quadrants(point[f]) for f in RADII_FIELDS},
         "_rmw": shown(point["radius_max_wind"]),
     }
 
@@ -219,7 +224,7 @@ async def nhc_get_best_track(
         }
 
         if response_format == "json":
-            return json.dumps(
+            return dump_json(
                 {
                     "storm_id": storm_id.upper(),
                     "source": source,
@@ -227,8 +232,7 @@ async def nhc_get_best_track(
                     "count": len(track_points),
                     "retrieved_at": iso(retrieved),
                     "metadata": meta,
-                },
-                indent=2,
+                }
             )
 
         if response_format == "geojson":
@@ -251,7 +255,7 @@ async def nhc_get_best_track(
                     "radius_max_wind",
                 ],
             )
-            return json.dumps({**collection, "metadata": meta}, indent=2)
+            return dump_json({**collection, "metadata": meta})
 
         columns = [
             ("datetime", "Date/Time"),
@@ -284,7 +288,8 @@ async def nhc_get_best_track(
             count_label="track points",
             notes=[
                 *(f"- {text}" for text in statements.values()),
-                "- Times are UTC. Synoptic: 00, 06, 12 or 18 UTC. Wind radii: NE/SE/SW/NW.",
+                "- Times are UTC. Synoptic: 00, 06, 12 or 18 UTC. Wind radii: NE/SE/SW/NW, "
+                "or one word if all four are missing.",
                 *(f"- {name}: {url}" for name, url in documents.items()),
                 "",
                 *_missing_table(missing),
@@ -454,15 +459,14 @@ async def nhc_search_storms(
         }
 
         if response_format == "json":
-            return json.dumps(
+            return dump_json(
                 {
                     "storms": results,
                     "total_matches": total,
                     "showing": len(results),
                     "retrieved_at": meta["retrieved_at"],
                     "metadata": meta,
-                },
-                indent=2,
+                }
             )
 
         # Build filter description

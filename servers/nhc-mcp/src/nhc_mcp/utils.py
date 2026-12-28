@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import math
 import re
 from datetime import datetime
@@ -462,6 +463,18 @@ def one_per_time(points: list[dict]) -> list[dict]:
 # ---------------------------------------------------------------------------
 # Formatting helpers
 # ---------------------------------------------------------------------------
+
+
+# The line break after "[" cannot occur inside a JSON string, so no text is changed.
+_SHORT_LIST = re.compile(r"\[\n\s*((?:-?[\d.]+|null)(?:,\s+(?:-?[\d.]+|null))*)\s+\]")
+
+
+def dump_json(doc: dict) -> str:
+    """Indented JSON with each list of plain numbers on one line, to keep responses short."""
+    text = json.dumps(doc, indent=2)
+    return _SHORT_LIST.sub(
+        lambda m: f"[{', '.join(m[1].split())}]".replace(",,", ","), text
+    )
 
 
 def format_tabular_data(

@@ -39,6 +39,7 @@ from nhc_mcp.tools.forecast import (
 from nhc_mcp.tools.history import nhc_get_best_track, nhc_search_storms
 from nhc_mcp.utils import (
     ARCGIS_BASE_URL,
+    dump_json,
     get_arcgis_layer_id,
     missing_values,
     one_per_time,
@@ -259,7 +260,7 @@ class TestS3MissingValues:
         if fmt == "markdown":
             assert "| max_wind | 2 | 7 |" in text
             assert "| radii_34kt | 7/7/7/7 | 7 |" in text
-            assert "missing/missing/missing/missing" in text
+            assert "| missing | missing | missing | missing |" in text
         else:
             counts = json.loads(text)["metadata"]["missing_values"]
             assert counts["max_wind"] == 2 and counts["min_pressure"] == 7
@@ -416,6 +417,7 @@ class TestS4AgeOfAnAdvisory:
         mock_live(storm, layer())
         text = await ask(tool, after(6.5), fmt)
         assert "disagree" in text and not DOUBTFUL_WORDS.search(text)
+        assert "(lastUpdate)" not in text  # this entry has none
         assert "advisory 6 (issued 2026-09-28 15:00 UTC)" in text
         assert "advisory 7 (issued 2026-09-28 21:00 UTC)" in text
         if fmt != "markdown":
@@ -510,6 +512,17 @@ class TestS4AgeOfAnAdvisory:
             text = await ask(nhc_get_active_storms, after(1), fmt)
             assert "Rachel" in text and "no public advisory" in text
         assert advisory_of(text)["advisory"]["number"] == "6"
+
+    @respx.mock
+    async def test_values_belong_to_the_public_advisory(self):
+        """In a conflict the response says so only if lastUpdate shows it (Dexter, 2025-08-05)."""
+        storm = rachel(
+            lastUpdate="2026-09-28T15:00:00.000Z",
+            forecastAdvisory=entry("007", "2026-09-28T21:00:00.000Z"),
+        )
+        mock_live(storm)
+        text = await ask(nhc_get_active_storms, after(6.2), "markdown")
+        assert "(lastUpdate) is the issue time of the public one" in text
 
     @respx.mock
     async def test_time_that_only_one_source_lacks(self):
@@ -664,6 +677,13 @@ class TestS5Basin:
         )
         text = await track("EP182026")
         assert "could not be read (HTTP 503)" in text and "may exist" in text
+
+
+def test_short_lists_stay_on_one_line():
+    """Lists of numbers are not spread over lines; the document is the same."""
+    doc = {"a": [1, None, -2.5, 0], "b": [[1.0, 2.0], [3.0, 4.0]], "c": ["x", "[ 1, 2 ]"]}
+    text = dump_json(doc)
+    assert json.loads(text) == doc and '"a": [1, null, -2.5, 0]' in text
 
 
 class TestOtherFixes:

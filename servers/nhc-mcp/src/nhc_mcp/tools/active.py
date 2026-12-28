@@ -1,6 +1,5 @@
 """Tool: nhc_get_active_storms — currently active tropical cyclones."""
 
-import json
 from datetime import datetime
 from typing import Literal
 
@@ -17,12 +16,13 @@ from ..advisory import (
     iso,
     limit_of,
     limit_reason,
+    read_iso,
     show,
 )
 from ..client import CURRENT_STORMS_URL, NHCClient
 from ..server import mcp
 from ..statements import BASIN_NAMES
-from ..utils import format_tabular_data, handle_nhc_error
+from ..utils import dump_json, format_tabular_data, handle_nhc_error
 
 
 def _get_client(ctx: Context) -> NHCClient:
@@ -48,9 +48,12 @@ def _advisory_fields(storm: dict, now: datetime) -> dict:
     if public and forecast and differ_in_file(public, forecast):
         statements.append(
             "Two entries of NHC's active-storms file disagree: the public "
-            f"{public.words()}, the forecast {forecast.words()}. Wind, pressure and "
-            "movement are those of the public one."
+            f"{public.words()}, the forecast {forecast.words()}."
         )
+        if read_iso(storm.get("lastUpdate")) == public.issued:
+            statements.append(
+                "The time of the values (lastUpdate) is the issue time of the public one."
+            )
     entries = {"public_advisory": public, "forecast_advisory": forecast}
     return {
         "basin_name": BASIN_NAMES.get(str(storm.get("id", ""))[:2].upper()),
@@ -121,14 +124,13 @@ async def nhc_get_active_storms(
         reasons = [limit_reason(limit) for limit in limits]
 
         if response_format == "json":
-            return json.dumps(
+            return dump_json(
                 {
                     "active_storms": rows,
                     "count": len(rows),
                     "retrieved_at": iso(now),
                     "metadata": {"source": CURRENT_STORMS_URL, "age_limits": reasons},
-                },
-                indent=2,
+                }
             )
 
         notes = [

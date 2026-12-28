@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 from datetime import datetime
 from typing import Literal
 
@@ -28,6 +27,7 @@ from ..statements import BASIN_NAMES
 from ..utils import (
     basin_words,
     build_track_geojson,
+    dump_json,
     format_tabular_data,
     get_arcgis_layer_id,
     handle_nhc_error,
@@ -246,15 +246,14 @@ async def nhc_get_forecast_track(
             )
 
         if response_format == "json":
-            return json.dumps(
+            return dump_json(
                 {
                     "storm_id": storm_id,
                     "bin_number": bin_number,
                     "forecast_points": rows,
                     "retrieved_at": iso(now),
                     "metadata": meta,
-                },
-                indent=2,
+                }
             )
 
         if response_format == "geojson":
@@ -276,7 +275,7 @@ async def nhc_get_forecast_track(
                     "ssnum",
                 ],
             )
-            return json.dumps({**collection, "metadata": meta}, indent=2)
+            return dump_json({**collection, "metadata": meta})
 
         head, notes = _live_lines(meta, now)
 
@@ -395,15 +394,14 @@ async def nhc_get_storm_watches_warnings(
         )
 
         if response_format == "json":
-            return json.dumps(
+            return dump_json(
                 {
                     "storm_id": storm_id,
                     "bin_number": bin_number,
                     "watches_warnings": rows,
                     "retrieved_at": iso(now),
                     "metadata": meta,
-                },
-                indent=2,
+                }
             )
 
         storm_name = rows[0].get("stormname", storm_id) if rows else storm_id
