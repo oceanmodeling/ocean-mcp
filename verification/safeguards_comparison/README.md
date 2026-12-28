@@ -63,5 +63,5 @@ UNTIL=ab ./run_all.sh   # stop after arms A and B
   `../INPUTS.tsv` to the listed paths. `synthetic/make_synthetic.py`, in an environment built from
   `environment/armab.freeze.txt`, then makes the four synthetic files. Step 0 checks them all. The
   wheels have no other source, except erddap-mcp 0.1.3, which is the file on PyPI.
-- The last step checks every result, including Table 4 (`results/table4.{md,json}`), against
-  `results/SHA256SUMS`.
+- The last step compares every result, including Table 4 (`results/table4.{md,json}`), with the
+  committed files listed in `results/SHA256SUMS` (`../README.md`, "What a pass means").

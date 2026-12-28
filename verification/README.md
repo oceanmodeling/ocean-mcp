@@ -49,6 +49,8 @@ cd ../sampled_evaluation && SESSIONS=skip ./run_all.sh     # about 100 minutes; 
 - `python3 inputs.py PACKAGE --all` also places the files in the last column. A full run of
   `sampled_evaluation/` replaces its HTTP logs; delete the new ones to place the archived ones again.
 
+- The path of the clone must not contain a space for `sampled_evaluation/` (a limit of the PROJ library).
+
 What a pass means:
 
 - `safeguards_comparison/`: every MCP session ran in this run, and every result, reference and
@@ -56,6 +58,18 @@ What a pass means:
 - `sampled_evaluation/` with `SESSIONS=skip`: the archived transcripts are the committed ones, and all
   analysis from them gives the committed results. No MCP session runs. Without `SESSIONS=skip`, all 121
   sessions are replayed as well.
+- "Equals" means identical, or identical except for the last digits of decimal numbers. These can
+  depend on the processor, because the numerical library uses different code on different ones.
+  `compare_results.py` lets a number differ by less than 1e-12 of its value, or by less than 1e-12
+  if it is smaller than 0.001. All other text, whole numbers and the structure of a file must match
+  exactly. The last lines of the output say whether a run was identical or passed only within the
+  tolerance, and name the files. A larger difference fails and both values are shown.
+- Figures are compared byte for byte, in every package.
+- `ian_multi_server/`, `breadth_examples/` and `assistant_in_the_loop/` require identical files. They
+  gave identical files also when the code for older processors was forced.
+
+All of this was tested on x86-64 Linux only (WSL 2, Ubuntu 24.04, one computer; other x86-64
+processors only by forcing the libraries to use their code). ARM and macOS were not tested.
 
 What the scripts need besides these files:
 

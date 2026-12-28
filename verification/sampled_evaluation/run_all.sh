@@ -27,6 +27,9 @@ WHEELS="$V/../wheels"   # one folder per wheel, named by the first 12 digits of 
 say() { printf '\n== %s\n' "$*"; }
 
 say "0. inputs outside Git and archive bodies present and unchanged"
+case "$V" in
+  *[[:space:]]*) echo "The PROJ library cannot read the grids of step 4 from a path with a space: move the clone." >&2; exit 1 ;;
+esac
 python3 -I "$V/../inputs.py" sampled_evaluation
 python3 -I - "$V" <<'EOF'
 import hashlib, json, sys
@@ -40,6 +43,7 @@ for a in ("models", "coops", "refonly", "meta", "templates"):
             bad += 1; print("BAD", p)
 print(f"{n} archived bodies checked, {bad} bad"); sys.exit(1 if bad else 0)
 EOF
+python3 -I "$V/../compare_results.py" sampled_evaluation --count 102 --save
 if [ "${SESSIONS:-run}" = "skip" ]; then
   python3 -I - "$V/run_log" <<'EOF'
 import hashlib, json, sys
@@ -134,10 +138,10 @@ say "8. Study 2, Study 3, human check"
 "$R" -I "$V/analysis/study3_boston.py" > /dev/null
 "$R" -I "$V/human_check/draw.py" > /dev/null
 
-say "9. regenerated results against the committed checksums"
-(cd "$V" && sha256sum -c results/SHA256SUMS --quiet)
+say "9. regenerated results against the committed ones"
 if [ "${SESSIONS:-run}" = "skip" ]; then
-  echo "all results reproduced from the archived transcripts; no MCP session was run"
+  echo "The results come from the archived transcripts; no MCP session was run."
 else
-  echo "all results reproduced; all MCP sessions were replayed in this run"
+  echo "All 121 MCP sessions were replayed in this run."
 fi
+python3 -I "$V/../compare_results.py" sampled_evaluation --count 102

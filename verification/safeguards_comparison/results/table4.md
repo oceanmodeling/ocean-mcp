@@ -2,12 +2,9 @@
 
 Input files (SHA-256):
 
-- `results/grades_A_B_C_D_Cpost_amended.json` `1d6e25cd063e1836cd7bd67794c60bf47ec4ea16395cf8f6bc4c093ece4397bb`
-- `results/grades_v2.json` `80a0cfdc6f6b25f998a602701debff1f0984606cb3ccc32c2b46bcca149f81b4`
-- `results/grades_A_B_C_D_Cpost.json` `73fabccb5de1810d6baa12d503c58d00ada5cb1757e44d91b1ae7ca45f3dd734`
-- `results/grades_A_B_C_D_amended.json` `a20070605743f2ecd453a381db1872bf5d1c126985542513511e206e612a5901`
-- `results/table_counts_v2.csv` `ebb4d5b50883f77e09cccba3c85bebb43ea82e1e3ab380e9ce3b00b3f34f43db`
 - `tasks/tasks.json` `a6ebfba8ee763fb8b736133471103accb5dcb7ad082a5f66be460a8c8af5a9ea`
+
+Results read (checksums in `results/SHA256SUMS`): `results/grades_A_B_C_D_Cpost_amended.json`, `results/grades_v2.json`, `results/grades_A_B_C_D_Cpost.json`, `results/grades_A_B_C_D_amended.json`, `results/table_counts_v2.csv`.
 
 Also read, rewritten by every run and therefore not hashed: `run_log/mcp_arms_C_D.json`, `run_log/sessions/D/R7/spec.json`, `run_log/sessions/D/R7/http_log.jsonl`, `run_log/sessions/D/R7/transcript.json`.
 

@@ -263,9 +263,11 @@ def main() -> int:
     args = ap.parse_args()
     root = Path(args.root)
 
-    files = [V1_FILE, V2_FILE, V1_FROZEN_FILE, V1_WP1_FILE, COUNTS_V2_CSV, "tasks/tasks.json"]
-    # Rewritten with new times and local paths by every run: named here, not hashed, so that the
-    # two output files are the same on every computer.
+    files = ["tasks/tasks.json"]
+    # Results of this run: their checksums are in results/SHA256SUMS. A checksum here would change
+    # with the last digit of a number, which can depend on the processor.
+    inputs = [V1_FILE, V2_FILE, V1_FROZEN_FILE, V1_WP1_FILE, COUNTS_V2_CSV]
+    # Rewritten with new times and local paths by every run: named here, not hashed.
     logs = ["run_log/mcp_arms_C_D.json", "run_log/sessions/D/R7/spec.json",
             "run_log/sessions/D/R7/http_log.jsonl", "run_log/sessions/D/R7/transcript.json"]
     v1 = load_grades(root / V1_FILE)
@@ -285,6 +287,8 @@ def main() -> int:
     p()
     for f in files:
         p(f"- `{f}` `{sha256(root / f)}`")
+    p()
+    p("Results read (checksums in `results/SHA256SUMS`): " + ", ".join(f"`{f}`" for f in inputs) + ".")
     p()
     p("Also read, rewritten by every run and therefore not hashed: " + ", ".join(f"`{f}`" for f in logs) + ".")
     p()

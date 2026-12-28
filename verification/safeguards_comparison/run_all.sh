@@ -32,9 +32,12 @@ WHEELS="$V/../wheels"   # one folder per wheel, named by the first 12 digits of 
 
 say() { printf '\n== %s\n' "$*"; }
 
-say "0. inputs outside Git, archive bodies, and network isolation"
+cd "$V"   # uv splits the value of -c at spaces, so the constraints file has a relative path
+
+say "0. inputs outside Git, archive bodies, committed results, and network isolation"
 python3 -I "$V/../inputs.py" safeguards_comparison
 python3 -I "$V/tools/verify_archive.py" "$V"
+python3 -I "$V/../compare_results.py" safeguards_comparison --count 163 --save
 if ! unshare -rn true; then
   echo "unshare -rn does not work here: run this on an ordinary Linux host, not in a default container" >&2
   exit 1
@@ -71,17 +74,21 @@ mkenv ww3_012 -r "$V/environment/ww3_012.freeze.txt"
 say "2. Phase 0: Boston replay through MCP, fail-loud checks"
 rm -rf "$V/run_log/repeat/phase0/sessions"
 python3 -I "$V/tools/make_phase0_specs.py" "$V" "$ENVS" "$V/run_log/repeat/phase0"
-for pair in boston_stofs030:boston_stofs030_replay stofs020_smoke:stofs020_smoke \
-            stofs030_failloud:stofs030_failloud ww3_012_failloud:ww3_012_failloud; do
-  s="${pair%%:*}"; d="${pair##*:}"
-  unshare -rn "$ENVS/harness/bin/python" "$V/replay/run_session.py" \
-    "$V/run_log/repeat/phase0/spec_$s.json" "$V/run_log/repeat/phase0/sessions/$d" || true
-done
+phase0() {  # expected exit code (0 valid, 3 invalid as intended), session folder, command
+  local expected="$1" name="$2" code=0; shift 2
+  "$@" "$V/run_log/repeat/phase0/sessions/$name" || code=$?
+  [ "$code" = "$expected" ] || { echo "Phase 0 session $name: exit $code, expected $expected" >&2; return 1; }
+}
+SESSION=("$ENVS/harness/bin/python" "$V/replay/run_session.py")
+SPEC="$V/run_log/repeat/phase0/spec"
+phase0 0 boston_stofs030_replay unshare -rn "${SESSION[@]}" "${SPEC}_boston_stofs030.json"
+phase0 0 stofs020_smoke unshare -rn "${SESSION[@]}" "${SPEC}_stofs020_smoke.json"
+phase0 3 stofs030_failloud unshare -rn "${SESSION[@]}" "${SPEC}_stofs030_failloud.json"
+phase0 3 ww3_012_failloud unshare -rn "${SESSION[@]}" "${SPEC}_ww3_012_failloud.json"
 # This one runs outside the network namespace on purpose: only the guard inside the launcher can
 # block it. To record that the network is reachable, run_session.py opens a connection to two public
 # name servers and sends no data.
-"$ENVS/harness/bin/python" "$V/replay/run_session.py" \
-  "$V/run_log/repeat/phase0/spec_erddap_dnsguard.json" "$V/run_log/repeat/phase0/sessions/erddap_dnsguard" || true
+phase0 3 erddap_dnsguard "${SESSION[@]}" "${SPEC}_erddap_dnsguard.json"
 python3 -I "$V/phase0/verify_phase0.py" "$V/run_log/repeat" "$BOSTON" > "$V/run_log/repeat/phase0_check.json"
 python3 -c "import json,sys; r=json.load(open(sys.argv[1])); print('phase0 passed:', r['phase0_passed']); sys.exit(0 if r['phase0_passed'] else 1)" "$V/run_log/repeat/phase0_check.json"
 
@@ -119,7 +126,7 @@ say "7. WP1b: arm C-post (0.3.0 post-fix) environment and sessions"
 mkenv cpost "$WHEELS/ba4edc2e05a5/stofs_mcp-0.3.0-py3-none-any.whl" \
   "$WHEELS/b7c6d76b4e23/erddap_mcp-0.1.3-py3-none-any.whl" \
   "$WHEELS/7d359c4f7bb8/ww3_mcp-0.1.3-py3-none-any.whl" "coops-mcp==0.1.1" \
-  -c "$V/environment/cpost.constraints.txt"
+  -c environment/cpost.constraints.txt
 rm -rf "$V/run_log/sessions/Cpost" "$V/results/answers/Cpost"
 "$ENVS/harness/bin/python" "$V/arms/C_post/run_c_post.py" "$V" "$ENVS/cpost"
 
@@ -145,5 +152,5 @@ say "10. manuscript Table 4 from the v1 and v2 grades (read-only over results/)"
 python3 -I "$V/tools/make_table4.py" "$V" --json "$V/results/table4.json" > "$V/results/table4.md"
 grep -q 'counts reproduce results/table_counts_v2.csv ([0-9]* cells): yes' "$V/results/table4.md"
 grep -q 'served body is the frozen input = True' "$V/results/table4.md"
-say "11. results, references and synthetic inputs against the committed checksums"
-(cd "$V" && sha256sum -c results/SHA256SUMS --quiet) && echo "all results reproduced"
+say "11. results, references and synthetic inputs against the committed ones"
+python3 -I "$V/../compare_results.py" safeguards_comparison --count 163
