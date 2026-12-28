@@ -60,9 +60,8 @@ What a pass means:
   sessions are replayed as well.
 - "Equals" means identical, or identical except for the last digits of decimal numbers. These can
   depend on the processor, because the numerical library uses different code on different ones.
-  `compare_results.py` lets a number differ by less than 1e-12 of its value, or by less than 1e-12
-  if it is smaller than 0.001. All other text, whole numbers and the structure of a file must match
-  exactly. The last lines of the output say whether a run was identical or passed only within the
+  `compare_results.py` lets a number differ by less than 1e-12 of its value, or by less than 1e-12.
+  All other text, whole numbers and the structure of a file must match exactly. The last lines of the output say whether a run was identical or passed only within the
   tolerance, and name the files. A larger difference fails and both values are shown.
 - Figures are compared byte for byte, in every package.
 - `ian_multi_server/`, `breadth_examples/` and `assistant_in_the_loop/` require identical files. They

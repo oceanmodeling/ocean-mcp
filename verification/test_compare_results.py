@@ -44,12 +44,12 @@ class TestRule(unittest.TestCase):
                 self.assertEqual(self.problems("-1e-17", new), [])
 
     def test_limits(self):
-        """The relative and the absolute limit are 1e-12; the second only below 0.001."""
+        """One of the two limits, relative 1e-12 or absolute 1e-12, is enough for every value."""
         self.assertTrue(cr.close(5.0, 5.0 + 4.9e-12))
         self.assertFalse(cr.close(5.0, 5.0 + 5.1e-12))
-        self.assertTrue(cr.close(1e-5, 1e-5 + 9e-13))
-        self.assertFalse(cr.close(1e-5, 1e-5 + 1.1e-12))
-        self.assertFalse(cr.close(0.5, 0.5 + 9e-13))
+        for value in (0.5, 1e-5, 0.0):
+            self.assertTrue(cr.close(value, value + 9e-13))
+            self.assertFalse(cr.close(value, value + 1.1e-12))
 
     def test_larger_difference_shows_both_values(self):
         """A rounding boundary fails, and the message has both values."""

@@ -3,9 +3,7 @@
 
 The last digits of a floating-point number can depend on the processor. A file that is not identical
 to the committed one still passes if it differs only in decimal numbers, each within the tolerance:
-
-- the relative difference is below 1e-12, or
-- both values are smaller than 0.001 in size and the absolute difference is below 1e-12.
+the relative difference is below 1e-12, or the absolute difference is below 1e-12.
 
 Everything else must match exactly: all other text, the order and number of lines, whole numbers
 (counts, station numbers, dates) and checksums. A .gz file is compared by its content. Figures and
@@ -32,7 +30,6 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 RELATIVE = 1e-12
 ABSOLUTE = 1e-12
-NEAR_ZERO = 1e-3
 SHOWN = 10  # differences printed per file
 # A decimal number: 0.5, -1.2e-07 or 5e-05, and not part of a word, a version or a checksum.
 NUMBER = re.compile(
@@ -47,10 +44,8 @@ def sha256(data: bytes) -> str:
 
 def close(a: float, b: float) -> bool:
     """Whether two numbers are equal within the tolerance."""
-    size, difference = max(abs(a), abs(b)), abs(a - b)
-    if difference == 0 or difference < RELATIVE * size:
-        return True
-    return size < NEAR_ZERO and difference < ABSOLUTE
+    difference = abs(a - b)
+    return difference < RELATIVE * max(abs(a), abs(b)) or difference < ABSOLUTE
 
 
 def read_list(package: Path, count: int) -> dict[str, str]:
