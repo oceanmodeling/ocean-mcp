@@ -19,16 +19,17 @@ SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS))
 import check_privacy  # noqa: E402
 
-# Invented; the address is assembled so that this file passes the check itself.
+# Invented. The address and the paths are assembled so that this file passes the check itself.
 LOGIN = "qzlogin"
 FULL_NAME = "Qz Fullname"
 ADDRESS = "@".join((LOGIN, "example.org"))
 HOME = Path("/home") / LOGIN
+UID = 4242
 
 
 def labels(text: str, names=(LOGIN, FULL_NAME), home: Path = HOME) -> set[str]:
-    """Labels of the patterns that match text for an invented account with user id 4242."""
-    own = check_privacy.own_patterns(list(names), [ADDRESS], home, 4242)
+    """Labels of the patterns that match text for the invented account."""
+    own = check_privacy.own_patterns(list(names), [ADDRESS], home, UID)
     return {what for rx, what in own if rx.search(text)}
 
 
@@ -50,8 +51,8 @@ class TestLeaksAreFound(unittest.TestCase):
         for text, what in (
             (ADDRESS, "own e-mail address"),
             (f"{HOME}/x", "home path"),
-            ("/run/user/4242/bus", "runtime directory"),
-            ("/tmp/claude-4242/x", "temporary directory"),
+            (f"/run/user/{UID}/bus", "runtime directory"),
+            (f"/tmp/claude-{UID}/x", "temporary directory"),
         ):
             with self.subTest(what=what):
                 self.assertIn(what, labels(text))
