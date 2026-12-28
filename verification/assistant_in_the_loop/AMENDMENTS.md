@@ -81,6 +81,28 @@ bound. The claims were found and their labels proposed by Claude Code; the autho
 approved them on 2026-12-27. `config/a5_decisions.json`, `scripts/amend_a5.py`,
 `results/a5_value_only.md`.
 
+## A6. The privacy check's rule for names (2026-12-28, after all runs and grades were seen)
+
+DESIGN.md section 8 says that `scripts/check_privacy.py` fails if any pattern survives anywhere in
+the package. It searched for the login, account and Git names of the person running it as plain
+text. On another computer that failed a clean package: "root", "runner", "user" and "test" are words
+in it, a container home of "/" matches every path, and a user id without an account entry stopped
+the script. `run_all.sh` then ended with an error although every result checksum matched. The old
+rule also missed names in another case, a surname on its own and an e-mail name without its domain.
+
+The rule is now:
+- names are found in upper and lower case, and include the part of each own e-mail address before
+  the @ and the names in it;
+- a name of five or more characters is found anywhere, one of four only as a whole word;
+- names made only of listed common words (`COMMON_WORDS`) are not searched for, and neither is a home
+  of one component other than root's;
+- names are not searched for in the archived public responses (`data/archive/*/bodies/`), where the
+  rule for e-mail addresses, UUIDs and API identifiers already did not apply.
+
+`scripts/scrub.py`, which removed these strings from the runs, is unchanged. The package passes
+under the new rule on the author's computer. No run, grade or result changes. Tests:
+`scripts/test_check_privacy.py`.
+
 ## Reporting after A4, A5 and the resolution of the disagreements (2026-12-27)
 
 `results/counts.json` and `results/tables.md` stay as first graded. The final counts, beside the first
