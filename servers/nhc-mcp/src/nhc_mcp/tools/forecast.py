@@ -118,6 +118,7 @@ class _Layer:
     mine: list[dict]  # attributes and geometry of the storm that was asked for
     others: tuple[str, ...]  # names of other storms in the slot
     unclear: list[str]  # names in features that cannot be assigned with certainty
+    cut_off: bool = False  # the map service says that it did not send all features
 
     @property
     def left_out(self) -> str:
@@ -143,6 +144,8 @@ def _layer_of(data: dict, storm_id: str, name: object) -> _Layer:
     returned for the one that was asked for. A feature names its storm by basin, number and name,
     and its advisory date gives the season. A basin, number or season that contradicts is enough to
     reject it. If one of the three is missing, the name must agree, as whole words.
+
+    An answer that exceeds the limit of the map service has "exceededTransferLimit": true.
     """
     basin, number, year = parse_storm_id(storm_id)
     wanted = str(name or "").upper().split()
@@ -176,7 +179,8 @@ def _layer_of(data: dict, storm_id: str, name: object) -> _Layer:
             mine.append({"attributes": attrs, "geometry": feature.get("geometry")})
         else:
             unclear.append(label or "none")
-    return _Layer(mine, tuple(dict.fromkeys(others)), unclear)
+    cut_off = bool(data.get("exceededTransferLimit"))
+    return _Layer(mine, tuple(dict.fromkeys(others)), unclear, cut_off)
 
 
 def _advisory_of(row: dict) -> Advisory:
@@ -193,13 +197,19 @@ def _shown_advisories(rows: list[dict]) -> list[Advisory]:
     return sorted(found, key=lambda a: (a.issued or start, order(a) or (0, "")))
 
 
+_CUT_OFF = "the map service marked its answer as cut off, so entries can be missing"
+
+
 def _incomplete(layer: _Layer) -> list[str]:
-    """The statement that goes with a response from which entries were left out."""
-    if not layer.left_out:
-        return []
-    return [
-        f"This list may be incomplete: {layer.left_out}. These entries are not shown."
-    ]
+    """The statements that go with a response in which entries are or can be missing."""
+    found = []
+    if layer.cut_off:
+        found.append(f"This list may be incomplete: {_CUT_OFF}.")
+    if layer.left_out:
+        found.append(
+            f"This list may be incomplete: {layer.left_out}. These entries are not shown."
+        )
+    return found
 
 
 def _not_active(
@@ -235,7 +245,8 @@ def _live_metadata(
         entries: The entries of the active-storms file to compare with, in order of
             preference. NHC names the advisory of each product in its own entry.
         watches: Number of watch/warning segments, for the watches tool only.
-        unclear: Whether the layer has segments that could not be assigned to a storm.
+        unclear: Whether the layer has segments that could not be assigned to a storm, or was
+            cut off. Then no segment for this storm does not contradict NHC's file.
     """
     named = storm.get("windWatchesWarnings") is not None
     limit = limit_of(watches_named(storm) or bool(watches))
@@ -354,8 +365,9 @@ def _why_watches_are_unknown(
         reasons.append(
             "NHC's active-storms file gives no slot of the map service for it"
         )
-    elif layer.left_out:
-        reasons.append(layer.left_out)
+    else:
+        reasons += [_CUT_OFF] if layer.cut_off else []
+        reasons += [layer.left_out] if layer.left_out else []
     for entry, kind in (
         ("windWatchesWarnings", ""),
         ("stormSurgeWatchWarningGIS", "storm surge "),
@@ -401,6 +413,10 @@ def _failure(error: Exception) -> str:
     if isinstance(error, (NHCAPIError, ValueError)):
         return str(error).rstrip(".")
     return type(error).__name__
+
+
+def _forecast_unknown(storm_id: str) -> str:
+    return f"The forecast of storm {storm_id} is unknown to this tool"
 
 
 def _watches_unknown(storm_id: str, reasons: list[str]) -> str:
@@ -471,7 +487,19 @@ async def nhc_get_forecast_track(
 
         # Query Forecast Points layer
         layer_id = get_arcgis_layer_id(bin_number, "forecast_points")
-        data = await client.query_arcgis_layer(layer_id)
+        try:
+            data = await client.query_arcgis_layer(layer_id)
+        except Exception as error:  # NHC's file lists the storm, whatever the error is
+            now = client.now()
+            meta = _live_metadata(storm_id, storm, [], now, _TRACK_ENTRIES)
+            meta["statements"] = doubts + meta["statements"]
+            return _empty_layer(
+                meta,
+                now,
+                "Error during fetching forecast track: the map service could not be read "
+                f"({_failure(error)}). Please try again.\n\n{_forecast_unknown(storm_id)}. "
+                f"NHC's active-storms file lists the storm. See {NHC_SITE}.",
+            )
         now = client.now()
 
         layer = _layer_of(data, storm_id, storm.get("name"))
@@ -479,11 +507,11 @@ async def nhc_get_forecast_track(
             meta = _live_metadata(storm_id, storm, [], now, _TRACK_ENTRIES)
             meta["statements"] = doubts + meta["statements"]
             why = layer.left_out or "the map service has none, it may be in preparation"
-            return _empty_layer(
-                meta,
-                now,
-                f"No forecast data available for storm {storm_id} (bin {bin_number}): {why}.",
-            )
+            text = f"No forecast data available for storm {storm_id} (bin {bin_number}): {why}."
+            if layer.cut_off:
+                why = "; ".join(filter(None, (_CUT_OFF, layer.left_out)))
+                text = f"{_forecast_unknown(storm_id)}, because {why}. See {NHC_SITE}."
+            return _empty_layer(meta, now, text)
 
         rows = []
         for feat in layer.mine:
@@ -588,7 +616,7 @@ async def nhc_get_forecast_track(
         return handle_nhc_error(
             e,
             "fetching forecast track",
-            f"The forecast of storm {storm_id} is unknown to this tool. See {NHC_SITE}.",
+            f"{_forecast_unknown(storm_id)}. See {NHC_SITE}.",
         )
 
 
@@ -667,7 +695,7 @@ async def nhc_get_storm_watches_warnings(
                 now,
                 _WATCH_ENTRIES,
                 watches=0,
-                unclear=bool(layer.unclear),
+                unclear=bool(layer.unclear) or layer.cut_off,
             )
             meta["statements"] = doubts + meta["statements"]
             reasons = _why_watches_are_unknown(storm, meta, layer, doubts)

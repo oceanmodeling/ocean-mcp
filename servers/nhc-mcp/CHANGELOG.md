@@ -1,6 +1,6 @@
 # Changelog: nhc-mcp
 
-## 0.2.0 (unreleased)
+## 0.2.0 (2026-12-29)
 
 Changes since 0.1.1 (`nhc-mcp-v0.1.1`). No tool is added, and no output field is removed or renamed. The new
 information is in new fields: `metadata` and `retrieved_at` at the top level, and new fields of each track point,
@@ -44,6 +44,13 @@ search result and active storm. The test, with its rules written before the code
 - A page served instead of the best-track file was kept for 12 hours and read as "no such storm". It is an error now, and is not kept.
 - `nhc_get_forecast_track` sorts its points by forecast hour. Before, this worked for whole numbers only, but the map service sends decimals.
 - A best track that is not found because NHC's server failed is no longer reported like a storm that does not exist.
+- If the map service fails for a storm that NHC's file lists, `nhc_get_forecast_track` says that the forecast is unknown, with the
+  advisory from NHC's file. Before, a 404 answer gave "The storm may not exist".
+- If the map service marks its answer as cut off (`exceededTransferLimit`), the forecast and watches tools say that the list may be
+  incomplete, and that the state is unknown if nothing for the storm is in it.
+- A byte order mark in a best-track file hid the storm after it. It is removed.
+- A best-track header with a negative number of points made the parser run forever. The other storms are read now, and the
+  track of that storm is called unknown.
 
 ### Known limits
 

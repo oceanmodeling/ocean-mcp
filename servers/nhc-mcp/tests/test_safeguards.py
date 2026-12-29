@@ -694,6 +694,62 @@ class TestS4AgeOfAnAdvisory:
         respx.get(CURRENT_STORMS_URL).mock(side_effect=[failure])
         assert words in await ask(tool, after(1), "markdown")
 
+    @pytest.mark.parametrize("fmt", FORMATS)
+    @pytest.mark.parametrize(
+        ("failure", "words"),
+        [
+            (httpx.Response(404), "HTTP 404"),
+            (httpx.Response(503), "HTTP 503"),
+            (httpx.ReadTimeout("x"), "timed out"),
+        ],
+    )
+    @respx.mock
+    async def test_map_service_fails_for_a_listed_storm(self, failure, words, fmt):
+        """NHC's file lists the storm: its forecast is unknown, its existence is not in doubt."""
+        mock_live(rachel())
+        respx.get(url__startswith=ARCGIS_BASE_URL).mock(side_effect=[failure])
+        text = await ask(nhc_get_forecast_track, after(1), fmt)
+        assert text.startswith("Error during fetching forecast track") and words in text
+        assert "The forecast of storm EP182026 is unknown to this tool" in text
+        assert "NHC's active-storms file lists the storm" in text
+        assert "may not exist" not in text and "may not be active" not in text
+        assert "Advisory: 6" in text and "Age at retrieval: 1.0 h" in text
+
+    @pytest.mark.parametrize(
+        ("tool", "fmt"),
+        [
+            *((nhc_get_forecast_track, f) for f in FORMATS),
+            *((nhc_get_storm_watches_warnings, f) for f in FORMATS[:2]),
+        ],
+    )
+    @respx.mock
+    async def test_cut_off_answer_may_be_incomplete(self, tool, fmt):
+        """The map service marks an answer over its limit; then the list may lack entries."""
+        mock_live(rachel(), {**layer(), "exceededTransferLimit": True})
+        text = await ask(tool, after(1), fmt)
+        assert "This list may be incomplete" in text and "as cut off" in text
+        mock_live(rachel(), {**layer(), "exceededTransferLimit": False})
+        assert "cut off" not in await ask(tool, after(1), fmt)
+
+    @pytest.mark.parametrize("other", [[], layer(stormnum=17.0)["features"]])
+    @respx.mock
+    async def test_cut_off_answer_without_the_storm(self, other):
+        """Nothing for the storm in an answer that is cut off: unknown, not 'none'."""
+        cut = {"features": other, "exceededTransferLimit": True}
+        mock_live(rachel(), cut)
+        text = await ask(nhc_get_storm_watches_warnings, after(1), "markdown")
+        assert text.startswith("It is unknown whether watches or warnings are in")
+        assert "as cut off" in text and "No watches" not in text
+        assert ("another storm in this slot: EP17" in text) is bool(other)
+        text = await ask(nhc_get_forecast_track, after(1), "markdown")
+        assert text.startswith("The forecast of storm EP182026 is unknown to this tool")
+        assert "as cut off" in text and "No forecast data" not in text
+        # The part that was not sent can hold the watch that NHC's file names
+        mock_live(rachel(windWatchesWarnings=entry()), cut)
+        text = await ask(nhc_get_storm_watches_warnings, after(1), "markdown")
+        assert "names watches or warnings for it, from advisory 6" in text
+        assert "disagree" not in text
+
     @respx.mock
     async def test_empty_forecast_layer(self):
         """The message without forecast points also gives advisory and age."""
@@ -1159,6 +1215,56 @@ class TestSourcesOfTheBestTrack:
             assert "Error" in text and "no storm in it" in text
             assert "No storms found" not in text and "No best track" not in text
         assert "AL092022" in await nhc_search_storms(ctx, name="ian", basin=Basin.AL)
+
+    @pytest.mark.parametrize("storm_id", ["AL031882", "AL092022"])
+    @respx.mock
+    async def test_byte_order_mark_does_not_hide_a_storm(self, storm_id):
+        """A mark before a header line, first in the file or where two files were joined."""
+        text = load_fixture("best_track_atlantic.txt")
+        marked = text.replace(f"{storm_id},", f"\ufeff{storm_id},")
+        assert marked != text
+        respx.get(HURDAT2_INDEX_URL).mock(return_value=httpx.Response(503))
+        answer = httpx.Response(200, content=marked.encode())
+        respx.get(HURDAT2_URLS["al"]).mock(return_value=answer)
+        client = client_at(ISSUED)
+        assert await client.get_hurdat2("al") == text
+        ctx = make_ctx(client)
+        found = json.loads(
+            await nhc_get_best_track(ctx, storm_id, response_format="json")
+        )
+        assert found["count"] > 0 and found["storm_id"] == storm_id
+        year = int(storm_id[4:])
+        assert storm_id in await nhc_search_storms(ctx, year=year, basin=Basin.AL)
+
+    @pytest.mark.parametrize("count", ["-1", "-3", "0"])
+    @respx.mock
+    async def test_header_with_an_impossible_count(self, count):
+        """The parser ends, keeps the other storms, and the storm's track is called unknown."""
+        text = load_fixture("best_track_atlantic.txt")
+        good = {s["id"]: len(s["track"]) for s in parse_hurdat2(text)}
+        assert len(good) > 1
+        bad = re.sub(r"^(AL092022,[^,]*,)[^,]*,", rf"\g<1> {count},", text, flags=re.M)
+        found = {s["id"]: len(s["track"]) for s in parse_hurdat2(bad)}
+        assert found == {**good, "AL092022": 0}
+
+        respx.get(HURDAT2_INDEX_URL).mock(return_value=httpx.Response(503))
+        respx.get(HURDAT2_URLS["al"]).mock(return_value=httpx.Response(200, text=bad))
+        ctx = make_ctx(client_at(ISSUED))
+        for fmt in FORMATS:
+            text = await nhc_get_best_track(ctx, "AL092022", response_format=fmt)
+            assert "best track of storm AL092022 is unknown to this tool" in text
+            assert "lists the storm (IAN)" in text and f"points as {count}." in text
+            assert "No best track data" not in text and "may be incorrect" not in text
+        unknown = "No track point could be read for AL092022, so peak wind and"
+        for fmt in FORMATS[:2]:
+            text = await nhc_search_storms(
+                ctx, name="ian", basin=Basin.AL, response_format=fmt
+            )
+            assert unknown in text and "N/A" in text
+        text = await nhc_search_storms(ctx, name="ian", basin=Basin.AL, min_wind=64)
+        assert text.startswith("No storms found") and unknown in text
+        text = await nhc_search_storms(ctx, year=2005, basin=Basin.AL)
+        assert unknown not in text
 
     @pytest.mark.parametrize("fmt", FORMATS[:2])
     @respx.mock

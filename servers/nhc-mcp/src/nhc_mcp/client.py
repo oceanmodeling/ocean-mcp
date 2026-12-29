@@ -266,7 +266,8 @@ class NHCClient:
         client = await self._get_client()
         response = await client.get(url)
         response.raise_for_status()
-        text = response.text
+        # A byte order mark, at the start or where files were joined, would hide a header line
+        text = response.text.replace("\ufeff", "")
         if not _HURDAT2_HEADER.search(text):
             # E.g. a maintenance page with status 200. It must not be kept for 12 hours and read as
             # "no such storm".

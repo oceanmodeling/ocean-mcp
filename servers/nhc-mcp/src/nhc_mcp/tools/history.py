@@ -127,6 +127,9 @@ async def nhc_get_best_track(
         source_url = ""
         retrieved = None
         unread = ""  # why the working track could not be read, if so
+        trackless = (
+            None  # entry of the best-track file for this storm, if it has no points
+        )
 
         # Try ATCF B-deck for recent storms
         if year >= current_year - 1:
@@ -172,6 +175,7 @@ async def nhc_get_best_track(
                             )
                         source = "HURDAT2"
                         source_url, retrieved = client.hurdat2_source(basin)
+                        trackless = None if track_points else storm
                         break
             except Exception as e2:
                 return handle_nhc_error(
@@ -189,6 +193,16 @@ async def nhc_get_best_track(
                 if unread
                 else ""
             )
+            if trackless:
+                return (
+                    f"The best track of storm {storm_id} is unknown to this tool.\n\n"
+                    f"{doubt}"
+                    f"NHC's best-track file lists the storm ({trackless['name']}), but no track "
+                    "point could be read. Its header line gives the number of points as "
+                    f"{trackless['num_entries']}. Basin of the identifier: "
+                    f"{basin_words(storm_id)}. Searched: {searched}. "
+                    f"See {source_url}."
+                )
             return (
                 f"No best track data found for storm {storm_id}.\n\n"
                 f"{doubt}"
@@ -375,6 +389,9 @@ async def nhc_search_storms(
 
         all_results: list[dict] = []
         unread: dict[str, Exception] = {}  # best-track files that could not be read
+        trackless: list[
+            str
+        ] = []  # matching storms of which no track point could be read
 
         for b in basins_to_search:
             try:
@@ -399,6 +416,9 @@ async def nhc_search_storms(
                 if name is not None:
                     if name.upper() not in storm["name"].upper():
                         continue
+
+                if not storm["track"]:
+                    trackless.append(storm["id"])
 
                 # Compute peak wind
                 peak_wind = 0
@@ -455,9 +475,18 @@ async def nhc_search_storms(
             if unread
             else ""
         )
+        unknown_track = (
+            f"No track point could be read for {', '.join(trackless[:5])}"
+            f"{f' and {len(trackless) - 5} more' if len(trackless) > 5 else ''}, so peak wind and "
+            "minimum pressure are unknown. A search with min_wind leaves such storms out."
+            if trackless
+            else ""
+        )
         if unread and not results:
             return handle_nhc_error(
-                next(iter(unread.values())), "searching storms", missing_file
+                next(iter(unread.values())),
+                "searching storms",
+                " ".join(filter(None, (missing_file, unknown_track))),
             )
 
         if not results:
@@ -470,8 +499,10 @@ async def nhc_search_storms(
                 filters.append(f"basin='{basin.value}'")
             if min_wind:
                 filters.append(f"min_wind={min_wind}")
+            gap = f"{unknown_track}\n\n" if trackless else ""
             return (
                 f"No storms found matching filters: {', '.join(filters)}.\n\n"
+                f"{gap}"
                 "Try broadening your search. HURDAT2 covers:\n"
                 "- Atlantic: from 1851\n"
                 "- Northeast and North Central Pacific: from 1949"
@@ -483,6 +514,7 @@ async def nhc_search_storms(
         meta = {
             "source_files": sorted(url.rsplit("/", 1)[1] for url, _ in files),
             **({"incomplete": missing_file} if unread else {}),
+            **({"unknown_tracks": unknown_track} if trackless else {}),
             "source_status": archive_status(found),
             "retrieved_at": iso(retrieved),
             "units": {k: UNITS[k] for k in ("max_wind", "min_pressure")},
@@ -548,6 +580,7 @@ async def nhc_search_storms(
             count_label="storms",
             notes=[
                 *([f"- {missing_file}"] if unread else []),
+                *([f"- {unknown_track}"] if trackless else []),
                 f"- Source: {', '.join(meta['source_files'])}. {meta['source_status']}",
                 f"- Retrieved: {show(retrieved)}",
                 f"- {meta['max_wind_definition']}",

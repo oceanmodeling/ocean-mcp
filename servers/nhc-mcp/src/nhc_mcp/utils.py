@@ -258,6 +258,8 @@ def parse_hurdat2(text: str) -> list[dict]:
             date, time, record_id, status, lat, lon, max_wind, min_pressure,
             radii_34kt, radii_50kt, radii_64kt (NE, SE, SW, NW), radius_max_wind
 
+    The track is empty if the header has a number of entries that cannot be right (0 or less).
+
     Args:
         text: Raw HURDAT2 text content.
 
@@ -342,7 +344,7 @@ def parse_hurdat2(text: str) -> list[dict]:
                 "track": track,
             }
         )
-        i += num_entries + 1
+        i += max(num_entries, 0) + 1  # always forward, also after a negative number
 
     return storms
 
