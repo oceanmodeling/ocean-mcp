@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from typing import Literal
 
 import httpx
@@ -388,16 +389,18 @@ async def nhc_search_storms(
             basins_to_search = ["al", "ep"]  # the "ep" file also has the CP storms
 
         all_results: list[dict] = []
-        unread: dict[str, Exception] = {}  # best-track files that could not be read
+        unread: dict[str, BaseException] = {}  # best-track files that could not be read
         trackless: list[
             str
         ] = []  # matching storms of which no track point could be read
 
-        for b in basins_to_search:
-            try:
-                text = await client.get_hurdat2(b)
-            except Exception as e:
-                unread[_FILE_OF[b]] = e
+        # At the same time: if NHC cannot be reached, the wait is that of one file, not of two
+        texts = await asyncio.gather(
+            *(client.get_hurdat2(b) for b in basins_to_search), return_exceptions=True
+        )
+        for b, text in zip(basins_to_search, texts):
+            if isinstance(text, BaseException):
+                unread[_FILE_OF[b]] = text
                 continue
             storms = parse_hurdat2(text)
 

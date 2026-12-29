@@ -871,6 +871,45 @@ class TestS4AgeOfAnAdvisory:
         text = await ask(nhc_get_storm_watches_warnings, after(1), "json")
         assert text.startswith("It is unknown") and "lists this storm 2 times" in text
 
+    @pytest.mark.parametrize("order_of_entries", [1, -1])
+    @respx.mock
+    async def test_storm_listed_twice_and_the_later_entry_has_no_slot(
+        self, order_of_entries
+    ):
+        """The slot of the other entry is used: a forecast that exists is not withheld."""
+        later = entry("007", "2026-09-28T21:00:00.000Z")
+        names = ("publicAdvisory", "forecastAdvisory", "forecastTrack")
+        new = rachel(binNumber=None, **dict.fromkeys(names, later))
+        mock_live(None, layer())
+        respx.get(CURRENT_STORMS_URL).mock(
+            return_value=httpx.Response(
+                200, json={"activeStorms": [rachel(), new][::order_of_entries]}
+            )
+        )
+        for tool, rows in (
+            (nhc_get_forecast_track, "forecast_points"),
+            (nhc_get_storm_watches_warnings, "watches_warnings"),
+        ):
+            doc = json.loads(await ask(tool, after(7), "json"))
+            assert len(doc[rows]) == 2 and doc["bin_number"] == "EP3"
+            text = " ".join(doc["metadata"]["statements"])
+            assert "lists this storm 2 times" in text
+            assert "so EP3 was taken from another entry" in text
+            assert "advisory 7 (issued 2026-09-28 21:00 UTC)" in text
+            assert doc["metadata"]["advisory"]["status"] == "may_be_superseded"
+
+    @pytest.mark.parametrize(
+        ("identifier", "doubt"), [("wp182026", False), ("Rachel", True), (None, True)]
+    )
+    @respx.mock
+    async def test_only_an_unreadable_identifier_is_a_doubt(self, identifier, doubt):
+        """A storm of another basin was read, so it does not make this one uncertain."""
+        mock_live(rachel(id=identifier))
+        for tool in (nhc_get_forecast_track, nhc_get_storm_watches_warnings):
+            text = await ask(tool, after(1), "markdown")
+            assert "not found among active storms" in text
+            assert ("unknown whether this storm is active" in text) is doubt
+
     @respx.mock
     async def test_identifier_with_a_blank(self):
         """A blank in the identifier of the file does not hide the storm."""
@@ -1280,6 +1319,27 @@ class TestSourcesOfTheBestTrack:
         assert "Northeast and North Central Pacific could not be read" in text
         text = await nhc_search_storms(ctx, name="iniki", response_format=fmt)
         assert text.startswith("Error") and "storms can be missing here" in text
+
+    @respx.mock
+    async def test_search_reads_both_files_at_the_same_time(self):
+        """If NHC cannot be reached, a search does not wait for one file after the other."""
+        respx.get(HURDAT2_INDEX_URL).mock(return_value=httpx.Response(503))
+        asked = []
+        both = asyncio.Event()
+
+        async def answer(request):
+            asked.append(request.url)
+            if len(asked) == 2:
+                both.set()
+            await asyncio.wait_for(both.wait(), timeout=2)
+            raise httpx.ReadTimeout("x")
+
+        for url in HURDAT2_URLS.values():
+            respx.get(url).mock(side_effect=answer)
+        text = await nhc_search_storms(make_ctx(client_at(ISSUED)), name="ian")
+        assert len(asked) == 2 and both.is_set()
+        assert text.startswith("Error") and "timed out" in text
+        assert "Atlantic and the Northeast and North Central Pacific could not" in text
 
     async def test_every_radius_of_one_point(self, best_track_files):
         """Ian, 2022-09-28 19:05 UTC: all 13 values of NHC's line, in every format."""

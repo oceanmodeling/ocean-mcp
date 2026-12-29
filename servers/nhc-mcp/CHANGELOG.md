@@ -39,11 +39,13 @@ search result and active storm. The test, with its rules written before the code
   also holds if the map service fails.
 - `nhc_get_storm_watches_warnings` says when NHC's file names a storm surge watch or warning. The map layer that it reads has wind only.
 - `nhc_search_storms` returns the storms of the other file if one of the two best-track files cannot be read, and says that storms can be missing.
+  It reads the two files at the same time.
 - An answer of the map service without a list of features was read as "no watches". It is an error now. So is an active-storms file
   without a list of storms, which was read as "no active tropical cyclones".
 - A page served instead of the best-track file was kept for 12 hours and read as "no such storm". It is an error now, and is not kept.
 - `nhc_get_forecast_track` sorts its points by forecast hour. Before, this worked for whole numbers only, but the map service sends decimals.
-- A best track that is not found because NHC's server failed is no longer reported like a storm that does not exist.
+- If the working track of a storm cannot be read and the best-track file does not have the storm, the response says so. Before, it read
+  like a storm that does not exist.
 - If the map service fails for a storm that NHC's file lists, `nhc_get_forecast_track` says that the forecast is unknown, with the
   advisory from NHC's file. Before, a 404 answer gave "The storm may not exist".
 - If the map service marks its answer as cut off (`exceededTransferLimit`), the forecast and watches tools say that the list may be

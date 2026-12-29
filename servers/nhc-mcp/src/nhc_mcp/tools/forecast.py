@@ -82,7 +82,7 @@ async def _find_active(
     ids = [str(s.get("id") or "").strip().upper() for s in storms]
     found = [s for s, sid in zip(storms, ids) if sid == wanted]
     if not found:
-        unreadable += sum(not re.fullmatch(r"(AL|EP|CP)\d{6}", sid) for sid in ids)
+        unreadable += sum(not re.fullmatch(r"[A-Z]{2}\d{6}", sid) for sid in ids)
         doubt = (
             f"{entries_of(unreadable)} of NHC's active-storms file could not be read, so it is "
             "unknown whether this storm is active."
@@ -100,10 +100,15 @@ async def _find_active(
             bool(s.get("binNumber")),
         ),
     )
-    return latest, [
+    doubt = (
         f"NHC's active-storms file lists this storm {len(found)} times, and only one of the "
         "entries is used here."
-    ]
+    )
+    slot = next((s["binNumber"] for s in found if s.get("binNumber")), None)
+    if slot and not latest.get("binNumber"):
+        latest = {**latest, "binNumber": slot}
+        doubt += f" It has no slot of the map service, so {slot} was taken from another entry."
+    return latest, [doubt]
 
 
 def _advisories(storm: dict) -> list[Advisory]:
@@ -346,8 +351,9 @@ def _no_slot(storm_id: str) -> str:
     )
 
 
-# NHC writes these entries of the active-storms file after the watches of the same advisory. If all
-# belong to the public advisory, a null watch entry does too.
+# NHC writes the last two of these entries of the active-storms file after the watches of the same
+# advisory, and the track just before them or at the same time. If all belong to the public advisory,
+# a null watch entry does too.
 _MAP_PRODUCTS = ("forecastTrack", "initialWindExtent", "forecastWindRadiiGIS")
 
 
