@@ -1,6 +1,6 @@
 # Report: five scientific safeguards for nhc-mcp 0.2.0
 
-2026-12-28. Design and limits: `DESIGN.md`. Repeat everything: `./run_all.sh` (about one minute, offline).
+2026-12-29. Design and limits: `DESIGN.md`. Repeat everything: `./run_all.sh` (about one minute, offline).
 
 ## 1. Results on the frozen rows
 
@@ -11,7 +11,10 @@ Rows, expected values and grader were frozen in commit `a55434e`, before any cha
 | Baseline | 0.1.1 from PyPI | 0 of 22 | 0 of 9 | 0 of 9 | 0 of 4 |
 | First run | commit `5c95945`, before any fix | 22 of 22 | 9 of 9 | 9 of 9 | 4 of 4 |
 | Second run | wheel `b5f44fd3baca`, after the first review | 22 of 22 | 9 of 9 | 9 of 9 | 4 of 4 |
-| Final run | wheel `5046bf56d3c3` (commit `4fab74a`), after all reviews | 22 of 22 | 9 of 9 | 9 of 9 | 4 of 4 |
+| Third run | wheel `5046bf56d3c3` (commit `4fab74a`), after the third review | 22 of 22 | 9 of 9 | 9 of 9 | 4 of 4 |
+| Final run | wheel `183b7208ccd5` (commit `65bf8d2`), after the final review | 22 of 22 | 9 of 9 | 9 of 9 | 4 of 4 |
+
+Every file of the final run is identical to that of the third run, so the third run has no folder of its own; it is in the history of `results/final_0.2.0`.
 
 **The rows found none of the defects of section 2.** All of them were found by reviews, by reading responses and by the check on real captures. "22 of 22" says
 that the rules written before the code are met. It does not say that the code is correct.
@@ -21,9 +24,13 @@ that the rules written before the code are met. It does not say that the code is
 An earlier version of this report said that all defects of the first review were fixed. That was wrong: of the 29, 24 were fixed, four only in part (A1, A2, A4, A11), and one was left (A12). All
 29 are fixed now.
 
-There were three reviews. The first had 29 findings (A). The second had 35 (B); **8 of them repeat a finding of the first**, mostly because its fix was incomplete. The third was limited to the
+There were four reviews. The first had 29 findings (A). The second had 35 (B); **8 of them repeat a finding of the first**, mostly because its fix was incomplete. The third was limited to the
 lines changed since the second. It had 18 findings, 13 different ones (C); by the rule set for it, only findings where a response says something false or hides a value were fixed, and these 13 are all of that
-kind. Everything else from the third review is in the draft issue. No review followed the last fixes; they are covered by unit tests, the frozen rows, all storms and the captures.
+kind. Everything else from the third review went into a draft issue. Four points of that draft were fixed afterwards (section 7).
+
+The fourth and final review (D) was limited to the lines changed since the third, these four fixes included. Its rule: a finding is fixed only if a real file shows it, or if 0.2.0 is worse than 0.1.1 in it. It had 12
+findings, none of them critical or medium. It found no false statement and no wrong value with real files. By its rule no review followed: the last three fixes (D2, D3, D10) are covered by unit tests, the frozen rows, all storms and
+the captures only.
 
 "False" means: because of this, a response could state something false or hide a watch, warning or value.
 
@@ -87,7 +94,7 @@ kind. Everything else from the third review is in the draft issue. No review fol
 | B20 | Text from NHC's servers goes into statements and tables without cleaning |  | partly | only with forged data | open: draft issue |  |
 | B21 | One malformed number or time fails the whole list | A11 | no | no (error) | fixed | `test_malformed_advisory_does_not_hide_other_storms` |
 | B22 | A copy of an NHC web page is committed |  | on `main` too | no | kept by decision (README.md) |  |
-| B23 | A best-track header with a negative count makes the parser run forever |  | yes | no (no answer) | open: draft issue |  |
+| B23 | A best-track header with a negative count makes the parser run forever |  | yes | no (no answer) | fixed later | `test_header_with_an_impossible_count` |
 | B24 | The search has no upper limit for `limit` |  | yes | no | open: draft issue |  |
 | B25 | Best-track and search calls take about twice as long |  | no | no | open: draft issue |  |
 | B26 | The header of `DESIGN.md` says that nothing else was changed |  | document | no | fixed |  |
@@ -101,7 +108,7 @@ kind. Everything else from the third review is in the draft issue. No review fol
 | B34 | `verification/README.md` leaves out this package |  | document | no | fixed |  |
 | B35 | 75 storm entries are said to come from 37 files and from 35 |  | document | no | fixed (section 4) |  |
 
-Open: B2, B20, B23, B24, B25. None of them makes a response false with real data.
+Open: B2, B20, B24, B25. None of them makes a response false with real data.
 
 ### Third review
 
@@ -122,6 +129,25 @@ All 13 could make a response false or hide something, and all are fixed.
 | C11 | A blank in the identifier of NHC's file hides the storm | yes | constructed | `test_identifier_with_a_blank` |
 | C12 | An advisory number that cannot be read is called "not given" | no | constructed | `test_malformed_advisory_does_not_hide_other_storms` |
 | C13 | One unreadable best-track file fails a search for storms of the other | no | constructed | `test_search_with_one_file_missing` |
+
+### Final review
+
+| | Finding | Worse than 0.1.1 | Input | State | Test |
+|---|---|---|---|---|---|
+| D1 | A code comment says that NHC writes three map products after the watches. In real files this holds for two; the track comes just before the watches or at the same time | no (comment only) | real: 51 entries of the captures | fixed |  |
+| D2 | A storm listed twice, the later entry without a slot: the forecast is withheld, with the false reason that the file gives no slot | **yes** | constructed | fixed | `test_storm_listed_twice_and_the_later_entry_has_no_slot` |
+| D3 | The identifier of a storm of another basin is called unreadable, so every storm that is not listed is "unknown" | **yes** | constructed | fixed | `test_only_an_unreadable_identifier_is_a_doubt` |
+| D4 | The reason for a failed answer of the map service can be hard to read | no | constructed | draft issue |  |
+| D5 | If the advisory in NHC's file cannot be read, the response does not say that the two sources could not be compared | no | constructed | draft issue |  |
+| D6 | Seven changed lines of the live tools are right, but no test protects them | no | changed code | draft issue |  |
+| D7 | A 404 of the best-track file itself still says that the storm may not exist | no | constructed | draft issue |  |
+| D8 | A sentence of the changelog on failed servers is not true if the best-track file fails too | no | constructed | sentence corrected |  |
+| D9 | A header whose number of points is not a number makes the storm "not found"; with a number that is too large, points of the following storms are returned | no | constructed | draft issue |  |
+| D10 | If NHC cannot be reached at all, a search waits for both files one after the other, twice as long as in 0.1.1 | **yes** | constructed | fixed | `test_search_reads_both_files_at_the_same_time` |
+| D11 | "It may exist all the same" stands beside "lists the storm" if the working track fails and the best-track file has no points | no | constructed | draft issue |  |
+| D12 | Two new sentences of the best-track tools have no test | no | changed code | draft issue |  |
+
+D8 is an exception to the rule: the sentence was corrected, because a changelog must not say what is not true.
 
 Before the first review, reading the responses had shown three more problems: long JSON (84 KB for one storm), a statement that was not clearly attributed to NHC, and one that was not checked. They were
 fixed then.
@@ -197,6 +223,12 @@ No row covers these. Unit tests do.
 - Forecast pressure 9999 or null is missing and counted (4 tests).
 - Forecast points are sorted by hour (9 tests: three formats, three number types).
 - Everything about an empty watch layer, a failed or incomplete answer, and the identity of a storm in a slot (section 2).
+- Four points of the draft issue, fixed before the final review (21 tests). No real file has any of them:
+  - The map service marks its answer as cut off (`exceededTransferLimit`): the list may be incomplete, and if nothing for the storm is in it, the state is unknown. The form of the mark was checked on the live service on
+    2026-12-29, with a request for 2 of the 549 records of NHC's breakpoints layer.
+  - The map service answers 404, or fails otherwise, for a storm that NHC's file lists: the forecast is unknown. 0.1.1 said "The storm may not exist".
+  - A byte order mark in a best-track file hid the storm after it.
+  - A header with a negative number of points made the parser run forever. The other storms are read now, and the track of that storm is called unknown.
 
 Left as they are: `wind` is always empty in the active storms, a working track repeats its times, and its minutes are dropped.
 
@@ -204,7 +236,7 @@ Left as they are: `wind` is always empty in the active storms, a working track r
 
 A best-track or search call takes about twice as long as in 0.1.1 (Ian in JSON: about 0.17 s and 0.37 s; a search over both files: about 0.27 s and 0.6 s), once the file is in memory. The reason is the parser. In every call it reads the
 whole file again, as before, but now also the twelve wind radii and the radius of maximum wind of all 87,584 points, although one storm is needed, or none of the radii for a search. The number of upstream requests did not
-change:
+change. The one exception: if NHC cannot be reached at all, a search over both files sends 12 requests with all retries instead of 6, because it also tries the second file. It reads both at the same time, so the wait is the same.
 
 | Tool | First call, 0.1.1 | First call, 0.2.0 | Second call, both |
 |---|---:|---:|---:|
@@ -219,7 +251,7 @@ change:
 
 ## 9. Other packages and tests
 
-- 1,829 tests pass on CPython 3.11.14, 3.12.3 and 3.13.12, none is skipped (`results/tests_all_packages.json`). It was 1,540; nhc-mcp went from 166 to 455.
+- 1,856 tests pass on CPython 3.11.14, 3.12.3 and 3.13.12, none is skipped (`results/tests_all_packages.json`). It was 1,540; nhc-mcp went from 166 to 482.
 - nhc-mcp has 5 tools, the thirteen packages have 94, as before.
 - The live tests were not changed. The weekly run has 74 cases in 14 servers (70 passed and 4 skipped on 2026-12-15). The number 71 is from 2026-11-06, for the thirteen packages of the release check: with vdatum-mcp (3), without
   adcirc-mcp (2) and schism-mcp (4).
@@ -232,6 +264,6 @@ change:
 
 - The rows, the reference reader, the grader and the code have the same author. The rows are not independent: nine of the 22 concern one storm.
 - Eight of the nine S4 rows (F14 to F17, A19, W20 to W22) use constructed inputs. Only A18 uses a file exactly as NHC served it. In the check on captures the empty watch layer is constructed.
-- Not tested: a storm that was active during the test, any language model, and `recon-mcp`. The live services were only called in a short check on 2026-12-28, when no storm was active.
+- Not tested: a storm that was active during the test, any language model, and `recon-mcp`. The live tools were only called in a short check on 2026-12-28, when no storm was active.
 - The age limit follows a schedule. A special advisory can supersede an advisory that is within the limit.
 - Storm surge watches and warnings are named, but not returned with their areas.

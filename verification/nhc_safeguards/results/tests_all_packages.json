@@ -1,6 +1,6 @@
 {
- "what": "Unit and protocol tests of the thirteen packages, run once on 2026-12-28 without a network; commands as in CI",
- "code": "4fab74a2e7ce6dd4520cd903226e4c780abf8ae0",
+ "what": "Unit and protocol tests of the thirteen packages, run once on 2026-12-29 without a network; commands as in CI",
+ "code": "65bf8d2d50683948109e1d57ec5a00247c5ba016",
  "results": [
   {
    "package": "coops",
@@ -197,7 +197,7 @@
   {
    "package": "nhc",
    "exact": "3.11.14",
-   "tests": 455,
+   "tests": 482,
    "failed": 0,
    "skipped": 0,
    "tools": 5
@@ -205,7 +205,7 @@
   {
    "package": "nhc",
    "exact": "3.12.3",
-   "tests": 455,
+   "tests": 482,
    "failed": 0,
    "skipped": 0,
    "tools": 5
@@ -213,7 +213,7 @@
   {
    "package": "nhc",
    "exact": "3.13.12",
-   "tests": 455,
+   "tests": 482,
    "failed": 0,
    "skipped": 0,
    "tools": 5
