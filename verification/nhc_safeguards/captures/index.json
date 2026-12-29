@@ -1,5 +1,5 @@
 {
- "what": "All captures of NHC's active-storms file that the Wayback Machine had on 2026-12-28 and that differ in size from an empty list, plus two that turned out to be empty. Original bytes (the 'id_' address), downloaded on 2026-12-28. Five of them are inputs of the frozen rows and stay in data/sources/.",
+ "what": "37 captures of NHC's active-storms file from the Wayback Machine, 2022-06-16 to 2026-11-11, original bytes (the 'id_' address), downloaded on 2026-12-28. On that day the Wayback Machine listed 81 captures; 9 were left out because their size is that of an empty list. Of the other 72, these 37 are the ones whose first download succeeded. The remaining 35 were downloaded later and are not in this folder. Two of the 37 have no storm. Five are inputs of the frozen rows and stay in data/sources/.",
  "original_url": "https://www.nhc.noaa.gov/CurrentStorms.json",
  "captures": [
   {

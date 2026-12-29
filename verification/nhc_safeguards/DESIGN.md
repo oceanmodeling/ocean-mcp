@@ -1,7 +1,7 @@
 # Design: five scientific safeguards for nhc-mcp, and the test that was fixed before the code
 
 **Frozen in commit `a55434e179e19c92f8f5c6b6d86917f20b970791`** (2026-12-28), before any change to `servers/nhc-mcp/`: the rows,
-the expected values, the inputs and the grader. Only this header was changed after that commit.
+the expected values, the inputs and the grader. After that commit only this header was changed and section 9 was added.
 
 `rows.json`, `references/expected.json` and `grade.py` are authoritative. This text explains them.
 
@@ -289,3 +289,9 @@ Nothing above this line was changed after the freeze, except the header. The row
    revisions of the seasons 1971 to 1975, and the Pacific file on 29 September with revisions of Olivia (1971). That explains the 38 labels of 1971-1975 and EP151971.
    For the 42 labels of 1983-1990 no such statement was found.
 7. **Fixes that no row covers.** Map-service slots CP2 to CP5, a missing public advisory, and the forecast pressure 9999 are tested by unit tests only.
+8. **What cannot be determined is called unknown.** Section 4 says that an empty watch layer is a conflict if NHC's file names watches. Two reviews showed that
+   this is not enough: a null watch entry says nothing if the map products of the file belong to an earlier advisory or are missing (real files: Pena,
+   2026-11-11; Isaias, 2026-10-11). Rule set by the owner: the response then says that it is unknown, and why. It never says "no watches or warnings", never returns
+   the values of another storm, and never refuses without a reason. No row has an empty layer, so no row tests this. `check_captures.py` and unit tests do.
+9. **Order of advisories.** An intermediate advisory (13A) comes after the regular one (13). Section 4 calls 18A beside a forecast advisory 18 normal, and it stays so.
+   But if the map service is at 13 and NHC's file at 13A, the values of 13 may have been superseded, and the response says so.

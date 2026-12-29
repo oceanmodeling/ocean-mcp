@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Repeat the whole test offline: references, grader, issue #173, the 22 rows on nhc-mcp 0.1.1 and on the
-# new version, and the check of every storm. No request reaches NOAA.
+# new version, the check of every storm, and the check on real captures. No request reaches NOAA.
 #
 #   ./run_all.sh
 #
 # Step 0 puts the files that Git does not hold in place (../INPUTS.tsv): the two best-track files and the
 # wheel of the new version. Set OCEAN_MCP_DEPOSIT to the unpacked data deposit (../README.md).
-# Step 1 creates the two environments if they are missing; that needs PyPI or a filled uv cache.
+# Step 1 creates the three environments if they are missing; that needs PyPI or a filled uv cache.
 # The rows run in a network namespace without a network (unshare -rn), as in safeguards_comparison/.
 # The last step compares every result with the committed one.
 #
@@ -63,8 +63,11 @@ rows nhc020 final_0.2.0
 say "5. every storm of both best-track files"
 unshare -rn "$ENVS/nhc020/bin/python" "$P/check_every_storm.py" "$P/results/every_storm" 2> /dev/null
 
-say "6. are the old fields still there?"
+say "6. real captures of NHC's active-storms file"
+"$ENVS/nhc020/bin/python" "$P/check_captures.py" "$P/results/captures" 2> /dev/null
+
+say "7. are the old fields still there?"
 python3 -I "$P/compare_versions.py" | head -1
 
-say "7. every result against the committed one"
+say "8. every result against the committed one"
 python3 -I "$P/../compare_results.py" nhc_safeguards --count "$COUNT"
