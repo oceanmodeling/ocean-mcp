@@ -1,0 +1,19 @@
+{
+ "nhc_mcp": "0.2.0",
+ "disagreements": {},
+ "counts": {
+  "captures": 37,
+  "storm entries": 75,
+  "within_limit": 73,
+  "conflicts": 1,
+  "with storm surge watches in NHC's file": 4,
+  "no public advisory": 1,
+  "intermediate advisories": 18,
+  "with watches in NHC's file": 34,
+  "empty watch layer: none in effect": 37,
+  "empty watch layer: unknown": 38,
+  "of these, NHC's file has a null watch entry": 4,
+  "captures without a storm": 2,
+  "may_be_superseded": 2
+ }
+}

@@ -15,8 +15,8 @@ set -euo pipefail
 P="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ENVS="$(realpath -m "${ENVS:-$P/.envs}")"
 PYTHON="${PYTHON:-3.13.12}"
-WHEEL="$(cd "$P/.." && echo wheels/b5f44fd3baca/nhc_mcp-0.2.0-py3-none-any.whl)"
-COUNT=55   # files in results/SHA256SUMS
+WHEEL="$(cd "$P/.." && echo wheels/5046bf56d3c3/nhc_mcp-0.2.0-py3-none-any.whl)"
+COUNT=56   # files in results/SHA256SUMS
 export PYTHONDONTWRITEBYTECODE=1
 
 say() { printf '\n== %s\n' "$*"; }

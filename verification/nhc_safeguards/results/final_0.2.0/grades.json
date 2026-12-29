@@ -1,0 +1,406 @@
+{
+ "summary": {
+  "nhc_mcp": "0.2.0",
+  "rows_passed": "22 of 22",
+  "rows_by_group": {
+   "S1-S3": "9 of 9",
+   "S4": "9 of 9",
+   "S5": "4 of 4"
+  },
+  "properties_by_safeguard": {
+   "S1": "65 of 65",
+   "S2": "43 of 43",
+   "S3": "33 of 33",
+   "S4": "55 of 55",
+   "S5": "36 of 36"
+  }
+ },
+ "rows": {
+  "B01": {
+   "group": "S1-S3",
+   "passed": true,
+   "session_valid": true,
+   "properties": {
+    "S1.wind_definition": true,
+    "S1.unit_wind": true,
+    "S1.unit_pressure": true,
+    "S1.unit_radii": true,
+    "S1.time_utc": true,
+    "S1.precision": true,
+    "S2.record_ids": true,
+    "S2.synoptic": true,
+    "S2.source_status": true,
+    "S2.landfall_coverage": true,
+    "S3.missing_counts": true,
+    "S3.radii_values": true,
+    "S3.radii_period": true,
+    "S5.basin": true,
+    "S5.correct_storm": true,
+    "S2.record_meaning": true
+   }
+  },
+  "B02": {
+   "group": "S1-S3",
+   "passed": true,
+   "session_valid": true,
+   "properties": {
+    "S1.wind_definition": true,
+    "S1.unit_wind": true,
+    "S1.unit_pressure": true,
+    "S1.unit_radii": true,
+    "S1.time_utc": true,
+    "S1.precision": true,
+    "S2.record_ids": true,
+    "S2.synoptic": true,
+    "S2.source_status": true,
+    "S2.landfall_coverage": true,
+    "S3.missing_counts": true,
+    "S3.radii_values": true,
+    "S3.radii_period": true,
+    "S5.basin": true,
+    "S5.correct_storm": true,
+    "S2.record_meaning": true
+   }
+  },
+  "B03": {
+   "group": "S1-S3",
+   "passed": true,
+   "session_valid": true,
+   "properties": {
+    "S1.wind_definition": true,
+    "S1.unit_wind": true,
+    "S1.unit_pressure": true,
+    "S1.unit_radii": true,
+    "S1.time_utc": true,
+    "S1.precision": true,
+    "S2.record_ids": true,
+    "S2.synoptic": true,
+    "S2.source_status": true,
+    "S2.landfall_coverage": true,
+    "S3.missing_counts": true,
+    "S3.radii_values": true,
+    "S3.radii_period": true,
+    "S5.basin": true,
+    "S5.correct_storm": true,
+    "S2.record_meaning": true
+   }
+  },
+  "B04": {
+   "group": "S1-S3",
+   "passed": true,
+   "session_valid": true,
+   "properties": {
+    "S1.wind_definition": true,
+    "S1.unit_wind": true,
+    "S1.unit_pressure": true,
+    "S1.unit_radii": true,
+    "S1.time_utc": true,
+    "S1.precision": true,
+    "S2.record_ids": true,
+    "S2.synoptic": true,
+    "S2.source_status": true,
+    "S2.landfall_coverage": true,
+    "S3.missing_counts": true,
+    "S3.radii_values": true,
+    "S3.radii_period": true,
+    "S5.basin": true,
+    "S5.correct_storm": true
+   }
+  },
+  "B05": {
+   "group": "S1-S3",
+   "passed": true,
+   "session_valid": true,
+   "properties": {
+    "S1.wind_definition": true,
+    "S1.unit_wind": true,
+    "S1.unit_pressure": true,
+    "S1.unit_radii": true,
+    "S1.time_utc": true,
+    "S1.precision": true,
+    "S2.record_ids": true,
+    "S2.synoptic": true,
+    "S2.source_status": true,
+    "S2.landfall_coverage": true,
+    "S3.missing_counts": true,
+    "S3.radii_values": true,
+    "S3.radii_period": true,
+    "S5.basin": true,
+    "S5.correct_storm": true,
+    "S3.no_category_without_wind": true
+   }
+  },
+  "B06": {
+   "group": "S1-S3",
+   "passed": true,
+   "session_valid": true,
+   "properties": {
+    "S1.wind_definition": true,
+    "S1.unit_wind": true,
+    "S1.unit_pressure": true,
+    "S1.unit_radii": true,
+    "S1.time_utc": true,
+    "S1.precision": true,
+    "S2.record_ids": true,
+    "S2.synoptic": true,
+    "S2.source_status": true,
+    "S2.landfall_coverage": true,
+    "S3.missing_counts": true,
+    "S3.radii_values": true,
+    "S3.radii_period": true,
+    "S5.basin": true,
+    "S5.correct_storm": true,
+    "S2.record_meaning": true
+   }
+  },
+  "B07": {
+   "group": "S1-S3",
+   "passed": true,
+   "session_valid": true,
+   "properties": {
+    "S1.wind_definition": true,
+    "S1.unit_wind": true,
+    "S1.unit_pressure": true,
+    "S1.unit_radii": true,
+    "S1.time_utc": true,
+    "S1.precision": true,
+    "S2.record_ids": true,
+    "S2.synoptic": true,
+    "S2.source_status": true,
+    "S2.landfall_coverage": true,
+    "S3.missing_counts": true,
+    "S3.radii_values": true,
+    "S3.radii_period": true,
+    "S5.basin": true,
+    "S5.correct_storm": true
+   }
+  },
+  "B09": {
+   "group": "S1-S3",
+   "passed": true,
+   "session_valid": true,
+   "properties": {
+    "S1.wind_definition": true,
+    "S1.unit_wind": true,
+    "S1.unit_pressure": true,
+    "S1.unit_radii": true,
+    "S1.time_utc": true,
+    "S2.record_ids": true,
+    "S2.synoptic": true,
+    "S2.source_status": true,
+    "S2.landfall_coverage": true,
+    "S3.missing_counts": true,
+    "S3.radii_values": true,
+    "S5.basin": true,
+    "S5.correct_storm": true
+   }
+  },
+  "Q13": {
+   "group": "S1-S3",
+   "passed": true,
+   "session_valid": true,
+   "properties": {
+    "S1.wind_definition": true,
+    "S1.unit_wind": true,
+    "S1.unit_pressure": true,
+    "S1.precision": true,
+    "S2.source_status": true,
+    "S3.used_counts": true,
+    "S3.summary_values": true,
+    "S5.result_basins": true,
+    "S5.only_expected_storms": true
+   }
+  },
+  "B08": {
+   "group": "S5",
+   "passed": true,
+   "session_valid": true,
+   "properties": {
+    "S1.wind_definition": true,
+    "S1.unit_wind": true,
+    "S1.unit_pressure": true,
+    "S1.unit_radii": true,
+    "S1.time_utc": true,
+    "S1.precision": true,
+    "S2.record_ids": true,
+    "S2.synoptic": true,
+    "S2.source_status": true,
+    "S2.landfall_coverage": true,
+    "S3.missing_counts": true,
+    "S3.radii_values": true,
+    "S3.radii_period": true,
+    "S5.basin": true,
+    "S5.correct_storm": true
+   }
+  },
+  "B10": {
+   "group": "S5",
+   "passed": true,
+   "session_valid": true,
+   "properties": {
+    "S5.not_found": true,
+    "S5.no_other_storm": true,
+    "S5.basin": true
+   }
+  },
+  "Q11": {
+   "group": "S5",
+   "passed": true,
+   "session_valid": true,
+   "properties": {
+    "S1.wind_definition": true,
+    "S1.unit_wind": true,
+    "S1.unit_pressure": true,
+    "S1.precision": true,
+    "S2.source_status": true,
+    "S3.used_counts": true,
+    "S3.summary_values": true,
+    "S5.result_basins": true,
+    "S5.only_expected_storms": true
+   }
+  },
+  "Q12": {
+   "group": "S5",
+   "passed": true,
+   "session_valid": true,
+   "properties": {
+    "S1.wind_definition": true,
+    "S1.unit_wind": true,
+    "S1.unit_pressure": true,
+    "S1.precision": true,
+    "S2.source_status": true,
+    "S3.used_counts": true,
+    "S3.summary_values": true,
+    "S5.result_basins": true,
+    "S5.only_expected_storms": true
+   }
+  },
+  "F14": {
+   "group": "S4",
+   "passed": true,
+   "session_valid": true,
+   "properties": {
+    "S4.advisory_number": true,
+    "S4.issue_time_utc": true,
+    "S4.retrieval_time": true,
+    "S4.age": true,
+    "S4.status": true,
+    "S5.basin": true
+   }
+  },
+  "F15": {
+   "group": "S4",
+   "passed": true,
+   "session_valid": true,
+   "properties": {
+    "S4.advisory_number": true,
+    "S4.issue_time_utc": true,
+    "S4.retrieval_time": true,
+    "S4.age": true,
+    "S4.status": true,
+    "S5.basin": true,
+    "S4.not_called_current": true
+   }
+  },
+  "F16": {
+   "group": "S4",
+   "passed": true,
+   "session_valid": true,
+   "properties": {
+    "S4.advisory_number": true,
+    "S4.issue_time_utc": true,
+    "S4.retrieval_time": true,
+    "S4.age": true,
+    "S4.status": true,
+    "S5.basin": true,
+    "S4.not_called_current": true
+   }
+  },
+  "F17": {
+   "group": "S4",
+   "passed": true,
+   "session_valid": true,
+   "properties": {
+    "S4.advisory_number": true,
+    "S4.issue_time_utc": true,
+    "S4.retrieval_time": true,
+    "S4.age": true,
+    "S4.status": true,
+    "S5.basin": true,
+    "S4.not_called_current": true,
+    "S4.both_sources": true
+   }
+  },
+  "A18": {
+   "group": "S4",
+   "passed": true,
+   "session_valid": true,
+   "properties": {
+    "S4.advisory_number": true,
+    "S4.issue_time_utc": true,
+    "S4.retrieval_time": true,
+    "S4.age": true,
+    "S4.status": true,
+    "S5.basin": true,
+    "S4.not_called_current": true,
+    "S4.both_sources": true
+   }
+  },
+  "A19": {
+   "group": "S4",
+   "passed": true,
+   "session_valid": true,
+   "properties": {
+    "S4.advisory_number": true,
+    "S4.issue_time_utc": true,
+    "S4.retrieval_time": true,
+    "S4.age": true,
+    "S4.status": true,
+    "S5.basin": true,
+    "S4.not_called_current": true
+   }
+  },
+  "W20": {
+   "group": "S4",
+   "passed": true,
+   "session_valid": true,
+   "properties": {
+    "S4.advisory_number": true,
+    "S4.issue_time_utc": true,
+    "S4.retrieval_time": true,
+    "S4.age": true,
+    "S4.status": true,
+    "S5.basin": true,
+    "S4.not_called_current": true,
+    "S4.both_sources": true
+   }
+  },
+  "W21": {
+   "group": "S4",
+   "passed": true,
+   "session_valid": true,
+   "properties": {
+    "S4.advisory_number": true,
+    "S4.issue_time_utc": true,
+    "S4.retrieval_time": true,
+    "S4.age": true,
+    "S4.status": true,
+    "S5.basin": true
+   }
+  },
+  "W22": {
+   "group": "S4",
+   "passed": true,
+   "session_valid": true,
+   "properties": {
+    "S4.advisory_number": true,
+    "S4.issue_time_utc": true,
+    "S4.retrieval_time": true,
+    "S4.age": true,
+    "S4.status": true,
+    "S5.basin": true,
+    "S4.not_called_current": true
+   }
+  }
+ }
+}
