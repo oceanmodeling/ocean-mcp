@@ -14,6 +14,7 @@ part of a server package, and CI does not run them.
 | [`ian_multi_server/`](ian_multi_server/) | Hurricane Ian (2022) through five MCP servers: a scripted workflow, no language model, that adds aircraft winds (recon-mcp) and buoy waves (ww3-mcp; buoy position from ndbc-mcp) to the best track and water levels of `ian_cross_server/`, with the figures | `cd verification/ian_multi_server && ./run_all.sh` (offline; the figures need `uv` with its managed Python 3.13.12 and the pinned plotting packages in its cache) |
 | [`breadth_examples/`](breadth_examples/) | Four short scripted examples, no language model: a wave forecast against an NDBC buoy (ww3-mcp, ndbc-mcp), CBOFS against a tide gauge (ofs-mcp, coops-mcp), VDatum against CO-OPS datums (vdatum-mcp, coops-mcp) and a temperature section from the US Navy's ESPC-D-V02 forecast, served by HYCOM.org (rtofs-mcp; not NOAA's RTOFS, see [#170](https://github.com/oceanmodeling/ocean-mcp/issues/170)) | `cd verification/breadth_examples && ./run_all.sh` (offline; the figures need the same `uv` setup). The VDatum responses are replayed from the archive, not recomputed |
 | [`assistant_in_the_loop/`](assistant_in_the_loop/) | Claude Code as the MCP client on twelve fixed questions (two models, 120 runs): whether the answers pass on the refusals, exclusions and datum notes that the servers return | `cd verification/assistant_in_the_loop && ./run_all.sh` (offline, standard library only). It recomputes the axes graded by script and collects the archived labels of the reading pass; the model runs are not repeatable |
+| [`nhc_safeguards/`](nhc_safeguards/) | Five scientific safeguards of nhc-mcp 0.2.0 (units, landfall labels, missing values, age of an advisory, basin): 22 tool calls graded against rules written before the code, on 0.1.1 and on 0.2.0, a check of every storm in NHC's two best-track files, and a check on 37 real captures of its active-storms file | `cd verification/nhc_safeguards && ./run_all.sh` (offline; about one minute) |
 
 ## Inputs that are not in Git
 
@@ -21,13 +22,13 @@ part of a server package, and CI does not run them.
   is identified by URL and SHA-256 in its package's `manifest.json` or `index.json`.
   `stofs_v31_boston/scripts/00_fetch_inputs.py` restores the files of that package and checks each
   SHA-256.
-- The two evaluation packages install the server wheels they tested, from `wheels/`, which
+- The two evaluation packages and `nhc_safeguards/` install the server wheels they tested, from `wheels/`, which
   `inputs.py` fills (next section).
 
 ## Inputs outside Git
 
 `INPUTS.tsv` lists every input file that is not in this repository, with its size, SHA-256, source,
-retrieval time and licence. Four packages have such files:
+retrieval time and licence. Five packages have such files:
 
 | Package | Needed by `run_all.sh` | Other files |
 |---|---|---|
@@ -35,6 +36,7 @@ retrieval time and licence. Four packages have such files:
 | `sampled_evaluation/` | 90 NetCDF files (1.7 GB), 2,555 CO-OPS responses (1.1 GB), 1 CO-OPS station list, 2 VDatum grids (72 MB), 5 NetCDF files and 3 wheels shared with the package above | HTTP logs of the 121 archived sessions (39 MB) |
 | `stofs_v31_boston/` | (no `run_all.sh`) | 2 NetCDF files shared with the packages above, 49 GRIB files (56 MB) |
 | `assistant_in_the_loop/` | none | 2 HURDAT2 files (11 MB) of the archive `ian2022`. Only new model runs need them, together with the inputs of the two evaluation packages |
+| `nhc_safeguards/` | the same 2 HURDAT2 files, and the nhc-mcp 0.2.0 wheel | |
 
 They are meant for a separate data deposit, which is not published yet. Its folders mirror this one.
 With the deposit unpacked in a folder:

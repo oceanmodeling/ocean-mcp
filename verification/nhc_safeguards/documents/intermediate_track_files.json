@@ -1,0 +1,103 @@
+{
+ "what": "Do intermediate advisories renew the forecast track? A regular advisory and the intermediate one after it, from NHC's archive of track files.",
+ "result": "Yes: NHC publishes a new track file with a new starting position and wind. The later forecast points are unchanged.",
+ "accessed_utc": "2026-12-28",
+ "pairs": [
+  {
+   "storm": "Helene",
+   "files": [
+    {
+     "url": "https://www.nhc.noaa.gov/gis/forecast/archive/al092024_5day_016.zip",
+     "sha256": "44fc4f35e5059c4ba1a7fc0051220250b23ff5fab89de64a3817338114136d42",
+     "advisory": "16",
+     "issued": "500 AM EDT Fri Sep 27 2024",
+     "start": {
+      "validtime": "27/0600",
+      "lat": "32.8",
+      "lon": "-83.0",
+      "maxwind": "60.0"
+     }
+    },
+    {
+     "url": "https://www.nhc.noaa.gov/gis/forecast/archive/al092024_5day_016A.zip",
+     "sha256": "9ea6e93ce44e35e9f32dc1472452ecbc1664797beb47a537b5a27fa7f94bbf13",
+     "advisory": "16A",
+     "issued": "800 AM EDT Fri Sep 27 2024",
+     "start": {
+      "validtime": "27/0900",
+      "lat": "34.2",
+      "lon": "-83.0",
+      "maxwind": "50.0"
+     }
+    }
+   ],
+   "later_forecast_points": 5,
+   "later_forecast_points_identical": true,
+   "watches_identical": false
+  },
+  {
+   "storm": "Polo",
+   "files": [
+    {
+     "url": "https://www.nhc.noaa.gov/gis/forecast/archive/ep172026_5day_013.zip",
+     "sha256": "b688bf08c37589a691335fa975d85dc238364e14a78b3917d221382bb2250778",
+     "advisory": "13",
+     "issued": "300 PM CST Wed Sep 23 2026",
+     "start": {
+      "validtime": "23/1800",
+      "lat": "15.7",
+      "lon": "-102.4",
+      "maxwind": "125.0"
+     }
+    },
+    {
+     "url": "https://www.nhc.noaa.gov/gis/forecast/archive/ep172026_5day_013A.zip",
+     "sha256": "ded85c436efc8b72c1b78cf77cbf4d189d1999ef57e0a7e9ae880322d3949146",
+     "advisory": "13A",
+     "issued": "600 PM CST Wed Sep 23 2026",
+     "start": {
+      "validtime": "23/2100",
+      "lat": "15.7",
+      "lon": "-102.3",
+      "maxwind": "135.0"
+     }
+    }
+   ],
+   "later_forecast_points": 8,
+   "later_forecast_points_identical": true,
+   "watches_identical": true
+  },
+  {
+   "storm": "Isaias",
+   "files": [
+    {
+     "url": "https://www.nhc.noaa.gov/gis/forecast/archive/al092026_5day_012.zip",
+     "sha256": "dfea9374a7d247ffd57c49f3b0946e8e5eadedf2c6fcad7e6e210bf85d9b040b",
+     "advisory": "12",
+     "issued": "1000 AM CDT Fri Oct 09 2026",
+     "start": {
+      "validtime": "09/1200",
+      "lat": "27.7",
+      "lon": "-87.3",
+      "maxwind": "105.0"
+     }
+    },
+    {
+     "url": "https://www.nhc.noaa.gov/gis/forecast/archive/al092026_5day_012A.zip",
+     "sha256": "adc8e4125dedc61151ad086c16c2a92bae192769e70a60e45c88cb29d735d7f8",
+     "advisory": "12A",
+     "issued": "100 PM CDT Fri Oct 09 2026",
+     "start": {
+      "validtime": "09/1500",
+      "lat": "28.4",
+      "lon": "-87.2",
+      "maxwind": "105.0"
+     }
+    }
+   ],
+   "later_forecast_points": 5,
+   "later_forecast_points_identical": true,
+   "watches_identical": true
+  }
+ ]
+}

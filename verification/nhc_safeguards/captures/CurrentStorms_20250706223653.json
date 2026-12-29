@@ -1,0 +1,106 @@
+{
+	"activeStorms": [
+		{
+			"id": "al032025",
+			"binNumber": "AT3",
+			"name": "Chantal",
+			"classification": "TD",
+			"intensity": "25",
+			"pressure": "1007",
+			"latitude": "34.9N",
+			"longitude": "79.0W",
+			"latitudeNumeric": 34.9,
+			"longitudeNumeric": -79.0,
+			"movementDir": 20,
+			"movementSpeed": 10,
+			"lastUpdate": "2025-07-06T21:00:00.000Z",
+			"publicAdvisory": null,
+			"forecastAdvisory": {
+				"advNum": "009",
+				"issuance": "2025-07-06T21:00:00.000Z",
+				"fileUpdateTime": "2025-07-06T22:33:21.193Z",
+				"url": "https://www.nhc.noaa.gov/text/MIATCMAT3.shtml"
+			},
+			"windSpeedProbabilities": {
+				"advNum": "008",
+				"issuance": "2025-07-06T15:00:00.000Z",
+				"fileUpdateTime": "2025-07-06T21:23:08.775Z",
+				"url": "https://www.nhc.noaa.gov/text/MIAPWSAT3.shtml"
+			},
+			"forecastDiscussion": {
+				"advNum": "009",
+				"issuance": "2025-07-06T21:00:00.000Z",
+				"fileUpdateTime": "2025-07-06T22:33:21.194Z",
+				"url": "https://www.nhc.noaa.gov/text/MIATCDAT3.shtml"
+			},
+			"forecastGraphics": {
+				"advNum": "008",
+				"issuance": "2025-07-06T21:00:00.000Z",
+				"fileUpdateTime": "2025-07-06T21:18:29.513Z",
+				"url": "https://www.nhc.noaa.gov/graphics_at3.shtml"
+			},
+			"forecastTrack": {
+				"advNum": "008",
+				"issuance": "2025-07-06T21:00:00.000Z",
+				"fileUpdateTime": "2025-07-06T21:19:36.356Z",
+				"zipFile": "https://www.nhc.noaa.gov/gis/forecast/archive/al032025_5day_008.zip",
+				"kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/AL032025_008adv_TRACK.kmz"
+			},
+			"windWatchesWarnings": {
+				"advNum": "007",
+				"issuance": "2025-07-06T21:00:00.000Z",
+				"fileUpdateTime": "2025-07-06T21:19:36.356Z",
+				"zipFile": "https://www.nhc.noaa.gov/gis/forecast/archive/al032025_5day_008.zip",
+				"kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/AL032025_007adv_WW.kmz"
+			},
+			"trackCone": {
+				"advNum": "008",
+				"issuance": "2025-07-06T21:00:00.000Z",
+				"fileUpdateTime": "2025-07-06T21:19:36.356Z",
+				"zipFile": "https://www.nhc.noaa.gov/gis/forecast/archive/al032025_5day_008.zip",
+				"kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/AL032025_008adv_CONE.kmz"
+			},
+			"initialWindExtent": {
+				"advNum": "008",
+				"issuance": "2025-07-06T21:00:00.000Z",
+				"fileUpdateTime": "2025-07-06T21:19:36.578Z",
+				"zipFile": "https://www.nhc.noaa.gov/gis/forecast/archive/al032025_fcst_008.zip",
+				"kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/AL032025_initialradii_008adv.kmz"
+			},
+			"forecastWindRadiiGIS": {
+				"advNum": "008",
+				"issuance": "2025-07-06T21:00:00.000Z",
+				"fileUpdateTime": "2025-07-06T21:19:36.578Z",
+				"zipFile": "https://www.nhc.noaa.gov/gis/forecast/archive/al032025_fcst_008.zip",
+				"kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/AL032025_forecastradii_008adv.kmz"
+			},
+			"bestTrackGIS": {
+				"issuance": "2025-07-06T12:00:00.000Z",
+				"fileUpdateTime": "2025-07-06T21:19:36.373Z",
+				"zipFile": "https://www.nhc.noaa.gov/gis/best_track/al032025_best_track.zip",
+				"kmzFile": "https://www.nhc.noaa.gov/gis/best_track/al032025_best_track.kmz"
+			},
+			"earliestArrivalTimeTSWindsGIS": {
+				"advNum": "008",
+				"issuance": "2025-07-06T15:00:00.000Z",
+				"fileUpdateTime": "2025-07-06T21:19:37.857Z",
+				"kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/AL032025_008adv_earliest_reasonable_toa_34.kmz"
+			},
+			"mostLikelyTimeTSWindsGIS": {
+				"advNum": "008",
+				"issuance": "2025-07-06T15:00:00.000Z",
+				"fileUpdateTime": "2025-07-06T21:19:37.869Z",
+				"kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/AL032025_008adv_most_likely_toa_34.kmz"
+			},
+			"windSpeedProbabilitiesGIS": null,
+			"stormSurgeWatchWarningGIS": null,
+			"potentialStormSurgeFloodingGIS": null,
+			"peakSurgeKML": {
+				"advNum": "007",
+				"issuance": "2025-07-06T09:00:00.000Z",
+				"fileUpdateTime": "2025-07-06T21:19:37.733Z",
+				"peakSurgeKMLFile": "https://www.nhc.noaa.gov/gis/peakSurge/AL032025_PeakStormSurge_007adv.kml"
+			}
+		}
+	]
+}

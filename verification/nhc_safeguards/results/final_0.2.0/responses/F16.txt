@@ -1,0 +1,205 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-101.2, 13.8],
+          [-102.6, 14.5],
+          [-104.4, 15.5],
+          [-106.1, 16.7],
+          [-107.2, 17.8],
+          [-108.2, 18.7],
+          [-108.8, 19.3],
+          [-109.4, 19.8],
+          [-110.3, 20.5]
+        ]
+      },
+      "properties": {
+        "storm_id": "EP182026",
+        "stormname": "Tropical Storm Rachel",
+        "track_type": "forecast_track",
+        "advisory": "6"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-101.2, 13.8]
+      },
+      "properties": {
+        "tau": 0.0,
+        "datelbl": null,
+        "maxwind": 45.0,
+        "gust": 55.0,
+        "mslp": 999.0,
+        "tcdvlp": "Tropical Storm",
+        "ssnum": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-102.6, 14.5]
+      },
+      "properties": {
+        "tau": 12.0,
+        "datelbl": null,
+        "maxwind": 50.0,
+        "gust": 60.0,
+        "mslp": null,
+        "tcdvlp": "Tropical Storm",
+        "ssnum": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-104.4, 15.5]
+      },
+      "properties": {
+        "tau": 24.0,
+        "datelbl": null,
+        "maxwind": 55.0,
+        "gust": 65.0,
+        "mslp": null,
+        "tcdvlp": "Tropical Storm",
+        "ssnum": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-106.1, 16.7]
+      },
+      "properties": {
+        "tau": 36.0,
+        "datelbl": null,
+        "maxwind": 60.0,
+        "gust": 75.0,
+        "mslp": null,
+        "tcdvlp": "Tropical Storm",
+        "ssnum": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-107.2, 17.8]
+      },
+      "properties": {
+        "tau": 48.0,
+        "datelbl": null,
+        "maxwind": 70.0,
+        "gust": 85.0,
+        "mslp": null,
+        "tcdvlp": "Hurricane",
+        "ssnum": 1.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-108.2, 18.7]
+      },
+      "properties": {
+        "tau": 60.0,
+        "datelbl": null,
+        "maxwind": 80.0,
+        "gust": 100.0,
+        "mslp": null,
+        "tcdvlp": "Hurricane",
+        "ssnum": 1.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-108.8, 19.3]
+      },
+      "properties": {
+        "tau": 72.0,
+        "datelbl": null,
+        "maxwind": 85.0,
+        "gust": 105.0,
+        "mslp": null,
+        "tcdvlp": "Hurricane",
+        "ssnum": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-109.4, 19.8]
+      },
+      "properties": {
+        "tau": 96.0,
+        "datelbl": null,
+        "maxwind": 85.0,
+        "gust": 105.0,
+        "mslp": null,
+        "tcdvlp": "Hurricane",
+        "ssnum": 2.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-110.3, 20.5]
+      },
+      "properties": {
+        "tau": 120.0,
+        "datelbl": null,
+        "maxwind": 85.0,
+        "gust": 105.0,
+        "mslp": null,
+        "tcdvlp": "Hurricane",
+        "ssnum": 2.0
+      }
+    }
+  ],
+  "metadata": {
+    "basin": "EP",
+    "basin_name": "Northeast Pacific",
+    "retrieved_at": "2026-09-28T16:25:50+00:00",
+    "advisory": {
+      "number": "6",
+      "issued_at": null,
+      "age_hours": null,
+      "age_limit_hours": 3,
+      "status": "age_unknown"
+    },
+    "sources": {
+      "map_service": {
+        "number": "6",
+        "issued_at": null
+      },
+      "active_storms_file": {
+        "number": "6",
+        "issued_at": null,
+        "entry": "forecastTrack"
+      }
+    },
+    "sources_disagree": false,
+    "statements": [
+      "The issue time could not be read, so the age of this advisory is unknown. It may have been replaced.",
+      "Pressure (mslp) is missing at 8 of 9 forecast points: the map service has 9999, which cannot be a pressure in mb, or no value there."
+    ],
+    "age_limit": "Age limit applied: 3 h. While coastal watches or warnings are in effect, NHC issues intermediate advisories every 3 hours and updates the track graphic with them (NHC's user's guide).",
+    "missing_values": {
+      "points": 9,
+      "mslp": 8
+    }
+  }
+}

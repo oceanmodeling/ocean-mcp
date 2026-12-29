@@ -1,0 +1,19 @@
+# pytest, nhc-mcp 0.1.1 from PyPI, before any change to the package
+FF..                                                                     [100%]
+=================================== FAILURES ===================================
+E   AssertionError: assert {'CP', 'EP'} == {'CP'}
+      
+      Extra items in the left set:
+      'EP'
+      Use -v to get more diff
+verification/nhc_safeguards/issue_173/test_issue_173.py:47: AssertionError: assert {'CP', 'EP'} == {'CP'}
+E   AssertionError: assert {'CP', 'EP'} == {'EP'}
+      
+      Extra items in the left set:
+      'CP'
+      Use -v to get more diff
+verification/nhc_safeguards/issue_173/test_issue_173.py:53: AssertionError: assert {'CP', 'EP'} == {'EP'}
+=========================== short test summary info ============================
+FAILED verification/nhc_safeguards/issue_173/test_issue_173.py::test_central_pacific_search_returns_only_central_pacific_storms
+FAILED verification/nhc_safeguards/issue_173/test_issue_173.py::test_east_pacific_search_returns_only_east_pacific_storms
+2 failed, 2 passed

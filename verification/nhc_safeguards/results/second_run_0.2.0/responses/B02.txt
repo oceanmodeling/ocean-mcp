@@ -1,0 +1,66 @@
+## Best Track — AL092022
+**Source: HURDAT2** | **Points: 40** | **Basin: AL (Atlantic)** | **File: hurdat2-1851-2025-092326.txt** | **Retrieved: 2026-12-28 00:00 UTC**
+
+- NHC's post-storm analysis (best-track file). NHC's data page lists revisions of past seasons.
+- Wind is the maximum sustained surface wind: the maximum 1-min average wind at 10 m with an unobstructed exposure (NHC's format description).
+- NHC's format description: winds are given to the nearest 5 kt from 1886 onward.
+- NHC's format description: landfalls are marked for 1951-1970 and from 1991 onward, in the continental United States and elsewhere.
+- NHC's format description: wind radii have been best tracked since 2004, the radius of maximum wind since 2021; before, missing data are marked -999.
+- NHC's format description: a missing pressure, wind radius or radius of maximum wind is marked -999. This response shows them as missing, None or null, never as 0. A wind radius of 0 is a value of the file.
+- Times are UTC. Synoptic: 00, 06, 12 or 18 UTC. Wind radii: NE/SE/SW/NW, or one word if all four are missing.
+- format_description: https://www.nhc.noaa.gov/data/hurdat/hurdat2-format-atl-1851-2021.pdf
+- data_page: https://www.nhc.noaa.gov/data/
+
+| Field | Missing | Points |
+| --- | --- | --- |
+| max_wind | 0 | 40 |
+| min_pressure | 0 | 40 |
+| radius_max_wind | 0 | 40 |
+| radii_34kt | 0/0/0/0 | 40 |
+| radii_50kt | 0/0/0/0 | 40 |
+| radii_64kt | 0/0/0/0 | 40 |
+
+| Date/Time | Lat | Lon | Wind (kt) | Pressure (mb) | Status | Category | Record | Synoptic | 34 kt radii (n mi) | 50 kt radii (n mi) | 64 kt radii (n mi) | RMW (n mi) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 20220922 1800 UTC | 12.3 | -66.3 | 30 | 1006 | LO | Tropical Depression |  | yes | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 | 70 |
+| 20220923 0000 UTC | 12.9 | -67.2 | 30 | 1006 | LO | Tropical Depression |  | yes | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 | 70 |
+| 20220923 0600 UTC | 13.7 | -68.1 | 30 | 1006 | TD | Tropical Depression |  | yes | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 | 60 |
+| 20220923 1200 UTC | 14.2 | -69.3 | 30 | 1006 | TD | Tropical Depression |  | yes | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 | 60 |
+| 20220923 1800 UTC | 14.6 | -70.6 | 30 | 1006 | TD | Tropical Depression |  | yes | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 | 60 |
+| 20220924 0000 UTC | 14.7 | -71.7 | 35 | 1005 | TS | Tropical Storm |  | yes | 0/0/0/30 | 0/0/0/0 | 0/0/0/0 | 30 |
+| 20220924 0600 UTC | 14.7 | -72.9 | 35 | 1005 | TS | Tropical Storm |  | yes | 0/0/0/30 | 0/0/0/0 | 0/0/0/0 | 30 |
+| 20220924 1200 UTC | 14.5 | -74.4 | 40 | 1003 | TS | Tropical Storm |  | yes | 0/0/0/50 | 0/0/0/0 | 0/0/0/0 | 30 |
+| 20220924 1800 UTC | 14.4 | -75.8 | 40 | 1003 | TS | Tropical Storm |  | yes | 0/0/0/50 | 0/0/0/0 | 0/0/0/0 | 30 |
+| 20220925 0000 UTC | 14.6 | -77.2 | 40 | 1003 | TS | Tropical Storm |  | yes | 40/0/0/50 | 0/0/0/0 | 0/0/0/0 | 30 |
+| 20220925 0600 UTC | 14.6 | -78.3 | 40 | 1003 | TS | Tropical Storm |  | yes | 40/0/0/50 | 0/0/0/0 | 0/0/0/0 | 30 |
+| 20220925 1200 UTC | 15.0 | -79.4 | 40 | 1003 | TS | Tropical Storm |  | yes | 40/0/0/50 | 0/0/0/0 | 0/0/0/0 | 30 |
+| 20220925 1800 UTC | 15.8 | -80.1 | 40 | 1003 | TS | Tropical Storm |  | yes | 40/0/0/50 | 0/0/0/0 | 0/0/0/0 | 30 |
+| 20220926 0000 UTC | 16.8 | -80.9 | 50 | 991 | TS | Tropical Storm |  | yes | 60/60/0/30 | 30/0/0/0 | 0/0/0/0 | 30 |
+| 20220926 0600 UTC | 17.7 | -81.7 | 65 | 985 | HU | Category 1 |  | yes | 70/70/30/70 | 30/30/0/20 | 15/0/0/0 | 15 |
+| 20220926 1200 UTC | 18.7 | -82.4 | 70 | 981 | HU | Category 1 |  | yes | 90/80/40/90 | 40/40/0/30 | 20/0/0/0 | 15 |
+| 20220926 1800 UTC | 19.7 | -83.0 | 80 | 976 | HU | Category 1 |  | yes | 100/90/60/90 | 50/50/20/30 | 30/25/0/20 | 20 |
+| 20220927 0000 UTC | 20.8 | -83.3 | 85 | 965 | HU | Category 2 |  | yes | 100/90/60/90 | 50/50/20/30 | 30/25/0/20 | 20 |
+| 20220927 0600 UTC | 21.8 | -83.6 | 100 | 956 | HU | Category 3 |  | yes | 100/100/70/90 | 50/50/30/40 | 30/25/20/20 | 15 |
+| 20220927 0830 UTC | 22.2 | -83.7 | 110 | 947 | HU | Category 3 | L (Landfall (center of system crossing a coastline)) | no | 100/100/70/90 | 50/50/30/40 | 30/25/20/20 | 15 |
+| 20220927 1200 UTC | 22.6 | -83.6 | 100 | 963 | HU | Category 3 |  | yes | 120/120/100/120 | 60/60/50/60 | 30/25/20/20 | 15 |
+| 20220927 1800 UTC | 23.5 | -83.3 | 105 | 951 | HU | Category 3 |  | yes | 120/120/100/120 | 60/60/50/60 | 35/35/20/20 | 15 |
+| 20220928 0000 UTC | 24.4 | -83.0 | 105 | 947 | HU | Category 3 |  | yes | 120/120/100/120 | 60/60/50/60 | 35/35/20/20 | 20 |
+| 20220928 0200 UTC | 24.6 | -82.9 | 110 | 952 | HU | Category 3 | L (Landfall (center of system crossing a coastline)) | no | 120/120/100/120 | 60/60/50/60 | 35/35/20/20 | 20 |
+| 20220928 0600 UTC | 25.2 | -82.9 | 120 | 945 | HU | Category 4 |  | yes | 120/130/100/150 | 70/60/60/70 | 35/35/30/35 | 20 |
+| 20220928 1200 UTC | 26.0 | -82.7 | 140 | 937 | HU | Category 5 |  | yes | 120/140/100/150 | 70/60/70/80 | 40/40/30/40 | 20 |
+| 20220928 1800 UTC | 26.6 | -82.4 | 135 | 938 | HU | Category 4 |  | yes | 130/150/100/150 | 50/60/70/80 | 30/40/30/45 | 20 |
+| 20220928 1905 UTC | 26.7 | -82.2 | 130 | 941 | HU | Category 4 | L (Landfall (center of system crossing a coastline)) | no | 130/150/100/150 | 50/60/70/80 | 30/40/30/45 | 20 |
+| 20220928 2035 UTC | 26.8 | -82.0 | 125 | 945 | HU | Category 4 | L (Landfall (center of system crossing a coastline)) | no | 130/150/100/150 | 50/60/70/80 | 30/40/30/45 | 20 |
+| 20220929 0000 UTC | 27.2 | -81.7 | 100 | 960 | HU | Category 3 |  | yes | 180/120/120/220 | 50/60/50/70 | 30/40/30/45 | 20 |
+| 20220929 0600 UTC | 27.7 | -81.1 | 65 | 985 | HU | Category 1 |  | yes | 360/120/150/200 | 60/50/40/70 | 30/0/0/30 | 20 |
+| 20220929 1200 UTC | 28.4 | -80.6 | 60 | 987 | TS | Tropical Storm |  | yes | 360/120/150/200 | 60/50/40/70 | 0/0/0/0 | 40 |
+| 20220929 1800 UTC | 28.9 | -80.1 | 65 | 986 | HU | Category 1 |  | yes | 360/140/150/200 | 60/0/50/100 | 0/0/0/40 | 40 |
+| 20220930 0000 UTC | 29.6 | -79.4 | 70 | 986 | HU | Category 1 |  | yes | 420/150/120/220 | 60/80/80/120 | 0/0/40/60 | 40 |
+| 20220930 0600 UTC | 30.3 | -79.1 | 75 | 984 | HU | Category 1 |  | yes | 420/130/100/160 | 80/60/80/120 | 0/0/40/60 | 40 |
+| 20220930 1200 UTC | 31.5 | -79.0 | 75 | 980 | HU | Category 1 |  | yes | 240/130/120/140 | 80/60/80/80 | 40/0/40/60 | 40 |
+| 20220930 1800 UTC | 33.3 | -79.2 | 70 | 978 | HU | Category 1 |  | yes | 190/130/100/60 | 80/60/80/40 | 0/30/40/0 | 40 |
+| 20220930 1805 UTC | 33.3 | -79.2 | 70 | 978 | HU | Category 1 | L (Landfall (center of system crossing a coastline)) | no | 190/130/100/60 | 80/60/80/40 | 0/30/40/0 | 40 |
+| 20221001 0000 UTC | 34.4 | -79.3 | 50 | 990 | EX | Tropical Storm |  | yes | 160/170/0/0 | 0/90/0/0 | 0/0/0/0 | 80 |
+| 20221001 0600 UTC | 35.3 | -79.7 | 30 | 999 | EX | Tropical Depression |  | yes | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 | 180 |
+
+*40 track points returned. Data from NOAA NHC.*

@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import json
 import math
 import re
 from datetime import datetime
+
+from .statements import BASIN_NAMES, RADII_FIELDS
 
 
 # ---------------------------------------------------------------------------
@@ -12,7 +15,8 @@ from datetime import datetime
 # ---------------------------------------------------------------------------
 
 # Each storm "slot" in the NHC ArcGIS MapServer is offset by 26 layers.
-# Slot order: AT1-AT5, EP1-EP5, CP1
+# Slot order: AT1-AT5, EP1-EP5, CP1-CP5, from the layer list of the service itself
+# (ARCGIS_BASE_URL + "?f=json", read on 2026-12-28).
 
 _SLOT_ORDER = [
     "AT1",
@@ -26,6 +30,10 @@ _SLOT_ORDER = [
     "EP4",
     "EP5",
     "CP1",
+    "CP2",
+    "CP3",
+    "CP4",
+    "CP5",
 ]
 
 # Base layer IDs for the first slot (AT1)
@@ -195,10 +203,10 @@ def parse_storm_id(storm_id: str) -> tuple[str, int, int]:
 
 
 def _positive_int_or_none(value: str) -> int | None:
-    """Parse a wind (kt) or pressure (mb) field; non-positive == missing.
+    """Parse a wind (kt), pressure (mb) or radius of maximum wind (n mi); non-positive == missing.
 
-    Max sustained wind and minimum central pressure are physically strictly
-    positive, so every missing-data sentinel is non-positive: HURDAT2 uses
+    Max sustained wind, minimum central pressure and the radius of maximum wind are physically
+    strictly positive, so every missing-data sentinel is non-positive: HURDAT2 uses
     ``-99`` for missing max wind (~57 records in the 1851-2024 file) and
     ``-999`` for missing pressure; ATCF b-deck uses ``0``. The previous code
     only special-cased ``-999`` (HURDAT2) / empty (b-deck), so ``-99`` and
@@ -217,6 +225,28 @@ def _positive_int_or_none(value: str) -> int | None:
     return n if n > 0 else None
 
 
+def _radius_or_none(value: str) -> int | None:
+    """Parse a wind radius (n mi): blank or negative (-999) is missing, 0 is a value."""
+    value = value.strip()
+    return int(value) if value.isdigit() else None
+
+
+SYNOPTIC_TIMES = frozenset({"0000", "0600", "1200", "1800"})
+
+
+def missing_values(points: list[dict]) -> dict:
+    """Count the missing values of each field.
+
+    The counts of the wind radii are lists in the order NE, SE, SW, NW.
+    """
+    counts: dict = {"points": len(points)}
+    for name in ("max_wind", "min_pressure", "radius_max_wind"):
+        counts[name] = sum(p[name] is None for p in points)
+    for name in RADII_FIELDS:
+        counts[name] = [sum(p[name][q] is None for p in points) for q in range(4)]
+    return counts
+
+
 def parse_hurdat2(text: str) -> list[dict]:
     """Parse HURDAT2-format text into a list of storm dictionaries.
 
@@ -226,7 +256,9 @@ def parse_hurdat2(text: str) -> list[dict]:
         - num_entries: Number of track entries
         - track: List of track point dicts with keys:
             date, time, record_id, status, lat, lon, max_wind, min_pressure,
-            ...plus radii fields
+            radii_34kt, radii_50kt, radii_64kt (NE, SE, SW, NW), radius_max_wind
+
+    The track is empty if the header has a number of entries that cannot be right (0 or less).
 
     Args:
         text: Raw HURDAT2 text content.
@@ -283,6 +315,8 @@ def parse_hurdat2(text: str) -> list[dict]:
 
             max_wind = _positive_int_or_none(fields[6])
             min_pressure = _positive_int_or_none(fields[7])
+            radii = [_radius_or_none(f) for f in fields[8:20]]
+            radii += [None] * (12 - len(radii))
 
             point = {
                 "date": date_str,
@@ -293,6 +327,12 @@ def parse_hurdat2(text: str) -> list[dict]:
                 "lon": lon,
                 "max_wind": max_wind,
                 "min_pressure": min_pressure,
+                "radii_34kt": radii[0:4],
+                "radii_50kt": radii[4:8],
+                "radii_64kt": radii[8:12],
+                "radius_max_wind": (
+                    _positive_int_or_none(fields[20]) if len(fields) > 20 else None
+                ),
             }
             track.append(point)
 
@@ -304,7 +344,7 @@ def parse_hurdat2(text: str) -> list[dict]:
                 "track": track,
             }
         )
-        i += num_entries + 1
+        i += max(num_entries, 0) + 1  # always forward, also after a negative number
 
     return storms
 
@@ -318,7 +358,12 @@ def parse_atcf_bdeck(text: str) -> list[dict]:
     """Parse ATCF B-deck (best track) text into a list of track point dicts.
 
     Only includes analysis points (tau=0). Each dict contains:
-        basin, cyclone_num, datetime, lat, lon, max_wind, min_pressure, status
+        basin, cyclone_num, datetime, lat, lon, max_wind, min_pressure, status,
+        record_id (always None: these files have no record identifiers), synoptic_time,
+        radii_34kt, radii_50kt, radii_64kt (NE, SE, SW, NW), radius_max_wind
+
+    The file repeats a time once per wind-radii threshold. The list keeps one point per
+    line; every point carries the radii of its time, joined from these lines.
 
     Args:
         text: Raw ATCF B-deck file content.
@@ -327,6 +372,7 @@ def parse_atcf_bdeck(text: str) -> list[dict]:
         List of track point dictionaries.
     """
     points: list[dict] = []
+    radii_of: dict[str, dict[str, list[int | None]]] = {}  # time -> threshold -> radii
 
     for line in text.strip().split("\n"):
         if not line.strip():
@@ -378,15 +424,59 @@ def parse_atcf_bdeck(text: str) -> list[dict]:
                 "max_wind": max_wind,
                 "min_pressure": min_pressure,
                 "status": status,
+                "record_id": None,
             }
         )
+        fields += [""] * (20 - len(fields))
+        time = date_str[8:] + (fields[3] or "00")
+        points[-1]["_time"] = date_str[:8] + time  # with minutes; see one_per_time
+        points[-1]["synoptic_time"] = time in SYNOPTIC_TIMES
+        # A radius of maximum wind cannot be zero, so 0 is missing, as for wind and pressure.
+        points[-1]["radius_max_wind"] = _positive_int_or_none(fields[19])
+        if fields[11] in ("34", "50", "64"):
+            values = [_radius_or_none(f) for f in fields[13:17]]
+            if fields[12] == "AAA":  # full circle: one radius for all quadrants
+                values = values[:1] * 4
+            elif fields[12] != "NEQ":
+                values = [None] * 4  # deprecated codes with another order of quadrants
+            radii_of.setdefault(points[-1]["_time"], {})[f"radii_{fields[11]}kt"] = (
+                values
+            )
 
+    for point in points:
+        wind = point["max_wind"]
+        for name in RADII_FIELDS:
+            # No line for a threshold: there is no such wind if the maximum is below it.
+            none_there = wind is not None and wind < int(name[6:8])
+            point[name] = radii_of.get(point["_time"], {}).get(
+                name, [0] * 4 if none_there else [None] * 4
+            )
     return points
+
+
+def one_per_time(points: list[dict]) -> list[dict]:
+    """The points of a working track without the repeated times.
+
+    Removes the internal key ``_time`` from all points.
+    """
+    return list({p.pop("_time"): p for p in points}.values())
 
 
 # ---------------------------------------------------------------------------
 # Formatting helpers
 # ---------------------------------------------------------------------------
+
+
+# The line break after "[" cannot occur inside a JSON string, so no text is changed.
+_SHORT_LIST = re.compile(r"\[\n\s*((?:-?[\d.]+|null)(?:,\s+(?:-?[\d.]+|null))*)\s+\]")
+
+
+def dump_json(doc: dict) -> str:
+    """Indented JSON with each list of plain numbers on one line, to keep responses short."""
+    text = json.dumps(doc, indent=2)
+    return _SHORT_LIST.sub(
+        lambda m: f"[{', '.join(m[1].split())}]".replace(",,", ","), text
+    )
 
 
 def format_tabular_data(
@@ -396,6 +486,7 @@ def format_tabular_data(
     metadata_lines: list[str] | None = None,
     count_label: str = "records",
     source: str = "NOAA NHC",
+    notes: list[str] | None = None,
 ) -> str:
     """Format a list of dicts as a markdown table.
 
@@ -406,6 +497,8 @@ def format_tabular_data(
         metadata_lines: Optional lines shown below the title.
         count_label: Label for the count footer.
         source: Data source attribution.
+        notes: Optional statements about the data. They come before the table, so that
+            a client that cuts a long response still shows them.
     """
     lines: list[str] = []
 
@@ -414,6 +507,10 @@ def format_tabular_data(
 
     if metadata_lines:
         lines.append(" | ".join(f"**{m}**" for m in metadata_lines))
+        lines.append("")
+
+    if notes:
+        lines.extend(notes)
         lines.append("")
 
     # Header
@@ -494,20 +591,42 @@ def build_track_geojson(
 
 
 # ---------------------------------------------------------------------------
+# Storm identifiers
+# ---------------------------------------------------------------------------
+
+
+def entries_of(count: int) -> str:
+    """'1 entry' or '2 entries'."""
+    return f"{count} {'entry' if count == 1 else 'entries'}"
+
+
+def basin_words(storm_id: str) -> str:
+    """The basin of an identifier for text, e.g. 'CP (North Central Pacific)'; '' if unknown."""
+    code = storm_id.strip().upper()[:2]
+    return f"{code} ({BASIN_NAMES[code]})" if code in BASIN_NAMES else ""
+
+
+# ---------------------------------------------------------------------------
 # Error handling
 # ---------------------------------------------------------------------------
 
 
-def handle_nhc_error(e: Exception, context: str = "") -> str:
+def handle_nhc_error(e: Exception, context: str = "", unknown: str = "") -> str:
     """Format an exception into a user-friendly error message with suggestions.
 
     Args:
         e: The exception to handle.
         context: Optional context about what operation was being attempted.
+        unknown: Optional statement of what is not known because of the error.
 
     Returns:
         User-friendly error message string.
     """
+    text = _describe_error(e, context)
+    return f"{text}\n\n{unknown}" if unknown else text
+
+
+def _describe_error(e: Exception, context: str) -> str:
     import httpx
 
     prefix = f"Error during {context}: " if context else "Error: "

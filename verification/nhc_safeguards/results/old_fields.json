@@ -1,0 +1,69 @@
+{
+ "A18": [],
+ "A19": [],
+ "B01": [],
+ "B02": [],
+ "B03": [],
+ "B04": [],
+ "B05": [],
+ "B06": [],
+ "B07": [],
+ "B08": [],
+ "B09": [],
+ "B10": [
+  "- HURDAT2 covers Atlantic (1851–2024) and East Pacific (1949–2024)"
+ ],
+ "F14": [
+  "forecast_points[1].mslp: 9999.0, now None",
+  "forecast_points[2].mslp: 9999.0, now None",
+  "forecast_points[3].mslp: 9999.0, now None",
+  "forecast_points[4].mslp: 9999.0, now None",
+  "forecast_points[5].mslp: 9999.0, now None",
+  "forecast_points[6].mslp: 9999.0, now None",
+  "forecast_points[7].mslp: 9999.0, now None",
+  "forecast_points[8].mslp: 9999.0, now None"
+ ],
+ "F15": [],
+ "F16": [
+  "features[2].properties.mslp: 9999.0, now None",
+  "features[3].properties.mslp: 9999.0, now None",
+  "features[4].properties.mslp: 9999.0, now None",
+  "features[5].properties.mslp: 9999.0, now None",
+  "features[6].properties.mslp: 9999.0, now None",
+  "features[7].properties.mslp: 9999.0, now None",
+  "features[8].properties.mslp: 9999.0, now None",
+  "features[9].properties.mslp: 9999.0, now None"
+ ],
+ "F17": [
+  "forecast_points[1].mslp: 9999.0, now None",
+  "forecast_points[2].mslp: 9999.0, now None",
+  "forecast_points[3].mslp: 9999.0, now None",
+  "forecast_points[4].mslp: 9999.0, now None",
+  "forecast_points[5].mslp: 9999.0, now None",
+  "forecast_points[6].mslp: 9999.0, now None",
+  "forecast_points[7].mslp: 9999.0, now None",
+  "forecast_points[8].mslp: 9999.0, now None"
+ ],
+ "Q11": [
+  "storms: no longer returned: EP202015, EP132015, EP192015, EP222015, EP012015, EP022015, EP102015, EP122015, EP052015, EP152015, EP092015, EP032015, EP172015, EP182015, EP142015, EP062015, EP042015, EP072015, EP212015, EP082015, EP112015, EP162015",
+  "total_matches: 31, now 9",
+  "showing: 31, now 9"
+ ],
+ "Q12": [
+  "**Year: 2015** | **Basin: EP** | **Showing 31 of 31 matches**",
+  "| CP032015 | KILO | 2015 | CP | 120 | 940 | Category 4 | 91 |",
+  "| CP072015 | OHO | 2015 | CP | 95 | 957 | Category 2 | 38 |",
+  "| CP012015 | HALOLA | 2015 | CP | 85 | 959 | Category 2 | 80 |",
+  "| CP042015 | LOKE | 2015 | CP | 65 | 985 | Category 1 | 32 |",
+  "| CP062015 | NIALA | 2015 | CP | 55 | 992 | Tropical Storm | 31 |",
+  "| CP052015 | MALIA | 2015 | CP | 45 | 992 | Tropical Storm | 24 |",
+  "| CP022015 | IUNE | 2015 | CP | 35 | 1004 | Tropical Storm | 35 |",
+  "| CP082015 | EIGHT | 2015 | CP | 30 | 1001 | Tropical Depression | 19 |",
+  "| CP092015 | NINE | 2015 | CP | 30 | 1001 | Tropical Depression | 20 |",
+  "*31 storms returned. Data from NOAA NHC.*"
+ ],
+ "Q13": [],
+ "W20": [],
+ "W21": [],
+ "W22": []
+}

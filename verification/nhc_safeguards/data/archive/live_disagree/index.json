@@ -1,0 +1,82 @@
+{
+ "format": "ocean-replay-archive/1",
+ "entries": [
+  {
+   "id": "e0001",
+   "kind": "exact",
+   "key": {
+    "method": "GET",
+    "scheme": "https",
+    "host": "www.nhc.noaa.gov",
+    "port": null,
+    "path": "/CurrentStorms.json",
+    "params": []
+   },
+   "url": "https://www.nhc.noaa.gov/CurrentStorms.json",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "content-type",
+      "application/json"
+     ]
+    ],
+    "body_file": "bodies/2b9bf355eb05fe249a5a0f492c06fbafa11a8e3b44b4c4f1104e944c756d2f7f.json",
+    "body_sha256": "2b9bf355eb05fe249a5a0f492c06fbafa11a8e3b44b4c4f1104e944c756d2f7f",
+    "bytes": 23962
+   },
+   "provenance": {
+    "source": "archived",
+    "retrieved_at": "2026-09-29T11:02:02+00:00",
+    "from": "https://web.archive.org/web/20260929110202id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+   }
+  },
+  {
+   "id": "e0002",
+   "kind": "exact",
+   "key": {
+    "method": "GET",
+    "scheme": "https",
+    "host": "mapservices.weather.noaa.gov",
+    "port": null,
+    "path": "/tropical/rest/services/tropical/NHC_tropical_weather/MapServer/188/query",
+    "params": [
+     [
+      "f",
+      "json"
+     ],
+     [
+      "outFields",
+      "*"
+     ],
+     [
+      "returnGeometry",
+      "true"
+     ],
+     [
+      "where",
+      "1=1"
+     ]
+    ]
+   },
+   "url": "https://mapservices.weather.noaa.gov/tropical/rest/services/tropical/NHC_tropical_weather/MapServer/188/query?where=1=1&outFields=*&f=json&returnGeometry=true",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "content-type",
+      "application/json"
+     ]
+    ],
+    "body_file": "bodies/36787fa068fd3e2d5123d809f7a65e46fa328c3a9f648e8f976f57a5eca63b7a.json",
+    "body_sha256": "36787fa068fd3e2d5123d809f7a65e46fa328c3a9f648e8f976f57a5eca63b7a",
+    "bytes": 8765
+   },
+   "provenance": {
+    "source": "constructed",
+    "note": "values of ep182026_5day_008.zip from NHC's archive, in the layout of the map service; objectid and binnumber filled in, no line geometry"
+   }
+  }
+ ],
+ "dns": {}
+}

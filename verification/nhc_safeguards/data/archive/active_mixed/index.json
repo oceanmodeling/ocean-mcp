@@ -1,0 +1,35 @@
+{
+ "format": "ocean-replay-archive/1",
+ "entries": [
+  {
+   "id": "e0001",
+   "kind": "exact",
+   "key": {
+    "method": "GET",
+    "scheme": "https",
+    "host": "www.nhc.noaa.gov",
+    "port": null,
+    "path": "/CurrentStorms.json",
+    "params": []
+   },
+   "url": "https://www.nhc.noaa.gov/CurrentStorms.json",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "content-type",
+      "application/json"
+     ]
+    ],
+    "body_file": "bodies/85622695b441e52eb69146a798a5167ff7c89dc1a4b25230f9d6317ca90eedca.json",
+    "body_sha256": "85622695b441e52eb69146a798a5167ff7c89dc1a4b25230f9d6317ca90eedca",
+    "bytes": 18510
+   },
+   "provenance": {
+    "source": "constructed",
+    "note": "CurrentStorms of 2026-09-25T05:55:48Z; Fay's entry replaced by the one of 2026-09-24T00:22:11Z, issue times of Odalys removed"
+   }
+  }
+ ],
+ "dns": {}
+}

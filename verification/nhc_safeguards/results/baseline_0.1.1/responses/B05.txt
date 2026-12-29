@@ -1,0 +1,14 @@
+## Best Track — AL091987
+**Source: HURDAT2** | **Points: 7**
+
+| Date/Time | Lat | Lon | Wind (kt) | Pressure (mb) | Status | Category |
+| --- | --- | --- | --- | --- | --- | --- |
+| 19870907 0000 UTC | 28.6 | -78.0 | 25 | None | TD | Tropical Depression |
+| 19870907 0600 UTC | 29.8 | -78.5 | 30 | None | TD | Tropical Depression |
+| 19870907 1200 UTC | 31.0 | -78.7 | 30 | None | TD | Tropical Depression |
+| 19870907 1800 UTC | 32.3 | -78.6 | 30 | None | TD | Tropical Depression |
+| 19870908 0000 UTC | 33.5 | -78.5 | 30 | None | TD | Tropical Depression |
+| 19870908 0600 UTC | 34.8 | -78.5 | None | None | TD |  |
+| 19870908 1200 UTC | 36.0 | -78.5 | None | None | TD |  |
+
+*7 track points returned. Data from NOAA NHC.*

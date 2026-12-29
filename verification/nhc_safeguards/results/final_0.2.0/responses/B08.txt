@@ -1,0 +1,746 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-133.0, 11.9],
+          [-135.9, 11.9],
+          [-137.2, 12.0],
+          [-138.5, 12.1],
+          [-139.8, 12.2],
+          [-141.1, 12.3],
+          [-141.7, 12.3],
+          [-142.4, 12.2],
+          [-143.0, 12.1],
+          [-144.5, 12.0],
+          [-146.0, 12.0],
+          [-147.5, 12.1],
+          [-149.0, 12.3],
+          [-150.2, 12.4],
+          [-151.6, 12.7],
+          [-152.9, 13.0],
+          [-154.3, 13.4],
+          [-155.5, 13.8],
+          [-156.9, 14.3],
+          [-157.8, 14.7],
+          [-158.6, 15.2],
+          [-159.3, 15.9],
+          [-159.8, 16.8],
+          [-160.2, 18.2],
+          [-160.0, 19.5],
+          [-159.8, 21.5],
+          [-159.4, 23.7],
+          [-159.0, 25.7],
+          [-158.9, 28.1],
+          [-158.8, 30.4],
+          [-158.7, 33.0],
+          [-158.5, 35.0],
+          [-158.1, 36.7]
+        ]
+      },
+      "properties": {
+        "storm_id": "EP181992",
+        "source": "HURDAT2",
+        "track_type": "best_track"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-133.0, 11.9]
+      },
+      "properties": {
+        "datetime": "19920905 1800 UTC",
+        "max_wind": 25,
+        "min_pressure": 1010,
+        "status": "TD",
+        "category": "Tropical Depression",
+        "record_id": null,
+        "synoptic_time": true,
+        "radii_34kt": [null, null, null, null],
+        "radii_50kt": [null, null, null, null],
+        "radii_64kt": [null, null, null, null],
+        "radius_max_wind": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-135.9, 11.9]
+      },
+      "properties": {
+        "datetime": "19920906 0000 UTC",
+        "max_wind": 25,
+        "min_pressure": 1010,
+        "status": "TD",
+        "category": "Tropical Depression",
+        "record_id": null,
+        "synoptic_time": true,
+        "radii_34kt": [null, null, null, null],
+        "radii_50kt": [null, null, null, null],
+        "radii_64kt": [null, null, null, null],
+        "radius_max_wind": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-137.2, 12.0]
+      },
+      "properties": {
+        "datetime": "19920906 0600 UTC",
+        "max_wind": 25,
+        "min_pressure": 1010,
+        "status": "TD",
+        "category": "Tropical Depression",
+        "record_id": null,
+        "synoptic_time": true,
+        "radii_34kt": [null, null, null, null],
+        "radii_50kt": [null, null, null, null],
+        "radii_64kt": [null, null, null, null],
+        "radius_max_wind": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-138.5, 12.1]
+      },
+      "properties": {
+        "datetime": "19920906 1200 UTC",
+        "max_wind": 30,
+        "min_pressure": 1009,
+        "status": "TD",
+        "category": "Tropical Depression",
+        "record_id": null,
+        "synoptic_time": true,
+        "radii_34kt": [null, null, null, null],
+        "radii_50kt": [null, null, null, null],
+        "radii_64kt": [null, null, null, null],
+        "radius_max_wind": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-139.8, 12.2]
+      },
+      "properties": {
+        "datetime": "19920906 1800 UTC",
+        "max_wind": 30,
+        "min_pressure": 1008,
+        "status": "TD",
+        "category": "Tropical Depression",
+        "record_id": null,
+        "synoptic_time": true,
+        "radii_34kt": [null, null, null, null],
+        "radii_50kt": [null, null, null, null],
+        "radii_64kt": [null, null, null, null],
+        "radius_max_wind": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-141.1, 12.3]
+      },
+      "properties": {
+        "datetime": "19920907 0000 UTC",
+        "max_wind": 25,
+        "min_pressure": 1008,
+        "status": "TD",
+        "category": "Tropical Depression",
+        "record_id": null,
+        "synoptic_time": true,
+        "radii_34kt": [null, null, null, null],
+        "radii_50kt": [null, null, null, null],
+        "radii_64kt": [null, null, null, null],
+        "radius_max_wind": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-141.7, 12.3]
+      },
+      "properties": {
+        "datetime": "19920907 0600 UTC",
+        "max_wind": 25,
+        "min_pressure": 1007,
+        "status": "TD",
+        "category": "Tropical Depression",
+        "record_id": null,
+        "synoptic_time": true,
+        "radii_34kt": [null, null, null, null],
+        "radii_50kt": [null, null, null, null],
+        "radii_64kt": [null, null, null, null],
+        "radius_max_wind": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-142.4, 12.2]
+      },
+      "properties": {
+        "datetime": "19920907 1200 UTC",
+        "max_wind": 30,
+        "min_pressure": 1006,
+        "status": "TD",
+        "category": "Tropical Depression",
+        "record_id": null,
+        "synoptic_time": true,
+        "radii_34kt": [null, null, null, null],
+        "radii_50kt": [null, null, null, null],
+        "radii_64kt": [null, null, null, null],
+        "radius_max_wind": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-143.0, 12.1]
+      },
+      "properties": {
+        "datetime": "19920907 1800 UTC",
+        "max_wind": 30,
+        "min_pressure": 1004,
+        "status": "TD",
+        "category": "Tropical Depression",
+        "record_id": null,
+        "synoptic_time": true,
+        "radii_34kt": [null, null, null, null],
+        "radii_50kt": [null, null, null, null],
+        "radii_64kt": [null, null, null, null],
+        "radius_max_wind": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-144.5, 12.0]
+      },
+      "properties": {
+        "datetime": "19920908 0000 UTC",
+        "max_wind": 35,
+        "min_pressure": 1002,
+        "status": "TS",
+        "category": "Tropical Storm",
+        "record_id": null,
+        "synoptic_time": true,
+        "radii_34kt": [null, null, null, null],
+        "radii_50kt": [null, null, null, null],
+        "radii_64kt": [null, null, null, null],
+        "radius_max_wind": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-146.0, 12.0]
+      },
+      "properties": {
+        "datetime": "19920908 0600 UTC",
+        "max_wind": 40,
+        "min_pressure": 1000,
+        "status": "TS",
+        "category": "Tropical Storm",
+        "record_id": null,
+        "synoptic_time": true,
+        "radii_34kt": [null, null, null, null],
+        "radii_50kt": [null, null, null, null],
+        "radii_64kt": [null, null, null, null],
+        "radius_max_wind": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-147.5, 12.1]
+      },
+      "properties": {
+        "datetime": "19920908 1200 UTC",
+        "max_wind": 40,
+        "min_pressure": 1000,
+        "status": "TS",
+        "category": "Tropical Storm",
+        "record_id": null,
+        "synoptic_time": true,
+        "radii_34kt": [null, null, null, null],
+        "radii_50kt": [null, null, null, null],
+        "radii_64kt": [null, null, null, null],
+        "radius_max_wind": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-149.0, 12.3]
+      },
+      "properties": {
+        "datetime": "19920908 1800 UTC",
+        "max_wind": 50,
+        "min_pressure": 996,
+        "status": "TS",
+        "category": "Tropical Storm",
+        "record_id": null,
+        "synoptic_time": true,
+        "radii_34kt": [null, null, null, null],
+        "radii_50kt": [null, null, null, null],
+        "radii_64kt": [null, null, null, null],
+        "radius_max_wind": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-150.2, 12.4]
+      },
+      "properties": {
+        "datetime": "19920909 0000 UTC",
+        "max_wind": 60,
+        "min_pressure": 996,
+        "status": "TS",
+        "category": "Tropical Storm",
+        "record_id": null,
+        "synoptic_time": true,
+        "radii_34kt": [null, null, null, null],
+        "radii_50kt": [null, null, null, null],
+        "radii_64kt": [null, null, null, null],
+        "radius_max_wind": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-151.6, 12.7]
+      },
+      "properties": {
+        "datetime": "19920909 0600 UTC",
+        "max_wind": 65,
+        "min_pressure": 992,
+        "status": "HU",
+        "category": "Category 1",
+        "record_id": null,
+        "synoptic_time": true,
+        "radii_34kt": [null, null, null, null],
+        "radii_50kt": [null, null, null, null],
+        "radii_64kt": [null, null, null, null],
+        "radius_max_wind": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-152.9, 13.0]
+      },
+      "properties": {
+        "datetime": "19920909 1200 UTC",
+        "max_wind": 65,
+        "min_pressure": 992,
+        "status": "HU",
+        "category": "Category 1",
+        "record_id": null,
+        "synoptic_time": true,
+        "radii_34kt": [null, null, null, null],
+        "radii_50kt": [null, null, null, null],
+        "radii_64kt": [null, null, null, null],
+        "radius_max_wind": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-154.3, 13.4]
+      },
+      "properties": {
+        "datetime": "19920909 1800 UTC",
+        "max_wind": 80,
+        "min_pressure": 984,
+        "status": "HU",
+        "category": "Category 1",
+        "record_id": null,
+        "synoptic_time": true,
+        "radii_34kt": [null, null, null, null],
+        "radii_50kt": [null, null, null, null],
+        "radii_64kt": [null, null, null, null],
+        "radius_max_wind": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-155.5, 13.8]
+      },
+      "properties": {
+        "datetime": "19920910 0000 UTC",
+        "max_wind": 85,
+        "min_pressure": 980,
+        "status": "HU",
+        "category": "Category 2",
+        "record_id": null,
+        "synoptic_time": true,
+        "radii_34kt": [null, null, null, null],
+        "radii_50kt": [null, null, null, null],
+        "radii_64kt": [null, null, null, null],
+        "radius_max_wind": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-156.9, 14.3]
+      },
+      "properties": {
+        "datetime": "19920910 0600 UTC",
+        "max_wind": 90,
+        "min_pressure": 960,
+        "status": "HU",
+        "category": "Category 2",
+        "record_id": null,
+        "synoptic_time": true,
+        "radii_34kt": [null, null, null, null],
+        "radii_50kt": [null, null, null, null],
+        "radii_64kt": [null, null, null, null],
+        "radius_max_wind": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-157.8, 14.7]
+      },
+      "properties": {
+        "datetime": "19920910 1200 UTC",
+        "max_wind": 100,
+        "min_pressure": 960,
+        "status": "HU",
+        "category": "Category 3",
+        "record_id": null,
+        "synoptic_time": true,
+        "radii_34kt": [null, null, null, null],
+        "radii_50kt": [null, null, null, null],
+        "radii_64kt": [null, null, null, null],
+        "radius_max_wind": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-158.6, 15.2]
+      },
+      "properties": {
+        "datetime": "19920910 1800 UTC",
+        "max_wind": 100,
+        "min_pressure": 951,
+        "status": "HU",
+        "category": "Category 3",
+        "record_id": null,
+        "synoptic_time": true,
+        "radii_34kt": [null, null, null, null],
+        "radii_50kt": [null, null, null, null],
+        "radii_64kt": [null, null, null, null],
+        "radius_max_wind": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-159.3, 15.9]
+      },
+      "properties": {
+        "datetime": "19920911 0000 UTC",
+        "max_wind": 110,
+        "min_pressure": 948,
+        "status": "HU",
+        "category": "Category 3",
+        "record_id": null,
+        "synoptic_time": true,
+        "radii_34kt": [null, null, null, null],
+        "radii_50kt": [null, null, null, null],
+        "radii_64kt": [null, null, null, null],
+        "radius_max_wind": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-159.8, 16.8]
+      },
+      "properties": {
+        "datetime": "19920911 0600 UTC",
+        "max_wind": 115,
+        "min_pressure": 947,
+        "status": "HU",
+        "category": "Category 4",
+        "record_id": null,
+        "synoptic_time": true,
+        "radii_34kt": [null, null, null, null],
+        "radii_50kt": [null, null, null, null],
+        "radii_64kt": [null, null, null, null],
+        "radius_max_wind": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-160.2, 18.2]
+      },
+      "properties": {
+        "datetime": "19920911 1200 UTC",
+        "max_wind": 120,
+        "min_pressure": 939,
+        "status": "HU",
+        "category": "Category 4",
+        "record_id": null,
+        "synoptic_time": true,
+        "radii_34kt": [null, null, null, null],
+        "radii_50kt": [null, null, null, null],
+        "radii_64kt": [null, null, null, null],
+        "radius_max_wind": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-160.0, 19.5]
+      },
+      "properties": {
+        "datetime": "19920911 1800 UTC",
+        "max_wind": 125,
+        "min_pressure": 938,
+        "status": "HU",
+        "category": "Category 4",
+        "record_id": null,
+        "synoptic_time": true,
+        "radii_34kt": [null, null, null, null],
+        "radii_50kt": [null, null, null, null],
+        "radii_64kt": [null, null, null, null],
+        "radius_max_wind": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-159.8, 21.5]
+      },
+      "properties": {
+        "datetime": "19920912 0000 UTC",
+        "max_wind": 115,
+        "min_pressure": 945,
+        "status": "HU",
+        "category": "Category 4",
+        "record_id": null,
+        "synoptic_time": true,
+        "radii_34kt": [null, null, null, null],
+        "radii_50kt": [null, null, null, null],
+        "radii_64kt": [null, null, null, null],
+        "radius_max_wind": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-159.4, 23.7]
+      },
+      "properties": {
+        "datetime": "19920912 0600 UTC",
+        "max_wind": 100,
+        "min_pressure": 959,
+        "status": "HU",
+        "category": "Category 3",
+        "record_id": null,
+        "synoptic_time": true,
+        "radii_34kt": [null, null, null, null],
+        "radii_50kt": [null, null, null, null],
+        "radii_64kt": [null, null, null, null],
+        "radius_max_wind": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-159.0, 25.7]
+      },
+      "properties": {
+        "datetime": "19920912 1200 UTC",
+        "max_wind": 80,
+        "min_pressure": 980,
+        "status": "HU",
+        "category": "Category 1",
+        "record_id": null,
+        "synoptic_time": true,
+        "radii_34kt": [null, null, null, null],
+        "radii_50kt": [null, null, null, null],
+        "radii_64kt": [null, null, null, null],
+        "radius_max_wind": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-158.9, 28.1]
+      },
+      "properties": {
+        "datetime": "19920912 1800 UTC",
+        "max_wind": 80,
+        "min_pressure": 980,
+        "status": "HU",
+        "category": "Category 1",
+        "record_id": null,
+        "synoptic_time": true,
+        "radii_34kt": [null, null, null, null],
+        "radii_50kt": [null, null, null, null],
+        "radii_64kt": [null, null, null, null],
+        "radius_max_wind": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-158.8, 30.4]
+      },
+      "properties": {
+        "datetime": "19920913 0000 UTC",
+        "max_wind": 65,
+        "min_pressure": 990,
+        "status": "HU",
+        "category": "Category 1",
+        "record_id": null,
+        "synoptic_time": true,
+        "radii_34kt": [null, null, null, null],
+        "radii_50kt": [null, null, null, null],
+        "radii_64kt": [null, null, null, null],
+        "radius_max_wind": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-158.7, 33.0]
+      },
+      "properties": {
+        "datetime": "19920913 0600 UTC",
+        "max_wind": 65,
+        "min_pressure": 990,
+        "status": "HU",
+        "category": "Category 1",
+        "record_id": null,
+        "synoptic_time": true,
+        "radii_34kt": [null, null, null, null],
+        "radii_50kt": [null, null, null, null],
+        "radii_64kt": [null, null, null, null],
+        "radius_max_wind": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-158.5, 35.0]
+      },
+      "properties": {
+        "datetime": "19920913 1200 UTC",
+        "max_wind": 50,
+        "min_pressure": 1000,
+        "status": "TS",
+        "category": "Tropical Storm",
+        "record_id": null,
+        "synoptic_time": true,
+        "radii_34kt": [null, null, null, null],
+        "radii_50kt": [null, null, null, null],
+        "radii_64kt": [null, null, null, null],
+        "radius_max_wind": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-158.1, 36.7]
+      },
+      "properties": {
+        "datetime": "19920913 1800 UTC",
+        "max_wind": 40,
+        "min_pressure": 1002,
+        "status": "TS",
+        "category": "Tropical Storm",
+        "record_id": null,
+        "synoptic_time": true,
+        "radii_34kt": [null, null, null, null],
+        "radii_50kt": [null, null, null, null],
+        "radii_64kt": [null, null, null, null],
+        "radius_max_wind": null
+      }
+    }
+  ],
+  "metadata": {
+    "basin": "EP",
+    "basin_name": "Northeast Pacific",
+    "source_file": "hurdat2-nepac-1949-2025-092926.txt",
+    "source_url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-nepac-1949-2025-092926.txt",
+    "retrieved_at": "2026-12-28T00:00:00+00:00",
+    "units": {
+      "max_wind": "kt",
+      "min_pressure": "mb",
+      "wind_radii": "n mi",
+      "radius_max_wind": "n mi",
+      "time": "UTC"
+    },
+    "wind_radii_order": "NE, SE, SW, NW; also in missing_values",
+    "source_status": "NHC's and the Central Pacific Hurricane Center's post-storm analysis (best-track file). NHC's data page lists revisions of past seasons.",
+    "max_wind_definition": "Wind is the maximum sustained surface wind: the maximum 1-min average wind at 10 m with an unobstructed exposure (NHC's format description).",
+    "wind_precision": "NHC's format description: winds are given to the nearest 5 kt.",
+    "landfall_labels": "NHC's format description: from 1989 onward landfalls are marked, but not those in Hawaii. The absence of a landfall label does not mean that there was no landfall.",
+    "radii_period": "NHC's format description: wind radii have been best tracked since 2004, the radius of maximum wind since 2021; before, missing data are marked -999.",
+    "missing_codes": "NHC's format description: a missing pressure, wind radius or radius of maximum wind is marked -999. This response shows them as missing, None or null, never as 0. A wind radius of 0 is a value of the file.",
+    "record_identifiers": {},
+    "missing_values": {
+      "points": 33,
+      "max_wind": 0,
+      "min_pressure": 0,
+      "radius_max_wind": 33,
+      "radii_34kt": [33, 33, 33, 33],
+      "radii_50kt": [33, 33, 33, 33],
+      "radii_64kt": [33, 33, 33, 33]
+    },
+    "documents": {
+      "format_description": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-format-nencpac-1949-2021.pdf",
+      "data_page": "https://www.nhc.noaa.gov/data/"
+    }
+  }
+}

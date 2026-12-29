@@ -1,0 +1,196 @@
+{
+ "note": "The documents behind every statement that the safeguards add. The files are not copied here; each is identified by URL, access time (UTC) and SHA-256. Quotes keep the wording of the document; line breaks and extra spaces are removed. 'identifiers' and 'basins' are lists of the document, joined with semicolons.",
+ "documents": {
+  "HURDAT2-AL": {
+   "title": "The revised Atlantic hurricane database (HURDAT2), Chris Landsea, April 2022",
+   "publisher": "NHC",
+   "url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-format-atl-1851-2021.pdf",
+   "sha256": "918d1b332c4b4a5a27544141cead95d375cede55b19f72503a35f3123541475e",
+   "quotes": {
+    "status": "The National Hurricane Center (NHC) conducts a post-storm analysis of each tropical cyclone in its area of responsibility to determine the official assessment of the cyclone's history.",
+    "revised": "NHC conducts ongoing reviews of any retrospective tropical cyclone analyses brought to its attention, and on a regular basis updates the historical record",
+    "wind": "This is defined as the maximum 1-min average wind associated with the tropical cyclone at an elevation of 10 m with an unobstructed exposure.",
+    "wind_precision": "Values are given to the nearest 10 kt for the years 1851 through 1885 and to the nearest 5 kt from 1886 onward.",
+    "wind_missing": "Note that the non-developing tropical depressions of 1967 did not have intensities assigned to them in the b-decks. These are indicated as \"-99\" currently",
+    "pressure": "These values are given to the nearest millibar.",
+    "pressure_missing": "Missing central pressure values are noted as \"-999\". Beginning in 1979, central pressures have been analyzed and included for every best track entry",
+    "radii": "These values have been best tracked since 2004 and are thus available here from that year forward with a resolution to the nearest 5 nm. Best tracks of the wind radii have not been done before 2004 and are listed as \"-999\" to denote missing data.",
+    "radii_missing_later": "occasionally when there is a non-synoptic time best track entry included for either landfall or peak intensity, that the wind radii best tracks were not provided. These instances are also denoted with a \"-999\" in the database.",
+    "rmw": "These values have been best tracked only starting in 2021. Before 2021, the missing data are denoted as \"-999\".",
+    "identifiers": "C - Closest approach to a coast, not followed by a landfall; G - Genesis; I - An intensity peak in terms of both pressure and wind; L - Landfall (center of system crossing a coastline); P - Minimum in central pressure; R - Provides additional detail on the intensity of the cyclone when rapid changes are underway; S - Change of status of the system; T - Provides additional detail on the track (position) of the cyclone; W - Maximum sustained wind speed",
+    "identifier_use": "This code is used to identify records that correspond to landfalls or to indicate the reason for inclusion of a record not at the standard synoptic times (0000, 0600, 1200, and 1800 UTC).",
+    "landfall_period": "For the years 1851-1970 and 1991 onward, all continental United States landfalls are marked, while international landfalls are only marked from 1951 to 1970 and 1991 onward."
+   },
+   "accessed_utc": "2026-12-28T22:37:09+00:00"
+  },
+  "HURDAT2-PAC": {
+   "title": "The revised Northeast and North Central Pacific hurricane database (HURDAT2), Chris Landsea, April 2022",
+   "publisher": "NHC",
+   "url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-format-nencpac-1949-2021.pdf",
+   "sha256": "98a539b778af53962ca4d503d282c2ac01d786162cdd48d84c1613169c6a6be5",
+   "quotes": {
+    "basins": "EP - Northeast Pacific; CP - North Central Pacific",
+    "basin_meaning": "This designation refers to whether the cyclone formed (typically via tropical depression status) in the North Pacific east of 140oW (\"EP\") or between 140 and 180oW (\"CP\"). Note that on occasion, systems would form east of 140oW, obtain an \"EP\" cyclone number, move westward, further develop and get \"named\" as a tropical storm while located between 140 and 180oW. Hurricane Iniki in 1992 (EP18) is an example of such a system.",
+    "wind": "This is defined as the maximum 1-min average wind associated with the tropical cyclone at an elevation of 10 m with an unobstructed exposure.",
+    "wind_precision": "Values are given to the nearest 5 kt and are assigned for every cyclone at every best track time. From 1949 through 1969 the maximum wind values are only crudely estimated",
+    "pressure_missing": "Missing central pressure values are noted as \"-999\". Beginning in 1988 for \"EP\" and 2001 for \"CP\", central pressures have been analyzed and included for every best track entry",
+    "radii": "These values have been best tracked since 2004 and are thus available here from that year forward with a resolution to the nearest 5 nm.",
+    "rmw": "These values have been best tracked only starting in 2021. Before 2021, the missing data are denoted as \"-999\".",
+    "identifiers": "L - Landfall (center of system crossing a coastline); P - Minimum in central pressure; I - An intensity peak in terms of both pressure and maximum wind; S - Change of status of the system; T - Provides additional detail on the track (position) of the cyclone",
+    "landfall_period": "For the years 1989 onward, international landfalls (but not for U.S.' Hawaii) are denoted with the \"L\" identifier.",
+    "status": "The National Hurricane Center (NHC) and the Central Pacific Hurricane Center (CPHC) conduct post-storm analyses of each tropical cyclone in their respective areas of responsibility over the North Pacific Ocean to determine the official assessment of the cyclone's history."
+   },
+   "accessed_utc": "2026-12-28T22:37:09+00:00"
+  },
+  "ATCF-README": {
+   "title": "README of the ATCF folders on NHC's server",
+   "publisher": "NHC",
+   "url": "https://ftp.nhc.noaa.gov/atcf/README",
+   "sha256": "d459b034fd307d2a9e3629e80a81b6365a6fb2db59a2968524e333aa1c8485a0",
+   "quotes": {
+    "preliminary": "Best track data is verified post season, so expect revisions after the season.",
+    "lines": "mutiple lines for the same date/time group are included in the file format along with 34 KT, 50 KT and 64 KT wind radii.",
+    "format": "FILE FORMAT DOCUMENTATION: see the URL below: https://www.nrlmry.navy.mil/atcf_web/docs/database/new/abdeck.txt"
+   },
+   "accessed_utc": "2026-12-28T22:36:39+00:00"
+  },
+  "ABDECK": {
+   "title": "ATCF best track, aids, bogus format, 8/31/2016",
+   "publisher": "US Naval Research Laboratory, not NHC; NHC's README names it as the format of the b-deck files",
+   "url": "https://science.nrlmry.navy.mil/atcf/docs/database/new/abdeck.txt",
+   "sha256": "34d2807010860401e937b19a5e523b054efc5ec4e3e3bc743caadf0090ae30da",
+   "quotes": {
+    "minutes": "TECHNUM/MIN- objective technique sorting number, minutes for best track: 00 - 99",
+    "wind": "VMAX - Maximum sustained wind speed in knots: 0 - 300 kts.",
+    "wind_range": "10 <= VMAX <= 250 kt",
+    "pressure_range": "850 to 1050 mb",
+    "rmw_range": "0 < MRD",
+    "radii": "0 for no radius in quadrant, blank for unknown",
+    "radii_undefined": "Set to \"  0\" if not defined.",
+    "rmw": "RMW - radius of max winds, 0 - 999 n mi.",
+    "blank": "Missing data for other fields are expected to be blank characters"
+   },
+   "accessed_utc": "2026-12-28T22:44:27+00:00"
+  },
+  "GLOSSARY": {
+   "title": "Glossary of NHC Terms",
+   "publisher": "NHC",
+   "url": "https://www.nhc.noaa.gov/aboutgloss.shtml",
+   "sha256": "57c462af53def9af847dd097cba8f354fe177e631db166e0e5ea903e0a8953e5",
+   "quotes": {
+    "wind": "it refers to the highest one-minute average wind (at an elevation of 10 meters with an unobstructed exposure) associated with that weather system at a particular point in time.",
+    "best_track": "These best track attributes, based on a post-storm assessment of all available data, may differ from values contained in system advisories."
+   },
+   "accessed_utc": "2026-12-28T22:36:39+00:00"
+  },
+  "PRODUCTS": {
+   "title": "NHC Tropical Cyclone Text and Graphical Products",
+   "publisher": "NHC",
+   "url": "https://www.nhc.noaa.gov/aboutnhcprod.shtml",
+   "sha256": "87077d1986ce1b5d58ac4d2c78f7cfe4a2a99faff73adb80f291c8032df4719e",
+   "quotes": {
+    "regular": "Forecast/Advisories are issued on all Atlantic, eastern Pacific , and central Pacific tropical and subtropical cyclones every six hours at 0300, 0900, 1500, and 2100 UTC",
+    "intermediate": "Intermediate public advisories are issued every 3 hours when coastal watches or warnings are in effect.",
+    "watches": "United States tropical cyclone watches or warnings can be issued with regular or intermediate public advisories.",
+    "special": "special public advisories may be issued at any time due to significant changes in warnings or in the cyclone."
+   },
+   "accessed_utc": "2026-12-28T22:36:39+00:00"
+  },
+  "USER-GUIDE": {
+   "title": "National Hurricane Center Product Description Document: A User's Guide to Hurricane Products, May 2026",
+   "publisher": "NHC",
+   "url": "https://www.nhc.noaa.gov/pdf/NHC_Product_Description.pdf",
+   "sha256": "7b803ed20ce865229e385994d55e11f24cb72b2b8ccfb2369151565e4e5ac888",
+   "quotes": {
+    "intermediate": "Intermediate Public Advisories are issued at 3-hour intervals between regular advisory",
+    "track_graphic": "When tropical wind watches or warnings are in effect, the graphic will be updated at three-hour intervals concurrent with the issuance of Intermediate Public Advisories.",
+    "track_graphic_is": "This graphic depicts the most recent NHC track forecast of the center of a tropical cyclone"
+   },
+   "accessed_utc": "2026-12-28T22:37:09+00:00"
+  },
+  "STORMS-JSON": {
+   "title": "NHC Tropical Cyclone Status JSON File Reference, 4/8/2019",
+   "publisher": "NHC",
+   "url": "https://www.nhc.noaa.gov/productexamples/NHC_Tropical_Cyclone_Status_JSON_File_Reference.pdf",
+   "sha256": "248df25b8e798765deb731d4c69c0609f787e227c699c2ce0d88a0126be7d316",
+   "quotes": {
+    "number": "Advisory number. Must be a string containing a three-digit zero-padded integer followed by an optional letter (e.g. \"024A\")",
+    "issuance": "Advisory issuance time",
+    "track": "The public/intermediate advisory number associated with the latest 5-day track forecast",
+    "watches": "The public/intermediate advisory number associated with the latest wind watches/warnings",
+    "no_watches": "No Wind W/Ws for this storm, so `null` keyword is used",
+    "last_update": "The time at which this storm status summary is valid."
+   },
+   "accessed_utc": "2026-12-28T22:40:23+00:00"
+  },
+  "RACHEL-14": {
+   "title": "Hurricane Rachel, public advisory 14, archived by NHC",
+   "publisher": "NHC",
+   "url": "https://www.nhc.noaa.gov/archive/2026/ep18/ep182026.public.014.shtml",
+   "sha256": "e916134102a6701e846fce93fe832265a72b57d48726e660dcdcd18e5b152d4e",
+   "quotes": {
+    "watches": "The government of Mexico has discontinued all coastal warnings and watches.",
+    "in_effect": "There are no coastal watches of warnings in effect."
+   },
+   "accessed_utc": "2026-12-28T22:42:11+00:00"
+  },
+  "RACHEL-17": {
+   "title": "Hurricane Rachel, public advisory 17, archived by NHC",
+   "publisher": "NHC",
+   "url": "https://www.nhc.noaa.gov/archive/2026/ep18/ep182026.public.017.shtml",
+   "sha256": "d8f35d0dbffdc6c81ae4dfb8ea835d369ba1db8e2016ce2c975d57e5dcadf857",
+   "quotes": {
+    "in_effect": "There are no coastal watches of warnings in effect."
+   },
+   "accessed_utc": "2026-12-28T22:42:11+00:00"
+  },
+  "DATA-PAGE": {
+   "title": "NHC Data Archive",
+   "publisher": "NHC",
+   "url": "https://www.nhc.noaa.gov/data/",
+   "sha256": "cb3e5b183561c2e641803dc9da9982d2a780164c301ae464be7afa17bbd0a557",
+   "accessed_utc": "2026-12-28T22:36:39+00:00",
+   "quotes": {
+    "atlantic": "This dataset was updated on September 23rd, 2026 to include the revisions of the 1971 through 1975 hurricane seasons.",
+    "pacific": "This dataset was updated on September 29th, 2026 to include revisions of Hurricane Olivia in 1971."
+   }
+  },
+  "ATCF-NOTICE": {
+   "title": "Notice to Users of this Data (ATCF folders)",
+   "publisher": "NHC",
+   "url": "https://ftp.nhc.noaa.gov/atcf/NOTICE",
+   "sha256": "820f26f18329e432fc8d11b4b76e258b993c0502c371d12ce5cec75b16d1791e",
+   "accessed_utc": "2026-12-28T22:37:46+00:00",
+   "quotes": {
+    "utc": "Updated b-deck for al142021 to include missing 64-kt wind radii at 0000 UTC 14 September."
+   }
+  },
+  "MAP-LAYERS": {
+   "title": "Layer list of the map service NHC_tropical_weather",
+   "publisher": "NOAA",
+   "url": "https://mapservices.weather.noaa.gov/tropical/rest/services/tropical/NHC_tropical_weather/MapServer?f=json",
+   "sha256": "43ee2427cad86661be3fcca3dad9796fef675e1bfb2573d1689dbbdb74fe227c",
+   "accessed_utc": "2026-12-28T22:37:09+00:00",
+   "quotes": {},
+   "layers": {
+    "CP2": [
+     292,
+     295
+    ],
+    "CP3": [
+     318,
+     321
+    ],
+    "CP4": [
+     344,
+     347
+    ],
+    "CP5": [
+     370,
+     373
+    ]
+   },
+   "note": "Numbers of 'Forecast Points' and 'Watch-Warning' in each slot. All 75 numbers checked (15 slots, 5 layers) follow the rule in the server."
+  }
+ }
+}

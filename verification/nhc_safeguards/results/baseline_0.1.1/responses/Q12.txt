@@ -1,0 +1,38 @@
+## Storm Search Results
+**Year: 2015** | **Basin: EP** | **Showing 31 of 31 matches**
+
+| Storm ID | Name | Year | Basin | Peak Wind (kt) | Min Pressure (mb) | Category | Track Pts |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| EP202015 | PATRICIA | 2015 | EP | 185 | 872 | Category 5 | 19 |
+| EP132015 | JIMENA | 2015 | EP | 135 | 932 | Category 4 | 63 |
+| EP192015 | OLAF | 2015 | EP | 130 | 938 | Category 4 | 55 |
+| EP222015 | SANDRA | 2015 | EP | 130 | 934 | Category 4 | 25 |
+| EP012015 | ANDRES | 2015 | EP | 125 | 937 | Category 4 | 40 |
+| EP022015 | BLANCA | 2015 | EP | 125 | 936 | Category 4 | 39 |
+| EP102015 | HILDA | 2015 | EP | 125 | 937 | Category 4 | 36 |
+| EP122015 | IGNACIO | 2015 | EP | 125 | 942 | Category 4 | 64 |
+| CP032015 | KILO | 2015 | CP | 120 | 940 | Category 4 | 91 |
+| EP052015 | DOLORES | 2015 | EP | 115 | 946 | Category 4 | 45 |
+| EP152015 | LINDA | 2015 | EP | 110 | 950 | Category 3 | 41 |
+| EP092015 | GUILLERMO | 2015 | EP | 95 | 967 | Category 2 | 50 |
+| CP072015 | OHO | 2015 | CP | 95 | 957 | Category 2 | 38 |
+| CP012015 | HALOLA | 2015 | CP | 85 | 959 | Category 2 | 80 |
+| EP032015 | CARLOS | 2015 | EP | 80 | 978 | Category 1 | 32 |
+| EP172015 | MARTY | 2015 | EP | 70 | 987 | Category 1 | 18 |
+| CP042015 | LOKE | 2015 | CP | 65 | 985 | Category 1 | 32 |
+| EP182015 | NORA | 2015 | EP | 60 | 993 | Tropical Storm | 27 |
+| CP062015 | NIALA | 2015 | CP | 55 | 992 | Tropical Storm | 31 |
+| EP142015 | KEVIN | 2015 | EP | 50 | 998 | Tropical Storm | 23 |
+| EP062015 | ENRIQUE | 2015 | EP | 45 | 1000 | Tropical Storm | 38 |
+| CP052015 | MALIA | 2015 | CP | 45 | 992 | Tropical Storm | 24 |
+| EP042015 | ELA | 2015 | EP | 40 | 1002 | Tropical Storm | 21 |
+| CP022015 | IUNE | 2015 | CP | 35 | 1004 | Tropical Storm | 35 |
+| EP072015 | FELICIA | 2015 | EP | 35 | 1004 | Tropical Storm | 22 |
+| EP212015 | RICK | 2015 | EP | 35 | 1002 | Tropical Storm | 33 |
+| EP082015 | EIGHT | 2015 | EP | 30 | 1006 | Tropical Depression | 16 |
+| EP112015 | ELEVEN | 2015 | EP | 30 | 1003 | Tropical Depression | 17 |
+| EP162015 | SIXTEEN | 2015 | EP | 30 | 1001 | Tropical Depression | 7 |
+| CP082015 | EIGHT | 2015 | CP | 30 | 1001 | Tropical Depression | 19 |
+| CP092015 | NINE | 2015 | CP | 30 | 1001 | Tropical Depression | 20 |
+
+*31 storms returned. Data from NOAA NHC.*

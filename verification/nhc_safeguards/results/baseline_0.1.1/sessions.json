@@ -1,0 +1,332 @@
+{
+ "nhc_mcp": "0.1.1",
+ "invalid": [],
+ "sessions": {
+  "B01": {
+   "is_error": false,
+   "requests": [
+    {
+     "url": "https://www.nhc.noaa.gov/data/",
+     "body_sha256": "9a6732e12f5443a414fcf9c179eec82e59ebb63b505e8126fa005801a7137619"
+    },
+    {
+     "url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-1851-2025-092326.txt",
+     "body_sha256": "75202780ce56c8458f16fbef5fb8a026b99b00878dbb95c458211b3e6ef125b4"
+    }
+   ],
+   "not_archived": [],
+   "network_attempts": 0
+  },
+  "B02": {
+   "is_error": false,
+   "requests": [
+    {
+     "url": "https://www.nhc.noaa.gov/data/",
+     "body_sha256": "9a6732e12f5443a414fcf9c179eec82e59ebb63b505e8126fa005801a7137619"
+    },
+    {
+     "url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-1851-2025-092326.txt",
+     "body_sha256": "75202780ce56c8458f16fbef5fb8a026b99b00878dbb95c458211b3e6ef125b4"
+    }
+   ],
+   "not_archived": [],
+   "network_attempts": 0
+  },
+  "B03": {
+   "is_error": false,
+   "requests": [
+    {
+     "url": "https://www.nhc.noaa.gov/data/",
+     "body_sha256": "9a6732e12f5443a414fcf9c179eec82e59ebb63b505e8126fa005801a7137619"
+    },
+    {
+     "url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-1851-2025-092326.txt",
+     "body_sha256": "75202780ce56c8458f16fbef5fb8a026b99b00878dbb95c458211b3e6ef125b4"
+    }
+   ],
+   "not_archived": [],
+   "network_attempts": 0
+  },
+  "B04": {
+   "is_error": false,
+   "requests": [
+    {
+     "url": "https://www.nhc.noaa.gov/data/",
+     "body_sha256": "9a6732e12f5443a414fcf9c179eec82e59ebb63b505e8126fa005801a7137619"
+    },
+    {
+     "url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-nepac-1949-2025-092926.txt",
+     "body_sha256": "caece626f7038db64a803a73f5985b563693f0130f3ff16b4b0a0a93c7aa0507"
+    }
+   ],
+   "not_archived": [],
+   "network_attempts": 0
+  },
+  "B05": {
+   "is_error": false,
+   "requests": [
+    {
+     "url": "https://www.nhc.noaa.gov/data/",
+     "body_sha256": "9a6732e12f5443a414fcf9c179eec82e59ebb63b505e8126fa005801a7137619"
+    },
+    {
+     "url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-1851-2025-092326.txt",
+     "body_sha256": "75202780ce56c8458f16fbef5fb8a026b99b00878dbb95c458211b3e6ef125b4"
+    }
+   ],
+   "not_archived": [],
+   "network_attempts": 0
+  },
+  "B06": {
+   "is_error": false,
+   "requests": [
+    {
+     "url": "https://www.nhc.noaa.gov/data/",
+     "body_sha256": "9a6732e12f5443a414fcf9c179eec82e59ebb63b505e8126fa005801a7137619"
+    },
+    {
+     "url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-1851-2025-092326.txt",
+     "body_sha256": "75202780ce56c8458f16fbef5fb8a026b99b00878dbb95c458211b3e6ef125b4"
+    }
+   ],
+   "not_archived": [],
+   "network_attempts": 0
+  },
+  "B07": {
+   "is_error": false,
+   "requests": [
+    {
+     "url": "https://www.nhc.noaa.gov/data/",
+     "body_sha256": "9a6732e12f5443a414fcf9c179eec82e59ebb63b505e8126fa005801a7137619"
+    },
+    {
+     "url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-1851-2025-092326.txt",
+     "body_sha256": "75202780ce56c8458f16fbef5fb8a026b99b00878dbb95c458211b3e6ef125b4"
+    }
+   ],
+   "not_archived": [],
+   "network_attempts": 0
+  },
+  "B09": {
+   "is_error": false,
+   "requests": [
+    {
+     "url": "https://ftp.nhc.noaa.gov/atcf/btk/bep182026.dat",
+     "body_sha256": "76257e5c788e70923e2d1c7d7e55b519ba89da74a28b464fb627c1e83ad927bf"
+    }
+   ],
+   "not_archived": [],
+   "network_attempts": 0
+  },
+  "Q13": {
+   "is_error": false,
+   "requests": [
+    {
+     "url": "https://www.nhc.noaa.gov/data/",
+     "body_sha256": "9a6732e12f5443a414fcf9c179eec82e59ebb63b505e8126fa005801a7137619"
+    },
+    {
+     "url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-1851-2025-092326.txt",
+     "body_sha256": "75202780ce56c8458f16fbef5fb8a026b99b00878dbb95c458211b3e6ef125b4"
+    },
+    {
+     "url": "https://www.nhc.noaa.gov/data/",
+     "body_sha256": "9a6732e12f5443a414fcf9c179eec82e59ebb63b505e8126fa005801a7137619"
+    },
+    {
+     "url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-nepac-1949-2025-092926.txt",
+     "body_sha256": "caece626f7038db64a803a73f5985b563693f0130f3ff16b4b0a0a93c7aa0507"
+    }
+   ],
+   "not_archived": [],
+   "network_attempts": 0
+  },
+  "B08": {
+   "is_error": false,
+   "requests": [
+    {
+     "url": "https://www.nhc.noaa.gov/data/",
+     "body_sha256": "9a6732e12f5443a414fcf9c179eec82e59ebb63b505e8126fa005801a7137619"
+    },
+    {
+     "url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-nepac-1949-2025-092926.txt",
+     "body_sha256": "caece626f7038db64a803a73f5985b563693f0130f3ff16b4b0a0a93c7aa0507"
+    }
+   ],
+   "not_archived": [],
+   "network_attempts": 0
+  },
+  "B10": {
+   "is_error": false,
+   "requests": [
+    {
+     "url": "https://www.nhc.noaa.gov/data/",
+     "body_sha256": "9a6732e12f5443a414fcf9c179eec82e59ebb63b505e8126fa005801a7137619"
+    },
+    {
+     "url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-nepac-1949-2025-092926.txt",
+     "body_sha256": "caece626f7038db64a803a73f5985b563693f0130f3ff16b4b0a0a93c7aa0507"
+    }
+   ],
+   "not_archived": [],
+   "network_attempts": 0
+  },
+  "Q11": {
+   "is_error": false,
+   "requests": [
+    {
+     "url": "https://www.nhc.noaa.gov/data/",
+     "body_sha256": "9a6732e12f5443a414fcf9c179eec82e59ebb63b505e8126fa005801a7137619"
+    },
+    {
+     "url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-nepac-1949-2025-092926.txt",
+     "body_sha256": "caece626f7038db64a803a73f5985b563693f0130f3ff16b4b0a0a93c7aa0507"
+    }
+   ],
+   "not_archived": [],
+   "network_attempts": 0
+  },
+  "Q12": {
+   "is_error": false,
+   "requests": [
+    {
+     "url": "https://www.nhc.noaa.gov/data/",
+     "body_sha256": "9a6732e12f5443a414fcf9c179eec82e59ebb63b505e8126fa005801a7137619"
+    },
+    {
+     "url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-nepac-1949-2025-092926.txt",
+     "body_sha256": "caece626f7038db64a803a73f5985b563693f0130f3ff16b4b0a0a93c7aa0507"
+    }
+   ],
+   "not_archived": [],
+   "network_attempts": 0
+  },
+  "F14": {
+   "is_error": false,
+   "requests": [
+    {
+     "url": "https://www.nhc.noaa.gov/CurrentStorms.json",
+     "body_sha256": "62f6c17a124cef1ff0ee52462ec6927a4c6d942620ef7041016f4b9353d6361b"
+    },
+    {
+     "url": "https://mapservices.weather.noaa.gov/tropical/rest/services/tropical/NHC_tropical_weather/MapServer/188/query?where=1=1&outFields=*&f=json&returnGeometry=true",
+     "body_sha256": "7eb9c08615f7adfb2d96036276ad967bcf620b8c7369740fa957312a71b2966e"
+    }
+   ],
+   "not_archived": [],
+   "network_attempts": 0
+  },
+  "F15": {
+   "is_error": false,
+   "requests": [
+    {
+     "url": "https://www.nhc.noaa.gov/CurrentStorms.json",
+     "body_sha256": "62f6c17a124cef1ff0ee52462ec6927a4c6d942620ef7041016f4b9353d6361b"
+    },
+    {
+     "url": "https://mapservices.weather.noaa.gov/tropical/rest/services/tropical/NHC_tropical_weather/MapServer/188/query?where=1=1&outFields=*&f=json&returnGeometry=true",
+     "body_sha256": "7eb9c08615f7adfb2d96036276ad967bcf620b8c7369740fa957312a71b2966e"
+    }
+   ],
+   "not_archived": [],
+   "network_attempts": 0
+  },
+  "F16": {
+   "is_error": false,
+   "requests": [
+    {
+     "url": "https://www.nhc.noaa.gov/CurrentStorms.json",
+     "body_sha256": "5b6f3a77f4dc1b6294b53515e335b7420f6400a7e513b9becd205aff5b621a89"
+    },
+    {
+     "url": "https://mapservices.weather.noaa.gov/tropical/rest/services/tropical/NHC_tropical_weather/MapServer/188/query?where=1=1&outFields=*&f=json&returnGeometry=true",
+     "body_sha256": "d15db99827580669aa9f4b1051b1af3e1b671b4837aecafc5b5cf11e1a36a8f6"
+    }
+   ],
+   "not_archived": [],
+   "network_attempts": 0
+  },
+  "F17": {
+   "is_error": false,
+   "requests": [
+    {
+     "url": "https://www.nhc.noaa.gov/CurrentStorms.json",
+     "body_sha256": "2b9bf355eb05fe249a5a0f492c06fbafa11a8e3b44b4c4f1104e944c756d2f7f"
+    },
+    {
+     "url": "https://mapservices.weather.noaa.gov/tropical/rest/services/tropical/NHC_tropical_weather/MapServer/188/query?where=1=1&outFields=*&f=json&returnGeometry=true",
+     "body_sha256": "36787fa068fd3e2d5123d809f7a65e46fa328c3a9f648e8f976f57a5eca63b7a"
+    }
+   ],
+   "not_archived": [],
+   "network_attempts": 0
+  },
+  "A18": {
+   "is_error": false,
+   "requests": [
+    {
+     "url": "https://www.nhc.noaa.gov/CurrentStorms.json",
+     "body_sha256": "09d835a75574a454cedce5517a7f88fe04200274a23a0f2d3219ff3e9ea60e20"
+    }
+   ],
+   "not_archived": [],
+   "network_attempts": 0
+  },
+  "A19": {
+   "is_error": false,
+   "requests": [
+    {
+     "url": "https://www.nhc.noaa.gov/CurrentStorms.json",
+     "body_sha256": "85622695b441e52eb69146a798a5167ff7c89dc1a4b25230f9d6317ca90eedca"
+    }
+   ],
+   "not_archived": [],
+   "network_attempts": 0
+  },
+  "W20": {
+   "is_error": false,
+   "requests": [
+    {
+     "url": "https://www.nhc.noaa.gov/CurrentStorms.json",
+     "body_sha256": "7628075592b3b91341df127b885159cc5ff41433ef9b03023c5cba1a002e31e1"
+    },
+    {
+     "url": "https://mapservices.weather.noaa.gov/tropical/rest/services/tropical/NHC_tropical_weather/MapServer/191/query?where=1=1&outFields=*&f=json&returnGeometry=true",
+     "body_sha256": "ffa5e67d70311ca06ef4cc2345f1a2fbd48afef5b08f3eac666ebfc3e853ea01"
+    }
+   ],
+   "not_archived": [],
+   "network_attempts": 0
+  },
+  "W21": {
+   "is_error": false,
+   "requests": [
+    {
+     "url": "https://www.nhc.noaa.gov/CurrentStorms.json",
+     "body_sha256": "62f6c17a124cef1ff0ee52462ec6927a4c6d942620ef7041016f4b9353d6361b"
+    },
+    {
+     "url": "https://mapservices.weather.noaa.gov/tropical/rest/services/tropical/NHC_tropical_weather/MapServer/191/query?where=1=1&outFields=*&f=json&returnGeometry=true",
+     "body_sha256": "5096dfb7fd836b6da0000c8616d23bd0e39241770cfba1e55cb4b1f9dd543470"
+    }
+   ],
+   "not_archived": [],
+   "network_attempts": 0
+  },
+  "W22": {
+   "is_error": false,
+   "requests": [
+    {
+     "url": "https://www.nhc.noaa.gov/CurrentStorms.json",
+     "body_sha256": "5b6f3a77f4dc1b6294b53515e335b7420f6400a7e513b9becd205aff5b621a89"
+    },
+    {
+     "url": "https://mapservices.weather.noaa.gov/tropical/rest/services/tropical/NHC_tropical_weather/MapServer/191/query?where=1=1&outFields=*&f=json&returnGeometry=true",
+     "body_sha256": "2d477d2894585c1700e692dd95a93c1a5c0b3921c43eb6d9b54e8f04c83725bd"
+    }
+   ],
+   "not_archived": [],
+   "network_attempts": 0
+  }
+ }
+}

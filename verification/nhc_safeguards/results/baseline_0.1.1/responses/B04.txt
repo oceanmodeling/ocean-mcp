@@ -1,0 +1,61 @@
+{
+  "storm_id": "CP022000",
+  "source": "HURDAT2",
+  "track_points": [
+    {
+      "datetime": "20000816 0000 UTC",
+      "lat": 34.4,
+      "lon": -178.5,
+      "max_wind": 45,
+      "min_pressure": null,
+      "status": "TS",
+      "category": "Tropical Storm"
+    },
+    {
+      "datetime": "20000816 0600 UTC",
+      "lat": 35.3,
+      "lon": -177.9,
+      "max_wind": 45,
+      "min_pressure": null,
+      "status": "TS",
+      "category": "Tropical Storm"
+    },
+    {
+      "datetime": "20000816 1200 UTC",
+      "lat": 36.4,
+      "lon": -177.4,
+      "max_wind": 40,
+      "min_pressure": null,
+      "status": "TS",
+      "category": "Tropical Storm"
+    },
+    {
+      "datetime": "20000816 1800 UTC",
+      "lat": 37.6,
+      "lon": -176.9,
+      "max_wind": 40,
+      "min_pressure": null,
+      "status": "TS",
+      "category": "Tropical Storm"
+    },
+    {
+      "datetime": "20000817 0000 UTC",
+      "lat": 39.0,
+      "lon": -176.4,
+      "max_wind": 40,
+      "min_pressure": null,
+      "status": "TS",
+      "category": "Tropical Storm"
+    },
+    {
+      "datetime": "20000817 0600 UTC",
+      "lat": 40.2,
+      "lon": -176.0,
+      "max_wind": 35,
+      "min_pressure": null,
+      "status": "TS",
+      "category": "Tropical Storm"
+    }
+  ],
+  "count": 6
+}

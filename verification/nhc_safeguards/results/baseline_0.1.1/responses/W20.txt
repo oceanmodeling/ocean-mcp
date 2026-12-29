@@ -1,0 +1,9 @@
+## Watches & Warnings — Rachel
+**Storm: EP182026** | **Advisory: 13A**
+
+| Watch/Warning Type | Storm | Basin | Advisory Date | Advisory # |
+| --- | --- | --- | --- | --- |
+| TWA | Rachel | EP | 500 AM MST Wed Sep 30 2026 | 13A |
+| TWR | Rachel | EP | 500 AM MST Wed Sep 30 2026 | 13A |
+
+*2 watch/warning segments returned. Data from NOAA NHC.*

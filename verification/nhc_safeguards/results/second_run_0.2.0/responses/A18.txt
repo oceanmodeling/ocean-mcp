@@ -1,0 +1,14 @@
+## Active Tropical Cyclones
+**Retrieved: 2025-08-05 15:14 UTC**
+
+- Dexter: This advisory may have been superseded: it is 6 h 14 min old, more than the limit of 6 h.
+- Dexter: Two entries of NHC's active-storms file disagree: the public advisory 6 (issued 2025-08-05 09:00 UTC), the forecast advisory 7 (issued 2025-08-05 15:00 UTC). The public one may have been superseded.
+- Dexter: The time of the values (lastUpdate) is the issue time of the public one.
+- Age limit applied: 6 h. NHC issues regular advisories every 6 hours (NHC's user's guide).
+
+| Name | Type | Storm ID | Wind | Pressure | Movement | Speed | Last Update | Basin | Advisory | Issued | Age at retrieval | Age limit |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Dexter | TS | al042025 |  | 1005 | 55 | 12 | 2025-08-05T09:00:00.000Z | Atlantic | 6 | 2025-08-05 09:00 UTC | 6.2 h | 6 h |
+| Henriette | TS | ep082025 |  | 1003 | 290 | 15 | 2025-08-05T15:00:00.000Z | Northeast Pacific | 6 | 2025-08-05 15:00 UTC | 0.2 h | 6 h |
+
+*2 active storms returned. Data from NOAA NHC.*

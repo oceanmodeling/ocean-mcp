@@ -6,6 +6,8 @@ import asyncio
 import random
 import re
 import time
+from collections.abc import Callable
+from datetime import datetime, timezone
 from typing import Any
 
 import httpx
@@ -34,6 +36,7 @@ _HURDAT2_PATTERNS = {
     "al": re.compile(r"/data/hurdat/(hurdat2-1851-(\d{4})-\d{4,8}\.txt)"),
     "ep": re.compile(r"/data/hurdat/(hurdat2-nepac-1949-(\d{4})-\d{4,8}\.txt)"),
 }
+_HURDAT2_HEADER = re.compile(r"^[A-Z]{2}\d{6},", re.M)
 # Cached HURDAT2 (resolved URL + multi-MB body) is refreshed past this age so
 # a long-running MCP process picks up an annual reissue without a restart.
 # 12 h bounds the staleness window while keeping refetches of a several-MB
@@ -99,13 +102,35 @@ class NHCAPIError(Exception):
 class NHCClient:
     """Async client for NHC data sources (CurrentStorms, ATCF, HURDAT2, ArcGIS)."""
 
-    def __init__(self, max_retries: int = 2, backoff_factor: float = 0.5) -> None:
+    def __init__(
+        self,
+        max_retries: int = 2,
+        backoff_factor: float = 0.5,
+        clock: Callable[[], datetime] | None = None,
+    ) -> None:
+        """Create the client.
+
+        ``clock`` returns the time as a tz-aware datetime. It decides the time of retrieval and
+        the age of an advisory. The default is the system clock; tests pass their own.
+        """
+        self._clock = clock
         self._client: httpx.AsyncClient | None = None
         self._max_retries = max_retries
         self._backoff_factor = backoff_factor
         self._hurdat2_cache: dict[str, str] = {}
         self._hurdat2_url_cache: dict[str, str] = {}
         self._hurdat2_cache_time: dict[str, float] = {}
+        self._hurdat2_source: dict[str, tuple[str, datetime]] = {}
+
+    def now(self) -> datetime:
+        """The time in UTC, from the injected clock or the system clock."""
+        moment = self._clock() if self._clock else datetime.now(timezone.utc)
+        return moment.astimezone(timezone.utc)
+
+    def hurdat2_source(self, basin: str) -> tuple[str, datetime | None]:
+        """URL and time of retrieval of the best-track file last used for a basin."""
+        lookup = "ep" if basin == "cp" else basin
+        return self._hurdat2_source.get(lookup, (HURDAT2_URLS[lookup], None))
 
     async def _get_client(self) -> httpx.AsyncClient:
         if self._client is None or self._client.is_closed:
@@ -125,11 +150,27 @@ class NHCClient:
         Returns:
             List of active storm dicts. May be empty outside hurricane season.
         """
+        return (await self.get_storms_file())[0]
+
+    async def get_storms_file(self) -> tuple[list[dict], int]:
+        """The storms of CurrentStorms.json, and how many entries could not be read.
+
+        Raises:
+            NHCAPIError: If the file has no list of storms. An empty list means that no storm is
+                active; a missing one does not.
+        """
         client = await self._get_client()
         response = await client.get(CURRENT_STORMS_URL)
         response.raise_for_status()
         data = response.json()
-        return data.get("activeStorms", [])
+        entries = data.get("activeStorms") if isinstance(data, dict) else None
+        if not isinstance(entries, list):
+            raise NHCAPIError(
+                "NHC's active-storms file has no list of storms. Try again later, or see "
+                f"{NHC_SITE}."
+            )
+        storms = [s for s in entries if isinstance(s, dict)]
+        return storms, len(entries) - len(storms)
 
     async def get_best_track_atcf(self, basin: str, number: int, year: int) -> str:
         """Fetch ATCF B-deck best track data for a specific storm.
@@ -200,12 +241,13 @@ class NHCClient:
         code change.
 
         Args:
-            basin: Basin code ('al' or 'ep'). 'cp' falls back to 'ep'.
+            basin: Basin code. 'ep' and 'cp' give the same file, with the storms of both.
 
         Returns:
             Raw HURDAT2 text content.
         """
-        # Central Pacific storms are in the East Pacific HURDAT2 file
+        # NHC keeps Northeast (EP) and North Central Pacific (CP) storms in one file.
+        # Callers must select by the storm identifier.
         lookup_basin = "ep" if basin == "cp" else basin
 
         cached_at = self._hurdat2_cache_time.get(lookup_basin)
@@ -224,9 +266,19 @@ class NHCClient:
         client = await self._get_client()
         response = await client.get(url)
         response.raise_for_status()
-        text = response.text
+        # A byte order mark, at the start or where files were joined, would hide a header line
+        text = response.text.replace("\ufeff", "")
+        if not _HURDAT2_HEADER.search(text):
+            # E.g. a maintenance page with status 200. It must not be kept for 12 hours and read as
+            # "no such storm".
+            raise NHCAPIError(
+                "NHC's best-track file has no storm in it. Try again later, or see "
+                f"{HURDAT2_INDEX_URL}."
+            )
         self._hurdat2_cache[lookup_basin] = text
         self._hurdat2_cache_time[lookup_basin] = time.time()
+        # Kept together with the text: another call may be resolving the URL again.
+        self._hurdat2_source[lookup_basin] = (url, self.now())
         return text
 
     async def query_arcgis_layer(
@@ -249,10 +301,17 @@ class NHCClient:
         response.raise_for_status()
         data = response.json()
 
+        if not isinstance(data, dict):
+            data = {}
         if "error" in data:
             error = data["error"]
             msg = error.get("message", "Unknown ArcGIS error")
             raise NHCAPIError(f"ArcGIS error: {msg}")
+        if not isinstance(data.get("features"), list):
+            raise NHCAPIError(
+                "The map service answered without a list of features. Try again later, or "
+                f"see {NHC_SITE}."
+            )
 
         return data
 

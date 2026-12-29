@@ -1,0 +1,122 @@
+{
+ "format": "ocean-replay-archive/1",
+ "entries": [
+  {
+   "id": "e0001",
+   "kind": "exact",
+   "key": {
+    "method": "GET",
+    "scheme": "https",
+    "host": "www.nhc.noaa.gov",
+    "port": null,
+    "path": "/data/",
+    "params": []
+   },
+   "url": "https://www.nhc.noaa.gov/data/",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "content-type",
+      "text/html; charset=UTF-8"
+     ]
+    ],
+    "body_file": "bodies/9a6732e12f5443a414fcf9c179eec82e59ebb63b505e8126fa005801a7137619.html",
+    "body_sha256": "9a6732e12f5443a414fcf9c179eec82e59ebb63b505e8126fa005801a7137619",
+    "bytes": 66515
+   },
+   "provenance": {
+    "source": "archived",
+    "retrieved_at": "2026-11-27T01:19:22+00:00"
+   }
+  },
+  {
+   "id": "e0002",
+   "kind": "exact",
+   "key": {
+    "method": "GET",
+    "scheme": "https",
+    "host": "www.nhc.noaa.gov",
+    "port": null,
+    "path": "/data/hurdat/hurdat2-1851-2025-092326.txt",
+    "params": []
+   },
+   "url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-1851-2025-092326.txt",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "content-type",
+      "text/plain; charset=UTF-8"
+     ]
+    ],
+    "body_file": "bodies/75202780ce56c8458f16fbef5fb8a026b99b00878dbb95c458211b3e6ef125b4.txt",
+    "body_sha256": "75202780ce56c8458f16fbef5fb8a026b99b00878dbb95c458211b3e6ef125b4",
+    "bytes": 7071568
+   },
+   "provenance": {
+    "source": "archived",
+    "retrieved_at": "2026-11-27T01:19:22+00:00"
+   }
+  },
+  {
+   "id": "e0003",
+   "kind": "exact",
+   "key": {
+    "method": "GET",
+    "scheme": "https",
+    "host": "www.nhc.noaa.gov",
+    "port": null,
+    "path": "/data/hurdat/hurdat2-nepac-1949-2025-092926.txt",
+    "params": []
+   },
+   "url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-nepac-1949-2025-092926.txt",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "content-type",
+      "text/plain; charset=UTF-8"
+     ]
+    ],
+    "body_file": "bodies/caece626f7038db64a803a73f5985b563693f0130f3ff16b4b0a0a93c7aa0507.txt",
+    "body_sha256": "caece626f7038db64a803a73f5985b563693f0130f3ff16b4b0a0a93c7aa0507",
+    "bytes": 4087516
+   },
+   "provenance": {
+    "source": "archived",
+    "retrieved_at": "2026-11-27T01:19:24+00:00"
+   }
+  },
+  {
+   "id": "e0004",
+   "kind": "exact",
+   "key": {
+    "method": "GET",
+    "scheme": "https",
+    "host": "ftp.nhc.noaa.gov",
+    "port": null,
+    "path": "/atcf/btk/bep182026.dat",
+    "params": []
+   },
+   "url": "https://ftp.nhc.noaa.gov/atcf/btk/bep182026.dat",
+   "response": {
+    "status": 200,
+    "headers": [
+     [
+      "content-type",
+      "text/plain"
+     ]
+    ],
+    "body_file": "bodies/76257e5c788e70923e2d1c7d7e55b519ba89da74a28b464fb627c1e83ad927bf.dat",
+    "body_sha256": "76257e5c788e70923e2d1c7d7e55b519ba89da74a28b464fb627c1e83ad927bf",
+    "bytes": 31391
+   },
+   "provenance": {
+    "source": "archived",
+    "retrieved_at": "2026-12-28T22:39:00+00:00"
+   }
+  }
+ ],
+ "dns": {}
+}

@@ -1,0 +1,33 @@
+## Best Track — AL091987
+**Source: HURDAT2** | **Points: 7** | **Basin: AL (Atlantic)** | **File: hurdat2-1851-2025-092326.txt** | **Retrieved: 2026-12-28 00:00 UTC**
+
+- NHC's post-storm analysis (best-track file). NHC updates past seasons when it revises them.
+- Wind is the maximum sustained surface wind: the maximum 1-min average wind at 10 m with an unobstructed exposure (NHC's format description).
+- NHC's format description: winds are given to the nearest 5 kt from 1886 onward.
+- NHC's format description: landfalls are marked for 1851-1970 and from 1991 onward; the years 1971-1990 are not listed. The absence of a landfall label does not mean that there was no landfall.
+- NHC's format description: wind radii have been best tracked since 2004. The radius of maximum wind has been best tracked since 2021. Before, missing data are marked -999.
+- NHC's format description: a missing pressure, wind radius or radius of maximum wind is marked -999. Missing values are null here and are not counted as 0. A wind radius of 0 is a value of the file.
+- NHC's format description: a wind of -99 marks non-developing tropical depressions of 1967 that did not have intensities assigned to them. This storm has -99 at 2 of 7 points.
+- Times are UTC. Synoptic: 00, 06, 12 or 18 UTC. Wind radii: NE/SE/SW/NW.
+- format_description: https://www.nhc.noaa.gov/data/hurdat/hurdat2-format-atl-1851-2021.pdf
+
+| Field | Missing | Points |
+| --- | --- | --- |
+| max_wind | 2 | 7 |
+| min_pressure | 7 | 7 |
+| radius_max_wind | 7 | 7 |
+| radii_34kt | 7/7/7/7 | 7 |
+| radii_50kt | 7/7/7/7 | 7 |
+| radii_64kt | 7/7/7/7 | 7 |
+
+| Date/Time | Lat | Lon | Wind (kt) | Pressure (mb) | Status | Category | Record | Synoptic | 34 kt radii (n mi) | 50 kt radii (n mi) | 64 kt radii (n mi) | RMW (n mi) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 19870907 0000 UTC | 28.6 | -78.0 | 25 | None | TD | Tropical Depression |  | yes | missing/missing/missing/missing | missing/missing/missing/missing | missing/missing/missing/missing | missing |
+| 19870907 0600 UTC | 29.8 | -78.5 | 30 | None | TD | Tropical Depression |  | yes | missing/missing/missing/missing | missing/missing/missing/missing | missing/missing/missing/missing | missing |
+| 19870907 1200 UTC | 31.0 | -78.7 | 30 | None | TD | Tropical Depression |  | yes | missing/missing/missing/missing | missing/missing/missing/missing | missing/missing/missing/missing | missing |
+| 19870907 1800 UTC | 32.3 | -78.6 | 30 | None | TD | Tropical Depression |  | yes | missing/missing/missing/missing | missing/missing/missing/missing | missing/missing/missing/missing | missing |
+| 19870908 0000 UTC | 33.5 | -78.5 | 30 | None | TD | Tropical Depression |  | yes | missing/missing/missing/missing | missing/missing/missing/missing | missing/missing/missing/missing | missing |
+| 19870908 0600 UTC | 34.8 | -78.5 | None | None | TD |  |  | yes | missing/missing/missing/missing | missing/missing/missing/missing | missing/missing/missing/missing | missing |
+| 19870908 1200 UTC | 36.0 | -78.5 | None | None | TD |  |  | yes | missing/missing/missing/missing | missing/missing/missing/missing | missing/missing/missing/missing | missing |
+
+*7 track points returned. Data from NOAA NHC.*

@@ -1,0 +1,176 @@
+{
+  "storm_id": "EP182026",
+  "bin_number": "EP3",
+  "forecast_points": [
+    {
+      "stormname": "Tropical Storm Rachel",
+      "tau": 0.0,
+      "datelbl": "9:00 PM Mon",
+      "lat": 14.5,
+      "lon": -102.9,
+      "maxwind": 50.0,
+      "gust": 60.0,
+      "mslp": 997.0,
+      "tcdvlp": "Tropical Storm",
+      "ssnum": 0.0,
+      "dvlbl": "S",
+      "advdate": "900 PM CST Mon Sep 28 2026",
+      "advisnum": "8"
+    },
+    {
+      "stormname": "Tropical Storm Rachel",
+      "tau": 12.0,
+      "datelbl": "6:00 AM Tue",
+      "lat": 15.2,
+      "lon": -104.3,
+      "maxwind": 55.0,
+      "gust": 65.0,
+      "mslp": null,
+      "tcdvlp": "Tropical Storm",
+      "ssnum": 0.0,
+      "dvlbl": "S",
+      "advdate": "900 PM CST Mon Sep 28 2026",
+      "advisnum": "8"
+    },
+    {
+      "stormname": "Tropical Storm Rachel",
+      "tau": 24.0,
+      "datelbl": "6:00 PM Tue",
+      "lat": 16.5,
+      "lon": -105.8,
+      "maxwind": 65.0,
+      "gust": 80.0,
+      "mslp": null,
+      "tcdvlp": "Hurricane",
+      "ssnum": 1.0,
+      "dvlbl": "H",
+      "advdate": "900 PM CST Mon Sep 28 2026",
+      "advisnum": "8"
+    },
+    {
+      "stormname": "Tropical Storm Rachel",
+      "tau": 36.0,
+      "datelbl": "6:00 AM Wed",
+      "lat": 17.9,
+      "lon": -107.0,
+      "maxwind": 75.0,
+      "gust": 90.0,
+      "mslp": null,
+      "tcdvlp": "Hurricane",
+      "ssnum": 1.0,
+      "dvlbl": "H",
+      "advdate": "900 PM CST Mon Sep 28 2026",
+      "advisnum": "8"
+    },
+    {
+      "stormname": "Tropical Storm Rachel",
+      "tau": 48.0,
+      "datelbl": "6:00 PM Wed",
+      "lat": 18.9,
+      "lon": -107.8,
+      "maxwind": 80.0,
+      "gust": 100.0,
+      "mslp": null,
+      "tcdvlp": "Hurricane",
+      "ssnum": 1.0,
+      "dvlbl": "H",
+      "advdate": "900 PM CST Mon Sep 28 2026",
+      "advisnum": "8"
+    },
+    {
+      "stormname": "Tropical Storm Rachel",
+      "tau": 60.0,
+      "datelbl": "6:00 AM Thu",
+      "lat": 19.5,
+      "lon": -108.5,
+      "maxwind": 85.0,
+      "gust": 105.0,
+      "mslp": null,
+      "tcdvlp": "Hurricane",
+      "ssnum": 2.0,
+      "dvlbl": "H",
+      "advdate": "900 PM CST Mon Sep 28 2026",
+      "advisnum": "8"
+    },
+    {
+      "stormname": "Tropical Storm Rachel",
+      "tau": 72.0,
+      "datelbl": "6:00 PM Thu",
+      "lat": 19.9,
+      "lon": -109.1,
+      "maxwind": 85.0,
+      "gust": 105.0,
+      "mslp": null,
+      "tcdvlp": "Hurricane",
+      "ssnum": 2.0,
+      "dvlbl": "H",
+      "advdate": "900 PM CST Mon Sep 28 2026",
+      "advisnum": "8"
+    },
+    {
+      "stormname": "Tropical Storm Rachel",
+      "tau": 96.0,
+      "datelbl": "6:00 PM Fri",
+      "lat": 20.4,
+      "lon": -110.1,
+      "maxwind": 80.0,
+      "gust": 100.0,
+      "mslp": null,
+      "tcdvlp": "Hurricane",
+      "ssnum": 1.0,
+      "dvlbl": "H",
+      "advdate": "900 PM CST Mon Sep 28 2026",
+      "advisnum": "8"
+    },
+    {
+      "stormname": "Tropical Storm Rachel",
+      "tau": 120.0,
+      "datelbl": "6:00 PM Sat",
+      "lat": 20.9,
+      "lon": -111.4,
+      "maxwind": 80.0,
+      "gust": 100.0,
+      "mslp": null,
+      "tcdvlp": "Hurricane",
+      "ssnum": 1.0,
+      "dvlbl": "H",
+      "advdate": "900 PM CST Mon Sep 28 2026",
+      "advisnum": "8"
+    }
+  ],
+  "retrieved_at": "2026-09-29T11:02:02+00:00",
+  "metadata": {
+    "basin": "EP",
+    "basin_name": "Northeast Pacific",
+    "retrieved_at": "2026-09-29T11:02:02+00:00",
+    "advisory": {
+      "number": "8",
+      "issued_at": "2026-09-29T03:00:00+00:00",
+      "age_hours": 8.03,
+      "age_limit_hours": 3,
+      "status": "may_be_superseded"
+    },
+    "sources": {
+      "map_service": {
+        "number": "8",
+        "issued_at": "2026-09-29T03:00:00+00:00"
+      },
+      "active_storms_file": {
+        "number": "9",
+        "issued_at": "2026-09-29T09:00:00+00:00",
+        "entry": "forecastTrack"
+      }
+    },
+    "sources_disagree": true,
+    "statements": [
+      "This advisory may have been superseded: it is 8 h 2 min old, more than the limit of 3 h.",
+      "The two sources disagree: the map service has advisory 8 (issued 2026-09-29 03:00 UTC), NHC's active-storms file has advisory 9 (issued 2026-09-29 09:00 UTC).",
+      "Pressure (mslp) is missing at 8 of 9 forecast points: the map service has 9999, which cannot be a pressure in mb, or no value there."
+    ],
+    "age_limit": "Age limit applied: 3 h. While coastal watches or warnings are in effect, NHC issues intermediate advisories every 3 hours and updates the track graphic with them (NHC's user's guide).",
+    "missing_values": {
+      "points": 9,
+      "mslp": 8
+    }
+  }
+}
