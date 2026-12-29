@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import math
+import re
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Literal
 
+import httpx
 from mcp.server.fastmcp import Context
 from mcp.types import ToolAnnotations
 
@@ -25,9 +27,11 @@ from ..advisory import (
     plain_number,
     read_local,
     show,
+    shown_number,
     supersede,
+    watches_named,
 )
-from ..client import NHC_SITE, NHCClient
+from ..client import NHC_SITE, NHCAPIError, NHCClient
 from ..server import mcp
 from ..statements import BASIN_NAMES
 from ..utils import (
@@ -75,9 +79,10 @@ async def _find_active(
     storms, unreadable = await client.get_storms_file()
     wanted = storm_id.strip().upper()
     # NHC CurrentStorms.json uses "id" field like "al052024"
-    found = [s for s in storms if str(s.get("id") or "").upper() == wanted]
+    ids = [str(s.get("id") or "").strip().upper() for s in storms]
+    found = [s for s, sid in zip(storms, ids) if sid == wanted]
     if not found:
-        unreadable += sum(not s.get("id") for s in storms)
+        unreadable += sum(not re.fullmatch(r"(AL|EP|CP)\d{6}", sid) for sid in ids)
         doubt = (
             f"{entries_of(unreadable)} of NHC's active-storms file could not be read, so it is "
             "unknown whether this storm is active."
@@ -88,13 +93,16 @@ async def _find_active(
     start = datetime.min.replace(tzinfo=timezone.utc)
     latest = max(
         found,
-        key=lambda s: max(
-            (a.issued for a in _advisories(s) if a.issued), default=start
+        key=lambda s: (
+            max((a.issued or start, order(a) or (0, "")) for a in _advisories(s))
+            if _advisories(s)
+            else (start, (0, "")),
+            bool(s.get("binNumber")),
         ),
     )
     return latest, [
-        f"NHC's active-storms file lists this storm {len(found)} times. The entry with the "
-        "latest advisory is used."
+        f"NHC's active-storms file lists this storm {len(found)} times, and only one of the "
+        "entries is used here."
     ]
 
 
@@ -109,7 +117,7 @@ class _Layer:
 
     mine: list[dict]  # attributes and geometry of the storm that was asked for
     others: tuple[str, ...]  # names of other storms in the slot
-    unnamed: int  # features that do not say to which storm they belong
+    unclear: list[str]  # names in features that cannot be assigned with certainty
 
     @property
     def left_out(self) -> str:
@@ -119,9 +127,11 @@ class _Layer:
             parts.append(
                 f"the map service still has another storm in this slot: {', '.join(self.others)}"
             )
-        if self.unnamed:
+        if self.unclear:
+            names = ", ".join(dict.fromkeys(self.unclear))
             parts.append(
-                f"{entries_of(self.unnamed)} of the map service without the name of a storm"
+                f"the map service has {entries_of(len(self.unclear))} that cannot be assigned "
+                f"to a storm with certainty (name: {names})"
             )
         return "; ".join(parts)
 
@@ -131,15 +141,16 @@ def _layer_of(data: dict, storm_id: str, name: object) -> _Layer:
 
     The map service reuses its slots. A slot can still hold an earlier storm, which must not be
     returned for the one that was asked for. A feature names its storm by basin, number and name,
-    and its advisory date gives the season. One readable part that contradicts is enough to reject
-    it. If basin or number is missing, the name must agree.
+    and its advisory date gives the season. A basin, number or season that contradicts is enough to
+    reject it. If one of the three is missing, the name must agree, as whole words.
     """
     basin, number, year = parse_storm_id(storm_id)
-    mine, others, unnamed = [], [], 0
+    wanted = str(name or "").upper().split()
+    mine, others, unclear = [], [], []
     for feature in data["features"]:
         attrs = feature.get("attributes") if isinstance(feature, dict) else None
         if not isinstance(attrs, dict):
-            unnamed += 1
+            unclear.append("none")
             continue
         code = str(attrs.get("basin") or "").strip().upper()
         code = code if code in BASIN_NAMES else ""
@@ -158,13 +169,14 @@ def _layer_of(data: dict, storm_id: str, name: object) -> _Layer:
             which = f"{code or '??'}{'??' if count is None else f'{count:02d}'}"
             when = f", {issued.year}" if issued and issued.year not in seasons else ""
             others.append(f"{which} ({label or 'no name'}{when})")
-        elif (code and count is not None) or (
-            name and str(name).strip().upper() in label.upper()
+        elif (code and count is not None and issued) or (
+            # 'Hurricane Rachel' ends with 'Rachel', but 'Theta' does not end with the word 'Eta'
+            wanted and label.upper().split()[-len(wanted) :] == wanted
         ):
             mine.append({"attributes": attrs, "geometry": feature.get("geometry")})
         else:
-            unnamed += 1
-    return _Layer(mine, tuple(dict.fromkeys(others)), unnamed)
+            unclear.append(label or "none")
+    return _Layer(mine, tuple(dict.fromkeys(others)), unclear)
 
 
 def _advisory_of(row: dict) -> Advisory:
@@ -173,11 +185,12 @@ def _advisory_of(row: dict) -> Advisory:
 
 def _shown_advisories(rows: list[dict]) -> list[Advisory]:
     """The different advisories of the rows of a layer, the doubtful and the oldest first."""
+    found = {_advisory_of(r) for r in rows}
+    dated = {a.number for a in found if a.issued}
+    # A row without a readable time belongs to the advisory that other rows give a time for
+    found = {a for a in found if a.issued or a.number not in dated}
     start = datetime.min.replace(tzinfo=timezone.utc)
-    return sorted(
-        {_advisory_of(r) for r in rows},
-        key=lambda a: (a.issued or start, order(a) or (0, "")),
-    )
+    return sorted(found, key=lambda a: (a.issued or start, order(a) or (0, "")))
 
 
 def _incomplete(layer: _Layer) -> list[str]:
@@ -208,6 +221,7 @@ def _live_metadata(
     now: datetime,
     entries: tuple[str, ...],
     watches: int | None = None,
+    unclear: bool = False,
 ) -> dict:
     """Advisory, age and sources of a map-service response about one storm.
 
@@ -221,12 +235,13 @@ def _live_metadata(
         entries: The entries of the active-storms file to compare with, in order of
             preference. NHC names the advisory of each product in its own entry.
         watches: Number of watch/warning segments, for the watches tool only.
+        unclear: Whether the layer has segments that could not be assigned to a storm.
     """
     named = storm.get("windWatchesWarnings") is not None
-    limit = limit_of(named or bool(watches))
+    limit = limit_of(watches_named(storm) or bool(watches))
     entry, listed = first_of(storm, *entries)
     shown = shown_all[0] if shown_all else None
-    described = shown or listed or Advisory(None, None)
+    described = shown or listed
     block, statements = assess(described, now, limit)
     if shown is None and listed is not None:
         statements.insert(
@@ -234,6 +249,8 @@ def _live_metadata(
             "Number and issue time are those of NHC's active-storms file, not of the map "
             "service.",
         )
+    if shown and shown == Advisory(None, None) and listed is not None:
+        statements.append(f"NHC's active-storms file lists {listed.words()}.")
     if watches and block["status"] == "may_be_superseded":
         statements.append("Watches and warnings may have changed or ended since then.")
     conflict = bool(shown and listed and differ(shown, listed))
@@ -246,9 +263,15 @@ def _live_metadata(
         conflict = True
         statements.append(
             "The map service mixes advisories in this layer: "
-            f"{', '.join(a.words() for a in shown_all)}. The oldest is described here."
+            f"{', '.join(a.words() for a in shown_all)}. "
+            + (
+                "The oldest"
+                if shown.issued
+                else "The one without a readable issue time"
+            )
+            + " is described here."
         )
-    later = later_in_file(described, storm)
+    later = later_in_file(described, storm) if described else None
     if later:
         if block["status"] != "may_be_superseded" or later != listed:
             statements.append(
@@ -256,7 +279,14 @@ def _live_metadata(
                 "have been superseded."
             )
         supersede(block)
-    if watches is not None and bool(watches) != named:
+    if watches is not None and storm.get("stormSurgeWatchWarningGIS") is not None:
+        surge = from_file(storm["stormSurgeWatchWarningGIS"])
+        statements.append(
+            "NHC's active-storms file names a storm surge watch or warning, from "
+            f"{surge.words()}. This tool does not read it: see NHC's public advisory, "
+            f"{NHC_SITE}."
+        )
+    if watches is not None and not unclear and bool(watches) != named:
         conflict = True
         statements.append(
             "The two sources disagree on watches and warnings: the map service gives "
@@ -278,6 +308,7 @@ def _live_metadata(
         "sources_disagree": conflict,
         "statements": statements,
         "age_limit": limit_reason(limit),
+        "_number": shown_number(described),  # for the text of an empty layer only
     }
 
 
@@ -304,36 +335,54 @@ def _no_slot(storm_id: str) -> str:
     )
 
 
+# NHC writes these entries of the active-storms file after the watches of the same advisory. If all
+# belong to the public advisory, a null watch entry does too.
+_MAP_PRODUCTS = ("forecastTrack", "initialWindExtent", "forecastWindRadiiGIS")
+
+
 def _why_watches_are_unknown(
-    storm: dict, meta: dict, layer: _Layer | None
+    storm: dict, meta: dict, layer: _Layer | None, doubts: list[str], failure: str = ""
 ) -> list[str]:
     """The reasons why an empty watch layer does not mean that there are no watches.
 
     An empty list if there is none: then NHC's file says so too, for the advisory in question.
     """
-    reasons = []
-    if layer is None:
+    reasons = [d.rstrip(".") for d in doubts]
+    if failure:
+        reasons.append(f"the map service could not be read ({failure})")
+    elif layer is None:
         reasons.append(
             "NHC's active-storms file gives no slot of the map service for it"
         )
     elif layer.left_out:
         reasons.append(layer.left_out)
-    if storm.get("windWatchesWarnings") is not None:
-        reasons.append(f"NHC's active-storms file names {_watch_entry(storm)} for it")
-    elif "windWatchesWarnings" not in storm:
-        reasons.append("NHC's active-storms file has no entry on watches and warnings")
+    for entry, kind in (
+        ("windWatchesWarnings", ""),
+        ("stormSurgeWatchWarningGIS", "storm surge "),
+    ):
+        if entry not in storm:
+            reasons.append(f"NHC's active-storms file has no entry on {kind}watches")
+        elif storm[entry] is not None:
+            found = from_file(storm[entry])
+            reasons.append(
+                f"NHC's active-storms file names {kind}watches or warnings for it, from "
+                f"{found.words()}"
+            )
     public = from_file(storm.get("publicAdvisory"))
     if public is None:
         reasons.append("NHC's active-storms file has no public advisory for it")
     else:
-        # NHC adds the map products after the public advisory. Until then their entries,
-        # also an empty one, say nothing about the new advisory.
-        track = from_file(storm.get("forecastTrack"))
-        if track is None or track.number is None or track.number != public.number:
-            state = f"of {track.words()}" if track else "missing"
+        products = [from_file(storm.get(name)) for name in _MAP_PRODUCTS]
+        late = next((p for p in products if p != public or not p.number), public)
+        if late is None:
             reasons.append(
-                f"the map products in NHC's active-storms file are {state}, while the public "
-                f"advisory is {public.words()}"
+                "a map product is missing in NHC's active-storms file, so its watch entry may "
+                f"not be of the public advisory yet, which is {public.words()}"
+            )
+        elif late != public or not public.number:
+            reasons.append(
+                f"the map products in NHC's active-storms file are of {late.words()}, while "
+                f"the public advisory is {public.words()}"
             )
     status = meta["advisory"]["status"]
     if status == "age_unknown":
@@ -341,6 +390,17 @@ def _why_watches_are_unknown(
     elif status == "may_be_superseded":
         reasons.append("the advisory may have been superseded")
     return reasons
+
+
+def _failure(error: Exception) -> str:
+    """A failed request to the map service in a few words."""
+    if isinstance(error, httpx.HTTPStatusError):
+        return f"HTTP {error.response.status_code}"
+    if isinstance(error, httpx.TimeoutException):
+        return "the request timed out"
+    if isinstance(error, (NHCAPIError, ValueError)):
+        return str(error).rstrip(".")
+    return type(error).__name__
 
 
 def _watches_unknown(storm_id: str, reasons: list[str]) -> str:
@@ -353,8 +413,7 @@ def _watches_unknown(storm_id: str, reasons: list[str]) -> str:
 def _empty_layer(meta: dict, now: datetime, text: str) -> str:
     """A response without map-service data: the text, and what the active-storms file says."""
     head, notes = _live_lines(meta, now)
-    number = meta["advisory"]["number"] or "not given"
-    lines = " | ".join(f"**{x}**" for x in (f"Advisory: {number}", *head))
+    lines = " | ".join(f"**{x}**" for x in (f"Advisory: {meta['_number']}", *head))
     return "\n".join([text, "", lines, "", *notes])
 
 
@@ -463,6 +522,7 @@ async def nhc_get_forecast_track(
                 "the map service has 9999, which cannot be a pressure in mb, or no value there."
             )
 
+        del meta["_number"]
         if response_format == "json":
             return dump_json(
                 {
@@ -576,18 +636,41 @@ async def nhc_get_storm_watches_warnings(
             now = client.now()
             meta = _live_metadata(storm_id, storm, [], now, _WATCH_ENTRIES)
             meta["statements"] = doubts + meta["statements"]
-            reasons = _why_watches_are_unknown(storm, meta, None)
+            reasons = _why_watches_are_unknown(storm, meta, None, doubts)
             return _empty_layer(meta, now, _watches_unknown(storm_id, reasons))
 
         layer_id = get_arcgis_layer_id(bin_number, "watch_warning")
-        data = await client.query_arcgis_layer(layer_id)
+        try:
+            data = await client.query_arcgis_layer(layer_id)
+        except (
+            Exception
+        ) as error:  # what NHC's file says about watches is still worth telling
+            now = client.now()
+            meta = _live_metadata(storm_id, storm, [], now, _WATCH_ENTRIES)
+            reasons = _why_watches_are_unknown(
+                storm, meta, None, doubts, _failure(error)
+            )
+            return _empty_layer(
+                meta,
+                now,
+                "Error during fetching watches/warnings: the map service could not be read. "
+                f"Please try again.\n\n{_watches_unknown(storm_id, reasons)}",
+            )
         now = client.now()
 
         layer = _layer_of(data, storm_id, storm.get("name"))
         if not layer.mine:
-            meta = _live_metadata(storm_id, storm, [], now, _WATCH_ENTRIES, watches=0)
+            meta = _live_metadata(
+                storm_id,
+                storm,
+                [],
+                now,
+                _WATCH_ENTRIES,
+                watches=0,
+                unclear=bool(layer.unclear),
+            )
             meta["statements"] = doubts + meta["statements"]
-            reasons = _why_watches_are_unknown(storm, meta, layer)
+            reasons = _why_watches_are_unknown(storm, meta, layer, doubts)
             if reasons:
                 text = _watches_unknown(storm_id, reasons)
             else:
@@ -617,6 +700,7 @@ async def nhc_get_storm_watches_warnings(
         )
         meta["statements"] += doubts + _incomplete(layer)
 
+        del meta["_number"]
         if response_format == "json":
             return dump_json(
                 {

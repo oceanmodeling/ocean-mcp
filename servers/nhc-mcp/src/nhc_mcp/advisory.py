@@ -15,6 +15,7 @@ from datetime import datetime, timedelta, timezone
 
 REGULAR_LIMIT_H = 6
 WATCH_LIMIT_H = 3
+WATCH_ENTRIES = ("windWatchesWarnings", "stormSurgeWatchWarningGIS")
 # NHC puts files online up to about half an hour before the nominal issue time. An issue time
 # further ahead than this cannot be right, so no age is computed from it.
 MAX_AHEAD = timedelta(hours=1)
@@ -54,7 +55,7 @@ class Advisory:
         when = (
             f"issued {show(self.issued)}" if self.issued else "issue time not readable"
         )
-        return f"advisory {self.number or '(no number)'} ({when})"
+        return f"advisory {self.number or '(number not readable)'} ({when})"
 
 
 def iso(moment: datetime | None) -> str | None:
@@ -116,8 +117,10 @@ def read_local(value: object) -> datetime | None:
 
 def from_file(entry: dict | None) -> Advisory | None:
     """One entry of the active-storms file, e.g. ``publicAdvisory``; None if it is null."""
-    if not isinstance(entry, dict):
+    if entry is None:
         return None
+    if not isinstance(entry, dict):
+        return Advisory(None, None)  # there is something, but it cannot be read
     return Advisory(plain_number(entry.get("advNum")), read_iso(entry.get("issuance")))
 
 
@@ -179,6 +182,11 @@ def later_in_file(shown: Advisory, storm: dict) -> Advisory | None:
     )
 
 
+def watches_named(storm: dict) -> bool:
+    """Whether NHC's active-storms file names watches or warnings: wind or storm surge."""
+    return any(storm.get(name) is not None for name in WATCH_ENTRIES)
+
+
 def limit_of(watches_in_effect: bool) -> int:
     """The age limit in hours."""
     return WATCH_LIMIT_H if watches_in_effect else REGULAR_LIMIT_H
@@ -197,23 +205,32 @@ def limit_reason(limit: int) -> str:
     )
 
 
-def assess(advisory: Advisory, now: datetime, limit: int) -> tuple[dict, list[str]]:
-    """The ``advisory`` object of a response, and the statements that belong to it."""
-    out = {**advisory.as_dict(), "age_hours": None, "age_limit_hours": limit}
-    if advisory.issued is None:
+def assess(
+    advisory: Advisory | None, now: datetime, limit: int
+) -> tuple[dict, list[str]]:
+    """The ``advisory`` object of a response, and the statements that belong to it.
+
+    ``advisory`` is None if NHC's files name none for the storm. An advisory without a number or
+    time is one that they name, but that could not be read.
+    """
+    known = advisory or Advisory(None, None)
+    out = {**known.as_dict(), "age_hours": None, "age_limit_hours": limit}
+    if known.issued is None:
         out["status"] = "age_unknown"
-        what = (
-            "The issue time could not be read"
-            if advisory.number
-            else "NHC's files name no advisory for this storm"
-        )
+        if advisory is None:
+            what = "NHC's files name no advisory for this storm"
+        elif known.number:
+            what = "The issue time could not be read"
+        else:
+            what = "The number and the issue time could not be read"
         return out, [
             f"{what}, so the age of this advisory is unknown. It may have been replaced."
         ]
-    age = now - advisory.issued
+    unread = [] if known.number else ["The advisory number could not be read."]
+    age = now - known.issued
     if age < -MAX_AHEAD:
         out["status"] = "age_unknown"
-        return out, [
+        return out, unread + [
             "The issue time lies more than 1 h after the time of retrieval, so the age of "
             "this advisory is unknown."
         ]
@@ -221,18 +238,25 @@ def assess(advisory: Advisory, now: datetime, limit: int) -> tuple[dict, list[st
     if age > timedelta(hours=limit):
         out["status"] = "may_be_superseded"
         hours, seconds = divmod(int(age.total_seconds()), 3600)
-        return out, [
+        return out, unread + [
             f"This advisory may have been superseded: it is {hours} h {seconds // 60} min "
             f"old, more than the limit of {limit} h."
         ]
     out["status"] = "within_limit"
-    return out, []
+    return out, unread
 
 
 def supersede(block: dict) -> None:
     """Mark an advisory as possibly superseded, unless its age is unknown."""
     if block["status"] == "within_limit":
         block["status"] = "may_be_superseded"
+
+
+def shown_number(advisory: Advisory | None) -> str:
+    """The number for a table: 'not given' if there is no advisory, 'not readable' if it is odd."""
+    if advisory is None:
+        return "not given"
+    return advisory.number or "not readable"
 
 
 def shown_values(block: dict, now: datetime) -> tuple[str, str]:

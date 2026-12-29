@@ -35,7 +35,10 @@ search result and active storm. The test, with its rules written before the code
 - A map-service slot that still held another storm returned that storm's values. Entries are now checked by basin, number,
   name and season. Entries that are left out are mentioned.
 - "No watches or warnings currently in effect" is said only if NHC's file supports it: the advisory is within the age limit,
-  its map products belong to the same advisory, and they name no watches. Otherwise the response says that it is unknown, and why.
+  its map products belong to the same advisory, and it names no watches. Otherwise the response says that it is unknown, and why. This
+  also holds if the map service fails.
+- `nhc_get_storm_watches_warnings` says when NHC's file names a storm surge watch or warning. The map layer that it reads has wind only.
+- `nhc_search_storms` returns the storms of the other file if one of the two best-track files cannot be read, and says that storms can be missing.
 - An answer of the map service without a list of features was read as "no watches". It is an error now. So is an active-storms file
   without a list of storms, which was read as "no active tropical cyclones".
 - A page served instead of the best-track file was kept for 12 hours and read as "no such storm". It is an error now, and is not kept.
@@ -45,4 +48,6 @@ search result and active storm. The test, with its rules written before the code
 ### Known limits
 
 - The `wind` field of `nhc_get_active_storms` is always empty.
+- Storm surge watches and warnings are named, but not returned with their areas.
+- A best-track or search call takes about twice as long as in 0.1.1, because the wind radii of the whole file are read.
 - A working track repeats a time once per wind-radii line, and its times are given without minutes.

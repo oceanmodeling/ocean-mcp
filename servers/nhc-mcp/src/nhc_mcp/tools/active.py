@@ -7,7 +7,6 @@ from mcp.server.fastmcp import Context
 from mcp.types import ToolAnnotations
 
 from ..advisory import (
-    Advisory,
     assess,
     differ_in_file,
     first_of,
@@ -18,8 +17,10 @@ from ..advisory import (
     limit_reason,
     read_iso,
     show,
+    shown_number,
     shown_values,
     supersede,
+    watches_named,
 )
 from ..client import CURRENT_STORMS_URL, NHC_SITE, NHCClient
 from ..server import mcp
@@ -38,8 +39,8 @@ def _advisory_fields(storm: dict, now: datetime) -> dict:
     belong to it. The forecast advisory is used only if the file has no public one.
     """
     _, advisory = first_of(storm, "publicAdvisory", "forecastAdvisory")
-    limit = limit_of(storm.get("windWatchesWarnings") is not None)
-    block, statements = assess(advisory or Advisory(None, None), now, limit)
+    limit = limit_of(watches_named(storm))
+    block, statements = assess(advisory, now, limit)
     public = from_file(storm.get("publicAdvisory"))
     forecast = from_file(storm.get("forecastAdvisory"))
     if public is None and forecast is not None:
@@ -66,6 +67,7 @@ def _advisory_fields(storm: dict, now: datetime) -> dict:
         "advisory": block,
         "sources": {name: a.as_dict() for name, a in entries.items() if a},
         "statements": statements,
+        "_number": shown_number(advisory),  # for markdown only
     }
 
 
@@ -134,7 +136,9 @@ async def nhc_get_active_storms(
                 "pressure": s.get("pressure", ""),
                 "wind": s.get("wind", ""),
                 "lastUpdate": s.get("lastUpdate", ""),
-                "advisory_url": (s.get("publicAdvisory") or {}).get("url", ""),
+                "advisory_url": public.get("url", "")
+                if isinstance(public := s.get("publicAdvisory"), dict)
+                else "",
                 **_advisory_fields(s, now),
             }
             rows.append(row)
@@ -144,6 +148,8 @@ async def nhc_get_active_storms(
         warnings = [incomplete] if incomplete else []
 
         if response_format == "json":
+            for row in rows:
+                del row["_number"]
             return dump_json(
                 {
                     "active_storms": rows,
@@ -161,7 +167,6 @@ async def nhc_get_active_storms(
             f"- {row['name']}: {text}" for row in rows for text in row["statements"]
         ]
         for row in rows:
-            row["_number"] = row["advisory"]["number"] or "not given"
             row["_issued"], row["_age"] = shown_values(row["advisory"], now)
             row["_limit"] = f"{row['advisory']['age_limit_hours']} h"
 

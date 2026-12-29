@@ -50,14 +50,12 @@ def part(storm: dict, name: str) -> tuple[int, str, datetime] | None:
 def expected(storm: dict, now: datetime) -> dict:
     public, forecast = part(storm, "publicAdvisory"), part(storm, "forecastAdvisory")
     number, letter, issued = public or forecast
-    limit = 3 if storm["windWatchesWarnings"] else 6
+    limit = 3 if storm["windWatchesWarnings"] or storm["stormSurgeWatchWarningGIS"] else 6
     conflict = bool(public and forecast and public[0] != forecast[0])
     old = now - issued > timedelta(hours=limit) or (conflict and forecast[0] > public[0])
-    track = part(storm, "forecastTrack")
-    sure = bool(
-        public and track and track[:2] == public[:2] and not storm["windWatchesWarnings"]
-        and not old and not conflict
-    )  # fmt: skip
+    named = storm["windWatchesWarnings"] or storm["stormSurgeWatchWarningGIS"]
+    products = [part(storm, n) for n in ("forecastTrack", "initialWindExtent", "forecastWindRadiiGIS")]
+    sure = bool(public and all(p == public for p in products) and not named and not old and not conflict)
     return {
         "number": f"{number}{letter}",
         "issued_at": issued.isoformat(),
@@ -104,11 +102,15 @@ async def check(body: bytes, now: datetime, count: collections.Counter) -> list[
             wrong.append(f"{name}: statements in markdown {said}")
         for fmt in ("json", "markdown"):
             answer = await nhc_get_storm_watches_warnings(ctx, storm["id"].upper(), fmt)
+            surge = "names storm surge watches or warnings for it" in answer
+            if surge != bool(storm["stormSurgeWatchWarningGIS"]):
+                wrong.append(f"{name}: storm surge in the answer {surge}")
             if not answer.startswith(NONE if want["no_watches_is_known"] else UNKNOWN):
                 wrong.append(f"{name}: empty watch layer, {fmt}: {answer[:90]}")
         count["storm entries"] += 1
         count[want["status"]] += 1
         count["conflicts"] += want["conflict"]
+        count["with storm surge watches in NHC's file"] += bool(storm["stormSurgeWatchWarningGIS"])
         count["no public advisory"] += not storm["publicAdvisory"]
         count["intermediate advisories"] += want["number"][-1].isalpha()
         count["with watches in NHC's file"] += bool(storm["windWatchesWarnings"])

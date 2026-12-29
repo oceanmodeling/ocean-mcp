@@ -49,6 +49,13 @@ def _get_client(ctx: Context) -> NHCClient:
     return ctx.request_context.lifespan_context["nhc_client"]
 
 
+_FILE_OF = {
+    "al": "Atlantic",
+    "ep": "Northeast and North Central Pacific",
+    "cp": "Northeast and North Central Pacific",
+}
+
+
 def _markdown_cells(point: dict, basin: str) -> dict:
     """The cells of a track point that are not simply one of its values."""
 
@@ -367,9 +374,14 @@ async def nhc_search_storms(
             basins_to_search = ["al", "ep"]  # the "ep" file also has the CP storms
 
         all_results: list[dict] = []
+        unread: dict[str, Exception] = {}  # best-track files that could not be read
 
         for b in basins_to_search:
-            text = await client.get_hurdat2(b)
+            try:
+                text = await client.get_hurdat2(b)
+            except Exception as e:
+                unread[_FILE_OF[b]] = e
+                continue
             storms = parse_hurdat2(text)
 
             for storm in storms:
@@ -437,6 +449,16 @@ async def nhc_search_storms(
 
         total = len(all_results)
         results = all_results[:limit]
+        missing_file = (
+            f"NHC's best-track file for the {' and the '.join(unread)} could not be read, so "
+            "storms can be missing here."
+            if unread
+            else ""
+        )
+        if unread and not results:
+            return handle_nhc_error(
+                next(iter(unread.values())), "searching storms", missing_file
+            )
 
         if not results:
             filters = []
@@ -460,6 +482,7 @@ async def nhc_search_storms(
         retrieved = min(moment for _, moment in files)
         meta = {
             "source_files": sorted(url.rsplit("/", 1)[1] for url, _ in files),
+            **({"incomplete": missing_file} if unread else {}),
             "source_status": archive_status(found),
             "retrieved_at": iso(retrieved),
             "units": {k: UNITS[k] for k in ("max_wind", "min_pressure")},
@@ -524,6 +547,7 @@ async def nhc_search_storms(
             metadata_lines=metadata,
             count_label="storms",
             notes=[
+                *([f"- {missing_file}"] if unread else []),
                 f"- Source: {', '.join(meta['source_files'])}. {meta['source_status']}",
                 f"- Retrieved: {show(retrieved)}",
                 f"- {meta['max_wind_definition']}",

@@ -87,6 +87,9 @@ def rachel(**changes) -> dict:
         "forecastAdvisory": entry(),
         "forecastTrack": entry(),
         "windWatchesWarnings": None,
+        "initialWindExtent": entry(),
+        "forecastWindRadiiGIS": entry(),
+        "stormSurgeWatchWarningGIS": None,
         **changes,
     }
 
@@ -259,6 +262,7 @@ class TestS2RecordsAndSource:
         """The file and its status are named; the two kinds are not mixed up."""
         archive, working = await track("AL092022", fmt), await track("EP182026", fmt)
         assert "hurdat2-1851-2025" in archive and "post-storm analysis" in archive
+        assert "https://www.nhc.noaa.gov/data/" in archive  # the source on revisions
         assert "bep182026.dat" in working and "preliminary" in working
         assert "preliminary" not in archive and "post-storm" not in working
         assert "no record identifiers" in working and NO_LABEL in working
@@ -280,6 +284,7 @@ class TestS3MissingValues:
             assert counts["max_wind"] == 2 and counts["min_pressure"] == 7
             assert counts["radii_64kt"] == [7, 7, 7, 7] and counts["points"] == 7
         assert "-99 at 2 of 7 points" in text
+        assert "shows them as missing, None or null, never as 0" in text
 
     async def test_no_category_without_a_wind(self, best_track_files):
         """The two points of AL091987 without a wind have no category."""
@@ -494,6 +499,20 @@ class TestS4AgeOfAnAdvisory:
         assert "advisory 17 (issued 2026-10-01 09:00 UTC)" in text
         assert "names none for this storm" in text
 
+    @pytest.mark.parametrize("fmt", FORMATS[:2])
+    @respx.mock
+    async def test_storm_surge_warning_is_mentioned(self, fmt):
+        """Helene, 2024-09-27: NHC's file names a storm surge warning; the wind layer does not."""
+        surge = entry()
+        storm = rachel(windWatchesWarnings=entry(), stormSurgeWatchWarningGIS=surge)
+        mock_live(storm, layer())
+        text = await ask(nhc_get_storm_watches_warnings, after(1), fmt)
+        assert "names a storm surge watch or warning, from advisory 6" in text
+        # storm surge alone also means intermediate advisories, so the 3 h limit
+        mock_live(rachel(stormSurgeWatchWarningGIS=surge))
+        part = advisory_of(await ask(nhc_get_active_storms, after(4), "json"))
+        assert part["advisory"]["age_limit_hours"] == 3
+
     @respx.mock
     async def test_intermediate_advisory_is_not_a_conflict(self):
         """Public advisory 18A beside forecast advisory 18 is the normal state."""
@@ -566,9 +585,27 @@ class TestS4AgeOfAnAdvisory:
             # Pena, 2026-11-11: public advisory 19, the map products still of 18
             ({"publicAdvisory": entry("007")}, 1, "of advisory 6 (issued"),
             # Isaias, 2026-10-11: no map products in the file at all
-            ({"forecastTrack": None}, 1, "are missing"),
+            ({"forecastTrack": None}, 1, "a map product is missing"),
+            # between two updates of the file: the track is new, later products are not
+            ({"initialWindExtent": entry("005")}, 1, "of advisory 5 (issued"),
+            # a corrected public advisory with the same number
+            (
+                {"publicAdvisory": entry(issued="2026-09-28T15:30:00.000Z")},
+                1,
+                "while the public advisory is advisory 6 (issued 2026-09-28 15:30 UTC)",
+            ),
+            (
+                {"stormSurgeWatchWarningGIS": entry()},
+                1,
+                "names storm surge watches or warnings for it, from advisory 6",
+            ),
+            ({"stormSurgeWatchWarningGIS": "absent"}, 1, "no entry on storm surge"),
             ({"publicAdvisory": None}, 1, "has no public advisory"),
-            ({"windWatchesWarnings": entry()}, 1, "names some, from advisory 6"),
+            (
+                {"windWatchesWarnings": entry()},
+                1,
+                "names watches or warnings for it, from",
+            ),
             ({"windWatchesWarnings": "absent"}, 1, "has no entry on watches"),
             ({}, 9, "the advisory may have been superseded"),
             (
@@ -588,8 +625,7 @@ class TestS4AgeOfAnAdvisory:
     async def test_watches_are_unknown(self, changes, hours, reason, fmt):
         """Every case in which an empty layer proves nothing: 'unknown', with the reason."""
         storm = rachel(**changes)
-        if storm["windWatchesWarnings"] == "absent":
-            del storm["windWatchesWarnings"]
+        storm = {k: v for k, v in storm.items() if v != "absent"}
         mock_live(storm)
         text = await ask(nhc_get_storm_watches_warnings, after(hours), fmt)
         assert text.startswith(
@@ -624,6 +660,25 @@ class TestS4AgeOfAnAdvisory:
         assert "No watches" not in text and "No forecast data" not in text
 
     @pytest.mark.parametrize(
+        ("failure", "words"),
+        [
+            (httpx.Response(503), "HTTP 503"),
+            (httpx.Response(404), "HTTP 404"),
+            (httpx.ConnectTimeout("x"), "timed out"),
+            (httpx.Response(200, json={}), "without a list of features"),
+        ],
+    )
+    @respx.mock
+    async def test_map_service_fails_but_the_file_names_watches(self, failure, words):
+        """What NHC's file says about watches is told also if the map service fails."""
+        mock_live(rachel(windWatchesWarnings=entry()))
+        respx.get(url__startswith=ARCGIS_BASE_URL).mock(side_effect=[failure])
+        text = await ask(nhc_get_storm_watches_warnings, after(1), "markdown")
+        assert text.startswith("Error") and words in text
+        assert "names watches or warnings for it, from advisory 6" in text
+        assert "may not exist" not in text and "Advisory: 6" in text
+
+    @pytest.mark.parametrize(
         "failure", [httpx.Response(500), httpx.ConnectTimeout("x")]
     )
     @pytest.mark.parametrize(
@@ -646,6 +701,7 @@ class TestS4AgeOfAnAdvisory:
         text = await ask(nhc_get_forecast_track, after(1), "json")
         assert "No forecast data available" in text
         assert "Age at retrieval: 1.0 h" in text
+        assert "are those of NHC's active-storms file, not of the map service" in text
 
     @every_tool_and_format
     @respx.mock
@@ -697,6 +753,9 @@ class TestS4AgeOfAnAdvisory:
             ({"basin": None, "stormnum": None, "stormname": None}, False),
             ({"advdate": "900 AM CST Sun Sep 28 2025"}, False),  # last season
             ({"advdate": "900 AM CST Fri Jan 01 2027"}, True),  # over New Year
+            ({"advdate": None}, True),  # season unknown, but the name agrees
+            ({"advdate": None, "stormname": "Andrea"}, False),
+            ({"stormnum": None, "stormname": "Tropical Storm McRachel"}, False),
         ],
     )
     @pytest.mark.parametrize(
@@ -712,10 +771,7 @@ class TestS4AgeOfAnAdvisory:
         text = await ask(tool, after(1), "json")
         assert text.startswith("{") == belongs
         if not belongs:
-            assert (
-                "another storm in this slot" in text
-                or "without the name of a storm" in text
-            )
+            assert "another storm in this slot" in text or "cannot be assigned" in text
             assert "No watches" not in text
 
     @pytest.mark.parametrize("fmt", FORMATS)
@@ -745,9 +801,38 @@ class TestS4AgeOfAnAdvisory:
             return_value=httpx.Response(200, json={"features": []})
         )
         text = await ask(nhc_get_storm_watches_warnings, after(7), "json")
-        assert (
-            "names some, from advisory 7" in text and "lists this storm 2 times" in text
+        assert "for it, from advisory 7" in text and "lists this storm 2 times" in text
+
+    @pytest.mark.parametrize("order_of_entries", [1, -1])
+    @respx.mock
+    async def test_storm_listed_twice_with_the_same_advisory(self, order_of_entries):
+        """One entry names watches, the other does not: unknown, in either order."""
+        storms = [rachel(), rachel(windWatchesWarnings=entry())][::order_of_entries]
+        mock_live(None)
+        respx.get(CURRENT_STORMS_URL).mock(
+            return_value=httpx.Response(200, json={"activeStorms": storms})
         )
+        text = await ask(nhc_get_storm_watches_warnings, after(1), "json")
+        assert text.startswith("It is unknown") and "lists this storm 2 times" in text
+
+    @respx.mock
+    async def test_identifier_with_a_blank(self):
+        """A blank in the identifier of the file does not hide the storm."""
+        mock_live(rachel(id="ep182026 "), layer())
+        assert "Rachel" in await ask(nhc_get_forecast_track, after(1), "markdown")
+        mock_live(rachel(id="Rachel"), layer())
+        text = await ask(nhc_get_forecast_track, after(1), "markdown")
+        assert "1 entry of" in text and "unknown whether this storm is active" in text
+
+    @pytest.mark.parametrize("feature", [None, {}, {"attributes": None}])
+    @respx.mock
+    async def test_feature_without_attributes(self, feature):
+        """It is left out and mentioned; the others are shown."""
+        rows = {"features": [feature, *layer()["features"]]}
+        mock_live(rachel(windWatchesWarnings=entry()), rows)
+        for tool in (nhc_get_forecast_track, nhc_get_storm_watches_warnings):
+            text = await ask(tool, after(1), "markdown")
+            assert "Rachel" in text and "1 entry that cannot be assigned" in text
 
     @respx.mock
     async def test_unreadable_entries_leave_the_storm_unknown(self):
@@ -817,7 +902,43 @@ class TestS4AgeOfAnAdvisory:
         storms = json.loads(await ask(nhc_get_active_storms, after(1), "json"))
         first, second = storms["active_storms"]
         assert first["advisory"]["number"] is None
+        assert "could not be read" in " ".join(first["statements"])
+        assert "name no advisory" not in " ".join(first["statements"])
         assert second["advisory"]["status"] == "within_limit"
+        assert "_number" not in first
+        assert "| not readable |" in await ask(
+            nhc_get_active_storms, after(1), "markdown"
+        )
+
+    @respx.mock
+    async def test_public_advisory_that_is_only_a_text(self):
+        """0.1.1 failed for the whole list; now the advisory of this storm is not readable."""
+        mock_live(rachel(publicAdvisory="006", forecastAdvisory=None))
+        part = advisory_of(await ask(nhc_get_active_storms, after(1), "json"))
+        assert "could not be read" in " ".join(part["statements"])
+
+    @respx.mock
+    async def test_unreadable_advisory_of_the_map_service(self):
+        """The advisory of NHC's file is named beside it, and nothing says that there is none."""
+        mock_live(rachel(), layer("SPECIAL", "soon"))
+        for tool in (nhc_get_forecast_track, nhc_get_storm_watches_warnings):
+            said = " ".join(
+                advisory_of(await ask(tool, after(1), "json"))["statements"]
+            )
+            assert "The number and the issue time could not be read" in said
+            assert "file lists advisory 6 (issued" in said and "name no" not in said
+
+    @respx.mock
+    async def test_rows_without_a_time_beside_dated_ones(self):
+        """The time of the other rows counts; a really undated advisory is not called the oldest."""
+        dated, undated = layer()["features"], layer(advdate=None)["features"]
+        mock_live(rachel(), {"features": undated + dated})
+        part = advisory_of(await ask(nhc_get_forecast_track, after(1), "json"))
+        assert part["advisory"]["age_hours"] == 1.0 and not part["sources_disagree"]
+        mock_live(rachel(), {"features": layer("7", advdate=None)["features"] + dated})
+        part = advisory_of(await ask(nhc_get_forecast_track, after(1), "json"))
+        said = " ".join(part["statements"])
+        assert "The one without a readable issue time" in said and "oldest" not in said
 
     @respx.mock
     async def test_two_storms_keep_their_own_statements(self):
@@ -908,6 +1029,7 @@ class TestS4AgeOfAnAdvisory:
         assert not differ(six, Advisory("6", None))
         assert differ(six, Advisory("6", after(3)))  # same number, other time
         assert differ(six, Advisory("7", None))
+        assert "issue time not readable" in Advisory("7", None).words()
         assert not differ_in_file(Advisory("6A", after(3)), six)
         assert not differ_in_file(Advisory("6B", after(3)), six)
         assert differ_in_file(Advisory("7A", after(9)), six)
@@ -1037,6 +1159,21 @@ class TestSourcesOfTheBestTrack:
             assert "Error" in text and "no storm in it" in text
             assert "No storms found" not in text and "No best track" not in text
         assert "AL092022" in await nhc_search_storms(ctx, name="ian", basin=Basin.AL)
+
+    @pytest.mark.parametrize("fmt", FORMATS[:2])
+    @respx.mock
+    async def test_search_with_one_file_missing(self, fmt):
+        """The storms of the other file are returned, and the gap is stated."""
+        respx.get(HURDAT2_INDEX_URL).mock(return_value=httpx.Response(503))
+        good = httpx.Response(200, text=load_fixture("best_track_atlantic.txt"))
+        respx.get(HURDAT2_URLS["al"]).mock(return_value=good)
+        respx.get(HURDAT2_URLS["ep"]).mock(return_value=httpx.Response(404))
+        ctx = make_ctx(client_at(ISSUED))
+        text = await nhc_search_storms(ctx, name="ian", response_format=fmt)
+        assert "AL092022" in text
+        assert "Northeast and North Central Pacific could not be read" in text
+        text = await nhc_search_storms(ctx, name="iniki", response_format=fmt)
+        assert text.startswith("Error") and "storms can be missing here" in text
 
     async def test_every_radius_of_one_point(self, best_track_files):
         """Ian, 2022-09-28 19:05 UTC: all 13 values of NHC's line, in every format."""

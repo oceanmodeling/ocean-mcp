@@ -439,7 +439,12 @@ class TestGetStormWatchesWarnings:
         storms_fixture = load_json_fixture("active_storms_with_data.json")
         issue = {"advNum": "012", "issuance": "2024-10-09T15:00:00.000Z"}
         storms_fixture["activeStorms"][0].update(
-            forecastTrack=issue, windWatchesWarnings=None
+            publicAdvisory=issue,
+            forecastTrack=issue,
+            initialWindExtent=issue,
+            forecastWindRadiiGIS=issue,
+            windWatchesWarnings=None,
+            stormSurgeWatchWarningGIS=None,
         )
         client._clock = lambda: datetime(2024, 10, 9, 16, tzinfo=timezone.utc)
         respx.get(CURRENT_STORMS_URL).mock(

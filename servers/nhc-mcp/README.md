@@ -54,6 +54,8 @@ Since 0.2.0 every response carries the information that is needed to read its va
   wind of 0 is counted as missing, because it cannot be zero.
 - Working tracks have no landfall labels, repeat a time once per wind-radii line, and are given here without minutes.
 - The `wind` field of `nhc_get_active_storms` is always empty. Use `nhc_get_forecast_track`.
+- `nhc_get_storm_watches_warnings` reads the map layer of wind watches and warnings. If NHC's file names a storm surge watch or
+  warning, the response says so, but not for which coast. Read NHC's public advisory for it.
 
 ### Where NHC's description and files differ
 

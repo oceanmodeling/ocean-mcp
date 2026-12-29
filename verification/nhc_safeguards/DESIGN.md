@@ -295,3 +295,6 @@ Nothing above this line was changed after the freeze, except the header. The row
    the values of another storm, and never refuses without a reason. No row has an empty layer, so no row tests this. `check_captures.py` and unit tests do.
 9. **Order of advisories.** An intermediate advisory (13A) comes after the regular one (13). Section 4 calls 18A beside a forecast advisory 18 normal, and it stays so.
    But if the map service is at 13 and NHC's file at 13A, the values of 13 may have been superseded, and the response says so.
+10. **Storm surge.** The map layer of the watches tool has wind watches and warnings only. NHC's file has its own entry for storm surge
+    (`stormSurgeWatchWarningGIS`). If it is not null, the response names it, "no watches or warnings" is not said, and the limit is 3 hours. In the 72 captures
+    checked, 5 storm entries have one (Helene, Erin, Isaias), always together with a wind watch or warning.
