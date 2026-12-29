@@ -15,10 +15,11 @@ search result and active storm. The test, with its rules written before the code
   time is synoptic. The response names the source file and its status: post-storm analysis, or a preliminary working track. It
   says when a missing landfall label carries no information.
 - **Missing values.** Responses count the missing values of each field. Wind radii and the radius of maximum wind are
-  new; a missing radius is never shown as 0. The search says how many points each peak wind and minimum pressure used and left out.
+  new. In best-track files a missing radius is never shown as 0; in working tracks the source does not
+  distinguish the two, and the response says so. The search says how many points each peak wind and minimum pressure used and left out.
 - **Age of an advisory.** The three live tools give the advisory number, issue time, age at retrieval and the limit applied:
   3 hours while the storm has coastal watches or warnings, otherwise 6. They say when an advisory may have been superseded,
-  when its age is unknown, and when NHC's two sources disagree.
+  when its age is unknown, and when NHC's two sources disagree. What cannot be determined is called unknown, with the reason.
 - **Basin.** Every response gives the basin of the storm identifier with its full name.
 
 ### Corrected values
@@ -31,8 +32,14 @@ search result and active storm. The test, with its rules written before the code
 
 - A storm in one of the map-service slots CP2 to CP5 gave an error in the forecast and watches tools.
 - A storm without a public advisory in NHC's file made `nhc_get_active_storms` fail for all storms.
-- A map-service slot that still held another storm returned that storm's values.
-- "No watches or warnings currently in effect" is said only if the advisory is within the age limit and NHC's file agrees.
+- A map-service slot that still held another storm returned that storm's values. Entries are now checked by basin, number,
+  name and season. Entries that are left out are mentioned.
+- "No watches or warnings currently in effect" is said only if NHC's file supports it: the advisory is within the age limit,
+  its map products belong to the same advisory, and they name no watches. Otherwise the response says that it is unknown, and why.
+- An answer of the map service without a list of features was read as "no watches". It is an error now. So is an active-storms file
+  without a list of storms, which was read as "no active tropical cyclones".
+- A page served instead of the best-track file was kept for 12 hours and read as "no such storm". It is an error now, and is not kept.
+- `nhc_get_forecast_track` sorts its points by forecast hour. Before, this worked for whole numbers only, but the map service sends decimals.
 - A best track that is not found because NHC's server failed is no longer reported like a storm that does not exist.
 
 ### Known limits

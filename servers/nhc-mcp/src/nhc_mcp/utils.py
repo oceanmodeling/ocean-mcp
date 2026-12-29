@@ -203,10 +203,10 @@ def parse_storm_id(storm_id: str) -> tuple[str, int, int]:
 
 
 def _positive_int_or_none(value: str) -> int | None:
-    """Parse a wind (kt) or pressure (mb) field; non-positive == missing.
+    """Parse a wind (kt), pressure (mb) or radius of maximum wind (n mi); non-positive == missing.
 
-    Max sustained wind and minimum central pressure are physically strictly
-    positive, so every missing-data sentinel is non-positive: HURDAT2 uses
+    Max sustained wind, minimum central pressure and the radius of maximum wind are physically
+    strictly positive, so every missing-data sentinel is non-positive: HURDAT2 uses
     ``-99`` for missing max wind (~57 records in the 1851-2024 file) and
     ``-999`` for missing pressure; ATCF b-deck uses ``0``. The previous code
     only special-cased ``-999`` (HURDAT2) / empty (b-deck), so ``-99`` and
@@ -593,6 +593,11 @@ def build_track_geojson(
 # ---------------------------------------------------------------------------
 
 
+def entries_of(count: int) -> str:
+    """'1 entry' or '2 entries'."""
+    return f"{count} {'entry' if count == 1 else 'entries'}"
+
+
 def basin_words(storm_id: str) -> str:
     """The basin of an identifier for text, e.g. 'CP (North Central Pacific)'; '' if unknown."""
     code = storm_id.strip().upper()[:2]
@@ -604,16 +609,22 @@ def basin_words(storm_id: str) -> str:
 # ---------------------------------------------------------------------------
 
 
-def handle_nhc_error(e: Exception, context: str = "") -> str:
+def handle_nhc_error(e: Exception, context: str = "", unknown: str = "") -> str:
     """Format an exception into a user-friendly error message with suggestions.
 
     Args:
         e: The exception to handle.
         context: Optional context about what operation was being attempted.
+        unknown: Optional statement of what is not known because of the error.
 
     Returns:
         User-friendly error message string.
     """
+    text = _describe_error(e, context)
+    return f"{text}\n\n{unknown}" if unknown else text
+
+
+def _describe_error(e: Exception, context: str) -> str:
     import httpx
 
     prefix = f"Error during {context}: " if context else "Error: "

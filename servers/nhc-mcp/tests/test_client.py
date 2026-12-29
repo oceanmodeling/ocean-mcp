@@ -241,9 +241,11 @@ async def test_get_hurdat2_cp_maps_to_ep(client):
     respx.get(HURDAT2_INDEX_URL).mock(
         return_value=httpx.Response(200, text=_INDEX_HTML)
     )
-    respx.get(ep_url).mock(return_value=httpx.Response(200, text="EP BODY"))
+    respx.get(ep_url).mock(
+        return_value=httpx.Response(200, text="EP011949, UNNAMED, 0,")
+    )
     text = await client.get_hurdat2("cp")
-    assert text == "EP BODY"
+    assert text == "EP011949, UNNAMED, 0,"
 
 
 @respx.mock
@@ -264,17 +266,21 @@ async def test_hurdat2_cache_expires_and_rediscovers_reissue(client):
             httpx.Response(200, text=f'<a href="{new_file}">new</a>'),
         ]
     )
-    respx.get(old_url).mock(return_value=httpx.Response(200, text="HURDAT2 2024"))
-    respx.get(new_url).mock(return_value=httpx.Response(200, text="HURDAT2 2026"))
+    respx.get(old_url).mock(
+        return_value=httpx.Response(200, text="AL012024, UNNAMED, 0,")
+    )
+    respx.get(new_url).mock(
+        return_value=httpx.Response(200, text="AL012026, UNNAMED, 0,")
+    )
 
     first = await client.get_hurdat2("al")
-    assert first == "HURDAT2 2024"
+    assert first == "AL012024, UNNAMED, 0,"
 
     # Within TTL: served from cache, index/body not hit again.
     again = await client.get_hurdat2("al")
-    assert again == "HURDAT2 2024"
+    assert again == "AL012024, UNNAMED, 0,"
 
     # Force expiry → re-resolve (new filename) + refetch.
     client._hurdat2_cache_time["al"] = time.time() - (HURDAT2_CACHE_TTL_S + 1)
     refreshed = await client.get_hurdat2("al")
-    assert refreshed == "HURDAT2 2026"
+    assert refreshed == "AL012026, UNNAMED, 0,"

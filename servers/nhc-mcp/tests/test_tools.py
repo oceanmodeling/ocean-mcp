@@ -18,6 +18,7 @@ Each tool is tested with:
 from __future__ import annotations
 
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import MagicMock
 
@@ -37,6 +38,11 @@ from nhc_mcp.tools.forecast import (
 from nhc_mcp.tools.history import nhc_get_best_track, nhc_search_storms
 
 FIXTURES_DIR = Path(__file__).parent / "fixtures"
+
+# A best-track file whose only storm matches no search. A file without any storm is an error.
+NO_MATCH = "EP011900,            NOBODY,      0,\n"
+# The rule for "recent" storms depends on the season, so these tests fix the clock.
+SEASON_2026 = datetime(2026, 9, 1, tzinfo=timezone.utc)
 
 
 # ---------------------------------------------------------------------------
@@ -431,6 +437,11 @@ class TestGetStormWatchesWarnings:
     async def test_watches_warnings_no_warnings_in_effect(self, client):
         """When no watches/warnings exist the tool should explain why."""
         storms_fixture = load_json_fixture("active_storms_with_data.json")
+        issue = {"advNum": "012", "issuance": "2024-10-09T15:00:00.000Z"}
+        storms_fixture["activeStorms"][0].update(
+            forecastTrack=issue, windWatchesWarnings=None
+        )
+        client._clock = lambda: datetime(2024, 10, 9, 16, tzinfo=timezone.utc)
         respx.get(CURRENT_STORMS_URL).mock(
             return_value=httpx.Response(200, json=storms_fixture)
         )
@@ -582,7 +593,7 @@ class TestGetBestTrack:
 
     @respx.mock
     @pytest.mark.asyncio
-    async def test_best_track_atcf_for_recent_storm(self, client):
+    async def test_best_track_atcf_for_recent_storm(self):
         """Recent storms should try ATCF B-deck first."""
         # Create a minimal ATCF B-deck fixture
         atcf_text = (
@@ -594,7 +605,7 @@ class TestGetBestTrack:
             return_value=httpx.Response(200, text=atcf_text)
         )
 
-        ctx = make_ctx(client)
+        ctx = make_ctx(NHCClient(clock=lambda: SEASON_2026))
         # Year 2025 is within current_year - 1, so ATCF is tried first
         result = await nhc_get_best_track(
             ctx, storm_id="AL052025", response_format="json"
@@ -607,12 +618,12 @@ class TestGetBestTrack:
 
     @respx.mock
     @pytest.mark.asyncio
-    async def test_best_track_atcf_fallback_to_hurdat2(self, client):
+    async def test_best_track_atcf_fallback_to_hurdat2(self):
         """If ATCF 404s for a recent storm, it should fall back to HURDAT2."""
         # ATCF returns 404
-        respx.get("https://ftp.nhc.noaa.gov/atcf/btk/bal012025.dat").mock(
-            return_value=httpx.Response(404)
-        )
+        working_track = respx.get(
+            "https://ftp.nhc.noaa.gov/atcf/btk/bal012025.dat"
+        ).mock(return_value=httpx.Response(404))
 
         # HURDAT2 has the storm
         hurdat2_text = load_fixture("hurdat2_sample.txt")
@@ -620,11 +631,13 @@ class TestGetBestTrack:
             return_value=httpx.Response(200, text=hurdat2_text)
         )
 
-        ctx = make_ctx(client)
+        ctx = make_ctx(NHCClient(clock=lambda: SEASON_2026))
         # AL012025 will not be found in the 1851 HURDAT2 fixture, so we get "not found"
         result = await nhc_get_best_track(ctx, storm_id="AL012025")
 
         # The ATCF failed and HURDAT2 doesn't have AL012025, so expect not-found
+        assert working_track.called
+        assert "could not be read" not in result  # 404: there is no working track
         assert "No best track data found" in result
 
     @respx.mock
@@ -712,7 +725,9 @@ class TestSearchStorms:
         respx.get(HURDAT2_URLS["al"]).mock(
             return_value=httpx.Response(200, text=hurdat2_text)
         )
-        respx.get(HURDAT2_URLS["ep"]).mock(return_value=httpx.Response(200, text=""))
+        respx.get(HURDAT2_URLS["ep"]).mock(
+            return_value=httpx.Response(200, text=NO_MATCH)
+        )
 
         ctx = make_ctx(client)
         result = await nhc_search_storms(ctx, year=1851)
@@ -729,7 +744,9 @@ class TestSearchStorms:
         respx.get(HURDAT2_URLS["al"]).mock(
             return_value=httpx.Response(200, text=hurdat2_text)
         )
-        respx.get(HURDAT2_URLS["ep"]).mock(return_value=httpx.Response(200, text=""))
+        respx.get(HURDAT2_URLS["ep"]).mock(
+            return_value=httpx.Response(200, text=NO_MATCH)
+        )
 
         ctx = make_ctx(client)
         result = await nhc_search_storms(ctx, year=1851, response_format="json")
@@ -749,7 +766,9 @@ class TestSearchStorms:
         respx.get(HURDAT2_URLS["al"]).mock(
             return_value=httpx.Response(200, text=hurdat2_text)
         )
-        respx.get(HURDAT2_URLS["ep"]).mock(return_value=httpx.Response(200, text=""))
+        respx.get(HURDAT2_URLS["ep"]).mock(
+            return_value=httpx.Response(200, text=NO_MATCH)
+        )
 
         ctx = make_ctx(client)
         result = await nhc_search_storms(ctx, year=1851, response_format="json")
@@ -784,7 +803,7 @@ class TestSearchStorms:
             return_value=httpx.Response(200, text=hurdat2_text)
         )
         ep_route = respx.get(HURDAT2_URLS["ep"]).mock(
-            return_value=httpx.Response(200, text="")
+            return_value=httpx.Response(200, text=NO_MATCH)
         )
 
         ctx = make_ctx(client)
@@ -801,7 +820,9 @@ class TestSearchStorms:
         respx.get(HURDAT2_URLS["al"]).mock(
             return_value=httpx.Response(200, text=hurdat2_text)
         )
-        respx.get(HURDAT2_URLS["ep"]).mock(return_value=httpx.Response(200, text=""))
+        respx.get(HURDAT2_URLS["ep"]).mock(
+            return_value=httpx.Response(200, text=NO_MATCH)
+        )
 
         ctx = make_ctx(client)
         # Only AL041851 peaks at 100kt in the sample; AL011851 peaks at 80kt
@@ -823,7 +844,9 @@ class TestSearchStorms:
         respx.get(HURDAT2_URLS["al"]).mock(
             return_value=httpx.Response(200, text=hurdat2_text)
         )
-        respx.get(HURDAT2_URLS["ep"]).mock(return_value=httpx.Response(200, text=""))
+        respx.get(HURDAT2_URLS["ep"]).mock(
+            return_value=httpx.Response(200, text=NO_MATCH)
+        )
 
         ctx = make_ctx(client)
         result = await nhc_search_storms(ctx, name="NONEXISTENT")
@@ -839,7 +862,9 @@ class TestSearchStorms:
         respx.get(HURDAT2_URLS["al"]).mock(
             return_value=httpx.Response(200, text=hurdat2_text)
         )
-        respx.get(HURDAT2_URLS["ep"]).mock(return_value=httpx.Response(200, text=""))
+        respx.get(HURDAT2_URLS["ep"]).mock(
+            return_value=httpx.Response(200, text=NO_MATCH)
+        )
 
         ctx = make_ctx(client)
         result = await nhc_search_storms(
@@ -859,7 +884,9 @@ class TestSearchStorms:
         respx.get(HURDAT2_URLS["al"]).mock(
             return_value=httpx.Response(200, text=hurdat2_text)
         )
-        respx.get(HURDAT2_URLS["ep"]).mock(return_value=httpx.Response(200, text=""))
+        respx.get(HURDAT2_URLS["ep"]).mock(
+            return_value=httpx.Response(200, text=NO_MATCH)
+        )
 
         ctx = make_ctx(client)
         # Search for UNNAMED storms in 1851 — there are multiple
@@ -879,7 +906,9 @@ class TestSearchStorms:
     async def test_search_hurdat2_http_error(self, client):
         """An HTTP error fetching HURDAT2 should be caught and reported."""
         respx.get(HURDAT2_URLS["al"]).mock(return_value=httpx.Response(500))
-        respx.get(HURDAT2_URLS["ep"]).mock(return_value=httpx.Response(200, text=""))
+        respx.get(HURDAT2_URLS["ep"]).mock(
+            return_value=httpx.Response(200, text=NO_MATCH)
+        )
 
         ctx = make_ctx(client)
         result = await nhc_search_storms(ctx, year=1851)
@@ -967,7 +996,7 @@ class TestEdgeCases:
     async def test_best_track_east_pacific_uses_ep_hurdat2(self, client):
         """An EP storm should fetch the East Pacific HURDAT2 file."""
         ep_route = respx.get(HURDAT2_URLS["ep"]).mock(
-            return_value=httpx.Response(200, text="")
+            return_value=httpx.Response(200, text=NO_MATCH)
         )
 
         ctx = make_ctx(client)
@@ -1029,7 +1058,9 @@ class TestEdgeCases:
         respx.get(HURDAT2_URLS["al"]).mock(
             return_value=httpx.Response(200, text=katrina_hurdat2)
         )
-        respx.get(HURDAT2_URLS["ep"]).mock(return_value=httpx.Response(200, text=""))
+        respx.get(HURDAT2_URLS["ep"]).mock(
+            return_value=httpx.Response(200, text=NO_MATCH)
+        )
 
         ctx = make_ctx(client)
         result = await nhc_search_storms(ctx, name="KATRINA", response_format="json")
@@ -1050,7 +1081,9 @@ class TestEdgeCases:
         respx.get(HURDAT2_URLS["al"]).mock(
             return_value=httpx.Response(200, text=katrina_hurdat2)
         )
-        respx.get(HURDAT2_URLS["ep"]).mock(return_value=httpx.Response(200, text=""))
+        respx.get(HURDAT2_URLS["ep"]).mock(
+            return_value=httpx.Response(200, text=NO_MATCH)
+        )
 
         ctx = make_ctx(client)
         result = await nhc_search_storms(ctx, name="katrina", response_format="json")

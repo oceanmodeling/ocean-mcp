@@ -67,19 +67,26 @@ def show(moment: datetime) -> str:
     return moment.strftime("%Y-%m-%d %H:%M UTC")
 
 
+_NUMBER = re.compile(r"0*([1-9][0-9]{0,2}[A-Z]?)(?:\.0)?")
+
+
 def plain_number(value: object) -> str | None:
-    """An advisory number without leading zeros: '013a' and '13A' are the same."""
-    text = str(value if value is not None else "").strip().upper().lstrip("0")
-    return text or None
+    """An advisory number without leading zeros: '013a' and '13A' are the same.
+
+    None for anything that is not one to three digits with an optional letter, the form that NHC
+    documents. Such a text is not repeated as a number and does not stop the whole response.
+    """
+    match = _NUMBER.fullmatch(str(value if value is not None else "").strip().upper())
+    return match[1] if match else None
 
 
 def read_iso(value: object) -> datetime | None:
     """An issue time of the active-storms file, e.g. '2026-09-28T15:00:00.000Z'."""
     try:
         moment = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
-    except ValueError:
+        return moment.astimezone(timezone.utc) if moment.tzinfo else None
+    except (ValueError, OverflowError):
         return None
-    return moment.astimezone(timezone.utc) if moment.tzinfo else None
 
 
 def read_local(value: object) -> datetime | None:
@@ -102,9 +109,9 @@ def read_local(value: object) -> datetime | None:
     try:
         local = datetime.strptime(f"{year} {month} {day}", "%Y %b %d")
         local = local.replace(hour=hours, minute=int(minute), tzinfo=timezone.utc)
-    except ValueError:
+        return local - timedelta(hours=ZONES[zone])
+    except (ValueError, OverflowError):
         return None
-    return local - timedelta(hours=ZONES[zone])
 
 
 def from_file(entry: dict | None) -> Advisory | None:
@@ -129,37 +136,47 @@ def differ(a: Advisory, b: Advisory) -> bool:
     return bool(numbers or times)
 
 
+def order(advisory: Advisory) -> tuple[int, str] | None:
+    """Number and letter, so that 13 < 13A < 14; None if the number cannot be read."""
+    if not advisory.number:
+        return None
+    digits = advisory.number.rstrip("ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+    return int(digits), advisory.number[len(digits) :]
+
+
+def is_later(a: Advisory, b: Advisory) -> bool:
+    """Whether ``a`` came after ``b``, by its number or by its issue time.
+
+    Either is enough: a number can be unreadable, and a corrected advisory can keep its number.
+    """
+    by_number = bool(order(a) and order(b) and order(a) > order(b))
+    by_time = bool(a.issued and b.issued and a.issued > b.issued)
+    return by_number or by_time
+
+
 def differ_in_file(public: Advisory, forecast: Advisory) -> bool:
-    """The same for the public and the forecast advisory of one storm.
+    """Whether the public and the forecast advisory of one storm do not belong together.
 
     An intermediate public advisory (18A) beside the forecast advisory 18 is normal, because
     intermediate advisories do not renew the forecast advisory.
     """
-    if public.number != forecast.number and (
-        base_number(public) == base_number(forecast) is not None
-    ):
+    a, b = order(public), order(forecast)
+    if a and b and a != b and a[0] == b[0]:
         return False
     return differ(public, forecast)
 
 
-def base_number(advisory: Advisory) -> int | None:
-    """The number without the letter of an intermediate advisory: 13 for '13A'."""
-    digits = (advisory.number or "").rstrip("ABCDEFGH")
-    return int(digits) if digits.isdigit() else None
-
-
 def later_in_file(shown: Advisory, storm: dict) -> Advisory | None:
-    """A later advisory that the active-storms file already lists for this storm, if any.
+    """The latest advisory of the active-storms file that came after the one shown, if any.
 
-    NHC does not renew all products in the same minute. The number decides; an intermediate
-    advisory is not later than the regular one of the same number.
+    NHC does not renew all products in the same minute.
     """
     entries = (from_file(storm.get(n)) for n in ("publicAdvisory", "forecastAdvisory"))
-    mine = base_number(shown)
-    later = [
-        a for a in entries if a and mine is not None and (base_number(a) or 0) > mine
-    ]
-    return max(later, key=lambda a: base_number(a) or 0, default=None)
+    later = [a for a in entries if a and is_later(a, shown)]
+    start = datetime.min.replace(tzinfo=timezone.utc)
+    return max(
+        later, key=lambda a: (a.issued or start, order(a) or (0, "")), default=None
+    )
 
 
 def limit_of(watches_in_effect: bool) -> int:
@@ -218,14 +235,20 @@ def supersede(block: dict) -> None:
         block["status"] = "may_be_superseded"
 
 
-def advisory_lines(block: dict, now: datetime) -> list[str]:
-    """Issue time and age of an advisory for markdown."""
+def shown_values(block: dict, now: datetime) -> tuple[str, str]:
+    """Issue time and age of an advisory as text."""
     issued = read_iso(block["issued_at"]) if block["issued_at"] else None
     age = "unknown"
     if issued and block["age_hours"] is not None:
         # From the times, not from the rounded value. Adding 0 turns -0.0 into 0.0.
         age = f"{round((now - issued).total_seconds() / 3600, 1) + 0:.1f} h"
+    return show(issued) if issued else "not readable", age
+
+
+def advisory_lines(block: dict, now: datetime) -> list[str]:
+    """Issue time and age of an advisory for markdown."""
+    issued, age = shown_values(block, now)
     return [
-        f"Issued: {show(issued) if issued else 'not readable'}",
+        f"Issued: {issued}",
         f"Age at retrieval: {age}",
     ]

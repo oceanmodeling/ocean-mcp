@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Literal
 
@@ -19,18 +21,20 @@ from ..advisory import (
     later_in_file,
     limit_of,
     limit_reason,
+    order,
     plain_number,
     read_local,
     show,
     supersede,
 )
-from ..client import NHCClient
+from ..client import NHC_SITE, NHCClient
 from ..server import mcp
 from ..statements import BASIN_NAMES
 from ..utils import (
     basin_words,
     build_track_geojson,
     dump_json,
+    entries_of,
     format_tabular_data,
     get_arcgis_layer_id,
     handle_nhc_error,
@@ -56,49 +60,142 @@ def _pressure(value: object) -> object:
         return value
 
 
-async def _find_active(client: NHCClient, storm_id: str) -> dict | None:
-    """The entry of the active-storms file for a storm ID (e.g. 'AL052024')."""
-    for storm in await client.get_active_storms():
-        # NHC CurrentStorms.json uses "id" field like "al052024"
-        if str(storm.get("id") or "").upper() == storm_id.strip().upper():
-            return storm
-    return None
+def _hour(row: dict) -> float:
+    """The forecast hour of a row; the map service sends it as a decimal number (12.0)."""
+    try:
+        return float(row["tau"])
+    except (TypeError, ValueError):
+        return math.inf  # unreadable: last
 
 
-def _attributes_of(data: dict, storm_id: str) -> tuple[list[dict], str]:
-    """The features of a layer that belong to the storm, and the name of another storm in it.
+async def _find_active(
+    client: NHCClient, storm_id: str
+) -> tuple[dict | None, list[str]]:
+    """The entry of the active-storms file for a storm ID (e.g. 'AL052024'), and doubts about it."""
+    storms, unreadable = await client.get_storms_file()
+    wanted = storm_id.strip().upper()
+    # NHC CurrentStorms.json uses "id" field like "al052024"
+    found = [s for s in storms if str(s.get("id") or "").upper() == wanted]
+    if not found:
+        unreadable += sum(not s.get("id") for s in storms)
+        doubt = (
+            f"{entries_of(unreadable)} of NHC's active-storms file could not be read, so it is "
+            "unknown whether this storm is active."
+        )
+        return None, [doubt] if unreadable else []
+    if len(found) == 1:
+        return found[0], []
+    start = datetime.min.replace(tzinfo=timezone.utc)
+    latest = max(
+        found,
+        key=lambda s: max(
+            (a.issued for a in _advisories(s) if a.issued), default=start
+        ),
+    )
+    return latest, [
+        f"NHC's active-storms file lists this storm {len(found)} times. The entry with the "
+        "latest advisory is used."
+    ]
 
-    The map service reuses its slots. A slot can still hold an earlier storm, which must not
-    be returned for the one that was asked for. Each feature names its storm by basin and number.
+
+def _advisories(storm: dict) -> list[Advisory]:
+    found = (from_file(storm.get(n)) for n in ("publicAdvisory", "forecastAdvisory"))
+    return [a for a in found if a]
+
+
+@dataclass(frozen=True)
+class _Layer:
+    """The features of a map-service layer, sorted by the storm that they belong to."""
+
+    mine: list[dict]  # attributes and geometry of the storm that was asked for
+    others: tuple[str, ...]  # names of other storms in the slot
+    unnamed: int  # features that do not say to which storm they belong
+
+    @property
+    def left_out(self) -> str:
+        """What was not returned, and why; '' if nothing."""
+        parts = []
+        if self.others:
+            parts.append(
+                f"the map service still has another storm in this slot: {', '.join(self.others)}"
+            )
+        if self.unnamed:
+            parts.append(
+                f"{entries_of(self.unnamed)} of the map service without the name of a storm"
+            )
+        return "; ".join(parts)
+
+
+def _layer_of(data: dict, storm_id: str, name: object) -> _Layer:
+    """Take only the features that belong to the storm.
+
+    The map service reuses its slots. A slot can still hold an earlier storm, which must not be
+    returned for the one that was asked for. A feature names its storm by basin, number and name,
+    and its advisory date gives the season. One readable part that contradicts is enough to reject
+    it. If basin or number is missing, the name must agree.
     """
-    basin, number, _ = parse_storm_id(storm_id)
-    mine, other = [], ""
-    for feature in data.get("features", []):
-        attrs = feature.get("attributes") or {}
+    basin, number, year = parse_storm_id(storm_id)
+    mine, others, unnamed = [], [], 0
+    for feature in data["features"]:
+        attrs = feature.get("attributes") if isinstance(feature, dict) else None
+        if not isinstance(attrs, dict):
+            unnamed += 1
+            continue
+        code = str(attrs.get("basin") or "").strip().upper()
+        code = code if code in BASIN_NAMES else ""
         try:
-            named = (str(attrs["basin"]).lower(), int(float(attrs["stormnum"])))
-        except (KeyError, TypeError, ValueError):
-            named = (basin, number)  # not named: nothing speaks against it
-        if named == (basin, number):
-            mine.append(feature)
+            count = int(float(attrs.get("stormnum")))
+        except (TypeError, ValueError, OverflowError):
+            count = None
+        issued = read_local(attrs.get("advdate"))
+        seasons = (year, year + 1)  # a storm can cross New Year
+        label = str(attrs.get("stormname") or "").strip()
+        if (
+            (code and code != basin.upper())
+            or (count is not None and count != number)
+            or (issued and issued.year not in seasons)
+        ):
+            which = f"{code or '??'}{'??' if count is None else f'{count:02d}'}"
+            when = f", {issued.year}" if issued and issued.year not in seasons else ""
+            others.append(f"{which} ({label or 'no name'}{when})")
+        elif (code and count is not None) or (
+            name and str(name).strip().upper() in label.upper()
+        ):
+            mine.append({"attributes": attrs, "geometry": feature.get("geometry")})
         else:
-            other = f"{named[0].upper()}{named[1]:02d} ({attrs.get('stormname')})"
-    return mine, other
+            unnamed += 1
+    return _Layer(mine, tuple(dict.fromkeys(others)), unnamed)
+
+
+def _advisory_of(row: dict) -> Advisory:
+    return Advisory(plain_number(row["advisnum"]), read_local(row["advdate"]))
 
 
 def _shown_advisories(rows: list[dict]) -> list[Advisory]:
     """The different advisories of the rows of a layer, the doubtful and the oldest first."""
-    found = {
-        Advisory(plain_number(r["advisnum"]), read_local(r["advdate"])) for r in rows
-    }
     start = datetime.min.replace(tzinfo=timezone.utc)
-    return sorted(found, key=lambda a: (a.issued or start, a.number or ""))
+    return sorted(
+        {_advisory_of(r) for r in rows},
+        key=lambda a: (a.issued or start, order(a) or (0, "")),
+    )
 
 
-def _not_active(client: NHCClient, storm_id: str, advice: str) -> str:
+def _incomplete(layer: _Layer) -> list[str]:
+    """The statement that goes with a response from which entries were left out."""
+    if not layer.left_out:
+        return []
+    return [
+        f"This list may be incomplete: {layer.left_out}. These entries are not shown."
+    ]
+
+
+def _not_active(
+    client: NHCClient, storm_id: str, doubts: list[str], advice: str
+) -> str:
     basin = basin_words(storm_id)
     return (
         f"Storm '{storm_id}' not found among active storms.\n\n"
+        f"{''.join(f'{d} ' for d in doubts)}"
         f"{f'Basin of the identifier: {basin}. ' if basin else ''}"
         f"Retrieved: {show(client.now())}.\n\n{advice}"
     )
@@ -134,8 +231,8 @@ def _live_metadata(
     if shown is None and listed is not None:
         statements.insert(
             0,
-            "Number and issue time are those of NHC's active-storms file; the map service "
-            "has no data for this storm.",
+            "Number and issue time are those of NHC's active-storms file, not of the map "
+            "service.",
         )
     if watches and block["status"] == "may_be_superseded":
         statements.append("Watches and warnings may have changed or ended since then.")
@@ -152,8 +249,8 @@ def _live_metadata(
             f"{', '.join(a.words() for a in shown_all)}. The oldest is described here."
         )
     later = later_in_file(described, storm)
-    if later and block["status"] != "age_unknown":
-        if block["status"] == "within_limit" or later != listed:
+    if later:
+        if block["status"] != "may_be_superseded" or later != listed:
             statements.append(
                 f"NHC's active-storms file already lists {later.words()}, so this one may "
                 "have been superseded."
@@ -203,12 +300,54 @@ def _live_lines(meta: dict, now: datetime) -> tuple[list[str], list[str]]:
 def _no_slot(storm_id: str) -> str:
     return (
         f"Storm {storm_id} is in NHC's active-storms file, but the file gives no slot "
-        "(binNumber) of the map service for it, so the map service cannot be asked."
+        "(binNumber) of the map service for it, so the map service was not asked."
     )
 
 
-def _other_storm(other: str) -> str:
-    return f"The map service still has another storm in this slot: {other}."
+def _why_watches_are_unknown(
+    storm: dict, meta: dict, layer: _Layer | None
+) -> list[str]:
+    """The reasons why an empty watch layer does not mean that there are no watches.
+
+    An empty list if there is none: then NHC's file says so too, for the advisory in question.
+    """
+    reasons = []
+    if layer is None:
+        reasons.append(
+            "NHC's active-storms file gives no slot of the map service for it"
+        )
+    elif layer.left_out:
+        reasons.append(layer.left_out)
+    if storm.get("windWatchesWarnings") is not None:
+        reasons.append(f"NHC's active-storms file names {_watch_entry(storm)} for it")
+    elif "windWatchesWarnings" not in storm:
+        reasons.append("NHC's active-storms file has no entry on watches and warnings")
+    public = from_file(storm.get("publicAdvisory"))
+    if public is None:
+        reasons.append("NHC's active-storms file has no public advisory for it")
+    else:
+        # NHC adds the map products after the public advisory. Until then their entries,
+        # also an empty one, say nothing about the new advisory.
+        track = from_file(storm.get("forecastTrack"))
+        if track is None or track.number is None or track.number != public.number:
+            state = f"of {track.words()}" if track else "missing"
+            reasons.append(
+                f"the map products in NHC's active-storms file are {state}, while the public "
+                f"advisory is {public.words()}"
+            )
+    status = meta["advisory"]["status"]
+    if status == "age_unknown":
+        reasons.append("the age of the advisory cannot be determined")
+    elif status == "may_be_superseded":
+        reasons.append("the advisory may have been superseded")
+    return reasons
+
+
+def _watches_unknown(storm_id: str, reasons: list[str]) -> str:
+    return (
+        f"It is unknown whether watches or warnings are in effect for storm {storm_id}, "
+        f"because {'; '.join(reasons)}. Read NHC's public advisory: {NHC_SITE}."
+    )
 
 
 def _empty_layer(meta: dict, now: datetime, text: str) -> str:
@@ -255,11 +394,12 @@ async def nhc_get_forecast_track(
         client = _get_client(ctx)
 
         # Resolve storm_id to binNumber via active storms
-        storm = await _find_active(client, storm_id)
+        storm, doubts = await _find_active(client, storm_id)
         if storm is None:
             return _not_active(
                 client,
                 storm_id,
+                doubts,
                 "Use nhc_get_active_storms to see currently active cyclones. "
                 "For historical storms, use nhc_get_best_track instead.",
             )
@@ -267,6 +407,7 @@ async def nhc_get_forecast_track(
         if not bin_number:
             now = client.now()
             meta = _live_metadata(storm_id, storm, [], now, _TRACK_ENTRIES)
+            meta["statements"] = doubts + meta["statements"]
             return _empty_layer(meta, now, _no_slot(storm_id))
 
         # Query Forecast Points layer
@@ -274,19 +415,20 @@ async def nhc_get_forecast_track(
         data = await client.query_arcgis_layer(layer_id)
         now = client.now()
 
-        features, other = _attributes_of(data, storm_id)
-        if not features:
+        layer = _layer_of(data, storm_id, storm.get("name"))
+        if not layer.mine:
             meta = _live_metadata(storm_id, storm, [], now, _TRACK_ENTRIES)
+            meta["statements"] = doubts + meta["statements"]
+            why = layer.left_out or "the map service has none, it may be in preparation"
             return _empty_layer(
                 meta,
                 now,
-                f"No forecast data available for storm {storm_id} (bin {bin_number}). "
-                + (_other_storm(other) if other else "It may be in preparation."),
+                f"No forecast data available for storm {storm_id} (bin {bin_number}): {why}.",
             )
 
         rows = []
-        for feat in features:
-            attrs = feat.get("attributes", {})
+        for feat in layer.mine:
+            attrs = feat["attributes"]
             geom = feat.get("geometry") or {}
             row = {
                 "stormname": attrs.get("stormname", ""),
@@ -306,11 +448,13 @@ async def nhc_get_forecast_track(
             rows.append(row)
 
         # Sort by forecast tau (hour)
-        rows.sort(key=lambda r: int(r["tau"]) if str(r["tau"]).isdigit() else 0)
+        rows.sort(key=_hour)
 
-        meta = _live_metadata(
-            storm_id, storm, _shown_advisories(rows), now, _TRACK_ENTRIES
-        )
+        advisories = _shown_advisories(rows)
+        # The row of the advisory that is described, so that number, date and age belong together
+        first = next(r for r in rows if _advisory_of(r) == advisories[0])
+        meta = _live_metadata(storm_id, storm, advisories, now, _TRACK_ENTRIES)
+        meta["statements"] += doubts + _incomplete(layer)
         absent = sum(r["mslp"] in (None, "") for r in rows)
         meta["missing_values"] = {"points": len(rows), "mslp": absent}
         if absent:
@@ -337,7 +481,7 @@ async def nhc_get_forecast_track(
                     "storm_id": storm_id,
                     "stormname": rows[0].get("stormname", ""),
                     "track_type": "forecast_track",
-                    "advisory": rows[0].get("advisnum", ""),
+                    "advisory": first["advisnum"],
                 },
                 point_property_keys=[
                     "tau",
@@ -355,8 +499,8 @@ async def nhc_get_forecast_track(
 
         metadata = [
             f"Storm: {storm_id}",
-            f"Advisory: {rows[0].get('advisnum', 'N/A')}",
-            f"Date: {rows[0].get('advdate', 'N/A')}",
+            f"Advisory: {first['advisnum']}",
+            f"Date: {first['advdate']}",
             *head,
         ]
 
@@ -381,7 +525,11 @@ async def nhc_get_forecast_track(
         )
 
     except Exception as e:
-        return handle_nhc_error(e, "fetching forecast track")
+        return handle_nhc_error(
+            e,
+            "fetching forecast track",
+            f"The forecast of storm {storm_id} is unknown to this tool. See {NHC_SITE}.",
+        )
 
 
 @mcp.tool(
@@ -415,45 +563,44 @@ async def nhc_get_storm_watches_warnings(
     try:
         client = _get_client(ctx)
 
-        storm = await _find_active(client, storm_id)
+        storm, doubts = await _find_active(client, storm_id)
         if storm is None:
             return _not_active(
                 client,
                 storm_id,
+                doubts,
                 "Use nhc_get_active_storms to see currently active cyclones.",
             )
         bin_number = storm.get("binNumber")
         if not bin_number:
             now = client.now()
             meta = _live_metadata(storm_id, storm, [], now, _WATCH_ENTRIES)
-            return _empty_layer(meta, now, _no_slot(storm_id))
+            meta["statements"] = doubts + meta["statements"]
+            reasons = _why_watches_are_unknown(storm, meta, None)
+            return _empty_layer(meta, now, _watches_unknown(storm_id, reasons))
 
         layer_id = get_arcgis_layer_id(bin_number, "watch_warning")
         data = await client.query_arcgis_layer(layer_id)
         now = client.now()
 
-        features, other = _attributes_of(data, storm_id)
-        if not features:
+        layer = _layer_of(data, storm_id, storm.get("name"))
+        if not layer.mine:
             meta = _live_metadata(storm_id, storm, [], now, _WATCH_ENTRIES, watches=0)
-            sure = meta["advisory"]["status"] == "within_limit"
-            if sure and not meta["sources_disagree"] and not other:
+            meta["statements"] = doubts + meta["statements"]
+            reasons = _why_watches_are_unknown(storm, meta, layer)
+            if reasons:
+                text = _watches_unknown(storm_id, reasons)
+            else:
                 text = (
                     f"No watches or warnings currently in effect for storm {storm_id}."
                     "\n\nWatches/warnings may not yet be issued, or the storm may be "
                     "too weak or too far from land."
                 )
-            else:  # the empty layer says nothing certain then, and no reason is guessed
-                text = (
-                    f"No watches or warnings in the map service for storm {storm_id}. "
-                    "This does not mean that there are none: read NHC's public advisory."
-                )
-                if other:
-                    text += f" {_other_storm(other)}"
             return _empty_layer(meta, now, text)
 
         rows = []
-        for feat in features:
-            attrs = feat.get("attributes", {})
+        for feat in layer.mine:
+            attrs = feat["attributes"]
             row = {
                 "stormname": attrs.get("stormname", ""),
                 "tcww": attrs.get("tcww", ""),
@@ -463,14 +610,12 @@ async def nhc_get_storm_watches_warnings(
             }
             rows.append(row)
 
+        advisories = _shown_advisories(rows)
+        first = next(r for r in rows if _advisory_of(r) == advisories[0])
         meta = _live_metadata(
-            storm_id,
-            storm,
-            _shown_advisories(rows),
-            now,
-            _WATCH_ENTRIES,
-            watches=len(rows),
+            storm_id, storm, advisories, now, _WATCH_ENTRIES, watches=len(rows)
         )
+        meta["statements"] += doubts + _incomplete(layer)
 
         if response_format == "json":
             return dump_json(
@@ -487,7 +632,7 @@ async def nhc_get_storm_watches_warnings(
         head, notes = _live_lines(meta, now)
         metadata = [
             f"Storm: {storm_id}",
-            f"Advisory: {rows[0].get('advisnum', 'N/A')}",
+            f"Advisory: {first['advisnum']}",
             *head,
         ]
 
@@ -509,4 +654,9 @@ async def nhc_get_storm_watches_warnings(
         )
 
     except Exception as e:
-        return handle_nhc_error(e, "fetching watches/warnings")
+        return handle_nhc_error(
+            e,
+            "fetching watches/warnings",
+            f"It is unknown whether watches or warnings are in effect for storm {storm_id}. "
+            f"Read NHC's public advisory: {NHC_SITE}.",
+        )

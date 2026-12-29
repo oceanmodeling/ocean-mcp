@@ -8,7 +8,6 @@ from mcp.types import ToolAnnotations
 
 from ..advisory import (
     Advisory,
-    advisory_lines,
     assess,
     differ_in_file,
     first_of,
@@ -19,12 +18,13 @@ from ..advisory import (
     limit_reason,
     read_iso,
     show,
+    shown_values,
     supersede,
 )
-from ..client import CURRENT_STORMS_URL, NHCClient
+from ..client import CURRENT_STORMS_URL, NHC_SITE, NHCClient
 from ..server import mcp
 from ..statements import BASIN_NAMES
-from ..utils import dump_json, format_tabular_data, handle_nhc_error
+from ..utils import dump_json, entries_of, format_tabular_data, handle_nhc_error
 
 
 def _get_client(ctx: Context) -> NHCClient:
@@ -95,8 +95,21 @@ async def nhc_get_active_storms(
     """
     try:
         client = _get_client(ctx)
-        storms = await client.get_active_storms()
+        storms, unreadable = await client.get_storms_file()
         now = client.now()
+        incomplete = (
+            f"{entries_of(unreadable)} of NHC's active-storms file could not be read, so this "
+            f"list is incomplete. See {NHC_SITE}."
+            if unreadable
+            else ""
+        )
+
+        if not storms and unreadable:
+            return (
+                "## Active Tropical Cyclones\n\n"
+                f"It is unknown whether tropical cyclones are active. {incomplete}\n\n"
+                f"Retrieved: {show(now)} from {CURRENT_STORMS_URL}"
+            )
 
         if not storms:
             return (
@@ -128,6 +141,7 @@ async def nhc_get_active_storms(
 
         limits = sorted({r["advisory"]["age_limit_hours"] for r in rows})
         reasons = [limit_reason(limit) for limit in limits]
+        warnings = [incomplete] if incomplete else []
 
         if response_format == "json":
             return dump_json(
@@ -135,7 +149,11 @@ async def nhc_get_active_storms(
                     "active_storms": rows,
                     "count": len(rows),
                     "retrieved_at": iso(now),
-                    "metadata": {"source": CURRENT_STORMS_URL, "age_limits": reasons},
+                    "metadata": {
+                        "source": CURRENT_STORMS_URL,
+                        "age_limits": reasons,
+                        "statements": warnings,
+                    },
                 }
             )
 
@@ -143,11 +161,8 @@ async def nhc_get_active_storms(
             f"- {row['name']}: {text}" for row in rows for text in row["statements"]
         ]
         for row in rows:
-            issued, age = (
-                x.split(": ", 1)[1] for x in advisory_lines(row["advisory"], now)
-            )
             row["_number"] = row["advisory"]["number"] or "not given"
-            row["_issued"], row["_age"] = issued, age
+            row["_issued"], row["_age"] = shown_values(row["advisory"], now)
             row["_limit"] = f"{row['advisory']['age_limit_hours']} h"
 
         columns = [
@@ -172,8 +187,12 @@ async def nhc_get_active_storms(
             title="Active Tropical Cyclones",
             metadata_lines=[f"Retrieved: {show(now)}"],
             count_label="active storms",
-            notes=[*notes, *(f"- {r}" for r in reasons)],
+            notes=[*(f"- {w}" for w in warnings), *notes, *(f"- {r}" for r in reasons)],
         )
 
     except Exception as e:
-        return handle_nhc_error(e, "fetching active storms")
+        return handle_nhc_error(
+            e,
+            "fetching active storms",
+            f"It is unknown whether tropical cyclones are active. See {NHC_SITE}.",
+        )

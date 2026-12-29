@@ -27,7 +27,7 @@ MCP server providing AI assistants with access to National Hurricane Center (NHC
 ## What the responses tell you about the data
 
 Since 0.2.0 every response carries the information that is needed to read its values correctly. It is in `metadata`
-(JSON and GeoJSON) and above the table (markdown).
+(JSON and GeoJSON) and above the table (markdown). In the JSON list of active storms it is in the entry of each storm.
 
 1. **Wind and units.** Winds are maximum sustained surface winds: 1-minute averages at 10 m, in knots. Pressures are in
    millibars, wind radii in nautical miles, times in UTC. The response also gives the precision that NHC documents for that basin and year.
@@ -41,6 +41,8 @@ Since 0.2.0 every response carries the information that is needed to read its va
    NHC issues intermediate advisories every 3 hours and regular ones every 6
    ([user's guide](https://www.nhc.noaa.gov/pdf/NHC_Product_Description.pdf)). If the issue time cannot be read, the age
    is "unknown". If NHC's active-storms file and its map service give different advisories, the response shows both.
+   "No watches or warnings currently in effect" is said only if NHC's file supports it for the same advisory. Otherwise the
+   response says that it is unknown whether watches or warnings are in effect, and why.
 5. **Basin.** The basin is that of the storm identifier: where the storm formed, not where it went. Hurricane Iniki, which struck
    Hawaii, is an East Pacific storm (EP181992).
 

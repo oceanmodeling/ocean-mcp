@@ -1,0 +1,119 @@
+{
+	"activeStorms": [
+		{
+			"id": "al032025",
+			"binNumber": "AT3",
+			"name": "Chantal",
+			"classification": "TS",
+			"intensity": "35",
+			"pressure": "1009",
+			"latitude": "30.9N",
+			"longitude": "79.0W",
+			"latitudeNumeric": 30.9,
+			"longitudeNumeric": -79.0,
+			"movementDir": 5,
+			"movementSpeed": 2,
+			"lastUpdate": "2025-07-05T12:00:00.000Z",
+			"publicAdvisory": {
+				"advNum": "003A",
+				"issuance": "2025-07-05T12:00:00.000Z",
+				"fileUpdateTime": "2025-07-05T14:30:18.698Z",
+				"url": "https://www.nhc.noaa.gov/text/MIATCPAT3.shtml"
+			},
+			"forecastAdvisory": {
+				"advNum": "003",
+				"issuance": "2025-07-05T09:00:00.000Z",
+				"fileUpdateTime": "2025-07-05T14:30:18.698Z",
+				"url": "https://www.nhc.noaa.gov/text/MIATCMAT3.shtml"
+			},
+			"windSpeedProbabilities": {
+				"advNum": "003",
+				"issuance": "2025-07-05T09:00:00.000Z",
+				"fileUpdateTime": "2025-07-05T14:30:18.697Z",
+				"url": "https://www.nhc.noaa.gov/text/MIAPWSAT3.shtml"
+			},
+			"forecastDiscussion": {
+				"advNum": "003",
+				"issuance": "2025-07-05T09:00:00.000Z",
+				"fileUpdateTime": "2025-07-05T14:30:18.698Z",
+				"url": "https://www.nhc.noaa.gov/text/MIATCDAT3.shtml"
+			},
+			"forecastGraphics": {
+				"advNum": "003A",
+				"issuance": "2025-07-05T12:00:00.000Z",
+				"fileUpdateTime": "2025-07-05T11:52:06.039Z",
+				"url": "https://www.nhc.noaa.gov/graphics_at3.shtml"
+			},
+			"forecastTrack": {
+				"advNum": "003A",
+				"issuance": "2025-07-05T12:00:00.000Z",
+				"fileUpdateTime": "2025-07-05T11:52:28.231Z",
+				"zipFile": "https://www.nhc.noaa.gov/gis/forecast/archive/al032025_5day_003A.zip",
+				"kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/AL032025_003Aadv_TRACK.kmz"
+			},
+			"windWatchesWarnings": {
+				"advNum": "003A",
+				"issuance": "2025-07-05T12:00:00.000Z",
+				"fileUpdateTime": "2025-07-05T11:52:28.231Z",
+				"zipFile": "https://www.nhc.noaa.gov/gis/forecast/archive/al032025_5day_003A.zip",
+				"kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/AL032025_003Aadv_WW.kmz"
+			},
+			"trackCone": {
+				"advNum": "003A",
+				"issuance": "2025-07-05T12:00:00.000Z",
+				"fileUpdateTime": "2025-07-05T11:52:28.231Z",
+				"zipFile": "https://www.nhc.noaa.gov/gis/forecast/archive/al032025_5day_003A.zip",
+				"kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/AL032025_003Aadv_CONE.kmz"
+			},
+			"initialWindExtent": {
+				"advNum": "003A",
+				"issuance": "2025-07-05T12:00:00.000Z",
+				"fileUpdateTime": "2025-07-05T11:52:37.099Z",
+				"zipFile": "https://www.nhc.noaa.gov/gis/forecast/archive/al032025_fcst_003A.zip",
+				"kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/AL032025_initialradii_003Aadv.kmz"
+			},
+			"forecastWindRadiiGIS": {
+				"advNum": "003A",
+				"issuance": "2025-07-05T12:00:00.000Z",
+				"fileUpdateTime": "2025-07-05T11:52:37.099Z",
+				"zipFile": "https://www.nhc.noaa.gov/gis/forecast/archive/al032025_fcst_003A.zip",
+				"kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/AL032025_forecastradii_003Aadv.kmz"
+			},
+			"bestTrackGIS": {
+				"issuance": "2025-07-05T06:00:00.000Z",
+				"fileUpdateTime": "2025-07-05T11:52:28.351Z",
+				"zipFile": "https://www.nhc.noaa.gov/gis/best_track/al032025_best_track.zip",
+				"kmzFile": "https://www.nhc.noaa.gov/gis/best_track/al032025_best_track.kmz"
+			},
+			"earliestArrivalTimeTSWindsGIS": {
+				"advNum": "003",
+				"issuance": "2025-07-05T09:00:00.000Z",
+				"fileUpdateTime": "2025-07-05T08:53:56.454Z",
+				"kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/AL032025_003adv_earliest_reasonable_toa_34.kmz"
+			},
+			"mostLikelyTimeTSWindsGIS": {
+				"advNum": "003",
+				"issuance": "2025-07-05T09:00:00.000Z",
+				"fileUpdateTime": "2025-07-05T08:53:56.467Z",
+				"kmzFile": "https://www.nhc.noaa.gov/storm_graphics/api/AL032025_003adv_most_likely_toa_34.kmz"
+			},
+			"windSpeedProbabilitiesGIS": {
+				"issuance": "2025-07-05T06:00:00.000Z",
+				"fileUpdateTime": "2025-07-05T09:21:52.241Z",
+				"zipFile5km": "https://www.nhc.noaa.gov/gis/forecast/archive/2025070506_wsp_120hr5km.zip",
+				"zipFile0p5deg": "https://www.nhc.noaa.gov/gis/forecast/archive/2025070506_wsp_120hrhalfDeg.zip",
+				"kmzFile34kt": "https://www.nhc.noaa.gov/gis/forecast/archive/2025070506_wsp34knt120hr_5km.kmz",
+				"kmzFile50kt": "https://www.nhc.noaa.gov/gis/forecast/archive/2025070506_wsp50knt120hr_5km.kmz",
+				"kmzFile64kt": "https://www.nhc.noaa.gov/gis/forecast/archive/2025070506_wsp64knt120hr_5km.kmz"
+			},
+			"stormSurgeWatchWarningGIS": null,
+			"potentialStormSurgeFloodingGIS": null,
+			"peakSurgeKML": {
+				"advNum": "003A",
+				"issuance": "2025-07-05T12:00:00.000Z",
+				"fileUpdateTime": "2025-07-05T11:52:45.921Z",
+				"peakSurgeKMLFile": "https://www.nhc.noaa.gov/gis/peakSurge/AL032025_PeakStormSurge_003Aadv.kml"
+			}
+		}
+	]
+}

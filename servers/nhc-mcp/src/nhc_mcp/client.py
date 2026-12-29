@@ -36,6 +36,7 @@ _HURDAT2_PATTERNS = {
     "al": re.compile(r"/data/hurdat/(hurdat2-1851-(\d{4})-\d{4,8}\.txt)"),
     "ep": re.compile(r"/data/hurdat/(hurdat2-nepac-1949-(\d{4})-\d{4,8}\.txt)"),
 }
+_HURDAT2_HEADER = re.compile(r"^[A-Z]{2}\d{6},", re.M)
 # Cached HURDAT2 (resolved URL + multi-MB body) is refreshed past this age so
 # a long-running MCP process picks up an annual reissue without a restart.
 # 12 h bounds the staleness window while keeping refetches of a several-MB
@@ -149,13 +150,27 @@ class NHCClient:
         Returns:
             List of active storm dicts. May be empty outside hurricane season.
         """
+        return (await self.get_storms_file())[0]
+
+    async def get_storms_file(self) -> tuple[list[dict], int]:
+        """The storms of CurrentStorms.json, and how many entries could not be read.
+
+        Raises:
+            NHCAPIError: If the file has no list of storms. An empty list means that no storm is
+                active; a missing one does not.
+        """
         client = await self._get_client()
         response = await client.get(CURRENT_STORMS_URL)
         response.raise_for_status()
-        storms = response.json().get("activeStorms", [])
-        if not isinstance(storms, list):
-            raise NHCAPIError("CurrentStorms.json has no list of active storms")
-        return [s for s in storms if isinstance(s, dict)]
+        data = response.json()
+        entries = data.get("activeStorms") if isinstance(data, dict) else None
+        if not isinstance(entries, list):
+            raise NHCAPIError(
+                "NHC's active-storms file has no list of storms. Try again later, or see "
+                f"{NHC_SITE}."
+            )
+        storms = [s for s in entries if isinstance(s, dict)]
+        return storms, len(entries) - len(storms)
 
     async def get_best_track_atcf(self, basin: str, number: int, year: int) -> str:
         """Fetch ATCF B-deck best track data for a specific storm.
@@ -252,6 +267,13 @@ class NHCClient:
         response = await client.get(url)
         response.raise_for_status()
         text = response.text
+        if not _HURDAT2_HEADER.search(text):
+            # E.g. a maintenance page with status 200. It must not be kept for 12 hours and read as
+            # "no such storm".
+            raise NHCAPIError(
+                "NHC's best-track file has no storm in it. Try again later, or see "
+                f"{HURDAT2_INDEX_URL}."
+            )
         self._hurdat2_cache[lookup_basin] = text
         self._hurdat2_cache_time[lookup_basin] = time.time()
         # Kept together with the text: another call may be resolving the URL again.
@@ -278,10 +300,17 @@ class NHCClient:
         response.raise_for_status()
         data = response.json()
 
+        if not isinstance(data, dict):
+            data = {}
         if "error" in data:
             error = data["error"]
             msg = error.get("message", "Unknown ArcGIS error")
             raise NHCAPIError(f"ArcGIS error: {msg}")
+        if not isinstance(data.get("features"), list):
+            raise NHCAPIError(
+                "The map service answered without a list of features. Try again later, or "
+                f"see {NHC_SITE}."
+            )
 
         return data
 

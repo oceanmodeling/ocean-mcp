@@ -1,0 +1,265 @@
+{
+ "what": "All captures of NHC's active-storms file that the Wayback Machine had on 2026-12-28 and that differ in size from an empty list, plus two that turned out to be empty. Original bytes (the 'id_' address), downloaded on 2026-12-28. Five of them are inputs of the frozen rows and stay in data/sources/.",
+ "original_url": "https://www.nhc.noaa.gov/CurrentStorms.json",
+ "captures": [
+  {
+   "captured_at": "2022-06-16T10:30:19+00:00",
+   "file": "captures/CurrentStorms_20220616103019.json",
+   "bytes": 3582,
+   "sha256": "baad80f23a5d3f2951c42dc50db582e9c3143ea226f3d8661ad5a53b249b9846",
+   "url": "https://web.archive.org/web/20220616103019id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2022-08-16T20:17:12+00:00",
+   "file": "captures/CurrentStorms_20220816201712.json",
+   "bytes": 3585,
+   "sha256": "5a6aa1ae8763a10f03a9d0b94cb453a8bf2a64224a62d10b368995d7f98c6960",
+   "url": "https://web.archive.org/web/20220816201712id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2024-09-27T10:38:56+00:00",
+   "file": "captures/CurrentStorms_20240927103856.json",
+   "bytes": 14035,
+   "sha256": "62f778695801c9a5e61bc234b821e94dd3c5fdc6fbf8a7718bbae77317c0bcd9",
+   "url": "https://web.archive.org/web/20240927103856id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2024-09-27T13:04:57+00:00",
+   "file": "captures/CurrentStorms_20240927130457.json",
+   "bytes": 14071,
+   "sha256": "9eb9344d774e45c25e4ed11d408f3efc1698bf6052d7f5e93407270e2d069622",
+   "url": "https://web.archive.org/web/20240927130457id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2025-02-01T19:25:08+00:00",
+   "file": "captures/CurrentStorms_20250201192508.json",
+   "bytes": 24,
+   "sha256": "faea5cf4718512d456018c5081c2b274d7709e4f7f69e4d0bb2556d0d33360d7",
+   "url": "https://web.archive.org/web/20250201192508id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2025-05-29T18:43:33+00:00",
+   "file": "captures/CurrentStorms_20250529184333.json",
+   "bytes": 4260,
+   "sha256": "6943239642c98dc930da6c4af8b66c545a7ab762a6ff3fdeaf06be56af0af5df",
+   "url": "https://web.archive.org/web/20250529184333id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2025-05-30T18:28:28+00:00",
+   "file": "captures/CurrentStorms_20250530182828.json",
+   "bytes": 4260,
+   "sha256": "5303707cdd58185572c50e82e0fefdb3dc288493ea1bbf7eadd6ce7f4b030a1e",
+   "url": "https://web.archive.org/web/20250530182828id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2025-06-10T02:03:11+00:00",
+   "file": "captures/CurrentStorms_20250610020311.json",
+   "bytes": 8494,
+   "sha256": "0794aecd2d6a8761e6c98c07e19def143b9febf51a090363a5b2bfcaa5e73872",
+   "url": "https://web.archive.org/web/20250610020311id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2025-06-10T21:49:12+00:00",
+   "file": "captures/CurrentStorms_20250610214912.json",
+   "bytes": 9217,
+   "sha256": "e19b0a3ddb7fc27020f56436bd0a7b4eedd55e69e3446c2c208745efb0105a82",
+   "url": "https://web.archive.org/web/20250610214912id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2025-06-11T09:11:45+00:00",
+   "file": "captures/CurrentStorms_20250611091145.json",
+   "bytes": 9215,
+   "sha256": "9990c1b282f572c42684f7c454dc02225ee21ca7c54ba6841afe3807647780ae",
+   "url": "https://web.archive.org/web/20250611091145id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2025-06-13T14:49:41+00:00",
+   "file": "captures/CurrentStorms_20250613144941.json",
+   "bytes": 4940,
+   "sha256": "5bf654d28dbcab10c3c88af06d422623e5a701c49d5a61dee97147982af68a86",
+   "url": "https://web.archive.org/web/20250613144941id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2025-06-14T18:09:51+00:00",
+   "file": "captures/CurrentStorms_20250614180951.json",
+   "bytes": 4564,
+   "sha256": "823cf8fc2bc220baf6746593ce4ed4369b326c8442b941ddbc33873152c097d4",
+   "url": "https://web.archive.org/web/20250614180951id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2025-06-17T17:16:36+00:00",
+   "file": "captures/CurrentStorms_20250617171636.json",
+   "bytes": 4544,
+   "sha256": "1327b32ad659d4676c89ed6c4cd53324db41895346a5482ee0310f9bce83dfdb",
+   "url": "https://web.archive.org/web/20250617171636id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2025-06-19T06:14:10+00:00",
+   "file": "captures/CurrentStorms_20250619061410.json",
+   "bytes": 3949,
+   "sha256": "f1da0c80aa1a481015ab12009f07bbd495338aa5027c3b6ccb2cd09006a34005",
+   "url": "https://web.archive.org/web/20250619061410id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2025-07-02T11:00:52+00:00",
+   "file": "captures/CurrentStorms_20250702110052.json",
+   "bytes": 4549,
+   "sha256": "bb2f47414794dad429d6bde3018f30f748bad85cc5fd73e92d9db05c72e1c432",
+   "url": "https://web.archive.org/web/20250702110052id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2025-07-05T14:49:39+00:00",
+   "file": "captures/CurrentStorms_20250705144939.json",
+   "bytes": 4780,
+   "sha256": "ad0cc3228244421afcf102e18b1a0d4976aa08ea6a1dfdae370696c13dc14de1",
+   "url": "https://web.archive.org/web/20250705144939id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2025-07-06T22:36:53+00:00",
+   "file": "captures/CurrentStorms_20250706223653.json",
+   "bytes": 3992,
+   "sha256": "574d435cd0eca90f04dff15dce87f8d8b436e6881210adc3f21daba0d2aed3a8",
+   "url": "https://web.archive.org/web/20250706223653id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2025-07-09T03:04:47+00:00",
+   "file": "captures/CurrentStorms_20250709030447.json",
+   "bytes": 23,
+   "sha256": "32efbab1a7dba385c85786a571a41717da9f51ef869f61bfb661145a97c5347b",
+   "url": "https://web.archive.org/web/20250709030447id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2025-08-02T16:59:23+00:00",
+   "file": "captures/CurrentStorms_20250802165923.json",
+   "bytes": 4627,
+   "sha256": "64d6e28c3f42b4380140ce7b0ba672aabfda4393e8797b7ab8fdc4282818fca9",
+   "url": "https://web.archive.org/web/20250802165923id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2025-08-05T15:14:09+00:00",
+   "file": "data/sources/CurrentStorms_20250805151409.json",
+   "bytes": 9236,
+   "sha256": "09d835a75574a454cedce5517a7f88fe04200274a23a0f2d3219ff3e9ea60e20",
+   "url": "https://web.archive.org/web/20250805151409id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2026-09-13T02:57:14+00:00",
+   "file": "captures/CurrentStorms_20260913025714.json",
+   "bytes": 4632,
+   "sha256": "3fa6ef57edcef1e0f915ab87e77f7e1cfb6a3fbe127578bf134d235a5b57690f",
+   "url": "https://web.archive.org/web/20260913025714id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2026-09-20T14:03:19+00:00",
+   "file": "captures/CurrentStorms_20260920140319.json",
+   "bytes": 9228,
+   "sha256": "8173fbc81a08e062da90a1b7085aa94614c91ad059c2c1a7b22417467a4e151a",
+   "url": "https://web.archive.org/web/20260920140319id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2026-09-24T00:22:11+00:00",
+   "file": "data/sources/CurrentStorms_20260924002211.json",
+   "bytes": 19325,
+   "sha256": "ff0e86968f8a4e1b785a1987928f9659aba2052c817eb488ef6f5f5ef318d1ea",
+   "url": "https://web.archive.org/web/20260924002211id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2026-09-25T05:55:48+00:00",
+   "file": "data/sources/CurrentStorms_20260925055548.json",
+   "bytes": 23927,
+   "sha256": "c5a28e2414087a650c160d22eaa94d6e92a181d9ac44dc3288413009d6a2736d",
+   "url": "https://web.archive.org/web/20260925055548id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2026-09-25T17:42:15+00:00",
+   "file": "captures/CurrentStorms_20260925174215.json",
+   "bytes": 23893,
+   "sha256": "647ac1ddcda30ef2377605724313f21dda818f76c30499e3183e1deb653c4304",
+   "url": "https://web.archive.org/web/20260925174215id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2026-09-26T20:05:56+00:00",
+   "file": "captures/CurrentStorms_20260926200556.json",
+   "bytes": 23925,
+   "sha256": "0421d3902017f9a7c78cabb3a8cca7875f66e30e98a9425f72b494849f2de407",
+   "url": "https://web.archive.org/web/20260926200556id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2026-09-28T16:25:50+00:00",
+   "file": "data/sources/CurrentStorms_20260928162550.json",
+   "bytes": 23965,
+   "sha256": "62f6c17a124cef1ff0ee52462ec6927a4c6d942620ef7041016f4b9353d6361b",
+   "url": "https://web.archive.org/web/20260928162550id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2026-09-29T11:02:02+00:00",
+   "file": "data/sources/CurrentStorms_20260929110202.json",
+   "bytes": 23962,
+   "sha256": "2b9bf355eb05fe249a5a0f492c06fbafa11a8e3b44b4c4f1104e944c756d2f7f",
+   "url": "https://web.archive.org/web/20260929110202id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2026-10-03T22:17:52+00:00",
+   "file": "captures/CurrentStorms_20261003221752.json",
+   "bytes": 9542,
+   "sha256": "9742d0a7b008302148c9b78e61e089f33249454a1481b29a9b4a45d6add0bb95",
+   "url": "https://web.archive.org/web/20261003221752id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2026-10-08T03:20:56+00:00",
+   "file": "captures/CurrentStorms_20261008032056.json",
+   "bytes": 14942,
+   "sha256": "0c9208b24c5a81385e30d908289c33433a1d8376e9f2d05f09b0deb2b2738242",
+   "url": "https://web.archive.org/web/20261008032056id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2026-10-09T18:16:10+00:00",
+   "file": "captures/CurrentStorms_20261009181610.json",
+   "bytes": 15614,
+   "sha256": "b742bcfca6954f2c2f877f3e48aa4c954d6375bb2151710655230ba4a7144391",
+   "url": "https://web.archive.org/web/20261009181610id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2026-10-11T00:54:33+00:00",
+   "file": "captures/CurrentStorms_20261011005433.json",
+   "bytes": 12270,
+   "sha256": "8a7191969c4cbf221cd0ed0630e56e14c96542e4018a11650b5d2cf444bdc00b",
+   "url": "https://web.archive.org/web/20261011005433id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2026-10-12T00:50:38+00:00",
+   "file": "captures/CurrentStorms_20261012005038.json",
+   "bytes": 4956,
+   "sha256": "3eeb872257a8818dd45abeb3ff39516e304851d423adc88a5390412ac992b4b6",
+   "url": "https://web.archive.org/web/20261012005038id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2026-10-14T00:51:54+00:00",
+   "file": "captures/CurrentStorms_20261014005154.json",
+   "bytes": 9556,
+   "sha256": "fa90b96de142b97d79852718ca55ae8e34dc859c2464a2b1c618f7e42c2561a9",
+   "url": "https://web.archive.org/web/20261014005154id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2026-10-30T02:14:39+00:00",
+   "file": "captures/CurrentStorms_20261030021439.json",
+   "bytes": 4629,
+   "sha256": "7e2a0770c83c75db4deba0aca3050b2ff805b6942234dcf621b994ada67bd9b4",
+   "url": "https://web.archive.org/web/20261030021439id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2026-11-08T18:24:12+00:00",
+   "file": "captures/CurrentStorms_20261108182412.json",
+   "bytes": 4628,
+   "sha256": "bd6a1e1843f2f39792556b1a4dc86d5e1c2c19de40405e8a5de811e3bdd5762f",
+   "url": "https://web.archive.org/web/20261108182412id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  },
+  {
+   "captured_at": "2026-11-11T08:36:26+00:00",
+   "file": "captures/CurrentStorms_20261111083626.json",
+   "bytes": 4628,
+   "sha256": "cafcf4d01c7dec66f88aead12c710c8da80f7e6e9aa2efc8ac073c1096862c80",
+   "url": "https://web.archive.org/web/20261111083626id_/https://www.nhc.noaa.gov/CurrentStorms.json"
+  }
+ ]
+}
