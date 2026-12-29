@@ -11,7 +11,8 @@ authors = [
 dependencies = [
     "mcp[cli]>=1.0.0,<2",
     "pydantic>=2.0.0,<3",
-    "f90nml>=1.4.0,<2",
+    # f90nml 1.6 raises KeyError on non-ASCII characters in namelist comments, e.g. "m²"
+    "f90nml>=1.4.0,<1.6",
     "pyyaml>=6.0,<7",
 ]
 
